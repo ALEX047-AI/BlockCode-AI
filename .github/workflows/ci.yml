@@ -66,7 +66,7 @@ jobs:
         include:
           - os: windows-latest
             target: windows
-            exe: dist\BlockCode-AI\BlockCode-AI.exe
+            exe: dist/BlockCode-AI/BlockCode-AI.exe
           - os: ubuntu-latest
             target: linux
             exe: dist/BlockCode-AI/BlockCode-AI
