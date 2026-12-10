@@ -1,0 +1,170 @@
+/* Холст графа (React Flow) — только токены дизайна. */
+.bc-graph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  background: var(--bg);
+  --xy-edge-stroke-default: var(--fg2);
+  --xy-minimap-background-color-default: var(--sunken);
+}
+.bc-graph .react-flow__pane { cursor: default; }
+.bc-graph .react-flow__minimap {
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+}
+.bc-graph .react-flow__node { font-family: var(--font-mono); }
+.bc-graph .react-flow__node:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: var(--radius-sm); }
+.bc-graph .react-flow__edge:focus-visible .bc-gedge { stroke: var(--acc) !important; }
+
+/* ----------------------------------------------------------- узел */
+.bc-gnode {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--fg);
+  font: var(--type-ui-weight) var(--type-ui-size)/1.35 var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  transition: opacity var(--motion-base) var(--easing), border-color var(--motion-fast) var(--easing);
+}
+.bc-gnode:hover { border-color: var(--fg3); }
+.bc-gnode.is-selected { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.bc-gnode.is-match { border-color: var(--acc); background: var(--accbg); }
+.bc-gnode.is-error { border-color: var(--err); }
+.bc-gnode.is-ai { border-style: dashed; border-color: var(--ai); }
+.bc-gnode.is-dim { opacity: 0.25; }
+.bc-gnode--ext { border-style: dashed; color: var(--fg2); background: var(--sunken); }
+.bc-gnode--group { background: var(--raised); border-style: dashed; }
+.bc-gnode__head { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.bc-gnode__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.bc-gnode__sub { color: var(--fg3); font-size: var(--type-small-size); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-gnode__badge {
+  flex: none;
+  font-size: 10px;
+  color: var(--fg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-xs);
+  padding: 0 4px;
+}
+.bc-gnode__ai {
+  flex: none;
+  font: 600 9.5px/1.4 var(--font-mono);
+  color: var(--aifg);
+  background: var(--ai);
+  border-radius: var(--radius-xs);
+  padding: 0 4px;
+}
+.bc-gnode__toggle {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-xs);
+  background: var(--raised);
+  color: var(--fg2);
+  cursor: pointer;
+  font: 500 12px/1 var(--font-mono);
+  padding: 0;
+}
+.bc-gnode__toggle:hover { color: var(--fg); border-color: var(--fg3); }
+.bc-gnode__toggle:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.bc-gnode__handle { opacity: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; pointer-events: none; }
+.bc-gnode__lens { list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-xs); background: var(--sunken); }
+.bc-gnode__lens button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  color: var(--fg2);
+  font: inherit;
+  font-size: 11px;
+  padding: 0 4px;
+  cursor: pointer;
+  text-align: left;
+}
+.bc-gnode__lens button:hover { color: var(--fg); background: var(--raised); }
+
+/* Формы: mod □, cls ◇, fn ○, dat ▬, ui ▢, ag ⌂, ext · */
+.bc-gshape { --gs: 10px; flex: none; display: inline-block; width: var(--gs); height: var(--gs); background: var(--gn); }
+.bc-gshape--square { border-radius: var(--radius-xs); }
+.bc-gshape--diamond { transform: rotate(45deg) scale(.85); border-radius: 1px; }
+.bc-gshape--circle { border-radius: 50%; }
+.bc-gshape--bar { height: calc(var(--gs) * .55); border-radius: 1px; }
+.bc-gshape--outline { background: transparent; border: 2px solid var(--gn); box-sizing: border-box; border-radius: var(--radius-xs); }
+.bc-gshape--house { clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.bc-gshape--dot { width: calc(var(--gs) * .7); height: calc(var(--gs) * .7); border-radius: 50%; }
+
+/* --------------------------------------------------- рамка группы */
+.bc-gframe {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--line2);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--panel) 35%, transparent);
+  transition: opacity var(--motion-base) var(--easing);
+}
+.bc-gframe.is-dim { opacity: .35; }
+.bc-gframe__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  color: var(--fg2);
+  font: var(--type-small-size)/1.3 var(--font-mono);
+  min-width: 0;
+}
+.bc-gframe__head .bc-gnode__toggle { margin-left: auto; }
+.bc-gframe__icon { color: var(--fg3); }
+
+/* ----------------------------------------------------------- рёбра */
+.bc-gedge { transition: opacity var(--motion-base) var(--easing); }
+.bc-gedge__label {
+  position: absolute;
+  pointer-events: none;
+  font: 500 10px/1.2 var(--font-mono);
+  color: var(--fg2);
+  background: var(--bg);
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+.bc-gedge__label.is-bundle { border: 1px solid var(--line2); background: var(--raised); color: var(--fg); }
+.bc-gedge__label.is-ai { color: var(--ai); }
+.bc-gedge__label.is-dyn { color: var(--ok); }
+.bc-gedge__label.is-cycle { color: var(--err); }
+.bc-gedge__label.is-dim { opacity: .2; }
+/* Подписи — только с масштаба 60 %; пучки «×N» видны всегда. */
+.bc-graph--far .bc-gedge__label:not(.is-bundle) { display: none; }
+.bc-graph--far .bc-gnode__sub { visibility: hidden; }
+
+/* ---------------------------------------------------------- легенда */
+.bc-glegend {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 4px 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--fg2);
+  font: var(--type-small-size)/1.3 var(--font-sans);
+}
+.bc-glegend__item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bc-glegend__swatch { flex: none; }
+.bc-glegend__bundle { font: 500 10px/1 var(--font-mono); border: 1px solid var(--line2); background: var(--raised); color: var(--fg); padding: 1px 4px; border-radius: var(--radius-xs); }
+.bc-graph .react-flow__attribution { background: transparent; font-size: 9px; opacity: .55; }
+.bc-graph .react-flow__attribution a { color: var(--fg3); }

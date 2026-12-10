@@ -1,0 +1,134 @@
+/* Architecture Map — компоновка студии (только токены). */
+.bc-arch { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--bg); color: var(--fg); }
+.bc-arch__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  min-height: var(--size-tabs);
+  flex-wrap: wrap;
+}
+.bc-arch__modes { display: flex; gap: 2px; flex-wrap: wrap; }
+.bc-arch__mode {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg2);
+  font: 500 11.5px/1 var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bc-arch__mode:hover { color: var(--fg); background: var(--raised); }
+.bc-arch__mode.is-on { color: var(--fg); background: var(--accbg); border-color: var(--acc); }
+.bc-arch__mode:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.bc-arch__spacer { flex: 1; }
+.bc-arch__body { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+.bc-arch__body.no-side { grid-template-columns: minmax(0, 1fr); }
+.bc-arch__side {
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  padding: 10px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bc-arch__side .bc-label { margin-top: 8px; }
+.bc-arch__hint { font-size: var(--type-small-size); }
+.bc-arch__frow { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 22px; }
+.bc-arch__flabel { display: inline-flex; align-items: center; gap: 7px; }
+.bc-arch__canvas { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.bc-arch__banner { padding: 8px 10px 0; }
+.bc-arch__graph { position: relative; flex: 1; min-height: 0; }
+.bc-arch__graph.is-stale .react-flow__viewport { filter: saturate(.55); }
+.bc-arch__zoom {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  z-index: 5;
+}
+.bc-arch__status {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--type-small-size);
+  color: var(--fg3);
+  z-index: 5;
+  pointer-events: none;
+}
+.bc-arch__status > * { pointer-events: auto; }
+.bc-err-text { color: var(--err); }
+.bc-arch__insp {
+  position: absolute;
+  right: 12px;
+  top: 48px;
+  max-height: calc(100% - 230px);
+  min-height: 160px;
+  width: 290px;
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: auto;
+  z-index: 6;
+}
+.bc-arch__insphead { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 0 12px; }
+.bc-arch-insp { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: var(--type-ui-size); }
+.bc-arch-insp__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.bc-arch-insp__val { overflow-wrap: anywhere; }
+.bc-arch-insp__edges { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.bc-arch-insp__edges button,
+.bc-arch-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--fg2);
+  font: inherit;
+  text-align: left;
+  padding: 0 4px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+.bc-arch-link { color: var(--acc); padding: 0; min-height: 0; font-family: var(--font-mono); overflow-wrap: anywhere; display: inline; }
+.bc-arch-insp__edges button:hover { background: var(--raised); color: var(--fg); }
+.bc-arch-insp__edges button:focus-visible, .bc-arch-link:focus-visible { outline: 2px solid var(--acc); }
+.bc-arch-insp__ai {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-sm);
+  background: var(--aibg);
+}
+.bc-arch-insp__reveal { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+/* Код на холсте */
+.bc-codeframe { padding: 0; gap: 0; }
+.bc-codeframe .bc-gnode__head { padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.bc-codeframe__loc { font-size: 10.5px; white-space: nowrap; }
+.bc-codeframe__body { flex: 1; min-height: 0; padding-top: 4px; }
+.bc-codeframe__loading { padding: 8px 10px; font-size: 11px; }
+
+
+.bc-codeframe__plain { margin: 0; padding: 0 8px; font: var(--type-codeSm-size)/18px var(--font-mono); color: var(--fg); overflow: hidden; }
+.bc-codeframe__ln { display: inline-block; width: 28px; color: var(--gut); text-align: right; margin-right: 10px; user-select: none; }
