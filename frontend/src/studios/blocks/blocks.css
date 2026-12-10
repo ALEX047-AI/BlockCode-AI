@@ -1,0 +1,56 @@
+/* Block Studio: холст Blockly, панель Python, миникарта, поиск блоков, расхождение. Только токены. */
+.bc-blocks-studio { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--panel); }
+.bc-blocks-toolbar { display: flex; align-items: center; gap: var(--space-1, 4px); padding: 2px var(--space-2, 8px); border-bottom: 1px solid var(--line); min-height: 32px; flex-wrap: wrap; }
+.bc-blocks-toolbar__sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.bc-blocks-zoom { font-size: 11px; color: var(--fg2); min-width: 44px; text-align: center; }
+.bc-blocks-save { font-size: 11px; margin-left: auto; white-space: nowrap; }
+.bc-blocks-body { flex: 1; display: grid; grid-template-columns: 1fr; min-height: 0; }
+.bc-blocks-body.is-split { grid-template-columns: minmax(0, 1fr) minmax(280px, 40%); }
+.bc-blocks-canvas { position: relative; min-width: 0; min-height: 0; }
+.bc-blocks-host { position: absolute; inset: 0; }
+.bc-blocks-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); z-index: 5; }
+.bc-blocks-lodnote { position: absolute; left: 12px; bottom: 12px; font-size: 11px; color: var(--fg2); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 2px 8px; pointer-events: none; z-index: 4; }
+.bc-blocks-right { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); }
+.bc-blocks-right__tabs { display: flex; background: var(--sunken); border-bottom: 1px solid var(--line); }
+.bc-blocks-right__tabs button { border: 0; background: transparent; color: var(--fg2); font-size: 12px; padding: 6px 12px; cursor: pointer; }
+.bc-blocks-right__tabs button.is-active { color: var(--fg); background: var(--panel); box-shadow: inset 0 -2px 0 var(--acc); }
+.bc-blocks-right__tabs button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.bc-blocks-right__foot { display: flex; gap: 8px; align-items: center; padding: 2px 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--fg2); min-height: 22px; }
+.bc-python-pane { position: relative; flex: 1; min-height: 0; }
+
+/* Панель категорий Blockly: шрифт интерфейса, а не крупный шрифт по умолчанию */
+.bc-blocks-host .blocklyToolboxCategoryLabel, .bc-blocks-host .blocklyTreeLabel { font-family: var(--font-sans); font-size: 13px; }
+.bc-blocks-host .blocklyToolboxCategory { padding: 1px 0; }
+
+/* Блоки на холсте */
+.bc-raw-block > .blocklyPath { stroke: var(--warn); stroke-width: 1.5px; stroke-dasharray: 5 3; }
+.bc-raw-block .blocklyText { font-family: var(--font-mono); }
+.bc-lod .blocklyText, .bc-lod .blocklyEditableText, .bc-lod .blocklyIconGroup { display: none; }
+.bc-lod .blocklyPath { stroke: none; }
+.bc-blocks-file { min-width: 220px; max-width: 320px; }
+
+/* Миникарта (своя: прямоугольники верхних блоков + видимая область) */
+.bc-minimap { position: absolute; right: 12px; bottom: 12px; width: 160px; height: 110px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow); cursor: pointer; z-index: 4; }
+.bc-minimap__block { fill: var(--fg3); opacity: 0.6; }
+.bc-minimap__raw { fill: var(--warn); opacity: 0.7; }
+.bc-minimap__view { fill: var(--acc); fill-opacity: 0.15; stroke: var(--acc); stroke-width: 1; }
+
+/* Поиск блока по «/» */
+.bc-block-search { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: min(460px, 90%); background: var(--raised); border: 1px solid var(--line2); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 8px; z-index: 10; }
+.bc-block-search__list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow: auto; }
+.bc-block-search__item { display: flex; flex-direction: column; gap: 2px; width: 100%; border: 0; background: transparent; color: var(--fg); text-align: left; padding: 5px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 12px; }
+.bc-block-search__item.is-active { background: var(--sel); }
+.bc-block-search__py { font-family: var(--font-mono); font-size: 11px; color: var(--fg2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-block-search__hint { font-size: 11px; color: var(--fg3); margin-top: 6px; }
+
+/* Расхождение кода и блоков */
+.bc-diverge { display: flex; flex-direction: column; gap: 12px; }
+.bc-diverge__diff { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.bc-diverge__options { display: flex; flex-direction: column; gap: 6px; }
+.bc-diverge__ai { color: var(--ai); }
+
+/* Инспектор блока */
+.bc-block-inspector { display: flex; flex-direction: column; gap: 10px; padding: 10px; font-size: 12px; }
+.bc-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 0; }
+.bc-kv dt { color: var(--fg3); }
+.bc-kv dd { margin: 0; color: var(--fg); word-break: break-all; }

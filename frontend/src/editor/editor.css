@@ -1,0 +1,25 @@
+/* Декорации строк редактора: ✎ ручная правка, AI, ▶ исполнение, ✕ ошибка (только токены). */
+.bc-glyph {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+.bc-glyph--manual::before { content: '✎'; color: var(--warn); }
+.bc-glyph--ai::before { content: 'AI'; color: var(--ai); font-size: 8px; font-weight: 600; }
+.bc-glyph--exec::before { content: '▶'; color: var(--ok); }
+.bc-glyph--error::before { content: '✕'; color: var(--err); }
+.bc-line--manual { background: var(--warnbg); }
+.bc-line--ai { box-shadow: inset 2px 0 0 var(--ai); background: var(--aibg); }
+.bc-line--exec { background: var(--okbg); }
+.bc-line--error { background: var(--errbg); }
+.bc-line--flash { background: var(--sel); transition: background var(--motion-base) var(--easing); }
+.bc-line--linked { background: var(--sel); box-shadow: inset 2px 0 0 var(--acc); }
+.bc-linked-glyph::before { content: '◆'; color: var(--acc); font-size: 9px; }
+
+/* Сравнение (DiffView). */
+.bc-diffview { display: flex; flex-direction: column; gap: 4px; }
+.bc-diffview__labels { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; color: var(--fg2); }
+.bc-diffview__host { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
