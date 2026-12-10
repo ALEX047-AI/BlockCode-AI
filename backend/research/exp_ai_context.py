@@ -96,6 +96,9 @@ def context_sizes() -> dict[str, Any]:
 
 
 def secrets_check() -> dict[str, Any]:
+    from .ai_common import ensure_ignored_secret_fixtures
+
+    ensure_ignored_secret_fixtures()
     from blockcode.ai import context as ctxmod
     from blockcode.ai.models import ChatContext, ChatMessage, ChatRequest, ProjectAiPolicy
     from blockcode.storage import projects

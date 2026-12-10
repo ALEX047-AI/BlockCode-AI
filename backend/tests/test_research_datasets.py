@@ -111,6 +111,9 @@ def test_ai_cases_programs_behave_as_declared_and_references_score_full() -> Non
 
 
 def test_secrets_dataset_matches_expectations_file() -> None:
+    from research.ai_common import ensure_ignored_secret_fixtures
+
+    ensure_ignored_secret_fixtures()
     expected = json.loads((DATASETS / "ai_cases" / "secrets_expected.json").read_text(encoding="utf-8"))
     root = DATASETS / "ai_cases" / "secrets_project"
     present = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
