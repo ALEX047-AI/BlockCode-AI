@@ -58,7 +58,8 @@ _env_lock = threading.Lock()
 def _apply_rlimits(limits: Limits) -> list[str]:
     """Ограничения ресурсов ОС в дочернем процессе (POSIX). Возвращает применённые лимиты."""
     applied: list[str] = []
-    if not IS_POSIX:
+    if sys.platform == "win32" or not IS_POSIX:
+        # На Windows модуля resource нет: изоляция — отдельный процесс и тайм-аут.
         return applied
     import resource
     import signal
