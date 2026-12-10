@@ -6,9 +6,9 @@
 
 ## 1. Исходное положение
 
-- Репозиторий `github.com/ALEX047-AI/blockcode-ai`, ветка `development/blockcode-2.0`, HEAD `6e254f0` (в `origin`).
-  Документация и скрипты этапа MAINT лежат в рабочем дереве **без коммита** (список — STATUS.md).
-- Версия `2.0.0-rc.1`. Код всех подсистем готов, на Linux тесты зелёные, CI на Windows — красный.
+- Репозиторий `github.com/ALEX047-AI/blockcode-ai`, ветка `development/blockcode-2.0` (в `origin`), `main` = `a6f5c3a`.
+- Версия `2.0.0-rc.1`. Этапы INIT…REL выполнены. CI зелёный на Linux и Windows, exe и установщик собираются в CI.
+  Релизные архивы — вне Git (см. [docs/RELEASE/RELEASE_CHECK.md](docs/RELEASE/RELEASE_CHECK.md)).
 - Владелец проекта — Александр Сухарев. Решения владельца имеют высший приоритет (раздел 6 задания). Пример —
   обязательная сборка exe (ADR-014).
 
@@ -43,10 +43,10 @@ BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATI
 | № | Серьёзность | Состояние | Описание |
 |---|---|---|---|
 | D-O1 | средняя | **закрыт** | BC-TC-067: README переписан, шаги проверены в чистом клоне ([docs/QA/INSTALL_CHECK.md](docs/QA/INSTALL_CHECK.md)) |
-| D-O2 | высокая (релиз) | **открыт, причина изменилась** | Ruff в CI теперь проходит. Ubuntu и Frontend зелёные (прогон 48595848192). Backend на `windows-latest` падает: `UnicodeDecodeError: 'charmap'` при сборе `tests/test_blocks_import.py`, потому что фикстуры читаются через `read_text()` без `encoding`. То же есть в `tests/test_blocks_generate.py:45–57,148,155` и `tests/test_appbuilder_export.py:57`. Задание «Пакет» поэтому не запускалось, `.exe` и установщик не собраны |
+| D-O2 | высокая (релиз) | **закрыт** | CI на Windows исправлен (`7cd546a`, `dd291c6`): кодировки в тестах, `-X utf8` у эталонного CPython, права ключа только на POSIX, путь к `.exe`. Прогон `48607696693` — все задания зелёные |
 | D-O3 | низкая | открыт | баннер «Backend недоступен» появляется только после серии повторов (до ~30 с) |
 | D-O4 | низкая | открыт (не дефект кода) | русский текст в пользовательских данных шаблонов в en-интерфейсе |
-| D-O5 | низкая | открыт | ключ Fernet лежит рядом с `ai_secrets.enc` (оба 0600) |
+| D-O5 | низкая | открыт | ключ Fernet лежит рядом с `ai_secrets.enc` (на POSIX оба 0600; на Windows защищены только ACL профиля пользователя) |
 | D-O6 | инфо | документирован | `str.format`/`format()` недоступны в песочнице (EXECUTION_ENGINE.md) |
 | D-O7 | инфо | открыт | BC-TC-030…033, 089, 090 проверены только на имитации HTTP; живые тесты (`BLOCKCODE_LIVE_TESTS=1`) не запускались |
 
@@ -54,25 +54,19 @@ BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATI
 
 ## 4. Следующие шаги (по порядку)
 
-1. **Исправить D-O2.** Добавить `encoding="utf-8"` во все `read_text()`/`open()` текстовых фикстур в
-   `backend/tests/` (см. строки выше). Прогнать `scripts/test.sh backend`.
-2. **Закоммитить** работу этапа MAINT и исправление (только с разрешения владельца; сообщения на русском;
-   без секретов; см. CONTRIBUTING.md). Предлагаемое разбиение:
-   - `Документация: README, паспорт, архитектура, статус, handoff, ADR, RCM и руководства`;
-   - `Сборка: скрипты установки, запуска и тестов, lock-файлы backend, .env.example, Docker`;
-   - `Тесты: явная кодировка UTF-8 при чтении фикстур (CI Windows)`.
-3. **CI:** дождаться зелёного прогона на обеих ОС и задания «Пакет». Скачать артефакты `blockcode-ai-windows`
-   и `blockcode-ai-linux`, проверить `SHA256SUMS-*.txt`.
-4. **Windows вручную:** установщик `BlockCode-AI-2.0.0-rc.1-windows-x64-setup.exe`, запуск, `--self-test`,
-   Live Execution (на Windows песочница без rlimit), `scripts/*.ps1`. Записать результат в `docs/QA/`.
-5. **Релизные материалы (раздел 46):** `BlockCode_AI_2_0_FULL.zip` (исходники без node_modules, venv, кешей,
-   `dist/`, `build/`), `_PATCH.zip` (относительно `a6f5c3a`, исходной версии `main`), `_Release.zip`
-   (frontend/dist + backend + скрипты + документация или пакеты CI), SHA-256, проверка целостности каждого архива.
-6. **Живые AI-проверки** — только при наличии разрешённых ключей и согласия владельца на расходы:
+1. **Windows вручную:** установить `BlockCode-AI-2.0.0-rc.1-windows-x64-setup.exe` (артефакт CI
+   `blockcode-ai-windows` или `binaries/` в Release-архиве), запуск, `--self-test`, Live Execution
+   (на Windows песочница без `rlimit`), `scripts/*.ps1`. Записать результат в `docs/QA/`.
+2. **Живые AI-проверки** — только при наличии разрешённых ключей и согласия владельца на расходы:
    `BLOCKCODE_LIVE_TESTS=1 pytest tests/test_ai_live.py -m live` (только бесплатные списки моделей), затем
    ручная проверка чата через AICM. Ollama — на машине backend.
-7. Повторить RCM ([REQUIREMENTS_MATRIX.csv](REQUIREMENTS_MATRIX.csv)) и решить вопрос о версии 2.0.0
-   ([docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md](docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md) §4).
+3. **Сравнение с артбордами** (RQ-042-03, RQ-047-04): скриншоты `visual-qa.mjs` против `docs/DESIGN/artboards/`.
+4. **Сопровождение:** D-O3 (быстрее показывать «Backend недоступен»), D-O5 (ключ Fernet отдельно от секретов
+   или через ОС-хранилище), RQ-022-02 (пауза Live Execution), RQ-033-03 (workflows и App Builder в
+   `.bcproj.zip`), `npm audit` (RQ-035-06), CALLS recall (RQ-021-02).
+5. Повторить RCM ([REQUIREMENTS_MATRIX.csv](REQUIREMENTS_MATRIX.csv)) и решить вопрос о версии 2.0.0
+   ([docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md](docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md) §4). Слияние в `main` —
+   только через PR и с решения владельца.
 
 ## 5. Где что лежит
 
@@ -82,6 +76,7 @@ BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATI
 | Устройство подсистем | [docs/OPE/](docs/OPE/) (AI_GATEWAY, BLOCK_CODE_SYNC, STORAGE, EXECUTION_ENGINE, AGENTS_AND_APP_BUILDER) |
 | Точки интеграции frontend | [frontend/src/README_FOUNDATION.md](frontend/src/README_FOUNDATION.md), [frontend/src/graph/README.md](frontend/src/graph/README.md) |
 | Дизайн | [docs/DESIGN/handoff/](docs/DESIGN/handoff/), артборды `docs/DESIGN/artboards/` |
+| Релизные материалы | [docs/RELEASE/](docs/RELEASE/); архивы — файлы проекта `blockcode-2.0/release/` (вне Git) |
 | Скриншоты QA | `/mnt/project-files/blockcode-2.0/qa-screens` (в Git не входят; при локальном прогоне — `frontend/e2e/screens/`) |
 | Исходные материалы | экспорт Base44 и дизайн — `/mnt/project-files/`, `/mnt/user-data/uploads/` (среда разработки, не в Git) |
 

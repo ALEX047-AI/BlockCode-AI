@@ -136,12 +136,12 @@
 | BC-TC-060 | работа без AI | PASS | E: full-scenario (чип «AI не подключён», все студии и Structured Text Analysis без AI); B: test_llm_blocked_without_ai |
 | BC-TC-061 | изоляция проектов | PASS | B: test_project_isolation, test_cross_project_access_denied, test_graph_isolation; R: `../`, абсолютные пути, `%2F` в pid → отказ |
 | BC-TC-062 | безопасный импорт архивов | PASS | B: test_zip_slip_rejected, test_symlink_rejected, test_zip_bomb_rejected, test_too_many_files_rejected; R: zip-slip, абсолютный путь, symlink, бомба 300 МБ → 422, на диск ничего не записано |
-| BC-TC-063 | production build | PASS | `vite build`; backend раздаёт `frontend/dist`, все e2e прогнаны на этой сборке. Сборка PyInstaller в этой среде не выполнялась (см. BC-TC-068) |
+| BC-TC-063 | production build | PASS | `vite build`; backend раздаёт `frontend/dist`, все e2e прогнаны на этой сборке. Сборка PyInstaller: на этапе REL — Linux локально и Windows/Linux в CI, `--self-test` OK (см. BC-TC-068) |
 | BC-TC-064 | полный браузерный сценарий | PASS | E: full-scenario.mjs, 23 шага, консоль чистая |
 | BC-TC-065 | регрессионное тестирование | PASS | раздел 2: pytest 489, vitest 379, 8 e2e-скриптов |
 | BC-TC-066 | измерение производительности | NOT RUN | QA не перемерял. Есть данные исследования: docs/RESEARCH/results/exp7_performance.json |
 | BC-TC-067 | документация запуска | FAIL | Корневой README.md — 2 строки без инструкций запуска; команды есть только в шапках e2e-скриптов и в frontend/src/README_FOUNDATION.md. Открытый дефект D-O1 |
-| BC-TC-068 | релизный архив | NOT RUN | Архивы собираются только в CI (job «Пакет»), а в последних прогонах он не запускался из-за падения Ruff |
+| BC-TC-068 | релизный архив | PASS (REL) | При QA не выполнялся. На этапе REL: архивы FULL/PATCH/Release собраны, `unzip -t` и SHA-256 — OK, пакеты CI прошли самопроверку — [RELEASE_CHECK.md](../RELEASE/RELEASE_CHECK.md) |
 | BC-TC-069 | переключение темы | PASS | E: foundation-smoke; visual-qa (тёмная и светлая, 96 экранов); F: state/theme.test.ts |
 | BC-TC-070 | русская и английская локализация | PASS | F: i18n.test.ts (паритет ключей), studios/hub/format.test.ts; E: visual-qa en — сырых ключей нет. Исправлен D-1; остаток — D-O4 |
 | BC-TC-071 | клавиатурная навигация | PASS | E: visual-qa (обход Tab, 4 экрана); ai.mjs (Ctrl Alt A, Esc) |
@@ -243,3 +243,14 @@
 - Планшет: строка состояния Code Studio выше 22–24 px (≈41 px), потому что кнопка «Анализировать проект» в touch-режиме имеет высоту 40 px (цель касания).
 - Карта: «Вписать» оставляет снизу место под мини-карту (176 px), поэтому на низких холстах граф мельче, чем на артборде.
 - Мобильная оболочка: AI-подключения открываются собственным листом «Подключения», а не окном AICM (по RESPONSIVE_SPEC).
+
+## Дополнение этапа REL (2026-12-10)
+
+- D-O2 закрыт. Причины красного CI на Windows: чтение фикстур без `encoding` (cp1252), эталонный CPython в
+  исследовательском тесте запускался с `-E`, из-за чего игнорировался `PYTHONIOENCODING` и обрывался вывод
+  кириллицы; проверка прав `0600` файла ключа не применима к Windows; путь к `.exe` с обратными слэшами в bash.
+  Исправлено в `7cd546a`, `dd291c6`. Прогон `48607696693`: все 5 заданий зелёные, на windows-latest
+  pytest — 488 passed, 3 skipped.
+- BC-TC-068 — PASS, BC-TC-063 дополнен сборкой PyInstaller. Подробно — [RELEASE_CHECK.md](../RELEASE/RELEASE_CHECK.md).
+- Не проверено: установка `setup.exe` на реальной Windows, `scripts/*.ps1`.
+

@@ -3,31 +3,24 @@
 Формат — по мотивам [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/). Версии — SemVer
 (release candidate обозначается `-rc.N`).
 
-## [Не выпущено] — этап RCM/MAINT, 2026-12-10
+## [Не выпущено] — после 2.0.0-rc.1
 
-Изменения в рабочем дереве, ещё не закоммичены.
-
-### Добавлено
-- Корневые документы: `CLAUDE.md`, `AGENTS.md`, `PROJECT.md`, `SPECIFICATION.md`, `ARCHITECTURE.md`, `ROADMAP.md`,
-  `STATUS.md`, `HANDOFF.md`, `SECURITY.md`, `CONTRIBUTING.md`, этот `CHANGELOG.md`.
-- `REQUIREMENTS_MATRIX.csv` (362 строки: требования разделов 9–47 и BC-TC-001…110) и
-  `docs/DESIGN/SCREEN_MAP_IMPLEMENTATION.json` (78 артбордов).
-- `docs/DECISIONS/` — ADR-001…ADR-015.
-- `docs/OPE/EXECUTION_ENGINE.md`, `docs/OPE/AGENTS_AND_APP_BUILDER.md`, `docs/OPE/OPE_LOG.md`.
-- `docs/TECHNICAL_DOCUMENTATION.md`, `docs/USER_GUIDE/README.md`, `docs/DEVELOPER_GUIDE/README.md`,
-  `docs/API/README.md`, `docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md`, `docs/QA/INSTALL_CHECK.md`.
-- Скрипты `scripts/install|run|test.sh` и `.ps1`, `.env.example`, `backend/requirements.lock`,
-  `backend/requirements-dev.lock`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`.
-
-### Изменено
-- `README.md`: требования, быстрый старт для Linux и Windows, режимы запуска, настольный пакет, тесты,
-  документация, честный статус релиза, отметка об отсутствии лицензии (закрывает D-O1 / BC-TC-067).
+Пока пусто.
 
 ## [2.0.0-rc.1] — 2026-12-10
 
-Первый release candidate BlockCode AI 2.0. Ветка `development/blockcode-2.0`, коммиты `7a9bea4` … `6e254f0`.
+Первый release candidate BlockCode AI 2.0. Ветка `development/blockcode-2.0`, коммиты `7a9bea4` … `dd291c6`.
 Backend написан заново: исходники Backend Increment 03 не были предоставлены, совместимые маршруты
 `/api/health`, `/api/analyze`, `/api/execute` сохранены (ADR-009).
+
+### Этапы RCM, MAINT и REL (2026-12-10)
+- Документация (`66e63d7`): `CLAUDE.md`, `AGENTS.md`, `PROJECT.md`, `SPECIFICATION.md`, `ARCHITECTURE.md`,
+  `ROADMAP.md`, `STATUS.md`, `HANDOFF.md`, `SECURITY.md`, `CONTRIBUTING.md`, `REQUIREMENTS_MATRIX.csv`
+  (362 строки), `docs/DECISIONS/` (ADR-001…015), руководства, `docs/QA/INSTALL_CHECK.md`, заметки о выпуске.
+- Скрипты `scripts/install|run|test.sh` и `.ps1`, lock-файлы backend, `.env.example`, Docker.
+- CI на Windows (`7cd546a`, `dd291c6`): эталонный CPython в исследовательском тесте с `-X utf8`, проверка прав
+  файла ключа только на POSIX, путь к `.exe` в самопроверке. Все задания CI зелёные, exe и установщик собраны.
+- `docs/RELEASE/RELEASE_CHECK.md`, `docs/RELEASE/ENGINEERING_REPORT.md`; архивы FULL/PATCH/Release с SHA-256.
 
 ### Добавлено
 - **Дизайн и контракт** (`7a9bea4`): финальный дизайн Claude Design (`docs/DESIGN/handoff`, 78 артбордов в `docs/DESIGN/artboards`),
