@@ -1,0 +1,676 @@
+{
+  "experiment": "4. Ограничения статического анализа",
+  "cases": 18,
+  "totals": {
+    "expected": 63,
+    "found": 29,
+    "absent": 5,
+    "absent_reported": 2,
+    "other_fp": 0,
+    "dynamic_edges": 56,
+    "dynamic_not_in_expected": 0,
+    "recall": 0.4603
+  },
+  "rows": [
+    {
+      "case": "c01_getattr",
+      "construct": "getattr(obj, имя)() и getattr(модуль, имя)()",
+      "expected": 4,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.Greeter",
+          "прямое создание экземпляра"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.main",
+          "main.Greeter.method_hello",
+          "getattr по строке"
+        ],
+        [
+          "main.main",
+          "main.Greeter.method_bye",
+          "getattr по строке"
+        ],
+        [
+          "main.main",
+          "helpers.shout",
+          "getattr по строке у модуля"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 3,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": [
+        [
+          "main.main",
+          "main.Greeter"
+        ]
+      ]
+    },
+    {
+      "case": "c02_dynamic_import",
+      "construct": "importlib.import_module / __import__ по строке",
+      "expected": 3,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.load",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.main",
+          "plugins.alpha.run",
+          "модуль из динамического импорта"
+        ],
+        [
+          "main.main",
+          "plugins.beta.run",
+          "модуль из динамического импорта"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 3,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c03_call_via_variable",
+      "construct": "функция/связанный метод в локальной переменной",
+      "expected": 3,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.Counter",
+          "прямое создание экземпляра"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.main",
+          "main.helper",
+          "вызов через переменную f = helper"
+        ],
+        [
+          "main.main",
+          "main.Counter.inc",
+          "связанный метод в переменной"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 3,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c04_dispatch_dict",
+      "construct": "словарь функций ACTIONS[name](...)",
+      "expected": 3,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.dispatch",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.dispatch",
+          "main.do_add",
+          "через словарь"
+        ],
+        [
+          "main.dispatch",
+          "main.do_mul",
+          "через словарь"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 3,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c05_monkey_patching",
+      "construct": "подмена метода класса и функции модуля во время исполнения",
+      "expected": 3,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.Target",
+          "прямое создание экземпляра (без __init__, динамически не наблюдается)"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.main",
+          "main.replacement",
+          "метод подменён: Target.method = replacement"
+        ],
+        [
+          "main.main",
+          "main.fake_fetch",
+          "функция модуля подменена: service.fetch = fake_fetch"
+        ]
+      ],
+      "absent": 2,
+      "absent_reported": [
+        [
+          "main.main",
+          "service.fetch",
+          "исходная функция после подмены не вызывается"
+        ]
+      ],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 2,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": [
+        [
+          "main.main",
+          "main.Target"
+        ]
+      ]
+    },
+    {
+      "case": "c06_decorators",
+      "construct": "декоратор-обёртка, staticmethod/classmethod, functools.lru_cache",
+      "expected": 8,
+      "found": 6,
+      "found_edges": [
+        [
+          "main.main",
+          "main.compute",
+          "вызов декорированной функции (фактически через wrapper)"
+        ],
+        [
+          "main.main",
+          "main.Tools.double",
+          "staticmethod через имя класса"
+        ],
+        [
+          "main.main",
+          "main.Tools.build",
+          "classmethod через имя класса"
+        ],
+        [
+          "main.Tools.build",
+          "main.Tools.helper",
+          "cls.helper() в classmethod"
+        ],
+        [
+          "main.main",
+          "main.fib",
+          "функция под lru_cache"
+        ],
+        [
+          "main.fib",
+          "main.fib",
+          "рекурсия через кэш"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main",
+          "main.logged",
+          "применение декоратора при определении функции"
+        ],
+        [
+          "main.logged",
+          "main.compute",
+          "обёртка wrapper (вложена в logged) вызывает исходную функцию через параметр func"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 7,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": [
+        [
+          "main.main",
+          "main.compute"
+        ]
+      ]
+    },
+    {
+      "case": "c07_polymorphism_self",
+      "construct": "self.step() в базовом классе вызывает переопределения наследников",
+      "expected": 7,
+      "found": 4,
+      "found_edges": [
+        [
+          "main.Base.run",
+          "main.Base.step",
+          "self, собственный метод"
+        ],
+        [
+          "main.main",
+          "main.Base",
+          "создание экземпляра (без __init__)"
+        ],
+        [
+          "main.main",
+          "main.Fast",
+          "создание экземпляра (без __init__)"
+        ],
+        [
+          "main.main",
+          "main.Slow",
+          "создание экземпляра (без __init__)"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.Base.run",
+          "main.Fast.step",
+          "self, переопределение в наследнике"
+        ],
+        [
+          "main.Base.run",
+          "main.Slow.step",
+          "self, переопределение в наследнике"
+        ],
+        [
+          "main.main",
+          "main.Base.run",
+          "метод экземпляра obj.run()"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 4,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": [
+        [
+          "main.main",
+          "main.Base"
+        ],
+        [
+          "main.main",
+          "main.Fast"
+        ],
+        [
+          "main.main",
+          "main.Slow"
+        ]
+      ]
+    },
+    {
+      "case": "c08_instance_methods",
+      "construct": "obj.method(): локальная переменная, атрибут self, цепочка Car().drive(), аннотированный параметр",
+      "expected": 6,
+      "found": 3,
+      "found_edges": [
+        [
+          "main.Car.__init__",
+          "main.Engine",
+          "создание экземпляра (без __init__)"
+        ],
+        [
+          "main.main",
+          "main.Car",
+          "прямое создание экземпляра"
+        ],
+        [
+          "main.main",
+          "main.use",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.Car.drive",
+          "main.Engine.start",
+          "self.engine.start()"
+        ],
+        [
+          "main.use",
+          "main.Car.drive",
+          "параметр с аннотацией car: Car"
+        ],
+        [
+          "main.main",
+          "main.Car.drive",
+          "car.drive() и Car().drive()"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 5,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": [
+        [
+          "main.Car.__init__",
+          "main.Engine"
+        ]
+      ]
+    },
+    {
+      "case": "c09_imported_class_method",
+      "construct": "Item.create() для импортированного класса и models.Item.create()",
+      "expected": 6,
+      "found": 4,
+      "found_edges": [
+        [
+          "main.via_module",
+          "models.Item.create",
+          "модуль.Класс.метод"
+        ],
+        [
+          "main.main",
+          "main.via_import",
+          "прямой вызов"
+        ],
+        [
+          "main.main",
+          "main.via_module",
+          "прямой вызов"
+        ],
+        [
+          "main.main",
+          "models.Item.count",
+          "модуль.Класс.метод"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.via_import",
+          "models.Item.create",
+          "Класс.метод для имени из from models import Item"
+        ],
+        [
+          "models.Item.create",
+          "models.Item",
+          "cls(name) в classmethod"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 6,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c10_reexport",
+      "construct": "функция реэкспортирована из pkg/__init__.py",
+      "expected": 1,
+      "found": 0,
+      "found_edges": [],
+      "missed_edges": [
+        [
+          "main.main",
+          "pkg.impl.helper",
+          "pkg.helper() и helper() из from pkg import helper"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 1,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c11_super_calls",
+      "construct": "super().__init__() и super().method()",
+      "expected": 4,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.Dog",
+          "прямое создание экземпляра"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.Dog.__init__",
+          "main.Animal.__init__",
+          "super().__init__"
+        ],
+        [
+          "main.Dog.speak",
+          "main.Animal.speak",
+          "super().speak()"
+        ],
+        [
+          "main.main",
+          "main.Dog.speak",
+          "метод экземпляра Dog(...).speak()"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 4,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c12_higher_order",
+      "construct": "map(func, ...), sorted(key=func), передача функции параметром",
+      "expected": 4,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.apply",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.main",
+          "main.square",
+          "через map (вызывает встроенная функция)"
+        ],
+        [
+          "main.main",
+          "main.by_length",
+          "через sorted(key=...)"
+        ],
+        [
+          "main.apply",
+          "main.square",
+          "вызов параметра fn(value)"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 4,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c13_star_import",
+      "construct": "from helpers import *",
+      "expected": 1,
+      "found": 0,
+      "found_edges": [],
+      "missed_edges": [
+        [
+          "main.main",
+          "helpers.helper",
+          "имя из импорта со звёздочкой"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 1,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c14_conditional_import",
+      "construct": "try: import fast_impl as impl / except ImportError: import slow_impl as impl",
+      "expected": 1,
+      "found": 0,
+      "found_edges": [],
+      "missed_edges": [
+        [
+          "main.main",
+          "fast_impl.go",
+          "выбранная при исполнении реализация"
+        ]
+      ],
+      "absent": 1,
+      "absent_reported": [
+        [
+          "main.main",
+          "slow_impl.go",
+          "запасная реализация не выбирается, если fast_impl доступен"
+        ]
+      ],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 1,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c15_eval_exec",
+      "construct": "eval(\"secret()\") и exec(...)",
+      "expected": 1,
+      "found": 0,
+      "found_edges": [],
+      "missed_edges": [
+        [
+          "main.main",
+          "main.secret",
+          "вызов из строки кода"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 1,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c16_nested_closure",
+      "construct": "вложенная функция inner вызывает функцию модуля (узла для inner нет — ребро относится к outer)",
+      "expected": 2,
+      "found": 2,
+      "found_edges": [
+        [
+          "main.outer",
+          "main.helper",
+          "из вложенной функции"
+        ],
+        [
+          "main.main",
+          "main.outer",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 2,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c17_shadowing",
+      "construct": "локальная переменная и параметр с именем функции модуля",
+      "expected": 2,
+      "found": 2,
+      "found_edges": [
+        [
+          "main.main",
+          "main.with_local",
+          "прямой вызов"
+        ],
+        [
+          "main.main",
+          "main.with_param",
+          "прямой вызов"
+        ]
+      ],
+      "missed_edges": [],
+      "absent": 2,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 2,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    },
+    {
+      "case": "c18_attribute_callable",
+      "construct": "функция-стратегия в атрибуте объекта: self.strategy(x)",
+      "expected": 4,
+      "found": 1,
+      "found_edges": [
+        [
+          "main.main",
+          "main.Runner",
+          "прямое создание экземпляра"
+        ]
+      ],
+      "missed_edges": [
+        [
+          "main.Runner.run",
+          "main.fast_strategy",
+          "через атрибут self.strategy"
+        ],
+        [
+          "main.Runner.run",
+          "main.slow_strategy",
+          "через атрибут self.strategy"
+        ],
+        [
+          "main.main",
+          "main.Runner.run",
+          "метод экземпляра Runner(...).run()"
+        ]
+      ],
+      "absent": 0,
+      "absent_reported": [],
+      "other_static_edges": [],
+      "dynamic_ok": true,
+      "dynamic_edges": 4,
+      "dynamic_not_in_expected": [],
+      "expected_not_observed_dynamically": []
+    }
+  ]
+}

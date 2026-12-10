@@ -82,11 +82,11 @@ export default function TabletShell() {
           <Icon icon={Blocks} size={20} />
         </Link>
         {routePid && <span className="bc-tablet-bar__project bc-ellipsis">{project.data?.name ?? routePid}</span>}
-        {orientation === 'landscape' ? <StudioTabs /> : <span className="bc-topbar__spacer" />}
+        {orientation === 'landscape' ? <StudioTabs compact /> : <span className="bc-topbar__spacer" />}
         <span className="bc-topbar__spacer" />
         <IconButton icon={Search} label={tt('palette')} onClick={() => openCommandPalette()} className="bc-tablet-bar__btn" />
         <AiChip />
-        {inWorkspace && orientation === 'landscape' && <RunButton />}
+        {inWorkspace && orientation === 'landscape' && <RunButton short />}
         <Link to={routePid ? `/p/${encodeURIComponent(routePid)}/settings` : '/settings'} className="bc-tablet-bar__link" aria-label={tt('settings')}>
           <Icon icon={Settings} size={20} />
         </Link>

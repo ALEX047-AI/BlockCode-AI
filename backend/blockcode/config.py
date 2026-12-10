@@ -32,6 +32,12 @@ class Settings:
     enable_test_provider: bool = field(default_factory=lambda: os.environ.get("BLOCKCODE_ENABLE_TEST_PROVIDER", "0") == "1")
     cors_origins: list[str] = field(default_factory=lambda: [o for o in os.environ.get(
         "BLOCKCODE_CORS_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173").split(",") if o])
+    # Допустимые значения заголовка Host (защита от DNS rebinding: чужая страница, чьё доменное имя
+    # указывает на 127.0.0.1, не должна получать доступ к локальному backend). «testserver» — имя хоста
+    # тестового клиента Starlette. «*» отключает проверку; при BLOCKCODE_HOST вне loopback проверка
+    # не выполняется, если список не задан явно.
+    allowed_hosts: list[str] = field(default_factory=lambda: [h.strip().lower() for h in os.environ.get(
+        "BLOCKCODE_ALLOWED_HOSTS", "127.0.0.1,localhost,::1,testserver").split(",") if h.strip()])
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

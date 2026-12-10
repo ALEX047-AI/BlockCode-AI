@@ -291,6 +291,21 @@ try {
       if (shell === 'tablet') {
         if (w > h) {
           await tp.getByTestId('t-landscape').waitFor();
+          // Все 6 вкладок студий целиком видны в шапке (без обрезки «Приложение»).
+          const clipped = await tp.evaluate(() => {
+            const nav = document.querySelector('[data-testid="t-topbar"] .bc-studio-tabs');
+            if (!nav) return ['нет вкладок'];
+            const nr = nav.getBoundingClientRect();
+            return [...nav.querySelectorAll('.bc-studio-tab')]
+              .filter((b) => { const r = b.getBoundingClientRect(); return r.left < nr.left - 0.5 || r.right > nr.right + 0.5 || r.right > window.innerWidth; })
+              .map((b) => b.textContent);
+          });
+          if (clipped.length) problems.push(`[tabs] ${w}×${h}: обрезаны вкладки ${clipped.join(', ')}`);
+          else results.push(`ok  ${w}×${h}: все вкладки студий видны`);
+          await tp.locator('[data-testid="t-topbar"] .bc-studio-tab', { hasText: 'Приложение' }).click();
+          await tp.waitForURL(/\/app$/);
+          await tp.goBack();
+          await tp.getByTestId('t-landscape').waitFor();
           await tp.keyboard.press('Control+b');
           await tp.getByTestId('t-show-tree').waitFor();
           await snap(tp, `${name}-collapsed`);

@@ -1,0 +1,24 @@
+{
+  "project": "template/python_calculator",
+  "description": "Шаблон «Простой калькулятор»: один модуль, вызов функций через словарь OPERATIONS.",
+  "entities": {
+    "Module": ["main"],
+    "Class": [],
+    "Function": ["main.add", "main.subtract", "main.multiply", "main.divide", "main.calculate", "main.main"],
+    "Method": []
+  },
+  "edges": {
+    "IMPORTS": [],
+    "DEPENDS_ON": [],
+    "INHERITS": [],
+    "CALLS": [
+      ["main.calculate", "main.add", "value"],
+      ["main.calculate", "main.subtract", "value"],
+      ["main.calculate", "main.multiply", "value"],
+      ["main.calculate", "main.divide", "value"],
+      ["main.main", "main.calculate", "direct"],
+      ["main", "main.main", "direct"]
+    ]
+  },
+  "cycles": []
+}

@@ -1,14 +1,15 @@
 /**
  * Чип AI: «● профиль · модель» с реальным статусом /ai/status, «AI отключён» или «AI не подключён».
  * Щелчок — быстрый переключатель (если есть профиль) или AI Connection Manager.
- * Окна (AICM, QuickSwitch, ревью changeset) рисует AiHost из модуля src/ai — он монтируется здесь один раз.
+ * Окна (AICM, QuickSwitch, ревью changeset) рисует AiHost из модуля src/ai — он смонтирован один раз
+ * в корневом layout (App.tsx), поэтому точки входа AICM работают и в онбординге, и в мобильной оболочке.
  */
 import { useTranslation } from 'react-i18next';
 import { Sparkles } from 'lucide-react';
 import { useAiStatus } from '../api/hooks';
 import { Icon } from '../ds';
 import type { ConnStatus } from '../api/types';
-import { AiHost, useAiUi } from '../ai';
+import { useAiUi } from '../ai';
 import { openAiConnectionManager, openQuickSwitch } from './events';
 
 export function statusTone(s: ConnStatus): 'ok' | 'warn' | 'err' | 'fg3' | 'acc' {
@@ -20,15 +21,6 @@ export function statusTone(s: ConnStatus): 'ok' | 'warn' | 'err' | 'fg3' | 'acc'
 }
 
 export function AiChip() {
-  return (
-    <>
-      <AiChipButton />
-      <AiHost />
-    </>
-  );
-}
-
-function AiChipButton() {
   const { t } = useTranslation();
   const q = useAiStatus();
   const fallback = useAiUi((s) => s.fallback);

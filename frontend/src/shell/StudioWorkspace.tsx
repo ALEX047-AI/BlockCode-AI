@@ -28,6 +28,20 @@ const STUDIO_MODULES: Record<Projection, LazyExoticComponent<ComponentType<Studi
   app: lazy(() => import('../studios/app')),
 };
 
+/**
+ * Предзагрузка Live Execution: модуль регистрирует нижние вкладки (консоль, трасса, переменные) и
+ * подписку на запрос Run из TopBar. Без неё до первого визита в студию в доке висели бы заглушки.
+ * Запрос Run до загрузки модуля всё равно не теряется — его хранит очередь событий оболочки (events.ts).
+ */
+let execPreloaded = false;
+function preloadExecStudio(): void {
+  if (execPreloaded) return;
+  execPreloaded = true;
+  void import('../studios/exec').catch(() => {
+    execPreloaded = false;
+  });
+}
+
 export function StudioWorkspace() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -39,6 +53,11 @@ export function StudioWorkspace() {
   useEffect(() => {
     if (project.data) setActive(project.data.id, project.data.name);
   }, [project.data, setActive]);
+
+  useEffect(() => {
+    const id = window.setTimeout(preloadExecStudio, 300);
+    return () => window.clearTimeout(id);
+  }, []);
 
   if (!isProjection(studio)) return <Navigate to={`/p/${encodeURIComponent(pid)}/code`} replace />;
 

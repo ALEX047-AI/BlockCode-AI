@@ -29,6 +29,7 @@ markers = ["live: реальные запросы к внешним AI-пров�
 [tool.ruff]
 line-length = 110
 target-version = "py312"
+extend-exclude = ["research/datasets", "tests/fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

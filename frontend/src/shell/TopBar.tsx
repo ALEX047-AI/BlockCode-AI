@@ -9,16 +9,19 @@ import { STUDIOS, studioPath } from './studios';
 import { AiChip } from './AiChip';
 import { useShellLocation } from './useShellLocation';
 import { BC_EVENTS, emitBcEvent, openCommandPalette } from './events';
-import { toast } from '../state/notifications';
 import type { Projection } from '../state/types';
 
-export function StudioTabs() {
+/**
+ * Вкладки студий. compact — шапка планшета (768–1023, ландшафт, артборд Tab-Land): без вкладки Hub
+ * (её роль у логотипа), с уменьшенными отступами, чтобы все 6 студий помещались без обрезки.
+ */
+export function StudioTabs({ compact = false }: { compact?: boolean } = {}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { studio, pid } = useShellLocation();
   return (
-    <nav className="bc-studio-tabs" aria-label={t('shell.studios')}>
-      {STUDIOS.map((s) => {
+    <nav className={`bc-studio-tabs${compact ? ' bc-studio-tabs--compact' : ''}`} aria-label={t('shell.studios')}>
+      {STUDIOS.filter((s) => !compact || s.id !== 'hub').map((s) => {
         const active = studio === s.id;
         const disabled = s.id !== 'hub' && !pid;
         const label = t(s.labelKey);
@@ -28,6 +31,7 @@ export function StudioTabs() {
             key={s.id}
             type="button"
             className="bc-studio-tab"
+            data-studio={s.id}
             aria-current={active ? 'page' : undefined}
             aria-disabled={disabled || undefined}
             aria-keyshortcuts={s.hotkey ? `Alt+${s.hotkey}` : undefined}
@@ -49,7 +53,8 @@ export function StudioTabs() {
   );
 }
 
-export function RunButton() {
+/** Кнопка Run; short — подпись «Запуск» для узкой шапки планшета (полное имя файла — в подсказке). */
+export function RunButton({ short = false }: { short?: boolean } = {}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pid } = useShellLocation();
@@ -61,16 +66,18 @@ export function RunButton() {
     <Button
       variant="primary"
       icon={Play}
+      title={short ? t('shell.run.label', { entry }) : undefined}
       disabledReason={reason}
       onClick={() => {
         if (!pid) return;
-        const handled = emitBcEvent(BC_EVENTS.runRequest, { projectId: pid, entry });
+        // Если модуль студии ещё не загружен, запрос остаётся в очереди событий (events.ts)
+        // и будет выполнен, как только Live Execution подпишется на runRequest.
+        emitBcEvent(BC_EVENTS.runRequest, { projectId: pid, entry });
         navigate(studioPath(pid, 'exec'));
-        if (!handled) toast.info(t('shell.run.pendingStudio'), { message: t('shell.run.pendingStudioDesc') });
       }}
     >
       <span className="bc-ellipsis" style={{ maxWidth: 160 }}>
-        {t('shell.run.label', { entry })}
+        {short ? t('shell.run.short') : t('shell.run.label', { entry })}
       </span>
     </Button>
   );
@@ -102,7 +109,7 @@ export function TopBar() {
       </div>
       <StudioTabs />
       <div className="bc-topbar__spacer" />
-      <button type="button" className="bc-cmdk" onClick={() => openCommandPalette()} aria-keyshortcuts="Control+K">
+      <button type="button" className="bc-cmdk" onClick={() => openCommandPalette()} aria-keyshortcuts="Control+K" aria-label={t('shell.cmdk.placeholder')} title={`${t('shell.cmdk.placeholder')} · Ctrl K`}>
         <Icon icon={Search} size={14} />
         <span className="bc-cmdk__text">{t('shell.cmdk.placeholder')}</span>
         <Kbd>Ctrl K</Kbd>

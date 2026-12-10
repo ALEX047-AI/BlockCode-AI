@@ -102,7 +102,7 @@ export const execRu = {
   empty: { title: 'Запусков ещё не было', desc: 'Запуск записывает трассу: шаги, переменные, вызовы.', run: 'Запустить {{entry}}' },
   failed: { title: 'Процесс исполнения аварийно завершён', partial: 'Записано {{count}} событий до сбоя.' },
   toast: { done: 'Запуск завершён: {{status}}', error: 'Ошибка в программе: {{type}}', openTrace: 'Открыть трассу', startFailed: 'Запуск не удался' },
-  tabs: { trace: 'Execution Trace', variables: 'Variables', output: 'Output' },
+  tabs: { trace: 'Трасса исполнения', variables: 'Переменные', output: 'Вывод' },
   commands: { cat: 'Исполнение', run: 'Исполнение: запустить', runRecorded: 'Исполнение: записать трассу', next: 'Трасса: шаг вперёд', prev: 'Трасса: шаг назад', toError: 'Трасса: к ошибке', cancel: 'Исполнение: остановить' },
 };
 

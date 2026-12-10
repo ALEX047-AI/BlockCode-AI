@@ -55,21 +55,46 @@ export type BcEventName = keyof EventMap;
 
 const listenerCounts = new Map<string, number>();
 
+/**
+ * Очередь доставки: события, которые нельзя терять, если подписчик ещё не загружен
+ * (Run в TopBar до загрузки ленивого модуля Live Execution). Без подписчиков последнее
+ * такое событие запоминается и доставляется первому подписчику, если ему не больше QUEUE_TTL_MS.
+ */
+const QUEUED_EVENTS: ReadonlySet<string> = new Set([BC_EVENTS.runRequest]);
+const QUEUE_TTL_MS = 15000;
+const queued = new Map<string, { detail: unknown; at: number }>();
+
 /** Подписка на событие оболочки. Возвращает функцию отписки. */
 export function onBcEvent<K extends BcEventName>(name: K, handler: (detail: EventMap[K]) => void): () => void {
   const wrapped = (e: Event) => handler((e as CustomEvent<EventMap[K]>).detail);
   window.addEventListener(name, wrapped);
   listenerCounts.set(name, (listenerCounts.get(name) ?? 0) + 1);
+  const pending = queued.get(name);
+  if (pending) {
+    queued.delete(name);
+    if (Date.now() - pending.at <= QUEUE_TTL_MS) handler(pending.detail as EventMap[K]);
+  }
   return () => {
     window.removeEventListener(name, wrapped);
     listenerCounts.set(name, Math.max(0, (listenerCounts.get(name) ?? 1) - 1));
   };
 }
 
-/** Отправить событие. Возвращает true, если есть хотя бы один подписчик. */
+/**
+ * Отправить событие. Возвращает true, если есть хотя бы один подписчик.
+ * Для событий из очереди доставки (runRequest) без подписчиков событие сохраняется
+ * и будет доставлено первому подписчику.
+ */
 export function emitBcEvent<K extends BcEventName>(name: K, detail: EventMap[K]): boolean {
   window.dispatchEvent(new CustomEvent(name, { detail }));
-  return (listenerCounts.get(name) ?? 0) > 0;
+  const handled = (listenerCounts.get(name) ?? 0) > 0;
+  if (!handled && QUEUED_EVENTS.has(name)) queued.set(name, { detail, at: Date.now() });
+  return handled;
+}
+
+/** Для тестов: очистить очередь доставки. */
+export function clearQueuedBcEvents(): void {
+  queued.clear();
 }
 
 export function hasBcListener(name: BcEventName): boolean {

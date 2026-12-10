@@ -50,8 +50,9 @@ try {
     // Чистое состояние AI на тестовом backend: без профилей, политика проекта по умолчанию.
     for (const p of (await api('GET', '/ai/profiles')).body) await api('DELETE', `/ai/profiles/${p.id}`);
     await api('POST', '/ai/enable');
-    const exists = await api('GET', `/projects/${PID}`);
-    if (exists.status === 404) await api('POST', '/projects', { name: PID, template: 'calc_engine' });
+    // Существование — по списку проектов: GET /projects/<pid> на отсутствующий проект дал бы 404 в консоли.
+    const exists = (await api('GET', '/projects')).body.some((p) => p.id === PID);
+    if (!exists) await api('POST', '/projects', { name: PID, id: PID, template_id: 'calc_engine' });
     await api('PUT', `/projects/${PID}/ai-policy`, { fallback_chain: [], fallback: 'ask', never_send: ['.env', '*.key', 'secrets/'], external_consent_given: false, require_review: true });
     await page.goto(`${BASE}/p/${PID}/map`);
     await page.getByTestId('ai-chip').waitFor();

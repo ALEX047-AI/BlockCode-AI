@@ -1,0 +1,1529 @@
+{
+  "experiment": "7. Производительность",
+  "tag": "current",
+  "environment": {
+    "captured_at": "2026-12-10T12:12:02+00:00",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "BogoMIPS": "4600.00",
+      "Hypervisor vendor": "KVM",
+      "L1d cache": "192 KiB (4 instances)",
+      "L2 cache": "8 MiB (4 instances)",
+      "L3 cache": "504 MiB (1 instance)"
+    },
+    "cpu_count_os": 4,
+    "ram_total_mib": 16087,
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.44-fc-v1478",
+    "python": "3.13.18",
+    "python_impl": "CPython",
+    "packages": {
+      "pydantic": "2.14.4",
+      "fastapi": "0.166.0",
+      "starlette": "1.10.0",
+      "httpx": "0.29.0",
+      "pytest": "9.2.0"
+    },
+    "git_head": "c8956f8",
+    "product_code_modified_vs_head": true
+  },
+  "analyzer": {
+    "analyzer_module": "/home/user/blockcode-ai/backend/blockcode",
+    "repeats": 5,
+    "rows": [
+      {
+        "set": "synthetic/10",
+        "files": 11,
+        "lines": 824,
+        "nodes": 279,
+        "edges": 560,
+        "time_ms": {
+          "n": 5,
+          "median": 43.4213,
+          "q1": 38.0963,
+          "q3": 43.4672,
+          "iqr": 5.3709,
+          "min": 37.2173,
+          "max": 50.0697
+        },
+        "lines_per_s": 18977
+      },
+      {
+        "set": "synthetic/50",
+        "files": 52,
+        "lines": 4306,
+        "nodes": 1442,
+        "edges": 3242,
+        "time_ms": {
+          "n": 5,
+          "median": 241.4539,
+          "q1": 206.1993,
+          "q3": 253.3859,
+          "iqr": 47.1866,
+          "min": 191.4897,
+          "max": 290.4977
+        },
+        "lines_per_s": 17834
+      },
+      {
+        "set": "synthetic/100",
+        "files": 104,
+        "lines": 8660,
+        "nodes": 2898,
+        "edges": 6596,
+        "time_ms": {
+          "n": 5,
+          "median": 723.1542,
+          "q1": 586.9697,
+          "q3": 786.1128,
+          "iqr": 199.1431,
+          "min": 468.4274,
+          "max": 861.4653
+        },
+        "lines_per_s": 11975
+      },
+      {
+        "set": "synthetic/500",
+        "files": 520,
+        "lines": 43492,
+        "nodes": 14546,
+        "edges": 33428,
+        "time_ms": {
+          "n": 5,
+          "median": 4101.1714,
+          "q1": 3642.8094,
+          "q3": 4283.2012,
+          "iqr": 640.3918,
+          "min": 2566.9895,
+          "max": 4435.6886
+        },
+        "lines_per_s": 10605
+      },
+      {
+        "set": "backend/blockcode",
+        "files": 66,
+        "lines": 17928,
+        "nodes": 5498,
+        "edges": 9712,
+        "diagnostics": 1,
+        "time_ms": {
+          "n": 5,
+          "median": 1740.8275,
+          "q1": 1684.6056,
+          "q3": 1808.282,
+          "iqr": 123.6763,
+          "min": 1461.6788,
+          "max": 1997.9998
+        },
+        "lines_per_s": 10299
+      },
+      {
+        "set": "stdlib/json",
+        "files": 5,
+        "lines": 1343,
+        "nodes": 207,
+        "edges": 278,
+        "diagnostics": 0,
+        "time_ms": {
+          "n": 5,
+          "median": 28.9127,
+          "q1": 26.4656,
+          "q3": 29.1858,
+          "iqr": 2.7203,
+          "min": 25.0551,
+          "max": 32.3663
+        },
+        "lines_per_s": 46450
+      },
+      {
+        "set": "stdlib/email",
+        "files": 29,
+        "lines": 10542,
+        "nodes": 2152,
+        "edges": 3389,
+        "diagnostics": 1,
+        "time_ms": {
+          "n": 5,
+          "median": 403.6757,
+          "q1": 400.38,
+          "q3": 404.9624,
+          "iqr": 4.5825,
+          "min": 398.6808,
+          "max": 518.5812
+        },
+        "lines_per_s": 26115
+      },
+      {
+        "set": "stdlib/asyncio",
+        "files": 33,
+        "lines": 14902,
+        "nodes": 3934,
+        "edges": 5329,
+        "diagnostics": 1,
+        "time_ms": {
+          "n": 5,
+          "median": 559.3203,
+          "q1": 458.1434,
+          "q3": 569.1893,
+          "iqr": 111.0458,
+          "min": 389.2255,
+          "max": 712.2669
+        },
+        "lines_per_s": 26643
+      },
+      {
+        "set": "stdlib/json+email+asyncio+http+unittest+logging",
+        "files": 88,
+        "lines": 44692,
+        "nodes": 10142,
+        "edges": 14597,
+        "diagnostics": 3,
+        "time_ms": {
+          "n": 5,
+          "median": 2017.6813,
+          "q1": 1833.8029,
+          "q3": 2062.075,
+          "iqr": 228.2721,
+          "min": 1705.8792,
+          "max": 2108.3996
+        },
+        "lines_per_s": 22150
+      }
+    ],
+    "wall_s": 56.3
+  },
+  "blocks": {
+    "repeats": 5,
+    "rows": [
+      {
+        "set": "backend/blockcode",
+        "files": 66,
+        "lines": 17928,
+        "py2blocks_total_ms": {
+          "n": 5,
+          "median": 1785.2072,
+          "q1": 1693.2064,
+          "q3": 2303.9389,
+          "iqr": 610.7325,
+          "min": 1617.9978,
+          "max": 2464.6327
+        },
+        "blocks2py_total_ms": {
+          "n": 5,
+          "median": 200.9086,
+          "q1": 185.2403,
+          "q3": 228.2407,
+          "iqr": 43.0004,
+          "min": 168.3248,
+          "max": 240.6617
+        },
+        "py2blocks_lines_per_s": 10043,
+        "largest_files": [
+          {
+            "file": "blockcode/core/interpreter.py",
+            "lines": 2522,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 363.207,
+              "q1": 359.6888,
+              "q3": 475.975,
+              "iqr": 116.2861,
+              "min": 353.6623,
+              "max": 536.2971
+            }
+          },
+          {
+            "file": "blockcode/storage/projects.py",
+            "lines": 1063,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 121.2585,
+              "q1": 111.4912,
+              "q3": 134.0202,
+              "iqr": 22.5291,
+              "min": 107.3665,
+              "max": 324.4261
+            }
+          },
+          {
+            "file": "blockcode/blocks/py2blocks.py",
+            "lines": 930,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 142.286,
+              "q1": 132.3168,
+              "q3": 163.2411,
+              "iqr": 30.9244,
+              "min": 124.8155,
+              "max": 275.6124
+            }
+          }
+        ]
+      },
+      {
+        "set": "stdlib/json+email+asyncio",
+        "files": 67,
+        "lines": 26787,
+        "py2blocks_total_ms": {
+          "n": 5,
+          "median": 1954.5727,
+          "q1": 1722.0932,
+          "q3": 2056.2756,
+          "iqr": 334.1824,
+          "min": 1499.3198,
+          "max": 2584.1874
+        },
+        "blocks2py_total_ms": {
+          "n": 5,
+          "median": 136.1525,
+          "q1": 135.0355,
+          "q3": 142.4804,
+          "iqr": 7.4449,
+          "min": 132.9564,
+          "max": 143.0621
+        },
+        "py2blocks_lines_per_s": 13705,
+        "largest_files": [
+          {
+            "file": "email/_header_value_parser.py",
+            "lines": 3165,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 294.2918,
+              "q1": 203.9666,
+              "q3": 342.126,
+              "iqr": 138.1594,
+              "min": 188.8684,
+              "max": 533.7221
+            }
+          },
+          {
+            "file": "asyncio/base_events.py",
+            "lines": 2087,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 110.307,
+              "q1": 108.8631,
+              "q3": 115.1438,
+              "iqr": 6.2807,
+              "min": 107.2249,
+              "max": 124.703
+            }
+          },
+          {
+            "file": "asyncio/unix_events.py",
+            "lines": 1551,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 101.4971,
+              "q1": 82.6789,
+              "q3": 111.8179,
+              "iqr": 29.139,
+              "min": 82.5164,
+              "max": 245.7198
+            }
+          }
+        ]
+      }
+    ],
+    "wall_s": 36.3
+  },
+  "interpreter": {
+    "repeats": 5,
+    "rows": [
+      {
+        "program": "fib_recursive",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 16724,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.2319,
+          "q1": 0.2299,
+          "q3": 0.2341,
+          "iqr": 0.0043,
+          "min": 0.2292,
+          "max": 0.2525
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2463,
+          "q1": 0.242,
+          "q3": 0.2534,
+          "iqr": 0.0114,
+          "min": 0.2354,
+          "max": 0.3161
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 97.0347,
+          "q1": 96.775,
+          "q3": 108.595,
+          "iqr": 11.82,
+          "min": 89.7224,
+          "max": 198.7514
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 50.8672,
+          "q1": 50.4645,
+          "q3": 51.7892,
+          "iqr": 1.3247,
+          "min": 50.388,
+          "max": 56.4732
+        },
+        "slowdown_median": 418.4,
+        "slowdown_vs_compile_exec": 394.0,
+        "slowdown_min_events": 219.3,
+        "tracing_share": 0.476
+      },
+      {
+        "program": "sieve_20000",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 93726,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 1.7571,
+          "q1": 1.4911,
+          "q3": 1.9302,
+          "iqr": 0.4391,
+          "min": 1.3938,
+          "max": 2.3963
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 2.019,
+          "q1": 1.5618,
+          "q3": 2.6556,
+          "iqr": 1.0939,
+          "min": 1.4874,
+          "max": 2.7618
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 267.4678,
+          "q1": 259.3488,
+          "q3": 291.742,
+          "iqr": 32.3932,
+          "min": 234.0797,
+          "max": 387.7476
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 90.3689,
+          "q1": 89.1064,
+          "q3": 108.6388,
+          "iqr": 19.5324,
+          "min": 88.3818,
+          "max": 143.5289
+        },
+        "slowdown_median": 152.2,
+        "slowdown_vs_compile_exec": 132.5,
+        "slowdown_min_events": 51.4,
+        "tracing_share": 0.662
+      },
+      {
+        "program": "bubble_sort_200",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 50705,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 2.9455,
+          "q1": 2.8888,
+          "q3": 3.0443,
+          "iqr": 0.1555,
+          "min": 2.8763,
+          "max": 3.0492
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 3.176,
+          "q1": 3.1468,
+          "q3": 3.1942,
+          "iqr": 0.0474,
+          "min": 3.0644,
+          "max": 3.3202
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 516.7662,
+          "q1": 512.8754,
+          "q3": 519.1635,
+          "iqr": 6.2881,
+          "min": 357.5509,
+          "max": 690.5437
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 184.9221,
+          "q1": 184.7233,
+          "q3": 185.282,
+          "iqr": 0.5588,
+          "min": 184.0317,
+          "max": 186.6334
+        },
+        "slowdown_median": 175.4,
+        "slowdown_vs_compile_exec": 162.7,
+        "slowdown_min_events": 62.8,
+        "tracing_share": 0.642
+      },
+      {
+        "program": "string_build",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 20508,
+        "events": 4408,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.9907,
+          "q1": 0.9762,
+          "q3": 1.0012,
+          "iqr": 0.0251,
+          "min": 0.9683,
+          "max": 1.054
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 1.1475,
+          "q1": 1.1373,
+          "q3": 1.1773,
+          "iqr": 0.04,
+          "min": 1.1261,
+          "max": 1.1908
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 291.4042,
+          "q1": 231.1513,
+          "q3": 308.9071,
+          "iqr": 77.7558,
+          "min": 220.7562,
+          "max": 316.2597
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 41.2852,
+          "q1": 41.2254,
+          "q3": 41.4754,
+          "iqr": 0.25,
+          "min": 40.6058,
+          "max": 41.6593
+        },
+        "slowdown_median": 294.1,
+        "slowdown_vs_compile_exec": 253.9,
+        "slowdown_min_events": 41.7,
+        "tracing_share": 0.858
+      },
+      {
+        "program": "oop_methods",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 50009,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.615,
+          "q1": 0.607,
+          "q3": 0.6331,
+          "iqr": 0.0261,
+          "min": 0.5993,
+          "max": 0.6526
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.6495,
+          "q1": 0.6477,
+          "q3": 0.6604,
+          "iqr": 0.0127,
+          "min": 0.6348,
+          "max": 0.6758
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 135.1965,
+          "q1": 133.1836,
+          "q3": 135.4154,
+          "iqr": 2.2318,
+          "min": 132.687,
+          "max": 135.8435
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 81.2868,
+          "q1": 80.9607,
+          "q3": 81.516,
+          "iqr": 0.5553,
+          "min": 79.8616,
+          "max": 85.2252
+        },
+        "slowdown_median": 219.8,
+        "slowdown_vs_compile_exec": 208.2,
+        "slowdown_min_events": 132.2,
+        "tracing_share": 0.399
+      },
+      {
+        "program": "dict_counting",
+        "kind": "benchmark",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 60004,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 1.4554,
+          "q1": 1.4464,
+          "q3": 1.4588,
+          "iqr": 0.0124,
+          "min": 1.4351,
+          "max": 1.4771
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 1.5057,
+          "q1": 1.4812,
+          "q3": 1.5079,
+          "iqr": 0.0267,
+          "min": 1.4626,
+          "max": 1.508
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 407.7435,
+          "q1": 406.1649,
+          "q3": 481.513,
+          "iqr": 75.348,
+          "min": 396.5111,
+          "max": 482.1103
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 164.2003,
+          "q1": 162.5148,
+          "q3": 208.9146,
+          "iqr": 46.3998,
+          "min": 159.1722,
+          "max": 217.2797
+        },
+        "slowdown_median": 280.2,
+        "slowdown_vs_compile_exec": 270.8,
+        "slowdown_min_events": 112.8,
+        "tracing_share": 0.597
+      },
+      {
+        "program": "own/p01_gcd_lcm",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 165,
+        "events": 246,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0083,
+          "q1": 0.0072,
+          "q3": 0.0091,
+          "iqr": 0.0019,
+          "min": 0.0068,
+          "max": 0.0107
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.1489,
+          "q1": 0.1132,
+          "q3": 0.1527,
+          "iqr": 0.0395,
+          "min": 0.1073,
+          "max": 0.2546
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 4.2297,
+          "q1": 4.0932,
+          "q3": 5.1063,
+          "iqr": 1.0131,
+          "min": 3.5665,
+          "max": 8.3385
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 1.564,
+          "q1": 1.5527,
+          "q3": 1.5859,
+          "iqr": 0.0332,
+          "min": 1.544,
+          "max": 1.9739
+        },
+        "slowdown_median": 509.6,
+        "slowdown_vs_compile_exec": 28.4,
+        "slowdown_min_events": 188.4,
+        "tracing_share": 0.63
+      },
+      {
+        "program": "own/p02_primes_sieve",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 454,
+        "events": 571,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0123,
+          "q1": 0.0122,
+          "q3": 0.0134,
+          "iqr": 0.0011,
+          "min": 0.0122,
+          "max": 0.0173
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2326,
+          "q1": 0.2142,
+          "q3": 0.237,
+          "iqr": 0.0227,
+          "min": 0.1991,
+          "max": 0.2646
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 19.1766,
+          "q1": 18.6857,
+          "q3": 19.3611,
+          "iqr": 0.6753,
+          "min": 18.3881,
+          "max": 22.5985
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.6238,
+          "q1": 2.6103,
+          "q3": 2.6654,
+          "iqr": 0.0551,
+          "min": 2.4855,
+          "max": 3.0368
+        },
+        "slowdown_median": 1559.1,
+        "slowdown_vs_compile_exec": 82.4,
+        "slowdown_min_events": 213.3,
+        "tracing_share": 0.863
+      },
+      {
+        "program": "own/p03_fibonacci_memo",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 10618,
+        "events": 5000,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.1526,
+          "q1": 0.1519,
+          "q3": 0.1586,
+          "iqr": 0.0067,
+          "min": 0.146,
+          "max": 0.1989
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3565,
+          "q1": 0.3367,
+          "q3": 0.3762,
+          "iqr": 0.0394,
+          "min": 0.3193,
+          "max": 0.3878
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 74.1837,
+          "q1": 63.8533,
+          "q3": 78.3418,
+          "iqr": 14.4885,
+          "min": 52.1113,
+          "max": 78.5833
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 23.4096,
+          "q1": 20.7557,
+          "q3": 23.4425,
+          "iqr": 2.6868,
+          "min": 19.7428,
+          "max": 23.7912
+        },
+        "slowdown_median": 486.1,
+        "slowdown_vs_compile_exec": 208.1,
+        "slowdown_min_events": 153.4,
+        "tracing_share": 0.684
+      },
+      {
+        "program": "own/p04_quicksort",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 366,
+        "events": 400,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0131,
+          "q1": 0.0129,
+          "q3": 0.0147,
+          "iqr": 0.0017,
+          "min": 0.0126,
+          "max": 0.0187
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2655,
+          "q1": 0.2589,
+          "q3": 0.2897,
+          "iqr": 0.0307,
+          "min": 0.2502,
+          "max": 0.3195
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 9.6002,
+          "q1": 8.8564,
+          "q3": 9.6996,
+          "iqr": 0.8432,
+          "min": 8.645,
+          "max": 12.36
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.4858,
+          "q1": 2.3516,
+          "q3": 2.5258,
+          "iqr": 0.1742,
+          "min": 2.3074,
+          "max": 3.2171
+        },
+        "slowdown_median": 732.8,
+        "slowdown_vs_compile_exec": 36.2,
+        "slowdown_min_events": 189.8,
+        "tracing_share": 0.741
+      },
+      {
+        "program": "own/p05_binary_search_tree",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 300,
+        "events": 501,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0223,
+          "q1": 0.0189,
+          "q3": 0.033,
+          "iqr": 0.0141,
+          "min": 0.0188,
+          "max": 0.0614
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3275,
+          "q1": 0.3258,
+          "q3": 0.3378,
+          "iqr": 0.012,
+          "min": 0.3178,
+          "max": 0.3539
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 15.0407,
+          "q1": 14.6766,
+          "q3": 16.1754,
+          "iqr": 1.4988,
+          "min": 13.4043,
+          "max": 17.7112
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.5071,
+          "q1": 2.3784,
+          "q3": 2.5865,
+          "iqr": 0.2081,
+          "min": 2.2486,
+          "max": 2.7268
+        },
+        "slowdown_median": 674.5,
+        "slowdown_vs_compile_exec": 45.9,
+        "slowdown_min_events": 112.4,
+        "tracing_share": 0.833
+      },
+      {
+        "program": "own/p06_stack_queue",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 259,
+        "events": 390,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0296,
+          "q1": 0.0285,
+          "q3": 0.0427,
+          "iqr": 0.0143,
+          "min": 0.0271,
+          "max": 0.182
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3206,
+          "q1": 0.315,
+          "q3": 0.3478,
+          "iqr": 0.0328,
+          "min": 0.3037,
+          "max": 0.3914
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 6.7719,
+          "q1": 6.5101,
+          "q3": 9.9231,
+          "iqr": 3.413,
+          "min": 6.3715,
+          "max": 99.9522
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 1.9171,
+          "q1": 1.8946,
+          "q3": 2.0999,
+          "iqr": 0.2053,
+          "min": 1.8734,
+          "max": 2.3491
+        },
+        "slowdown_median": 228.8,
+        "slowdown_vs_compile_exec": 21.1,
+        "slowdown_min_events": 64.8,
+        "tracing_share": 0.717
+      },
+      {
+        "program": "own/p07_bank_account",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 82,
+        "events": 130,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0285,
+          "q1": 0.0248,
+          "q3": 0.0335,
+          "iqr": 0.0087,
+          "min": 0.0247,
+          "max": 0.0428
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.365,
+          "q1": 0.3542,
+          "q3": 0.3924,
+          "iqr": 0.0382,
+          "min": 0.3538,
+          "max": 0.4022
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 4.0118,
+          "q1": 3.9931,
+          "q3": 4.3425,
+          "iqr": 0.3493,
+          "min": 3.7587,
+          "max": 4.5701
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.151,
+          "q1": 2.0419,
+          "q3": 2.8376,
+          "iqr": 0.7957,
+          "min": 1.9565,
+          "max": 2.9586
+        },
+        "slowdown_median": 140.8,
+        "slowdown_vs_compile_exec": 11.0,
+        "slowdown_min_events": 75.5,
+        "tracing_share": 0.464
+      },
+      {
+        "program": "own/p08_matrix",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 164,
+        "events": 218,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0069,
+          "q1": 0.0068,
+          "q3": 0.0082,
+          "iqr": 0.0014,
+          "min": 0.0066,
+          "max": 0.0112
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2614,
+          "q1": 0.2577,
+          "q3": 0.2716,
+          "iqr": 0.0139,
+          "min": 0.2492,
+          "max": 0.2782
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 10.9379,
+          "q1": 8.7669,
+          "q3": 11.8716,
+          "iqr": 3.1046,
+          "min": 7.7371,
+          "max": 12.0031
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 3.7692,
+          "q1": 3.7595,
+          "q3": 4.146,
+          "iqr": 0.3865,
+          "min": 3.6531,
+          "max": 4.1996
+        },
+        "slowdown_median": 1585.2,
+        "slowdown_vs_compile_exec": 41.8,
+        "slowdown_min_events": 546.3,
+        "tracing_share": 0.655
+      },
+      {
+        "program": "own/p09_text_stats",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 517,
+        "events": 803,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0374,
+          "q1": 0.0364,
+          "q3": 0.0413,
+          "iqr": 0.005,
+          "min": 0.0336,
+          "max": 0.0466
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3248,
+          "q1": 0.3058,
+          "q3": 0.3336,
+          "iqr": 0.0277,
+          "min": 0.2126,
+          "max": 0.3972
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 23.2296,
+          "q1": 23.1491,
+          "q3": 23.5407,
+          "iqr": 0.3915,
+          "min": 22.9514,
+          "max": 27.5657
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 3.8882,
+          "q1": 3.8729,
+          "q3": 4.079,
+          "iqr": 0.2061,
+          "min": 3.8714,
+          "max": 8.2828
+        },
+        "slowdown_median": 621.1,
+        "slowdown_vs_compile_exec": 71.5,
+        "slowdown_min_events": 104.0,
+        "tracing_share": 0.833
+      },
+      {
+        "program": "own/p10_roman_numerals",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 853,
+        "events": 1049,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0182,
+          "q1": 0.0182,
+          "q3": 0.0199,
+          "iqr": 0.0017,
+          "min": 0.0172,
+          "max": 0.0233
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3172,
+          "q1": 0.3143,
+          "q3": 0.3251,
+          "iqr": 0.0108,
+          "min": 0.3004,
+          "max": 0.3694
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 30.4069,
+          "q1": 30.1183,
+          "q3": 33.7034,
+          "iqr": 3.5851,
+          "min": 25.469,
+          "max": 34.9025
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 4.078,
+          "q1": 3.9488,
+          "q3": 4.3846,
+          "iqr": 0.4358,
+          "min": 3.9152,
+          "max": 4.6681
+        },
+        "slowdown_median": 1670.7,
+        "slowdown_vs_compile_exec": 95.9,
+        "slowdown_min_events": 224.1,
+        "tracing_share": 0.866
+      },
+      {
+        "program": "own/p11_shapes_polymorphism",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 93,
+        "events": 139,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0539,
+          "q1": 0.0521,
+          "q3": 0.0584,
+          "iqr": 0.0063,
+          "min": 0.0482,
+          "max": 0.0699
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.5499,
+          "q1": 0.5392,
+          "q3": 0.5767,
+          "iqr": 0.0375,
+          "min": 0.5213,
+          "max": 0.6184
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 5.6594,
+          "q1": 5.5815,
+          "q3": 5.8603,
+          "iqr": 0.2788,
+          "min": 5.5592,
+          "max": 5.8843
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.7026,
+          "q1": 2.6937,
+          "q3": 2.9887,
+          "iqr": 0.2949,
+          "min": 2.6233,
+          "max": 2.9931
+        },
+        "slowdown_median": 105.0,
+        "slowdown_vs_compile_exec": 10.3,
+        "slowdown_min_events": 50.1,
+        "tracing_share": 0.522
+      },
+      {
+        "program": "own/p12_random_walk",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 274,
+        "events": 315,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0447,
+          "q1": 0.0422,
+          "q3": 0.0472,
+          "iqr": 0.005,
+          "min": 0.0405,
+          "max": 0.0515
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3245,
+          "q1": 0.3235,
+          "q3": 0.3312,
+          "iqr": 0.0077,
+          "min": 0.3042,
+          "max": 0.3589
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 12.749,
+          "q1": 11.8377,
+          "q3": 14.1304,
+          "iqr": 2.2927,
+          "min": 11.3944,
+          "max": 15.3417
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.0155,
+          "q1": 2.0063,
+          "q3": 2.0344,
+          "iqr": 0.028,
+          "min": 1.9321,
+          "max": 2.3928
+        },
+        "slowdown_median": 285.2,
+        "slowdown_vs_compile_exec": 39.3,
+        "slowdown_min_events": 45.1,
+        "tracing_share": 0.842
+      },
+      {
+        "program": "own/p13_exceptions_chain",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 79,
+        "events": 126,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0258,
+          "q1": 0.0251,
+          "q3": 0.036,
+          "iqr": 0.0109,
+          "min": 0.0219,
+          "max": 0.0595
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2764,
+          "q1": 0.2652,
+          "q3": 0.2769,
+          "iqr": 0.0118,
+          "min": 0.2591,
+          "max": 0.2951
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 2.5171,
+          "q1": 2.4345,
+          "q3": 2.7572,
+          "iqr": 0.3227,
+          "min": 2.2293,
+          "max": 4.6917
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 1.299,
+          "q1": 1.271,
+          "q3": 1.6615,
+          "iqr": 0.3905,
+          "min": 1.2428,
+          "max": 1.791
+        },
+        "slowdown_median": 97.6,
+        "slowdown_vs_compile_exec": 9.1,
+        "slowdown_min_events": 50.3,
+        "tracing_share": 0.484
+      },
+      {
+        "program": "own/p14_graph_bfs_dfs",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 396,
+        "events": 521,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0117,
+          "q1": 0.0114,
+          "q3": 0.0141,
+          "iqr": 0.0027,
+          "min": 0.0105,
+          "max": 0.0184
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.3389,
+          "q1": 0.2859,
+          "q3": 0.4112,
+          "iqr": 0.1253,
+          "min": 0.2851,
+          "max": 0.4338
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 21.4168,
+          "q1": 21.2105,
+          "q3": 23.7144,
+          "iqr": 2.5039,
+          "min": 20.8762,
+          "max": 24.6395
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 3.0082,
+          "q1": 2.6009,
+          "q3": 4.3215,
+          "iqr": 1.7207,
+          "min": 2.5567,
+          "max": 5.5913
+        },
+        "slowdown_median": 1830.5,
+        "slowdown_vs_compile_exec": 63.2,
+        "slowdown_min_events": 257.1,
+        "tracing_share": 0.86
+      },
+      {
+        "program": "own/p15_bisection_newton",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 492,
+        "events": 842,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0152,
+          "q1": 0.0148,
+          "q3": 0.0159,
+          "iqr": 0.0011,
+          "min": 0.0139,
+          "max": 0.021
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2113,
+          "q1": 0.1962,
+          "q3": 0.2217,
+          "iqr": 0.0256,
+          "min": 0.193,
+          "max": 0.2294
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 12.5066,
+          "q1": 12.356,
+          "q3": 12.844,
+          "iqr": 0.4881,
+          "min": 12.1582,
+          "max": 20.3837
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.3267,
+          "q1": 2.266,
+          "q3": 2.5799,
+          "iqr": 0.3139,
+          "min": 2.2294,
+          "max": 2.6707
+        },
+        "slowdown_median": 822.8,
+        "slowdown_vs_compile_exec": 59.2,
+        "slowdown_min_events": 153.1,
+        "tracing_share": 0.814
+      },
+      {
+        "program": "own/p16_vending_state_machine",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 100,
+        "events": 174,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0163,
+          "q1": 0.0158,
+          "q3": 0.0185,
+          "iqr": 0.0027,
+          "min": 0.0151,
+          "max": 0.0265
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2428,
+          "q1": 0.233,
+          "q3": 0.2464,
+          "iqr": 0.0134,
+          "min": 0.2302,
+          "max": 0.2636
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 6.2729,
+          "q1": 5.7378,
+          "q3": 6.5408,
+          "iqr": 0.803,
+          "min": 5.5762,
+          "max": 7.9669
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.7785,
+          "q1": 2.737,
+          "q3": 2.9282,
+          "iqr": 0.1912,
+          "min": 2.5624,
+          "max": 3.2151
+        },
+        "slowdown_median": 384.8,
+        "slowdown_vs_compile_exec": 25.8,
+        "slowdown_min_events": 170.5,
+        "tracing_share": 0.557
+      },
+      {
+        "program": "own/p17_statistics_report",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 62,
+        "events": 87,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0713,
+          "q1": 0.0672,
+          "q3": 0.0717,
+          "iqr": 0.0045,
+          "min": 0.0657,
+          "max": 0.0911
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.2684,
+          "q1": 0.2301,
+          "q3": 0.2713,
+          "iqr": 0.0412,
+          "min": 0.2228,
+          "max": 0.2895
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 5.182,
+          "q1": 3.9851,
+          "q3": 5.9566,
+          "iqr": 1.9716,
+          "min": 3.9492,
+          "max": 6.0816
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 1.6291,
+          "q1": 1.5784,
+          "q3": 1.6734,
+          "iqr": 0.0951,
+          "min": 1.5357,
+          "max": 1.9884
+        },
+        "slowdown_median": 72.7,
+        "slowdown_vs_compile_exec": 19.3,
+        "slowdown_min_events": 22.8,
+        "tracing_share": 0.686
+      },
+      {
+        "program": "own/p18_hanoi",
+        "kind": "control",
+        "status": "ok",
+        "same_stdout_as_cpython": true,
+        "steps": 446,
+        "events": 664,
+        "cpython_ms": {
+          "n": 5,
+          "median": 0.0119,
+          "q1": 0.0114,
+          "q3": 0.0125,
+          "iqr": 0.0012,
+          "min": 0.0112,
+          "max": 0.0152
+        },
+        "cpython_with_compile_ms": {
+          "n": 5,
+          "median": 0.1031,
+          "q1": 0.0932,
+          "q3": 0.1498,
+          "iqr": 0.0565,
+          "min": 0.0885,
+          "max": 0.159
+        },
+        "interpreter_ms": {
+          "n": 5,
+          "median": 14.7503,
+          "q1": 14.208,
+          "q3": 14.8173,
+          "iqr": 0.6094,
+          "min": 14.1248,
+          "max": 133.5122
+        },
+        "interpreter_min_events_ms": {
+          "n": 5,
+          "median": 2.71,
+          "q1": 2.6957,
+          "q3": 2.736,
+          "iqr": 0.0403,
+          "min": 2.5992,
+          "max": 3.2635
+        },
+        "slowdown_median": 1239.5,
+        "slowdown_vs_compile_exec": 143.1,
+        "slowdown_min_events": 227.7,
+        "tracing_share": 0.816
+      }
+    ],
+    "wall_s": 17.0
+  },
+  "sandbox": {
+    "repeats": 10,
+    "statuses": [
+      "ok"
+    ],
+    "run_isolated_total_ms": {
+      "n": 10,
+      "median": 176.6833,
+      "q1": 164.9837,
+      "q3": 193.774,
+      "iqr": 28.7903,
+      "min": 155.9066,
+      "max": 197.4179
+    },
+    "time_to_first_event_ms": {
+      "n": 10,
+      "median": 145.8937,
+      "q1": 134.3181,
+      "q3": 158.077,
+      "iqr": 23.7589,
+      "min": 128.3914,
+      "max": 165.3382
+    },
+    "run_program_in_process_ms": {
+      "n": 10,
+      "median": 0.072,
+      "q1": 0.0685,
+      "q3": 0.0833,
+      "iqr": 0.0147,
+      "min": 0.0604,
+      "max": 0.1289
+    },
+    "start_method": "spawn",
+    "wall_s": 2.0
+  }
+}

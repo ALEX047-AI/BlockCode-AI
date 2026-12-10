@@ -1,0 +1,28 @@
+{
+  "project": "project/mm_pipeline",
+  "description": "Собственный проект «Конвейер»: import pkg.mod as alias, from pkg import module, функции как значения.",
+  "entities": {
+    "Module": ["main", "pipeline", "pipeline.stages", "pipeline.runner"],
+    "Class": [],
+    "Function": ["pipeline.stages.clean", "pipeline.stages.to_numbers", "pipeline.stages.only_positive",
+                 "pipeline.stages.scale", "pipeline.runner.run_pipeline", "pipeline.runner.summarize"],
+    "Method": []
+  },
+  "edges": {
+    "IMPORTS": [["main", "pipeline.stages"], ["main", "pipeline.runner"], ["pipeline.runner", "ext:statistics"],
+                ["pipeline.runner", "pipeline.stages"]],
+    "DEPENDS_ON": [["main", "pipeline.stages"], ["main", "pipeline.runner"], ["pipeline.runner", "pipeline.stages"]],
+    "INHERITS": [],
+    "CALLS": [
+      ["main", "pipeline.stages.clean", "module_attr"],
+      ["main", "pipeline.runner.run_pipeline", "module_attr"],
+      ["main", "pipeline.runner.summarize", "module_attr"],
+      ["pipeline.runner.run_pipeline", "pipeline.stages.clean", "value"],
+      ["pipeline.runner.run_pipeline", "pipeline.stages.to_numbers", "value"],
+      ["pipeline.runner.run_pipeline", "pipeline.stages.only_positive", "value"],
+      ["pipeline.runner.run_pipeline", "pipeline.stages.scale", "value"],
+      ["pipeline.runner.summarize", "pipeline.stages.to_numbers", "module_attr"]
+    ]
+  },
+  "cycles": []
+}

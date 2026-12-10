@@ -53,7 +53,9 @@
   font-weight: 600;
   font-size: var(--type-ui-size);
   color: var(--fg);
-  flex: none;
+  /* Сжимается раньше вкладок студий (имя проекта — с многоточием). */
+  flex: 0 1 auto;
+  min-width: 48px;
 }
 .bc-topbar__project .bc-faint {
   font-weight: 400;
@@ -100,9 +102,46 @@
 .bc-studio-tab:focus-visible {
   outline-offset: -2px;
 }
+/*
+ * Вкладки студий в шапке десктопа не сжимаются и не прокручиваются: при нехватке места сжимаются
+ * имя проекта, Ctrl K (до значка) и AI-чип. Иначе на 1100–1440 с длинным именем профиля AI
+ * «Приложение» (а на compact — и «Исполнение», «Агенты») уходили за край без прокрутки мышью.
+ */
+.bc-topbar .bc-studio-tabs {
+  flex: none;
+}
+@media (max-width: 1439px) {
+  .bc-topbar .bc-cmdk {
+    flex-basis: 220px;
+  }
+  .bc-topbar .bc-aichip {
+    max-width: 180px;
+  }
+}
+@media (max-width: 1279px) {
+  .bc-topbar .bc-studio-tab {
+    min-width: 0;
+    padding: 0 10px;
+  }
+  .bc-topbar {
+    gap: var(--space-2);
+  }
+  .bc-topbar .bc-cmdk {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0 9px;
+  }
+  .bc-topbar .bc-cmdk__text,
+  .bc-topbar .bc-cmdk .bc-kbd {
+    display: none;
+  }
+  .bc-topbar .bc-aichip {
+    max-width: 140px;
+  }
+}
 .bc-cmdk {
   height: var(--size-controlMd);
-  min-width: 120px;
+  min-width: 36px;
   width: 280px;
   flex: 0 1 280px;
   display: flex;

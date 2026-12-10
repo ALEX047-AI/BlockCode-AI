@@ -20,7 +20,7 @@ import { getModel, getSaved, disposeProjectModels } from '../../editor/models';
 import { normalizeWhitespace } from '../../editor/format';
 import { toMarkers, useDiagnosticsStore } from '../../editor/diagnostics';
 import { onExecLine } from '../../editor/execLine';
-import { formatLineRanges, getRevealHint, useSyncStore } from '../../sync';
+import { clearRevealHint, formatLineRanges, getRevealHint, useSyncStore } from '../../sync';
 import { EditorPane, graphOf } from './EditorPane';
 import { useCodeStudio, type GroupId } from './store';
 import { analyzeNow, openPath, refreshSync, saveFile } from './fileOps';
@@ -175,6 +175,14 @@ export default function CodeStudio({ pid }: StudioProps) {
   useRevealTarget('code', {
     canReveal: (_id, { node }) => (node ? (node.file ? true : 'reveal.reason.noCode') : true),
     reveal: async (entityId) => {
+      // Точная строка (например, событие трассы Live Execution) важнее диапазона сущности.
+      const exact = getRevealHint(entityId);
+      if (exact?.exact) {
+        clearRevealHint(entityId);
+        openPath(exact.path);
+        useCodeStudio.getState().revealLine({ path: exact.path, line: exact.line, endLine: exact.endLine ?? exact.line, flash: true });
+        return null;
+      }
       const g = graph ?? (await graphOf(pid, qc));
       const node = findNode(g, entityId);
       if (!node?.file) {

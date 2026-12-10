@@ -1,5 +1,6 @@
 /**
- * Ручная проверка фундамента (не входит в vitest): backend на :8765 и `vite --port 5173` должны работать.
+ * Ручная проверка фундамента (не входит в vitest): backend на :8765 и `vite --port 5173` должны работать
+ * (BC_URL переопределяет адрес). Нужен чистый каталог данных (первый запуск, нет проекта calc_engine).
  *   node e2e/foundation-smoke.mjs
  * Сценарий: первый запуск → онбординг (пропустить) → Hub → создать проект из шаблона calc_engine →
  * открыть его → вернуться в Hub → переключить тему в настройках. Скриншоты: e2e/screens/foundation-*.png.
@@ -53,7 +54,7 @@ try {
     await page.getByTestId('create-name').waitFor();
     await page.getByTestId('create-submit').click();
     await page.waitForURL('**/p/calc_engine/blocks', { timeout: 15_000 });
-    await page.getByTestId('studio-placeholder-blocks').waitFor();
+    await page.getByTestId('blocks-studio').waitFor();
     await page.waitForTimeout(600);
     await page.screenshot({ path: shot('workspace') });
   });
@@ -77,7 +78,7 @@ try {
     await page.waitForTimeout(300);
     await page.screenshot({ path: shot('settings-light') });
     await page.goto(BASE + '/p/calc_engine/code');
-    await page.getByTestId('studio-placeholder-code').waitFor();
+    await page.getByTestId('code-studio').waitFor();
     const persisted = await page.evaluate(() => document.documentElement.dataset.theme);
     if (persisted !== 'light') throw new Error(`после перезагрузки data-theme=${persisted}`);
     await page.waitForTimeout(600);

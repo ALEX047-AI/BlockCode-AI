@@ -1,0 +1,32 @@
+{
+  "project": "template/multi_file",
+  "description": "Шаблон Inventory CLI: пакет inventory (модели, загрузка, отчёт), вызовы методов экземпляров.",
+  "entities": {
+    "Module": ["main", "inventory", "inventory.models", "inventory.storage", "inventory.report"],
+    "Class": ["inventory.models.Item", "inventory.models.Inventory"],
+    "Function": ["inventory.storage.load_inventory", "inventory.report.total_value", "inventory.report.format_report",
+                 "main.run_command", "main.main"],
+    "Method": ["inventory.models.Item.__init__", "inventory.models.Item.total", "inventory.models.Inventory.__init__",
+               "inventory.models.Inventory.add", "inventory.models.Inventory.remove",
+               "inventory.models.Inventory.low_stock"]
+  },
+  "edges": {
+    "IMPORTS": [["inventory.storage", "inventory.models"], ["main", "inventory.report"], ["main", "inventory.storage"]],
+    "DEPENDS_ON": [["inventory.storage", "inventory.models"], ["main", "inventory.report"], ["main", "inventory.storage"]],
+    "INHERITS": [],
+    "CALLS": [
+      ["inventory.storage.load_inventory", "inventory.models.Inventory", "direct"],
+      ["inventory.storage.load_inventory", "inventory.models.Item", "direct"],
+      ["inventory.storage.load_inventory", "inventory.models.Inventory.add", "instance"],
+      ["inventory.report.total_value", "inventory.models.Item.total", "instance"],
+      ["inventory.report.format_report", "inventory.report.total_value", "direct"],
+      ["main.run_command", "inventory.models.Inventory.remove", "instance"],
+      ["main.main", "inventory.storage.load_inventory", "direct"],
+      ["main.main", "main.run_command", "direct"],
+      ["main.main", "inventory.report.format_report", "direct"],
+      ["main.main", "inventory.models.Inventory.low_stock", "instance"],
+      ["main", "main.main", "direct"]
+    ]
+  },
+  "cycles": []
+}

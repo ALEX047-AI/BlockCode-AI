@@ -1,0 +1,28 @@
+{
+  "project": "template/algorithm",
+  "description": "Шаблон Algorithm Explorer: пакет algorithms (сортировки, поиск), точка входа main.",
+  "entities": {
+    "Module": ["main", "algorithms", "algorithms.sorting", "algorithms.search"],
+    "Class": [],
+    "Function": ["algorithms.sorting.bubble_sort", "algorithms.sorting.insertion_sort", "algorithms.sorting.merge",
+                 "algorithms.sorting.merge_sort", "algorithms.search.linear_search", "algorithms.search.binary_search",
+                 "main.main"],
+    "Method": []
+  },
+  "edges": {
+    "IMPORTS": [["main", "ext:random"], ["main", "algorithms.search"], ["main", "algorithms.sorting"]],
+    "DEPENDS_ON": [["main", "algorithms.search"], ["main", "algorithms.sorting"]],
+    "INHERITS": [],
+    "CALLS": [
+      ["main.main", "algorithms.sorting.bubble_sort", "direct"],
+      ["main.main", "algorithms.sorting.insertion_sort", "direct"],
+      ["main.main", "algorithms.sorting.merge_sort", "direct"],
+      ["main.main", "algorithms.search.linear_search", "direct"],
+      ["main.main", "algorithms.search.binary_search", "direct"],
+      ["algorithms.sorting.merge_sort", "algorithms.sorting.merge", "direct"],
+      ["algorithms.sorting.merge_sort", "algorithms.sorting.merge_sort", "direct"],
+      ["main", "main.main", "direct"]
+    ]
+  },
+  "cycles": []
+}

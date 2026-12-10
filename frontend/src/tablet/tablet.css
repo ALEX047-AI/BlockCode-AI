@@ -29,8 +29,9 @@ html[data-touch='tablet'] .bc-tree__row {
 }
 .bc-tablet-bar__project {
   max-width: 160px;
+  min-width: 48px;
   font-weight: 600;
-  flex: none;
+  flex: 0 1 auto;
 }
 .bc-tablet-bar__brand,
 .bc-tablet-bar__link {
@@ -53,6 +54,25 @@ html[data-touch='tablet'] .bc-tree__row {
 .bc-tablet-bar .bc-studio-tab {
   min-height: 44px;
   min-width: 72px;
+}
+/*
+ * Ландшафт 768–1023 (артборд Tab-Land): 6 вкладок студий без Hub, отступы 8 — вкладки не сжимаются
+ * и не обрезаются; при нехватке места сжимаются имя проекта и AI-чип (с многоточием).
+ */
+.bc-tablet-bar .bc-studio-tabs--compact {
+  flex: none;
+}
+.bc-tablet-bar .bc-studio-tabs--compact .bc-studio-tab {
+  min-width: 0;
+  padding: 0 8px;
+}
+.bc-tablet-bar {
+  gap: var(--space-2);
+}
+.bc-tablet-bar .bc-aichip {
+  min-width: 36px;
+  max-width: 160px;
+  flex: 0 1 auto;
 }
 .bc-tablet-bar__btn.bc-btn,
 .bc-tablet-touch.bc-btn {

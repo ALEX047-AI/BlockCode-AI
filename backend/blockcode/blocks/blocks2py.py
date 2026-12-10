@@ -166,6 +166,10 @@ def iter_blocks(workspace: dict[str, Any] | None) -> Iterator[tuple[dict[str, An
 
 
 def _is_statement_input(block: dict[str, Any], name: str) -> bool:
+    # У блоков-выражений входов-инструкций нет: ELSE у logic_ternary — вход-значение
+    # (ошибка найдена исследованием, docs/RESEARCH/RESEARCH_REPORT.md, дефект D1).
+    if block.get("type") in VALUE_TYPES:
+        return False
     return name in {"DO", "ELSE", "STACK", "BODY", "FINALLY"} or (
         name[:2] == "DO" and name[2:].isdigit()) or (name.startswith("HANDLER") and name[7:].isdigit())
 

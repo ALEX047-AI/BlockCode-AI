@@ -1,0 +1,2480 @@
+{
+  "experiment": "5. Согласованность UPG",
+  "repeat_stability": [
+    {
+      "project": "template/python_calculator",
+      "files": 1,
+      "nodes": 21,
+      "edges": 23,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "514fbad19bd3b31e"
+    },
+    {
+      "project": "template/algorithm",
+      "files": 4,
+      "nodes": 33,
+      "edges": 46,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "0d0b2b696f77d8cd"
+    },
+    {
+      "project": "template/multi_file",
+      "files": 5,
+      "nodes": 51,
+      "edges": 66,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "4cab3728765a2aee"
+    },
+    {
+      "project": "template/ai_agent",
+      "files": 4,
+      "nodes": 39,
+      "edges": 50,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "0fb31f6f85a71e82"
+    },
+    {
+      "project": "template/web_app",
+      "files": 4,
+      "nodes": 53,
+      "edges": 70,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "7e0d74a7d19e785c"
+    },
+    {
+      "project": "template/api_service",
+      "files": 4,
+      "nodes": 60,
+      "edges": 79,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "ab3a723fe32a715f"
+    },
+    {
+      "project": "template/calc_engine",
+      "files": 8,
+      "nodes": 76,
+      "edges": 138,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "5f7ca60048856eaf"
+    },
+    {
+      "project": "project/mm_library",
+      "files": 6,
+      "nodes": 90,
+      "edges": 128,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "5bd15d670ee39b16"
+    },
+    {
+      "project": "project/mm_geometry",
+      "files": 5,
+      "nodes": 65,
+      "edges": 89,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "bdc3e0c5ef6f2d1a"
+    },
+    {
+      "project": "project/mm_pipeline",
+      "files": 4,
+      "nodes": 32,
+      "edges": 43,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "45d5dd120715a572"
+    },
+    {
+      "project": "project/mm_cycles",
+      "files": 7,
+      "nodes": 39,
+      "edges": 61,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "7aa202ca17a8c340"
+    },
+    {
+      "project": "backend",
+      "files": 66,
+      "nodes": 5498,
+      "edges": 9712,
+      "same_process_identical": true,
+      "subprocess_digests_identical": true,
+      "digest": "263fa4aef541fc05"
+    }
+  ],
+  "id_stability": {
+    "nodes": {
+      "M1_append": {
+        "APIEndpoint": {
+          "kept": 8,
+          "total": 8,
+          "ratio": 1.0
+        },
+        "Class": {
+          "kept": 27,
+          "total": 27,
+          "ratio": 1.0
+        },
+        "DataModel": {
+          "kept": 3,
+          "total": 3,
+          "ratio": 1.0
+        },
+        "File": {
+          "kept": 52,
+          "total": 52,
+          "ratio": 1.0
+        },
+        "Function": {
+          "kept": 55,
+          "total": 55,
+          "ratio": 1.0
+        },
+        "Import": {
+          "kept": 75,
+          "total": 75,
+          "ratio": 1.0
+        },
+        "Method": {
+          "kept": 58,
+          "total": 58,
+          "ratio": 1.0
+        },
+        "Module": {
+          "kept": 52,
+          "total": 52,
+          "ratio": 1.0
+        },
+        "Parameter": {
+          "kept": 167,
+          "total": 167,
+          "ratio": 1.0
+        },
+        "Variable": {
+          "kept": 30,
+          "total": 30,
+          "ratio": 1.0
+        }
+      },
+      "M2_shift": {
+        "APIEndpoint": {
+          "kept": 8,
+          "total": 8,
+          "ratio": 1.0
+        },
+        "Class": {
+          "kept": 27,
+          "total": 27,
+          "ratio": 1.0
+        },
+        "DataModel": {
+          "kept": 3,
+          "total": 3,
+          "ratio": 1.0
+        },
+        "File": {
+          "kept": 52,
+          "total": 52,
+          "ratio": 1.0
+        },
+        "Function": {
+          "kept": 55,
+          "total": 55,
+          "ratio": 1.0
+        },
+        "Import": {
+          "kept": 0,
+          "total": 75,
+          "ratio": 0.0
+        },
+        "Method": {
+          "kept": 58,
+          "total": 58,
+          "ratio": 1.0
+        },
+        "Module": {
+          "kept": 52,
+          "total": 52,
+          "ratio": 1.0
+        },
+        "Parameter": {
+          "kept": 167,
+          "total": 167,
+          "ratio": 1.0
+        },
+        "Variable": {
+          "kept": 30,
+          "total": 30,
+          "ratio": 1.0
+        }
+      }
+    },
+    "edges": {
+      "M1_append": {
+        "CALLS": {
+          "kept": 96,
+          "total": 96,
+          "ratio": 1.0
+        },
+        "CONTAINS": {
+          "kept": 464,
+          "total": 464,
+          "ratio": 1.0
+        },
+        "DEPENDS_ON": {
+          "kept": 49,
+          "total": 49,
+          "ratio": 1.0
+        },
+        "IMPLEMENTS": {
+          "kept": 3,
+          "total": 3,
+          "ratio": 1.0
+        },
+        "IMPORTS": {
+          "kept": 57,
+          "total": 57,
+          "ratio": 1.0
+        },
+        "INHERITS": {
+          "kept": 12,
+          "total": 12,
+          "ratio": 1.0
+        },
+        "MAPS_TO": {
+          "kept": 8,
+          "total": 8,
+          "ratio": 1.0
+        },
+        "READS": {
+          "kept": 24,
+          "total": 24,
+          "ratio": 1.0
+        }
+      },
+      "M2_shift": {
+        "CALLS": {
+          "kept": 4,
+          "total": 96,
+          "ratio": 0.0417
+        },
+        "CONTAINS": {
+          "kept": 389,
+          "total": 464,
+          "ratio": 0.8384
+        },
+        "DEPENDS_ON": {
+          "kept": 49,
+          "total": 49,
+          "ratio": 1.0
+        },
+        "IMPLEMENTS": {
+          "kept": 3,
+          "total": 3,
+          "ratio": 1.0
+        },
+        "IMPORTS": {
+          "kept": 1,
+          "total": 57,
+          "ratio": 0.0175
+        },
+        "INHERITS": {
+          "kept": 12,
+          "total": 12,
+          "ratio": 1.0
+        },
+        "MAPS_TO": {
+          "kept": 8,
+          "total": 8,
+          "ratio": 1.0
+        },
+        "READS": {
+          "kept": 24,
+          "total": 24,
+          "ratio": 1.0
+        }
+      }
+    }
+  },
+  "incremental_summary": {
+    "A/M1": {
+      "cases": 51,
+      "identical": 21,
+      "dangling_after_update": 0
+    },
+    "A/M3": {
+      "cases": 7,
+      "identical": 2,
+      "dangling_after_update": 0
+    },
+    "A/M4": {
+      "cases": 7,
+      "identical": 0,
+      "dangling_after_update": 0
+    },
+    "B/M1": {
+      "cases": 51,
+      "identical": 51,
+      "dangling_after_update": 0
+    },
+    "B/M3": {
+      "cases": 7,
+      "identical": 7,
+      "dangling_after_update": 0
+    },
+    "B/M4": {
+      "cases": 7,
+      "identical": 0,
+      "dangling_after_update": 0
+    }
+  },
+  "incremental": [
+    {
+      "project": "template/algorithm",
+      "file": "algorithms/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/algorithm",
+      "file": "algorithms/search.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/algorithm",
+      "file": "algorithms/sorting.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/algorithm",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 5,
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/algorithm",
+      "file": "algorithms/sorting.py",
+      "edit": "M3_rename bubble_sort",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/algorithm",
+      "file": "algorithms/sorting.py",
+      "edit": "M4_restore bubble_sort (вызов из main.py)",
+      "A_identical": false,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/models.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/report.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/storage.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 2,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/storage.py",
+      "edit": "M3_rename load_inventory",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "IMPORTS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/multi_file",
+      "file": "inventory/storage.py",
+      "edit": "M4_restore load_inventory (вызов из main.py)",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "CALLS": 3,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/ai_agent",
+      "file": "helper/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/ai_agent",
+      "file": "helper/agent.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/ai_agent",
+      "file": "helper/rules.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/ai_agent",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "CALLS": 1,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/web_app",
+      "file": "app/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/web_app",
+      "file": "app/main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/web_app",
+      "file": "app/models.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/web_app",
+      "file": "app/store.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/api_service",
+      "file": "service/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/api_service",
+      "file": "service/main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/api_service",
+      "file": "service/repository.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "CALLS": 1,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/api_service",
+      "file": "service/schemas.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/__init__.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 4
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 4,
+        "CALLS": 4,
+        "DEPENDS_ON": 4
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/errors.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/evaluator.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/ops.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/parser.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "CALLS": 2,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/tokenizer.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 1,
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "tests/test_evaluator.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 2,
+        "CALLS": 5,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/tokenizer.py",
+      "edit": "M3_rename tokenize",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "DEPENDS_ON": 1,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "template/calc_engine",
+      "file": "calculator/tokenizer.py",
+      "edit": "M4_restore tokenize (вызов из calculator/__init__.py)",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 2,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/__init__.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 4,
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/catalog.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 2,
+        "CALLS": 5,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/errors.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/models.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/report.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 3
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 3,
+        "CALLS": 2,
+        "IMPORTS": 3
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/__init__.py",
+      "edit": "M3_rename build_catalog",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 4,
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_library",
+      "file": "library/__init__.py",
+      "edit": "M4_restore build_catalog (вызов из main.py)",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 5,
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/__init__.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/shapes.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2,
+        "CALLS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/utils.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/vector.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/utils.py",
+      "edit": "M3_rename close",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_geometry",
+      "file": "geometry/utils.py",
+      "edit": "M4_restore close (вызов из geometry/shapes.py)",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 2,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 2,
+        "CALLS": 3,
+        "IMPORTS": 2
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "pipeline/__init__.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "pipeline/runner.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 1,
+        "CALLS": 1,
+        "DEPENDS_ON": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "pipeline/stages.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "pipeline/stages.py",
+      "edit": "M3_rename clean",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_pipeline",
+      "file": "pipeline/stages.py",
+      "edit": "M4_restore clean (вызов из main.py)",
+      "A_identical": false,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "a_child.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "INHERITS": 1,
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1,
+        "INHERITS": 1
+      },
+      "A_nodes_only_incremental": 2,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "alpha.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "beta.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "CALLS": 1,
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "gamma.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "m_mid.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "INHERITS": 1,
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "INHERITS": 1,
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 2,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "main.py",
+      "edit": "M1_append",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 2
+      },
+      "A_edges_only_full": {
+        "IMPORTS": 2,
+        "DEPENDS_ON": 2,
+        "CALLS": 2
+      },
+      "A_nodes_only_incremental": 2,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "z_base.py",
+      "edit": "M1_append",
+      "A_identical": true,
+      "A_node_ids_equal": true,
+      "A_edge_ids_equal": true,
+      "A_edges_only_incremental": {},
+      "A_edges_only_full": {},
+      "A_nodes_only_incremental": 0,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "beta.py",
+      "edit": "M3_rename step",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1,
+        "CALLS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": true,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": true,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {},
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    },
+    {
+      "project": "project/mm_cycles",
+      "file": "beta.py",
+      "edit": "M4_restore step (вызов из alpha.py)",
+      "A_identical": false,
+      "A_node_ids_equal": false,
+      "A_edge_ids_equal": false,
+      "A_edges_only_incremental": {
+        "IMPORTS": 1
+      },
+      "A_edges_only_full": {
+        "CALLS": 2,
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
+      },
+      "A_nodes_only_incremental": 1,
+      "A_nodes_only_full": 0,
+      "A_dangling": 0,
+      "B_identical": false,
+      "B_node_ids_equal": true,
+      "B_edge_ids_equal": false,
+      "B_edges_only_incremental": {},
+      "B_edges_only_full": {
+        "CALLS": 1
+      },
+      "B_nodes_only_incremental": 0,
+      "B_nodes_only_full": 0,
+      "B_dangling": 0,
+      "full_dangling": 0
+    }
+  ],
+  "validate_full_graphs": {
+    "graphs": 12,
+    "issues": {}
+  },
+  "stale_detection": {
+    "cases": 44,
+    "correct": 44,
+    "rows": [
+      {
+        "project": "template/python_calculator",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/python_calculator",
+        "case": "modified",
+        "expected": {
+          "main.py": "modified"
+        },
+        "got": {
+          "main.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/python_calculator",
+        "case": "deleted",
+        "expected": {
+          "main.py": "deleted"
+        },
+        "got": {
+          "main.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/python_calculator",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/algorithm",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/algorithm",
+        "case": "modified",
+        "expected": {
+          "algorithms/__init__.py": "modified"
+        },
+        "got": {
+          "algorithms/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/algorithm",
+        "case": "deleted",
+        "expected": {
+          "algorithms/__init__.py": "deleted"
+        },
+        "got": {
+          "algorithms/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/algorithm",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/multi_file",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/multi_file",
+        "case": "modified",
+        "expected": {
+          "inventory/__init__.py": "modified"
+        },
+        "got": {
+          "inventory/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/multi_file",
+        "case": "deleted",
+        "expected": {
+          "inventory/__init__.py": "deleted"
+        },
+        "got": {
+          "inventory/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/multi_file",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/ai_agent",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/ai_agent",
+        "case": "modified",
+        "expected": {
+          "helper/__init__.py": "modified"
+        },
+        "got": {
+          "helper/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/ai_agent",
+        "case": "deleted",
+        "expected": {
+          "helper/__init__.py": "deleted"
+        },
+        "got": {
+          "helper/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/ai_agent",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/web_app",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/web_app",
+        "case": "modified",
+        "expected": {
+          "app/__init__.py": "modified"
+        },
+        "got": {
+          "app/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/web_app",
+        "case": "deleted",
+        "expected": {
+          "app/__init__.py": "deleted"
+        },
+        "got": {
+          "app/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/web_app",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/api_service",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/api_service",
+        "case": "modified",
+        "expected": {
+          "service/__init__.py": "modified"
+        },
+        "got": {
+          "service/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/api_service",
+        "case": "deleted",
+        "expected": {
+          "service/__init__.py": "deleted"
+        },
+        "got": {
+          "service/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/api_service",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/calc_engine",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "template/calc_engine",
+        "case": "modified",
+        "expected": {
+          "calculator/__init__.py": "modified"
+        },
+        "got": {
+          "calculator/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/calc_engine",
+        "case": "deleted",
+        "expected": {
+          "calculator/__init__.py": "deleted"
+        },
+        "got": {
+          "calculator/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "template/calc_engine",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_library",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "project/mm_library",
+        "case": "modified",
+        "expected": {
+          "library/__init__.py": "modified"
+        },
+        "got": {
+          "library/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_library",
+        "case": "deleted",
+        "expected": {
+          "library/__init__.py": "deleted"
+        },
+        "got": {
+          "library/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_library",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_geometry",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "project/mm_geometry",
+        "case": "modified",
+        "expected": {
+          "geometry/__init__.py": "modified"
+        },
+        "got": {
+          "geometry/__init__.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_geometry",
+        "case": "deleted",
+        "expected": {
+          "geometry/__init__.py": "deleted"
+        },
+        "got": {
+          "geometry/__init__.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_geometry",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_pipeline",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "project/mm_pipeline",
+        "case": "modified",
+        "expected": {
+          "main.py": "modified"
+        },
+        "got": {
+          "main.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_pipeline",
+        "case": "deleted",
+        "expected": {
+          "main.py": "deleted"
+        },
+        "got": {
+          "main.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_pipeline",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_cycles",
+        "case": "unchanged",
+        "expected": {},
+        "got": {},
+        "correct": true
+      },
+      {
+        "project": "project/mm_cycles",
+        "case": "modified",
+        "expected": {
+          "a_child.py": "modified"
+        },
+        "got": {
+          "a_child.py": "modified"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_cycles",
+        "case": "deleted",
+        "expected": {
+          "a_child.py": "deleted"
+        },
+        "got": {
+          "a_child.py": "deleted"
+        },
+        "correct": true
+      },
+      {
+        "project": "project/mm_cycles",
+        "case": "added",
+        "expected": {
+          "new_module.py": "not_analyzed"
+        },
+        "got": {
+          "new_module.py": "not_analyzed"
+        },
+        "correct": true
+      }
+    ]
+  }
+}

@@ -18,6 +18,7 @@ from __future__ import annotations
 import ast
 import bisect
 import io
+import re
 import tokenize
 from dataclasses import dataclass, field
 from typing import Any
@@ -72,6 +73,8 @@ _CONVERSION = {115: "s", 114: "r", 97: "a"}
 _UPG_KINDS = (NodeKind.FUNCTION, NodeKind.METHOD, NodeKind.CLASS, NodeKind.VARIABLE)
 _UPG_STMTS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign, ast.AugAssign)
 TOP_Y_STEP = 24
+# Разбиение на строки так же, как в ast.get_source_segment (без учёта \f и прочих разделителей)
+_SEGMENT_LINES = re.compile(r"(.*?(?:\r\n|\n|\r|$))")
 
 
 class _Unsupported(Exception):
@@ -109,6 +112,9 @@ class _Converter:
         self.code = code
         self.tree = tree
         self.lines = code.splitlines(keepends=True)
+        # Строки для _segment: ast.get_source_segment разбивает весь исходник при каждом вызове, что даёт
+        # квадратичное время на больших файлах (дефект D4 в docs/RESEARCH/RESEARCH_REPORT.md)
+        self._seg_lines = [m[0] for m in _SEGMENT_LINES.finditer(code)]
         self.upg_lines = upg_lines
         self.idcount: dict[tuple[int, int], int] = {}
         self.source_map: list[dict[str, Any]] = []
@@ -235,7 +241,21 @@ class _Converter:
         return self._new("bc_name", n, fields={"NAME": n.id})
 
     def _segment(self, n: ast.AST) -> str:
-        return ast.get_source_segment(self.code, n) or ""
+        """То же, что ``ast.get_source_segment(self.code, n) or ""``, но по заранее разбитым строкам."""
+        end_lineno = getattr(n, "end_lineno", None)
+        end_col = getattr(n, "end_col_offset", None)
+        if end_lineno is None or end_col is None:
+            return ""
+        lo, hi = n.lineno - 1, end_lineno - 1  # type: ignore[attr-defined]
+        lines = self._seg_lines
+        if hi >= len(lines):
+            return ast.get_source_segment(self.code, n) or ""
+        col = n.col_offset  # type: ignore[attr-defined]
+        if lo == hi:
+            return lines[lo].encode()[col:end_col].decode()
+        first = lines[lo].encode()[col:].decode()
+        last = lines[hi].encode()[:end_col].decode()
+        return "".join([first, *lines[lo + 1:hi], last])
 
     def _text(self, n: ast.AST) -> str:
         """Исходный текст однострочного выражения (иначе — нормализованный ast.unparse)."""

@@ -1,0 +1,28 @@
+{
+  "project": "project/mm_cycles",
+  "description": "Собственный проект: цикл модулей alpha → beta → gamma → alpha (отложенный импорт), наследование через три модуля (имена файлов подобраны так, что наследник сортируется раньше базы).",
+  "entities": {
+    "Module": ["main", "alpha", "beta", "gamma", "a_child", "m_mid", "z_base"],
+    "Class": ["a_child.Child", "m_mid.Mid", "z_base.Base"],
+    "Function": ["alpha.start", "alpha.finish", "beta.step", "gamma.step_gamma"],
+    "Method": ["a_child.Child.run", "m_mid.Mid.mid_method", "z_base.Base.base_method"]
+  },
+  "edges": {
+    "IMPORTS": [["main", "alpha"], ["main", "a_child"], ["alpha", "beta"], ["beta", "gamma"], ["gamma", "alpha"],
+                ["a_child", "m_mid"], ["m_mid", "z_base"]],
+    "DEPENDS_ON": [["main", "alpha"], ["main", "a_child"], ["alpha", "beta"], ["beta", "gamma"], ["gamma", "alpha"],
+                   ["a_child", "m_mid"], ["m_mid", "z_base"]],
+    "INHERITS": [["a_child.Child", "m_mid.Mid"], ["m_mid.Mid", "z_base.Base"]],
+    "CALLS": [
+      ["main", "alpha.start", "module_attr"],
+      ["main", "a_child.Child", "direct"],
+      ["main", "a_child.Child.run", "instance"],
+      ["alpha.start", "beta.step", "module_attr"],
+      ["beta.step", "gamma.step_gamma", "direct"],
+      ["gamma.step_gamma", "alpha.finish", "module_attr"],
+      ["a_child.Child.run", "z_base.Base.base_method", "self"],
+      ["a_child.Child.run", "m_mid.Mid.mid_method", "self"]
+    ]
+  },
+  "cycles": [["alpha", "beta", "gamma"]]
+}

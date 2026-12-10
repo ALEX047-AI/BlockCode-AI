@@ -1,6 +1,16 @@
-/** AiChip: реальный статус /ai/status — профиль·модель с тоном, «AI отключён», «AI не подключён», «На резерве». */
+/**
+ * AiChip: реальный статус /ai/status — профиль·модель с тоном, «AI отключён», «AI не подключён», «На резерве».
+ * Окна рисует AiHost (в приложении он смонтирован в корневом layout), поэтому тест монтирует его рядом с чипом.
+ */
+const ChipWithHost = () => (
+  <>
+    <AiChip />
+    <AiHost />
+  </>
+);
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { AiChip } from '../shell/AiChip';
+import { AiHost } from './AiHost';
 import { useAiUi } from './store';
 import { OR, mockAi, profile, renderAi } from './testing';
 
@@ -9,7 +19,7 @@ beforeEach(() => act(() => useAiUi.setState({ aicmOpen: false, quickSwitchOpen: 
 describe('AiChip', () => {
   it('подключено: профиль · модель, щелчок — быстрый переключатель', async () => {
     mockAi();
-    renderAi(<AiChip />);
+    renderAi(<ChipWithHost />);
     await waitFor(() => expect(screen.getByTestId('ai-chip')).toHaveAttribute('data-status', 'ok'));
     expect(screen.getByTestId('ai-chip')).toHaveTextContent('Основной · mistralai/codestral-2508');
     fireEvent.click(screen.getByTestId('ai-chip'));
@@ -30,7 +40,7 @@ describe('AiChip', () => {
     expect(screen.getByTestId('ai-chip')).toHaveTextContent('AI отключён');
     r.unmount();
     mockAi({}, { profiles: [], active: null });
-    renderAi(<AiChip />);
+    renderAi(<ChipWithHost />);
     await waitFor(() => expect(screen.getByTestId('ai-chip')).toHaveAttribute('data-status', 'unconfigured'));
     fireEvent.click(screen.getByTestId('ai-chip'));
     expect(useAiUi.getState().aicmOpen).toBe(true);

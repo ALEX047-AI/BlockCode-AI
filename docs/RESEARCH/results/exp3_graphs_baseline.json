@@ -1,0 +1,1715 @@
+{
+  "experiment": "3. Корректность архитектурных графов",
+  "tag": "baseline",
+  "projects": 11,
+  "totals": {
+    "entities": {
+      "Module": {
+        "tp": 52,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Class": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Function": {
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Method": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "edges": {
+      "IMPORTS": {
+        "tp": 56,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DEPENDS_ON": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "INHERITS": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CALLS": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 52,
+        "precision": 1.0,
+        "recall": 0.6148,
+        "f1": 0.7615
+      }
+    },
+    "calls_recall_by_kind": {
+      "direct": {
+        "found": 60,
+        "total": 60,
+        "recall": 1.0
+      },
+      "instance": {
+        "found": 0,
+        "total": 33,
+        "recall": 0.0
+      },
+      "module_attr": {
+        "found": 8,
+        "total": 8,
+        "recall": 1.0
+      },
+      "polymorphic": {
+        "found": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "reexport": {
+        "found": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "self": {
+        "found": 15,
+        "total": 16,
+        "recall": 0.9375
+      },
+      "super": {
+        "found": 0,
+        "total": 3,
+        "recall": 0.0
+      },
+      "value": {
+        "found": 0,
+        "total": 11,
+        "recall": 0.0
+      }
+    },
+    "cycles": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "calls_supported_kinds_recall": {
+      "kinds": [
+        "direct",
+        "module_attr",
+        "self"
+      ],
+      "found": 83,
+      "total": 84,
+      "recall": 0.9881
+    },
+    "truth_validation": {
+      "projects": 0,
+      "all_ok": true,
+      "observed_edges": 0,
+      "observed_not_in_truth": 0,
+      "truth_edges_not_observed": 0
+    }
+  },
+  "per_project": [
+    {
+      "project": "template/ai_agent",
+      "entities": {
+        "Module": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CALLS": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5455
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "helper.agent.CodeHelper.handle",
+            "helper.agent.Tool.matches"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "helper.agent.CodeHelper.handle",
+            "helper.rules.long_lines"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "helper.agent.CodeHelper.handle",
+            "helper.rules.missing_docstrings"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "helper.agent.CodeHelper.handle",
+            "helper.rules.todo_comments"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "helper.agent.CodeHelper.handle"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 3,
+          "total": 3
+        },
+        "instance": {
+          "found": 0,
+          "total": 2
+        },
+        "value": {
+          "found": 0,
+          "total": 3
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 15
+    },
+    {
+      "project": "template/algorithm",
+      "entities": {
+        "Module": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Function": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CALLS": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "discrepancies": [],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 8,
+          "total": 8
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 6
+    },
+    {
+      "project": "template/api_service",
+      "entities": {
+        "Module": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "service.main.create_note",
+            "service.repository.NoteRepository.create"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "service.main.delete_note",
+            "service.repository.NoteRepository.delete"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "service.main.get_note",
+            "service.repository.NoteRepository.get"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "service.main.list_notes",
+            "service.repository.NoteRepository.list"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 2,
+          "total": 2
+        },
+        "instance": {
+          "found": 0,
+          "total": 4
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 11
+    },
+    {
+      "project": "template/calc_engine",
+      "entities": {
+        "Module": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9286,
+          "f1": 0.963
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "calculator.calculate",
+            "calculator.evaluator.Evaluator.evaluate"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "calculator.calculate",
+            "calculator.parser.Parser.parse_expr"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 19,
+          "total": 19
+        },
+        "instance": {
+          "found": 0,
+          "total": 2
+        },
+        "self": {
+          "found": 7,
+          "total": 7
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 4
+    },
+    {
+      "project": "project/mm_cycles",
+      "entities": {
+        "Module": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "a_child.Child.run",
+            "z_base.Base.base_method"
+          ],
+          "call_kind": "self",
+          "reason": "требует разбора (вид вызова поддерживается)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "a_child.Child.run"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 2,
+          "total": 2
+        },
+        "instance": {
+          "found": 0,
+          "total": 1
+        },
+        "module_attr": {
+          "found": 3,
+          "total": 3
+        },
+        "self": {
+          "found": 1,
+          "total": 2
+        }
+      },
+      "cycles": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "unresolved_calls": 1
+    },
+    {
+      "project": "project/mm_geometry",
+      "entities": {
+        "Module": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Polygon.area",
+            "geometry.vector.Vector.cross"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Polygon.area",
+            "geometry.vector.Vector.sub"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Polygon.edges",
+            "geometry.vector.Vector.sub"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Polygon.perimeter",
+            "geometry.vector.Vector.length"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Triangle.__init__",
+            "geometry.shapes.Polygon.__init__"
+          ],
+          "call_kind": "super",
+          "reason": "вызов super().m() не разрешается"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Triangle.is_right",
+            "geometry.vector.Vector.dot"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "geometry.shapes.Triangle.is_right",
+            "geometry.vector.Vector.sub"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "geometry.shapes.Polygon.area"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "geometry.shapes.Polygon.perimeter"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "geometry.shapes.Triangle.is_right"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "geometry.utils.centroid"
+          ],
+          "call_kind": "reexport",
+          "reason": "имя реэкспортировано из __init__ пакета (pkg.Name), реэкспорт не отслеживается"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main",
+            "geometry.vector.Vector"
+          ],
+          "call_kind": "reexport",
+          "reason": "имя реэкспортировано из __init__ пакета (pkg.Name), реэкспорт не отслеживается"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 5,
+          "total": 5
+        },
+        "instance": {
+          "found": 0,
+          "total": 9
+        },
+        "module_attr": {
+          "found": 1,
+          "total": 1
+        },
+        "reexport": {
+          "found": 0,
+          "total": 2
+        },
+        "self": {
+          "found": 2,
+          "total": 2
+        },
+        "super": {
+          "found": 0,
+          "total": 1
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 18
+    },
+    {
+      "project": "project/mm_library",
+      "entities": {
+        "Module": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.5556,
+          "f1": 0.7143
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.build_catalog",
+            "library.catalog.Catalog.add"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.catalog.Catalog.lend",
+            "library.models.Book.is_available"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.catalog.Catalog.lend",
+            "library.models.Member.can_borrow"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.models.Member.can_borrow",
+            "library.models.Student.limit"
+          ],
+          "call_kind": "polymorphic",
+          "reason": "динамическая диспетчеризация: self.m() вызывает переопределение в наследнике"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.models.Member.describe",
+            "library.models.Student.limit"
+          ],
+          "call_kind": "polymorphic",
+          "reason": "динамическая диспетчеризация: self.m() вызывает переопределение в наследнике"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.models.Student.__init__",
+            "library.models.Member.__init__"
+          ],
+          "call_kind": "super",
+          "reason": "вызов super().m() не разрешается"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "library.models.Student.describe",
+            "library.models.Member.describe"
+          ],
+          "call_kind": "super",
+          "reason": "вызов super().m() не разрешается"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "library.catalog.Catalog.give_back"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "library.catalog.Catalog.lend"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "library.catalog.Catalog.register"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "library.catalog.Catalog.register_student"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "library.models.Student.describe"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 10,
+          "total": 10
+        },
+        "instance": {
+          "found": 0,
+          "total": 8
+        },
+        "polymorphic": {
+          "found": 0,
+          "total": 2
+        },
+        "self": {
+          "found": 5,
+          "total": 5
+        },
+        "super": {
+          "found": 0,
+          "total": 2
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 20
+    },
+    {
+      "project": "project/mm_pipeline",
+      "entities": {
+        "Module": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Function": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CALLS": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "pipeline.runner.run_pipeline",
+            "pipeline.stages.clean"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "pipeline.runner.run_pipeline",
+            "pipeline.stages.only_positive"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "pipeline.runner.run_pipeline",
+            "pipeline.stages.scale"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "pipeline.runner.run_pipeline",
+            "pipeline.stages.to_numbers"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "module_attr": {
+          "found": 4,
+          "total": 4
+        },
+        "value": {
+          "found": 0,
+          "total": 4
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 6
+    },
+    {
+      "project": "template/multi_file",
+      "entities": {
+        "Module": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CALLS": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6364,
+          "f1": 0.7778
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "inventory.report.total_value",
+            "inventory.models.Item.total"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "inventory.storage.load_inventory",
+            "inventory.models.Inventory.add"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.main",
+            "inventory.models.Inventory.low_stock"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.run_command",
+            "inventory.models.Inventory.remove"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 7,
+          "total": 7
+        },
+        "instance": {
+          "found": 0,
+          "total": 4
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 9
+    },
+    {
+      "project": "template/python_calculator",
+      "entities": {
+        "Module": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Function": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "DEPENDS_ON": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "INHERITS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CALLS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.calculate",
+            "main.add"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.calculate",
+            "main.divide"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.calculate",
+            "main.multiply"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "main.calculate",
+            "main.subtract"
+          ],
+          "call_kind": "value",
+          "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 2,
+          "total": 2
+        },
+        "value": {
+          "found": 0,
+          "total": 4
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 0
+    },
+    {
+      "project": "template/web_app",
+      "entities": {
+        "Module": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714
+        }
+      },
+      "discrepancies": [
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "app.main.complete_task",
+            "app.store.TaskStore.complete"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "app.main.create_task",
+            "app.store.TaskStore.create"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        },
+        {
+          "type": "CALLS",
+          "kind": "FN",
+          "item": [
+            "app.main.list_tasks",
+            "app.store.TaskStore.list"
+          ],
+          "call_kind": "instance",
+          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+        }
+      ],
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 2,
+          "total": 2
+        },
+        "instance": {
+          "found": 0,
+          "total": 3
+        }
+      },
+      "cycles": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unresolved_calls": 9
+    }
+  ]
+}

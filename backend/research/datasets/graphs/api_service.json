@@ -1,0 +1,29 @@
+{
+  "project": "template/api_service",
+  "description": "Шаблон Notes API (FastAPI): репозиторий, схемы Pydantic с наследованием Note(NoteIn).",
+  "entities": {
+    "Module": ["service", "service.main", "service.schemas", "service.repository"],
+    "Class": ["service.schemas.NoteIn", "service.schemas.Note", "service.repository.NoteRepository"],
+    "Function": ["service.main.health", "service.main.list_notes", "service.main.get_note", "service.main.create_note",
+                 "service.main.delete_note"],
+    "Method": ["service.repository.NoteRepository.__init__", "service.repository.NoteRepository.list",
+               "service.repository.NoteRepository.get", "service.repository.NoteRepository.create",
+               "service.repository.NoteRepository.delete"]
+  },
+  "edges": {
+    "IMPORTS": [["service.main", "ext:fastapi"], ["service.main", "service.repository"], ["service.main", "service.schemas"],
+                ["service.schemas", "ext:pydantic"], ["service.repository", "service.schemas"]],
+    "DEPENDS_ON": [["service.main", "service.repository"], ["service.main", "service.schemas"],
+                   ["service.repository", "service.schemas"]],
+    "INHERITS": [["service.schemas.NoteIn", "ext:BaseModel"], ["service.schemas.Note", "service.schemas.NoteIn"]],
+    "CALLS": [
+      ["service.main", "service.repository.NoteRepository", "direct"],
+      ["service.main.list_notes", "service.repository.NoteRepository.list", "instance"],
+      ["service.main.get_note", "service.repository.NoteRepository.get", "instance"],
+      ["service.main.create_note", "service.repository.NoteRepository.create", "instance"],
+      ["service.main.delete_note", "service.repository.NoteRepository.delete", "instance"],
+      ["service.repository.NoteRepository.create", "service.schemas.Note", "direct"]
+    ]
+  },
+  "cycles": []
+}

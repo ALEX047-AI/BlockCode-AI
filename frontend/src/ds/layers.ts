@@ -1,7 +1,28 @@
 /**
  * Стек слоёв: Esc закрывает только верхний слой (диалог, меню, палитра, лист, оверлей).
+ *
+ * Шкала z-index (CSS использует эти же числа):
+ *   док (dockview)        0   — изолированный контекст (.bc-dock, isolation: isolate); внутренние
+ *                               z-index dockview (разделители 99, зоны сброса 9999) не выходят наружу
+ *   панели внутри дока    ≤40 — оверлей правой/нижней области, кнопки «восстановить»
+ *   поповеры, peek         60
+ *   модальные окна, листы  70–72 (ds Dialog/Sheet, AICM, QuickSwitch)
+ *   инбокс, меню           75–80
+ *   тосты                  90
+ *   подсказки              95
  */
 import { useEffect, useRef, type RefObject } from 'react';
+
+export const Z_LAYERS = {
+  dock: 0,
+  dockOverlay: 40,
+  popover: 60,
+  modal: 70,
+  inbox: 75,
+  menu: 80,
+  toast: 90,
+  tooltip: 95,
+} as const;
 
 interface Layer {
   id: number;

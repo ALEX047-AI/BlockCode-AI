@@ -2,6 +2,8 @@
  * Подсказки для переходов между проекциями, когда в UPG ещё нет узла (например, блок создан в Block
  * Studio и проект не переанализирован): студия-источник кладёт файл и строки, студия-цель берёт их,
  * если в графе узла не нашлось. Живут 30 с.
+ * Подсказка с exact: true — точная строка (например, строка события трассы в Live Execution):
+ * студия-цель предпочитает её диапазону сущности UPG и удаляет после использования.
  */
 
 export interface RevealHint {
@@ -9,6 +11,8 @@ export interface RevealHint {
   line: number;
   endLine?: number;
   blockId?: string;
+  /** Точная строка важнее диапазона сущности (переход к строке события, а не к началу функции). */
+  exact?: boolean;
 }
 
 const hints = new Map<string, { hint: RevealHint; at: number }>();
@@ -26,4 +30,9 @@ export function getRevealHint(entityId: string): RevealHint | null {
     return null;
   }
   return h.hint;
+}
+
+/** Удалить подсказку (точная подсказка одноразовая). */
+export function clearRevealHint(entityId: string): void {
+  hints.delete(entityId);
 }

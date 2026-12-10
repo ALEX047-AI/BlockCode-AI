@@ -47,9 +47,6 @@
 
 /* ------------------------------------------------------- окно AICM */
 .ai-scrim { z-index: 70; }
-/* Разделители dockview (z-index 99) не должны перехватывать щелчки, пока открыто окно AI. */
-body:has(> .ai-scrim) .dv-split-view-container .dv-sash-container .dv-sash,
-body:has(> .ai-qs-scrim) .dv-split-view-container .dv-sash-container .dv-sash { z-index: 0; pointer-events: none; }
 .ai-aicm, .ai-review {
   background: var(--panel); border: 1px solid var(--line2); border-radius: var(--radius-lg); box-shadow: var(--shadow);
   width: min(var(--aicm-w, 1220px), calc(100vw - 32px)); height: min(var(--aicm-h, 800px), calc(100vh - 32px));

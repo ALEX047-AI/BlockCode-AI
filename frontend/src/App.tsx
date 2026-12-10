@@ -28,6 +28,7 @@ import { ResponsiveShell } from './responsive/ResponsiveShell';
 import { StudioWorkspace } from './shell/StudioWorkspace';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { SkeletonRows, ToastViewport } from './ds';
+import { AiHost } from './ai';
 
 const HubPage = lazy(() => import('./studios/hub'));
 const OnboardingPage = lazy(() => import('./studios/onboarding'));
@@ -67,6 +68,9 @@ function RootLayout() {
   return (
     <>
       <ShellRuntime />
+      {/* Хост AI-окон (AICM, QuickSwitch, ревью changeset) — один на всё приложение:
+          точки входа AI работают в онбординге, настольной, планшетной и мобильной оболочках. */}
+      <AiHost />
       <ErrorBoundary resetKey={location.pathname}>
         <Suspense fallback={<PageFallback />}>
           <Outlet />

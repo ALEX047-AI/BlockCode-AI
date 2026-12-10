@@ -120,11 +120,17 @@ class ProjectAnalyzer:
         self.modules: dict[str, _Module] = {}
         self.external: dict[str, str] = {}
         self._project_node = node_id(NodeKind.PROJECT, project_id, "root")
+        # Индексы для O(1)-проверок вместо UPGGraph.add_node/add_edge, которые строят множество id
+        # на каждый вызов (квадратичное время на больших проектах; дефект D3 в docs/RESEARCH).
+        self._node_ids: set[str] = set()
+        self._edge_ids: set[str] = set()
+        self._bases: dict[str, list[str]] = {}  # id класса → id базовых классов (INHERITS)
+        self._class_index: dict[str, tuple[_Module, str]] = {}  # id класса проекта → (модуль, имя)
 
     # -------------------------------------------------------------- public API
     def analyze(self, files: dict[str, str]) -> AnalysisResult:
         started = time.perf_counter()
-        self.graph.add_node(UPGNode(id=self._project_node, kind=NodeKind.PROJECT, name=self.project_id,
+        self._add_node(UPGNode(id=self._project_node, kind=NodeKind.PROJECT, name=self.project_id,
                                     project_id=self.project_id))
         py_files = {p: c for p, c in sorted(files.items()) if p.endswith(".py")}
         total_lines = 0
@@ -135,6 +141,10 @@ class ProjectAnalyzer:
             self._collect_definitions(mod)
         for mod in self.modules.values():
             self._collect_imports(mod)
+        # Наследование — отдельным проходом до тел функций: иначе разрешение self.method() через
+        # несколько уровней наследования зависело от порядка файлов (дефект D2 в docs/RESEARCH).
+        for mod in self.modules.values():
+            self._collect_inheritance(mod)
         for mod in self.modules.values():
             self._collect_bodies(mod)
         cycles = self._module_cycles()
@@ -159,7 +169,7 @@ class ProjectAnalyzer:
         ver = file_version(content)
         self.graph.file_versions[path] = ver
         fid = node_id(NodeKind.FILE, self.project_id, path)
-        self.graph.add_node(UPGNode(id=fid, kind=NodeKind.FILE, name=path.split("/")[-1], qualname=path,
+        self._add_node(UPGNode(id=fid, kind=NodeKind.FILE, name=path.split("/")[-1], qualname=path,
                                     project_id=self.project_id, file=path, file_version=ver,
                                     parent=self._project_node))
         self._edge(EdgeKind.CONTAINS, self._project_node, fid, None)
@@ -174,7 +184,7 @@ class ProjectAnalyzer:
         name = module_name_for(path)
         mid = node_id(NodeKind.MODULE, self.project_id, name)
         doc = ast.get_docstring(tree)
-        self.graph.add_node(UPGNode(id=mid, kind=NodeKind.MODULE, name=name, qualname=name,
+        self._add_node(UPGNode(id=mid, kind=NodeKind.MODULE, name=name, qualname=name,
                                     project_id=self.project_id, file=path, file_version=ver,
                                     range=SourceRange(file=path, line=1, col=0,
                                                       end_line=content.count("\n") + 1),
@@ -183,7 +193,7 @@ class ProjectAnalyzer:
         if "." in name:
             pkg = name.rsplit(".", 1)[0]
             pid = node_id(NodeKind.PACKAGE, self.project_id, pkg)
-            self.graph.add_node(UPGNode(id=pid, kind=NodeKind.PACKAGE, name=pkg, qualname=pkg,
+            self._add_node(UPGNode(id=pid, kind=NodeKind.PACKAGE, name=pkg, qualname=pkg,
                                         project_id=self.project_id, parent=self._project_node))
             self._edge(EdgeKind.CONTAINS, pid, mid, None)
         self.modules[name] = _Module(path=path, name=name, tree=tree, version=ver, node_id=mid)
@@ -196,7 +206,7 @@ class ProjectAnalyzer:
                 mod.defs[stmt.name] = fid
             elif isinstance(stmt, ast.ClassDef):
                 cid = node_id(NodeKind.CLASS, self.project_id, mod.name, stmt.name)
-                self.graph.add_node(UPGNode(
+                self._add_node(UPGNode(
                     id=cid, kind=NodeKind.CLASS, name=stmt.name, qualname=f"{mod.name}.{stmt.name}",
                     project_id=self.project_id, file=mod.path, file_version=mod.version,
                     range=_rng(mod.path, stmt), parent=mod.node_id,
@@ -206,6 +216,7 @@ class ProjectAnalyzer:
                 self._edge(EdgeKind.CONTAINS, mod.node_id, cid, stmt, mod.path)
                 mod.defs[stmt.name] = cid
                 mod.classes[stmt.name] = cid
+                self._class_index[cid] = (mod, stmt.name)
                 methods: dict[str, str] = {}
                 for item in stmt.body:
                     if isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef):
@@ -214,7 +225,7 @@ class ProjectAnalyzer:
                     elif isinstance(item, ast.Assign | ast.AnnAssign):
                         for tname in self._assign_targets(item):
                             vid = node_id(NodeKind.VARIABLE, self.project_id, mod.name, stmt.name, tname)
-                            self.graph.add_node(UPGNode(
+                            self._add_node(UPGNode(
                                 id=vid, kind=NodeKind.VARIABLE, name=tname,
                                 qualname=f"{mod.name}.{stmt.name}.{tname}", project_id=self.project_id,
                                 file=mod.path, file_version=mod.version, range=_rng(mod.path, item),
@@ -225,7 +236,7 @@ class ProjectAnalyzer:
                     did = node_id(NodeKind.DATA_MODEL, self.project_id, mod.name, stmt.name)
                     fields = [t for item in stmt.body if isinstance(item, ast.AnnAssign)
                               for t in self._assign_targets(item)]
-                    self.graph.add_node(UPGNode(
+                    self._add_node(UPGNode(
                         id=did, kind=NodeKind.DATA_MODEL, name=stmt.name, qualname=f"{mod.name}.{stmt.name}",
                         project_id=self.project_id, file=mod.path, file_version=mod.version,
                         range=_rng(mod.path, stmt), parent=cid, attrs={"fields": fields}))
@@ -235,7 +246,7 @@ class ProjectAnalyzer:
                     if tname in mod.variables:
                         continue
                     vid = node_id(NodeKind.VARIABLE, self.project_id, mod.name, tname)
-                    self.graph.add_node(UPGNode(
+                    self._add_node(UPGNode(
                         id=vid, kind=NodeKind.VARIABLE, name=tname, qualname=f"{mod.name}.{tname}",
                         project_id=self.project_id, file=mod.path, file_version=mod.version,
                         range=_rng(mod.path, stmt), parent=mod.node_id, attrs={"scope": "module"}))
@@ -246,7 +257,7 @@ class ProjectAnalyzer:
                        qual: str, kind: NodeKind) -> str:
         fid = node_id(kind, self.project_id, mod.name, qual)
         args = [a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs]
-        self.graph.add_node(UPGNode(
+        self._add_node(UPGNode(
             id=fid, kind=kind, name=fn.name, qualname=f"{mod.name}.{qual}", project_id=self.project_id,
             file=mod.path, file_version=mod.version, range=_rng(mod.path, fn), parent=parent,
             attrs={"doc": ast.get_docstring(fn) or "", "args": args,
@@ -262,7 +273,7 @@ class ProjectAnalyzer:
             all_args.append(fn.args.kwarg)
         for a in all_args:
             pid = node_id(NodeKind.PARAMETER, self.project_id, mod.name, qual, a.arg)
-            self.graph.add_node(UPGNode(
+            self._add_node(UPGNode(
                 id=pid, kind=NodeKind.PARAMETER, name=a.arg, qualname=f"{mod.name}.{qual}.{a.arg}",
                 project_id=self.project_id, file=mod.path, file_version=mod.version, range=_rng(mod.path, a),
                 parent=fid, attrs={"annotation": ast.unparse(a.annotation) if a.annotation else None}))
@@ -279,7 +290,7 @@ class ProjectAnalyzer:
             return
         route = str(dec.args[0].value)
         eid = node_id(NodeKind.API_ENDPOINT, self.project_id, mod.name, method.upper(), route)
-        self.graph.add_node(UPGNode(
+        self._add_node(UPGNode(
             id=eid, kind=NodeKind.API_ENDPOINT, name=f"{method.upper()} {route}",
             qualname=f"{mod.name}:{method.upper()} {route}", project_id=self.project_id, file=mod.path,
             file_version=mod.version, range=_rng(mod.path, dec), parent=mod.node_id,
@@ -328,7 +339,7 @@ class ProjectAnalyzer:
                      symbol: str | None = None) -> None:
         iid = node_id(NodeKind.IMPORT, self.project_id, mod.name, f"{name}{'.' + symbol if symbol else ''}",
                       str(getattr(stmt, "lineno", 0)))
-        self.graph.add_node(UPGNode(
+        self._add_node(UPGNode(
             id=iid, kind=NodeKind.IMPORT, name=f"{name}{'.' + symbol if symbol else ''}",
             qualname=f"{mod.name}:{name}", project_id=self.project_id, file=mod.path,
             file_version=mod.version, range=_rng(mod.path, stmt), parent=mod.node_id,
@@ -346,7 +357,7 @@ class ProjectAnalyzer:
             if not ext:
                 ext = node_id(NodeKind.PACKAGE, self.project_id, "external", top)
                 self.external[top] = ext
-                self.graph.add_node(UPGNode(id=ext, kind=NodeKind.PACKAGE, name=top, qualname=top,
+                self._add_node(UPGNode(id=ext, kind=NodeKind.PACKAGE, name=top, qualname=top,
                                             project_id=self.project_id, attrs={"external": True}))
             self._edge(EdgeKind.IMPORTS, mod.node_id, ext, stmt, mod.path,
                        discriminator=str(getattr(stmt, "lineno", "")))
@@ -357,15 +368,19 @@ class ProjectAnalyzer:
             if isinstance(stmt, ast.FunctionDef | ast.AsyncFunctionDef):
                 self._scan_function(mod, stmt, mod.defs[stmt.name], None)
             elif isinstance(stmt, ast.ClassDef):
-                cid = mod.classes[stmt.name]
-                for base in stmt.bases:
-                    self._inherits(mod, cid, base, stmt)
                 for item in stmt.body:
                     if isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef):
                         self._scan_function(mod, item, mod.class_methods[stmt.name][item.name], stmt.name)
             else:
                 # module-level statements: calls from module scope
                 self._scan_calls(mod, stmt, mod.node_id, None, set())
+
+    def _collect_inheritance(self, mod: _Module) -> None:
+        for stmt in mod.tree.body:
+            if isinstance(stmt, ast.ClassDef):
+                cid = mod.classes[stmt.name]
+                for base in stmt.bases:
+                    self._inherits(mod, cid, base, stmt)
 
     def _inherits(self, mod: _Module, cid: str, base: ast.expr, stmt: ast.ClassDef) -> None:
         dotted = _dotted(base)
@@ -374,9 +389,10 @@ class ProjectAnalyzer:
         target = self._resolve_symbol(mod, dotted, kinds=("class",))
         if target:
             self._edge(EdgeKind.INHERITS, cid, target, stmt, mod.path)
+            self._bases.setdefault(cid, []).append(target)
         else:
             ext = node_id(NodeKind.CLASS, self.project_id, "external", dotted)
-            self.graph.add_node(UPGNode(id=ext, kind=NodeKind.CLASS, name=dotted, qualname=dotted,
+            self._add_node(UPGNode(id=ext, kind=NodeKind.CLASS, name=dotted, qualname=dotted,
                                         project_id=self.project_id, attrs={"external": True},
                                         confidence=Confidence.INFERRED))
             self._edge(EdgeKind.INHERITS, cid, ext, stmt, mod.path, confidence=Confidence.INFERRED)
@@ -432,15 +448,13 @@ class ProjectAnalyzer:
             if cur in seen:
                 continue
             seen.add(cur)
-            for e in self.graph.edges:
-                if e.kind == EdgeKind.INHERITS and e.source == cur:
-                    for m in self.modules.values():
-                        for cname, cnode in m.classes.items():
-                            if cnode == e.target:
-                                hit = m.class_methods.get(cname, {}).get(name)
-                                if hit:
-                                    return hit
-                    frontier.append(e.target)
+            for target in self._bases.get(cur, []):
+                owner = self._class_index.get(target)
+                if owner is not None:
+                    hit = owner[0].class_methods.get(owner[1], {}).get(name)
+                    if hit:
+                        return hit
+                frontier.append(target)
         return None
 
     def _resolve_symbol(self, mod: _Module, dotted: str, kinds: tuple[str, ...]) -> str | None:
@@ -540,9 +554,17 @@ class ProjectAnalyzer:
         if rng is None and file:
             rng = SourceRange(file=file, line=1)
         ver = self.graph.file_versions.get(file) if file else None
-        self.graph.add_edge(UPGEdge(id=edge_id(kind, source, target, discriminator), kind=kind, source=source,
-                                    target=target, range=rng, confidence=confidence, file_version=ver,
-                                    attrs=attrs or {}))
+        eid = edge_id(kind, source, target, discriminator)
+        if eid in self._edge_ids:
+            return
+        self._edge_ids.add(eid)
+        self.graph.edges.append(UPGEdge(id=eid, kind=kind, source=source, target=target, range=rng,
+                                        confidence=confidence, file_version=ver, attrs=attrs or {}))
+
+    def _add_node(self, node: UPGNode) -> None:
+        if node.id not in self._node_ids:
+            self._node_ids.add(node.id)
+            self.graph.nodes.append(node)
 
 
 def _is_builtin(dotted: str) -> bool:

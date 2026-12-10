@@ -111,7 +111,9 @@ function notifyDone(pid: string): void {
   if (run.phase === 'failed') {
     toast.err(tx('exec.failed.title'), { message: run.failure ?? '' });
   } else if (run.status === 'error' && run.error) {
-    toast.err(tx('exec.toast.error', { type: run.error.type }), { message: `${run.error.message} · ${run.error.file}:${run.error.line}` });
+    // Исключение в программе пользователя — обычный итог отладки: трасса и ошибка остаются в студии и во
+    // «Входящих», поэтому тост исчезает сам и не перекрывает кнопки окон в других студиях.
+    toast.err(tx('exec.toast.error', { type: run.error.type }), { message: `${run.error.message} · ${run.error.file}:${run.error.line}`, timeoutMs: 8000 });
   } else if (run.status && run.status !== 'ok') {
     toast.warn(tx('exec.toast.done', { status: tx(`exec.status.${run.status}`) }));
   } else if (run.status === 'ok') {

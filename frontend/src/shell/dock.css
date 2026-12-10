@@ -1,12 +1,24 @@
 /* Док: тема dockview на токенах BlockCode. */
+/*
+ * Слои (см. Z_LAYERS в src/ds/layers.ts): у dockview собственные z-index (разделители 99,
+ * зоны сброса 9999). Док изолирован в отдельный контекст наложения с z-index 0, поэтому
+ * эти значения действуют только внутри дока и никогда не перекрывают модальные окна,
+ * меню, палитру и тосты, которые рисуются порталом в body.
+ */
 .bc-dock {
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
 }
 .bc-dock__host {
+  /* Собственный контекст для dockview: панель-оверлей (40) и «восстановить» (20) выше разделителей. */
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
   flex: 1;
   min-width: 0;
   min-height: 0;

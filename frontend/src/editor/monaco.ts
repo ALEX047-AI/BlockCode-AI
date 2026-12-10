@@ -13,9 +13,34 @@ import TsWorker from 'monaco-editor/language/typescript/ts.worker?worker';
 
 let configured = false;
 
-/** Читает значение CSS-токена (тема переключается через data-theme). */
+/**
+ * Приводит CSS-цвет к виду #rrggbb[aa], который понимает Monaco.
+ * Нужен потому, что минификатор production-сборки сокращает #ffffff до #fff, а Monaco для цветов
+ * токенов (и editor.foreground/background, из которых он строит правило по умолчанию) принимает
+ * только 6/8-значный hex — иначе «Illegal value for token color: #fff» и падение редактора в светлой теме.
+ */
+export function toMonacoHex(value: string): string {
+  const v = value.trim();
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i.exec(v);
+  if (short) return `#${short.slice(1).filter(Boolean).map((c) => c + c).join('')}`.toLowerCase();
+  if (/^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) return v.toLowerCase();
+  // Прочие формы (rgb(), color-mix(), имена) — через вычисленный стиль.
+  if (typeof document === 'undefined' || !v) return v;
+  const probe = document.createElement('span');
+  probe.style.color = v;
+  document.body.appendChild(probe);
+  const rgb = getComputedStyle(probe).color;
+  probe.remove();
+  const m = /rgba?\(([^)]+)\)/.exec(rgb);
+  if (!m) return v;
+  const [r, g, b, a] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+  const hex = (n: number) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');
+  return `#${hex(r)}${hex(g)}${hex(b)}${a !== undefined && a < 1 ? hex(a * 255) : ''}`;
+}
+
+/** Читает значение CSS-токена (тема переключается через data-theme) в формате для Monaco. */
 function token(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+  return toMonacoHex(getComputedStyle(document.documentElement).getPropertyValue(`--${name}`));
 }
 
 /** Определяет/обновляет темы bc-dark и bc-light по текущим токенам. */

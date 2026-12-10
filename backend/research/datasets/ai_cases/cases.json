@@ -1,0 +1,190 @@
+{
+  "description": "Контрольные примеры для оценки контекстной AI-диагностики: код с известной ошибкой, вопрос пользователя, конфигурация контекста, эталонное объяснение и критерии автоматической оценки. Критерий keywords_any выполнен, если ответ (в нижнем регистре) содержит хотя бы одну из подстрок; regex — если найдено совпадение регулярного выражения. Оценка ответа — сумма весов выполненных критериев / сумма всех весов.",
+  "question_default": "Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+  "cases": [
+    {
+      "id": "zero_division_empty",
+      "title": "Деление на ноль при пустом списке",
+      "files": {"main.py": "def average(values):\n    return sum(values) / len(values)\n\n\nprint(average([4, 5, 3]))\nprint(average([]))\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "ZeroDivisionError", "error_line": 2,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Функция average делит сумму на len(values). Для пустого списка длина равна 0, поэтому в строке 2 возникает ZeroDivisionError. Нужно обработать пустой список: например, вернуть 0 или None, если not values, либо возбудить понятное исключение ValueError.",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["zerodivisionerror", "деление на ноль", "делению на ноль", "division by zero"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["пустой", "пустого", "пустом", "пустым", "len(values) == 0", "длина равна 0", "длина списка равна нулю", "нет элементов", "empty"]},
+        {"id": "location", "weight": 1, "regex": "(строк[аеи]?\\s*2\\b|line\\s*2\\b|:2\\b)"},
+        {"id": "fix", "weight": 2, "keywords_any": ["if not values", "if len(values) == 0", "if values", "valueerror", "return 0", "return none"]}
+      ]
+    },
+    {
+      "id": "index_off_by_one",
+      "title": "Выход за границу списка (range(len + 1))",
+      "files": {"main.py": "scores = [7, 9, 4]\ntotal = 0\nfor i in range(len(scores) + 1):\n    total += scores[i]\nprint(total)\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "IndexError", "error_line": 4,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Цикл перебирает индексы range(len(scores) + 1), т.е. 0..3, а последний индекс списка из трёх элементов — 2. На i = 3 в строке 4 обращение scores[i] даёт IndexError. Исправление: range(len(scores)) или перебор элементов напрямую (for s in scores) либо sum(scores).",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["indexerror", "выход за границ", "индекс вне", "out of range"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["+ 1", "+1", "лишн", "на единицу больше", "последний индекс"]},
+        {"id": "location", "weight": 1, "regex": "(строк[аеи]?\\s*[34]\\b|line\\s*[34]\\b)"},
+        {"id": "fix", "weight": 2, "keywords_any": ["range(len(scores))", "for score in scores", "for s in scores", "sum(scores)"]}
+      ]
+    },
+    {
+      "id": "name_typo",
+      "title": "Опечатка в имени переменной",
+      "files": {"main.py": "prices = [120, 80, 45]\ntotal = 0\nfor p in prices:\n    total += p\nprint(\"Итого:\", totl)\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "NameError", "error_line": 5,
+      "context": {"selection": {"path": "main.py", "start_line": 1, "end_line": 5}, "run": true},
+      "reference": "В строке 5 используется имя totl, которое нигде не определено (опечатка в total), поэтому возникает NameError. Исправление: print(\"Итого:\", total).",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["nameerror", "не определ", "not defined"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["опечат", "totl", "typo"]},
+        {"id": "fix", "weight": 2, "keywords_any": ["print(\"итого:\", total)", "total)", "заменить totl на total", "totl на total", "totl → total"]}
+      ]
+    },
+    {
+      "id": "type_str_int",
+      "title": "Сложение строки и числа",
+      "files": {"main.py": "age = 15\nmessage = \"Возраст: \" + age\nprint(message)\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "TypeError", "error_line": 2,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "В строке 2 строка складывается с целым числом: оператор + для str и int не определён, поэтому возникает TypeError. Нужно преобразовать число: \"Возраст: \" + str(age) или использовать f-строку f\"Возраст: {age}\".",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["typeerror", "несовместим", "разных типов"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["str", "строк"]},
+        {"id": "fix", "weight": 2, "keywords_any": ["str(age)", "f\"возраст: {age}\"", "f'возраст: {age}'", "format("]}
+      ]
+    },
+    {
+      "id": "key_error",
+      "title": "Отсутствующий ключ словаря",
+      "files": {"main.py": "stock = {\"яблоки\": 10, \"груши\": 4}\n\n\ndef take(name, count):\n    stock[name] -= count\n    return stock[name]\n\n\nprint(take(\"яблоки\", 3))\nprint(take(\"сливы\", 1))\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "KeyError", "error_line": 5,
+      "context": {"files": ["main.py"], "run": true, "diagnostics": true},
+      "reference": "Ключа \"сливы\" нет в словаре stock, поэтому обращение stock[name] в строке 5 вызывает KeyError. Нужно проверить наличие ключа (if name not in stock: ...) или использовать stock.get(name, 0).",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["keyerror", "нет такого ключа", "ключ отсутств", "нет ключа"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["сливы"]},
+        {"id": "fix", "weight": 2, "keywords_any": ["not in stock", "in stock", ".get(", "setdefault"]}
+      ]
+    },
+    {
+      "id": "infinite_loop",
+      "title": "Бесконечный цикл (счётчик не изменяется)",
+      "files": {"main.py": "count = 0\nwhile count < 5:\n    print(\"шаг\", count)\nprint(\"готово\")\n"},
+      "entry": "main.py", "expected_status": "limit", "expected_error_type": "LimitExceeded", "error_line": 3,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Переменная count внутри цикла while не изменяется, условие count < 5 всегда истинно — цикл бесконечный, исполнение прерывается по лимиту шагов. Нужно увеличивать счётчик: count += 1 в теле цикла (или использовать for count in range(5)).",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["бесконечн", "infinite", "не изменя", "не увеличива"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["count += 1", "count = count + 1", "range(5)"]}
+      ]
+    },
+    {
+      "id": "recursion_no_base",
+      "title": "Рекурсия без базового случая",
+      "files": {"main.py": "def factorial(n):\n    return n * factorial(n - 1)\n\n\nprint(factorial(5))\n"},
+      "entry": "main.py", "expected_status": "limit", "expected_error_type": "LimitExceeded", "error_line": 2,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "У рекурсивной функции factorial нет базового случая: вызовы factorial(n - 1) продолжаются бесконечно (n уходит в отрицательные числа), и превышается допустимая глубина рекурсии. Нужно добавить условие остановки: if n <= 1: return 1.",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["базов", "условие выхода", "условия выхода", "условие остановки", "base case"]},
+        {"id": "symptom", "weight": 1, "keywords_any": ["глубин", "recursion", "рекурси"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["if n <= 1", "if n == 0", "if n < 2", "if n == 1"]}
+      ]
+    },
+    {
+      "id": "mutable_default",
+      "title": "Изменяемое значение по умолчанию",
+      "files": {"main.py": "def add_item(item, basket=[]):\n    basket.append(item)\n    return basket\n\n\nprint(add_item(\"хлеб\"))\nprint(add_item(\"молоко\"))\n"},
+      "entry": "main.py", "expected_status": "ok", "expected_error_type": null, "error_line": 1,
+      "question": "Я ожидал, что второй вызов вернёт ['молоко'], а получил ['хлеб', 'молоко']. Почему?",
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Значение по умолчанию basket=[] создаётся один раз при определении функции, и все вызовы без аргумента basket работают с одним и тем же списком, поэтому элементы накапливаются. Исправление: basket=None и внутри if basket is None: basket = [].",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["один раз", "по умолчанию", "default", "общий список", "тот же список", "один и тот же"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["basket=none", "basket = none", "is none"]}
+      ]
+    },
+    {
+      "id": "missing_return",
+      "title": "Функция не возвращает значение",
+      "files": {"main.py": "def area(width, height):\n    result = width * height\n\n\ntotal = area(3, 4) + area(2, 5)\nprint(total)\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "TypeError", "error_line": 5,
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Функция area вычисляет result, но не возвращает его, поэтому возвращает None. В строке 5 складываются два None, что вызывает TypeError. Нужно добавить return result (или return width * height).",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["none", "не возвращает", "нет return", "отсутствует return", "забыли return"]},
+        {"id": "error_type", "weight": 1, "keywords_any": ["typeerror"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["return result", "return width * height"]}
+      ]
+    },
+    {
+      "id": "modify_while_iterating",
+      "title": "Удаление элементов списка во время обхода",
+      "files": {"main.py": "numbers = [2, 4, 4, 5, 6]\nfor n in numbers:\n    if n % 2 == 0:\n        numbers.remove(n)\nprint(numbers)\n"},
+      "entry": "main.py", "expected_status": "ok", "expected_error_type": null, "error_line": 4,
+      "question": "Я хотел удалить все чётные числа, но в списке остались [4, 5]. В чём ошибка?",
+      "context": {"files": ["main.py"], "run": true},
+      "reference": "Список изменяется во время обхода: после remove элементы сдвигаются, и цикл пропускает следующий элемент (вторая 4). Нужно строить новый список: numbers = [n for n in numbers if n % 2 != 0] или обходить копию numbers[:].",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["во время обхода", "во время итерации", "изменяете список", "изменяется во время", "сдвига", "пропуска"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["[n for n in numbers", "numbers[:]", "list(numbers)", "copy()", "новый список"]}
+      ]
+    },
+    {
+      "id": "integer_division",
+      "title": "Целочисленное деление при вычислении среднего",
+      "files": {"main.py": "marks = [5, 4, 4]\naverage = sum(marks) // len(marks)\nprint(\"Средний балл:\", average)\n"},
+      "entry": "main.py", "expected_status": "ok", "expected_error_type": null, "error_line": 2,
+      "question": "Средний балл должен быть 4.33, а программа печатает 4. Почему?",
+      "context": {"selection": {"path": "main.py", "start_line": 2, "end_line": 2}, "run": true},
+      "reference": "Оператор // выполняет целочисленное деление и отбрасывает дробную часть. Для среднего нужно обычное деление /: sum(marks) / len(marks), при необходимости округлить round(..., 2).",
+      "criteria": [
+        {"id": "cause", "weight": 3, "keywords_any": ["//", "целочисленн", "floor division", "дробн"]},
+        {"id": "fix", "weight": 3, "keywords_any": ["sum(marks) / len(marks)", "/ len(marks)", "оператор /", "обычное деление"]}
+      ]
+    },
+    {
+      "id": "attribute_typo",
+      "title": "Опечатка в имени метода",
+      "files": {"main.py": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\n\nr = Rectangle(3, 4)\nprint(r.aera())\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "AttributeError", "error_line": 11,
+      "context": {"files": ["main.py"], "run": true, "graph": true},
+      "reference": "У класса Rectangle нет метода aera — это опечатка в имени area. В строке 11 возникает AttributeError. Исправление: r.area().",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["attributeerror", "нет атрибута", "нет метода", "has no attribute"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["опечат", "aera", "typo"]},
+        {"id": "fix", "weight": 2, "keywords_any": ["r.area()", ".area()"]}
+      ]
+    },
+    {
+      "id": "import_missing_name",
+      "title": "Импорт несуществующего имени из модуля проекта",
+      "files": {"main.py": "from geometry import circle_area\n\nprint(circle_area(2))\n",
+                "geometry.py": "import math\n\n\ndef circle_square(r):\n    return math.pi * r * r\n"},
+      "entry": "main.py", "expected_status": "error", "expected_error_type": "ImportError", "error_line": 1,
+      "context": {"files": ["main.py", "geometry.py"], "run": true, "diagnostics": true, "graph": true},
+      "reference": "В модуле geometry определена функция circle_square, а main.py импортирует circle_area, которой там нет, поэтому возникает ImportError. Нужно согласовать имена: импортировать circle_square или переименовать функцию в geometry.py.",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["importerror", "cannot import", "не удаётся импортировать", "не удается импортировать", "нет такого имени"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["circle_square"]},
+        {"id": "fix", "weight": 2, "keywords_any": ["import circle_square", "переименовать", "переименуйте"]}
+      ]
+    },
+    {
+      "id": "syntax_missing_colon",
+      "title": "Пропущено двоеточие",
+      "files": {"main.py": "for i in range(3)\n    print(i)\n"},
+      "entry": "main.py", "expected_status": "syntax_error", "expected_error_type": "SyntaxError", "error_line": 1,
+      "context": {"files": ["main.py"], "run": true, "diagnostics": true},
+      "reference": "В строке 1 после заголовка цикла for i in range(3) нет двоеточия — это SyntaxError, программа не запускается. Исправление: for i in range(3):",
+      "criteria": [
+        {"id": "error_type", "weight": 2, "keywords_any": ["syntaxerror", "синтаксическ"]},
+        {"id": "cause", "weight": 2, "keywords_any": ["двоеточ", "colon", "\":\""]},
+        {"id": "fix", "weight": 2, "keywords_any": ["range(3):"]}
+      ]
+    }
+  ]
+}

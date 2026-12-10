@@ -15,6 +15,7 @@ import { Banner, Button, Chip, EmptyState, IconButton, Input, Select, SkeletonRo
 import { downloadBlob } from '../../graph';
 import { toast } from '../../state/notifications';
 import { useProjectStore } from '../../state/project';
+import { setRevealHint } from '../../sync';
 import { reveal, useProjectGraph } from '../../upg';
 import { EVENT_KINDS, callStackAt, entityForEvent, errorIndex, eventSummary, filterEvents, runFromResult, stepIndex, traceJson, type RunState } from './model';
 import { cancelRun, isRunning, startRun } from './runner';
@@ -432,6 +433,8 @@ export function openCodeAt(pid: string | null, file: string, line: number, entit
   ps.openFile(file, { preview: false });
   ps.setCursor({ line, col: 1 });
   const id = entityId ?? (pid ? `file:${pid}:${file}` : null);
+  // Переход к строке события, а не к началу функции/файла (диапазону сущности UPG).
+  if (id) setRevealHint(id, { path: file, line, exact: true });
   if (id) void reveal(id, 'code');
 }
 

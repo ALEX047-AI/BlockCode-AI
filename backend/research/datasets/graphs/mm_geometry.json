@@ -1,0 +1,45 @@
+{
+  "project": "project/mm_geometry",
+  "description": "Собственный проект «Геометрия»: относительные импорты, реэкспорт из __init__, from . import utils, наследование Triangle(Polygon).",
+  "entities": {
+    "Module": ["main", "geometry", "geometry.vector", "geometry.utils", "geometry.shapes"],
+    "Class": ["geometry.vector.Vector", "geometry.shapes.Polygon", "geometry.shapes.Triangle"],
+    "Function": ["geometry.utils.centroid", "geometry.utils.close"],
+    "Method": ["geometry.vector.Vector.__init__", "geometry.vector.Vector.sub", "geometry.vector.Vector.dot",
+               "geometry.vector.Vector.cross", "geometry.vector.Vector.length", "geometry.vector.Vector.__repr__",
+               "geometry.shapes.Polygon.__init__", "geometry.shapes.Polygon.edges", "geometry.shapes.Polygon.perimeter",
+               "geometry.shapes.Polygon.area", "geometry.shapes.Triangle.__init__", "geometry.shapes.Triangle.is_right"]
+  },
+  "edges": {
+    "IMPORTS": [["main", "geometry"], ["main", "geometry.shapes"], ["geometry", "geometry.vector"],
+                ["geometry", "geometry.utils"], ["geometry.vector", "ext:math"], ["geometry.utils", "geometry.vector"],
+                ["geometry.shapes", "geometry.utils"], ["geometry.shapes", "geometry.vector"]],
+    "DEPENDS_ON": [["main", "geometry"], ["main", "geometry.shapes"], ["geometry", "geometry.vector"],
+                   ["geometry", "geometry.utils"], ["geometry.utils", "geometry.vector"],
+                   ["geometry.shapes", "geometry.utils"], ["geometry.shapes", "geometry.vector"]],
+    "INHERITS": [["geometry.shapes.Triangle", "geometry.shapes.Polygon"]],
+    "CALLS": [
+      ["main", "geometry.shapes.Polygon", "direct"],
+      ["main", "geometry.shapes.Triangle", "direct"],
+      ["main", "geometry.vector.Vector", "reexport"],
+      ["main", "geometry.utils.centroid", "reexport"],
+      ["main", "geometry.shapes.Polygon.perimeter", "instance"],
+      ["main", "geometry.shapes.Polygon.area", "instance"],
+      ["main", "geometry.shapes.Triangle.is_right", "instance"],
+      ["geometry.vector.Vector.sub", "geometry.vector.Vector", "direct"],
+      ["geometry.vector.Vector.length", "geometry.vector.Vector.dot", "self"],
+      ["geometry.utils.centroid", "geometry.vector.Vector", "direct"],
+      ["geometry.shapes.Polygon.edges", "geometry.vector.Vector.sub", "instance"],
+      ["geometry.shapes.Polygon.perimeter", "geometry.shapes.Polygon.edges", "self"],
+      ["geometry.shapes.Polygon.perimeter", "geometry.vector.Vector.length", "instance"],
+      ["geometry.shapes.Polygon.area", "geometry.vector.Vector", "direct"],
+      ["geometry.shapes.Polygon.area", "geometry.vector.Vector.sub", "instance"],
+      ["geometry.shapes.Polygon.area", "geometry.vector.Vector.cross", "instance"],
+      ["geometry.shapes.Triangle.__init__", "geometry.shapes.Polygon.__init__", "super"],
+      ["geometry.shapes.Triangle.is_right", "geometry.vector.Vector.sub", "instance"],
+      ["geometry.shapes.Triangle.is_right", "geometry.vector.Vector.dot", "instance"],
+      ["geometry.shapes.Triangle.is_right", "geometry.utils.close", "module_attr"]
+    ]
+  },
+  "cycles": []
+}

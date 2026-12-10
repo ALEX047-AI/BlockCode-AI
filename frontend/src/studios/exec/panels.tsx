@@ -1,9 +1,11 @@
 /**
  * Нижние вкладки исполнения (заменяют заглушки фундамента с теми же id):
- * Execution Trace (`trace`), Variables (`variables`), Output (`output`).
+ * «Консоль приложения» (`console`, вывод программы), Execution Trace (`trace`), Variables (`variables`),
+ * Output (`output`). Модуль студии предзагружается рабочей областью (StudioWorkspace), поэтому вкладки
+ * настоящие с первого открытия проекта, а не заглушки «появится со студией».
  */
 import { useTranslation } from 'react-i18next';
-import { Activity, FileText, Variable } from 'lucide-react';
+import { Activity, FileText, SquareTerminal, Variable } from 'lucide-react';
 import { EmptyState } from '../../ds';
 import { registerBottomTab, type DockPanelProps } from '../../shell/dockRegistry';
 import { CallStack, EventList, OutputView, RunBadge, RunStatusLine, Timeline, VarsTable } from './parts';
@@ -63,6 +65,7 @@ let registered = false;
 export function registerExecPanels(): void {
   if (registered) return;
   registered = true;
+  registerBottomTab({ id: 'console', titleKey: true, title: 'panels.console.tab', icon: SquareTerminal, component: OutputTab, order: 0 });
   registerBottomTab({ id: 'output', titleKey: true, title: TITLES.output, icon: FileText, component: OutputTab, order: 10 });
   registerBottomTab({ id: 'trace', titleKey: true, title: TITLES.trace, icon: Activity, component: TraceTab, order: 30 });
   registerBottomTab({ id: 'variables', titleKey: true, title: TITLES.variables, icon: Variable, component: VariablesTab, order: 40 });

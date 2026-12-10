@@ -1,0 +1,25 @@
+{
+  "project": "template/web_app",
+  "description": "Шаблон Task Board (FastAPI): эндпоинты вызывают методы хранилища через переменную модуля store.",
+  "entities": {
+    "Module": ["app", "app.main", "app.models", "app.store"],
+    "Class": ["app.models.TaskCreate", "app.models.Task", "app.store.TaskStore"],
+    "Function": ["app.main.list_tasks", "app.main.create_task", "app.main.complete_task"],
+    "Method": ["app.store.TaskStore.__init__", "app.store.TaskStore.list", "app.store.TaskStore.create",
+               "app.store.TaskStore.complete"]
+  },
+  "edges": {
+    "IMPORTS": [["app.main", "ext:fastapi"], ["app.main", "app.models"], ["app.main", "app.store"],
+                ["app.models", "ext:pydantic"], ["app.store", "app.models"]],
+    "DEPENDS_ON": [["app.main", "app.models"], ["app.main", "app.store"], ["app.store", "app.models"]],
+    "INHERITS": [["app.models.TaskCreate", "ext:BaseModel"], ["app.models.Task", "ext:BaseModel"]],
+    "CALLS": [
+      ["app.main", "app.store.TaskStore", "direct"],
+      ["app.main.list_tasks", "app.store.TaskStore.list", "instance"],
+      ["app.main.create_task", "app.store.TaskStore.create", "instance"],
+      ["app.main.complete_task", "app.store.TaskStore.complete", "instance"],
+      ["app.store.TaskStore.create", "app.models.Task", "direct"]
+    ]
+  },
+  "cycles": []
+}

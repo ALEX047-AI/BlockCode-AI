@@ -1,0 +1,27 @@
+{
+  "project": "template/ai_agent",
+  "description": "Шаблон Code Helper: агент на правилах; инструменты вызываются через атрибут-функцию tool.func.",
+  "entities": {
+    "Module": ["main", "helper", "helper.rules", "helper.agent"],
+    "Class": ["helper.agent.Tool", "helper.agent.CodeHelper"],
+    "Function": ["helper.rules.long_lines", "helper.rules.missing_docstrings", "helper.rules.todo_comments", "main.main"],
+    "Method": ["helper.agent.Tool.__init__", "helper.agent.Tool.matches", "helper.agent.CodeHelper.__init__",
+               "helper.agent.CodeHelper.handle"]
+  },
+  "edges": {
+    "IMPORTS": [["helper.agent", "helper.rules"], ["main", "helper.agent"]],
+    "DEPENDS_ON": [["helper.agent", "helper.rules"], ["main", "helper.agent"]],
+    "INHERITS": [],
+    "CALLS": [
+      ["helper.agent.CodeHelper.__init__", "helper.agent.Tool", "direct"],
+      ["helper.agent.CodeHelper.handle", "helper.agent.Tool.matches", "instance"],
+      ["helper.agent.CodeHelper.handle", "helper.rules.long_lines", "value"],
+      ["helper.agent.CodeHelper.handle", "helper.rules.missing_docstrings", "value"],
+      ["helper.agent.CodeHelper.handle", "helper.rules.todo_comments", "value"],
+      ["main.main", "helper.agent.CodeHelper", "direct"],
+      ["main.main", "helper.agent.CodeHelper.handle", "instance"],
+      ["main", "main.main", "direct"]
+    ]
+  },
+  "cycles": []
+}

@@ -197,4 +197,6 @@ try {
   process.exitCode = 1;
 } finally {
   await browser.close();
+  // Удаление проекта требует ?confirm=<pid> (контракт API §1), иначе 422.
+  await api('DELETE', `/projects/${encodeURIComponent(pid)}?confirm=${encodeURIComponent(pid)}`).catch(() => {});
 }

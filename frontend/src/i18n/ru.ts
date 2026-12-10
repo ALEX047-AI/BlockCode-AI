@@ -69,10 +69,9 @@ export const ru = {
     cmdk: { placeholder: 'Команда, поиск или вопрос AI' },
     run: {
       label: 'Запустить {{entry}}',
+      short: 'Запуск',
       noProject: 'Нет открытого проекта',
       offline: 'Backend недоступен',
-      pendingStudio: 'Студия «Исполнение» ещё не подключена',
-      pendingStudioDesc: 'Запуск появится вместе со студией Live Execution.',
     },
   },
   studio: {
@@ -154,12 +153,12 @@ export const ru = {
       desc: 'Вывод программы показывается при запуске из Live Execution.',
     },
     output: {
-      tab: 'Output',
+      tab: 'Вывод',
       title: 'Вывод сборки и анализа',
       desc: 'Сообщения инструментов появятся вместе со студиями.',
     },
     problems: {
-      tab: 'Problems',
+      tab: 'Проблемы',
       analyze: 'Проанализировать проект',
       count: 'Найдено: {{count}}',
       failed: 'Анализ не выполнен.',
@@ -168,16 +167,16 @@ export const ru = {
       notRunDesc: 'Запустите анализ, чтобы увидеть ошибки и предупреждения Python.',
     },
     trace: {
-      tab: 'Execution Trace',
+      tab: 'Трасса исполнения',
       title: 'Трасса появится со студией «Исполнение»',
       desc: 'Запись шагов исполнения доступна в Live Execution.',
     },
     variables: {
-      tab: 'Variables',
+      tab: 'Переменные',
       title: 'Переменные появятся со студией «Исполнение»',
       desc: 'Значения переменных показываются во время запуска и в записи трассы.',
     },
-    logs: { tab: 'Logs', empty: 'Журнал пуст' },
+    logs: { tab: 'Журнал', empty: 'Журнал пуст' },
   },
   palette: {
     title: 'Палитра команд',

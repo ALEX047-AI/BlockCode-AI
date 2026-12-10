@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-12-10T12:10:24+00:00",
+  "cpu": {
+    "Architecture": "x86_64",
+    "CPU(s)": "4",
+    "Model name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "Thread(s) per core": "1",
+    "Core(s) per socket": "4",
+    "Socket(s)": "1",
+    "BogoMIPS": "4600.00",
+    "Hypervisor vendor": "KVM",
+    "L1d cache": "192 KiB (4 instances)",
+    "L2 cache": "8 MiB (4 instances)",
+    "L3 cache": "504 MiB (1 instance)"
+  },
+  "cpu_count_os": 4,
+  "ram_total_mib": 16087,
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.44-fc-v1478",
+  "python": "3.13.18",
+  "python_impl": "CPython",
+  "packages": {
+    "pydantic": "2.14.4",
+    "fastapi": "0.166.0",
+    "starlette": "1.10.0",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0"
+  },
+  "git_head": "c8956f8",
+  "product_code_modified_vs_head": true
+}

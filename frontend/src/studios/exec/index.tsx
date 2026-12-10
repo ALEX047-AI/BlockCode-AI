@@ -13,9 +13,6 @@ import { useProject } from '../../api/hooks';
 import { Banner, Button, EmptyState } from '../../ds';
 import { BC_EVENTS, onBcEvent } from '../../shell/events';
 import { useCommand } from '../../shell/commands';
-import { i18n } from '../../i18n';
-import { useNotifications } from '../../state/notifications';
-import { parseLocation } from '../../shell/studios';
 import { useProjectGraph, useRevealTarget } from '../../upg';
 import { errorIndex, stepIndex, type RunState } from './model';
 import { registerExecPanels } from './panels';
@@ -33,25 +30,10 @@ registerExecPanels();
 installExecLineEmitter();
 
 // Кнопка Run в TopBar: запрос запуска; студия стартует его при монтировании (или сразу, если открыта).
+// Запрос, отправленный до загрузки этого модуля, доставляется из очереди событий оболочки при подписке.
 onBcEvent(BC_EVENTS.runRequest, ({ projectId, entry }) => {
   useExecStore.getState().requestRun({ projectId, entry, at: Date.now() });
 });
-
-/**
- * Первый щелчок Run до загрузки модуля студии: событие ушло без подписчиков и оболочка показала
- * тост «студия подключается». Подхватываем этот запрос (≤ 5 с) и убираем устаревший тост.
- */
-const PENDING_KEY = 'shell.run.pendingStudio';
-function consumeEarlyRunRequest(): void {
-  const title = String(i18n.t(PENDING_KEY));
-  const st = useNotifications.getState();
-  const early = st.toasts.find((t) => t.title === title && Date.now() - t.createdAt < 5000);
-  if (!early) return;
-  st.dismiss(early.id);
-  const pid = parseLocation(window.location.pathname).pid;
-  if (pid) useExecStore.getState().requestRun({ projectId: pid, at: Date.now() });
-}
-consumeEarlyRunRequest();
 
 /* ------------------------------------------------------------ студия */
 

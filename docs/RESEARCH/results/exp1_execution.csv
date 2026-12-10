@@ -1,0 +1,43 @@
+program,group,status,regen_status,stdout_chars,equivalent,informative,error_type,error_line_orig,error_line_regen,unsupported,cpython_returncode,interp_equals_cpython_stdout
+fixture/calc_evaluator,fixture,unsupported,unsupported,0,True,False,,,,"[""import""]",,
+fixture/classes,fixture,ok,ok,0,True,False,,,,[],,
+fixture/collections_demo,fixture,unsupported,unsupported,0,True,False,,,,"[""dunder_attribute""]",,
+fixture/exceptions,fixture,ok,ok,0,True,False,,,,[],,
+fixture/functions,fixture,unsupported,unsupported,0,True,False,,,,"[""decorator""]",,
+fixture/generator_only,fixture,unsupported,unsupported,0,True,False,,,,"[""import""]",,
+fixture/logic_conditions,fixture,ok,ok,0,True,False,,,,[],,
+fixture/loops,fixture,ok,ok,0,True,False,,,,[],,
+fixture/modules,fixture,unsupported,unsupported,0,True,False,,,,"[""import""]",,
+fixture/text_io,fixture,error,error,5,True,True,EOFError,5,5,[],,
+fixture/unsupported,fixture,unsupported,unsupported,0,True,False,,,,"[""async"", ""forbidden_builtin"", ""with""]",,
+fixture/variables_math,fixture,ok,ok,0,True,False,,,,[],,
+fixture_control/comments_and_raw,fixture_control,unsupported,unsupported,0,True,False,,,,"[""async"", ""decorator"", ""forbidden_builtin"", ""with""]",,
+fixture_control/mixed_features,fixture_control,unsupported,unsupported,0,True,False,,,,"[""decorator"", ""forbidden_builtin"", ""import"", ""metaclass"", ""with""]",,
+template/empty_python,template,ok,ok,19,True,True,,,,[],0,True
+template/python_calculator,template,ok,ok,78,True,True,,,,[],0,True
+template/algorithm,template,ok,ok,374,True,True,,,,[],0,True
+template/multi_file,template,ok,ok,175,True,True,,,,[],0,True
+template/ai_agent,template,ok,ok,187,True,True,,,,[],0,True
+template/calc_engine,template,error,error,53,True,True,ZeroDivisionError,9,10,[],1,True
+own/p01_gcd_lcm,own_program,ok,ok,69,True,True,,,,[],0,True
+own/p02_primes_sieve,own_program,ok,ok,131,True,True,,,,[],0,True
+own/p03_fibonacci_memo,own_program,ok,ok,96,True,True,,,,[],0,True
+own/p04_quicksort,own_program,ok,ok,89,True,True,,,,[],0,True
+own/p05_binary_search_tree,own_program,ok,ok,97,True,True,,,,[],0,True
+own/p06_stack_queue,own_program,ok,ok,103,True,True,,,,[],0,True
+own/p07_bank_account,own_program,ok,ok,225,True,True,,,,[],0,True
+own/p08_matrix,own_program,ok,ok,50,True,True,,,,[],0,True
+own/p09_text_stats,own_program,ok,ok,147,True,True,,,,[],0,True
+own/p10_roman_numerals,own_program,ok,ok,108,True,True,,,,[],0,True
+own/p11_shapes_polymorphism,own_program,ok,ok,181,True,True,,,,[],0,True
+own/p12_random_walk,own_program,ok,ok,153,True,True,,,,[],0,True
+own/p13_exceptions_chain,own_program,ok,ok,333,True,True,,,,[],0,True
+own/p14_graph_bfs_dfs,own_program,ok,ok,170,True,True,,,,[],0,True
+own/p15_bisection_newton,own_program,ok,ok,112,True,True,,,,[],0,True
+own/p16_vending_state_machine,own_program,ok,ok,341,True,True,,,,[],0,True
+own/p17_statistics_report,own_program,ok,ok,253,True,True,,,,[],0,True
+own/p18_hanoi,own_program,ok,ok,224,True,True,,,,[],0,True
+project/mm_cycles,own_project,ok,ok,12,True,True,,,,[],0,True
+project/mm_geometry,own_project,ok,ok,114,True,True,,,,[],0,True
+project/mm_library,own_project,ok,ok,164,True,True,,,,[],0,True
+project/mm_pipeline,own_project,ok,ok,96,True,True,,,,[],0,True

@@ -97,7 +97,7 @@ try {
     await page.getByTestId('badge-recorded').waitFor({ timeout: 20_000 });
     await page.getByTestId('replay-step').waitFor({ timeout: 20_000 });
     await page.getByTestId('to-error').click();
-    const tb = page.getByTestId('traceback');
+    const tb = page.getByTestId('exec-studio').getByTestId('traceback');
     await tb.waitFor({ timeout: 10_000 });
     const text = await tb.innerText();
     expect(/ZeroDivisionError/.test(text), 'в traceback нет ZeroDivisionError');
@@ -133,7 +133,7 @@ try {
     await page.getByTestId('badge-live').waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('exec-live') });
     await page.getByTestId('replay-step').waitFor({ timeout: 20_000 });
-    const tb = await page.getByTestId('traceback').innerText();
+    const tb = await page.getByTestId('exec-studio').getByTestId('traceback').innerText();
     expect(/ZeroDivisionError/.test(tb), 'live: нет ZeroDivisionError');
     await page.getByTestId('run-history').waitFor();
     await page.screenshot({ path: shot('exec-live-done') });
@@ -153,7 +153,7 @@ try {
   process.exitCode = 1;
 } finally {
   await browser.close();
-  await api('DELETE', `/projects/${encodeURIComponent(pid)}`).catch(() => {});
+  await api('DELETE', `/projects/${encodeURIComponent(pid)}?confirm=${encodeURIComponent(pid)}`).catch(() => {});
 }
 
 if (problems.length) {

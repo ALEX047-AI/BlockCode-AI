@@ -68,7 +68,9 @@ export const useNotifications = create<NotificationsState>((set, get) => ({
   push: (input) => {
     const id = `t${++seq}`;
     const kind = input.kind ?? 'info';
-    const timeoutMs = kind === 'err' ? null : input.timeoutMs ?? DEFAULT_TOAST_MS;
+    // Ошибки по умолчанию не исчезают сами; вызывающий может задать срок явно
+    // (например, ошибка пользовательской программы: она остаётся в студии исполнения и во «Входящих»).
+    const timeoutMs = kind === 'err' ? input.timeoutMs ?? null : input.timeoutMs ?? DEFAULT_TOAST_MS;
     const toast: Toast = {
       id,
       kind,

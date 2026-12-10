@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import platform
 import uuid
 from typing import Any
@@ -46,6 +48,91 @@ class LegacyExecuteRequest(BaseModel):
     stdin: list[str] = Field(default_factory=list)
 
 
+_LOOPBACK_BIND = {"127.0.0.1", "localhost", "::1"}
+
+
+def _host_allowed(host_header: str, settings: Any) -> bool:
+    """Проверка заголовка Host (DNS rebinding). Порт не учитывается, IPv6 — в скобках или без."""
+    allowed = settings.allowed_hosts
+    if "*" in allowed:
+        return True
+    if "BLOCKCODE_ALLOWED_HOSTS" not in os.environ and settings.host not in _LOOPBACK_BIND:
+        return True  # backend сознательно открыт в сеть (BLOCKCODE_HOST=0.0.0.0) — имя хоста заранее неизвестно
+    host = host_header.strip().lower()
+    if host.startswith("["):
+        host = host[1:host.find("]")] if "]" in host else host[1:]
+    elif host.count(":") == 1:
+        host = host.split(":", 1)[0]
+    return host in allowed
+
+
+class GuardMiddleware:
+    """ASGI-защита на входе: заголовок Host и лимит размера тела.
+
+    Лимит действует и для запросов без Content-Length (chunked): тело считается по мере чтения,
+    при превышении — 413 ``limit_exceeded``. Импорт архивов (``…/import``) — до ``max_import_bytes``,
+    остальные запросы — до ``max_request_bytes``.
+    """
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    @staticmethod
+    async def _reply(send: Any, status: int, code: str, message: str) -> None:
+        body = json.dumps({"error": {"code": code, "message": message, "details": None}}, ensure_ascii=False).encode()
+        await send({"type": "http.response.start", "status": status,
+                    "headers": [(b"content-type", b"application/json; charset=utf-8"),
+                                (b"content-length", str(len(body)).encode())]})
+        await send({"type": "http.response.body", "body": body})
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        settings = get_settings()
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        if not _host_allowed(headers.get("host", ""), settings):
+            await self._reply(send, 403, "forbidden_host",
+                              "Недопустимый заголовок Host: backend BlockCode принимает только локальные адреса")
+            return
+        path = scope.get("path", "")
+        limit = settings.max_import_bytes if path.endswith("/import") else settings.max_request_bytes
+        length = headers.get("content-length", "")
+        if length.isdigit() and int(length) > limit:
+            await self._reply(send, 413, "limit_exceeded", "Тело запроса превышает допустимый размер")
+            return
+        received = 0
+        exceeded = False
+        replied = False
+
+        async def counted_receive() -> Any:
+            # При превышении тело дальше не читается: приложение получает пустой конец тела,
+            # а его ответ (ошибка разбора) подменяется на 413 в guarded_send.
+            nonlocal received, exceeded
+            if exceeded:
+                return {"type": "http.request", "body": b"", "more_body": False}
+            message = await receive()
+            if message.get("type") == "http.request":
+                received += len(message.get("body", b""))
+                if received > limit:
+                    exceeded = True
+                    return {"type": "http.request", "body": b"", "more_body": False}
+            return message
+
+        async def guarded_send(message: Any) -> None:
+            nonlocal replied
+            if exceeded:
+                if not replied:
+                    replied = True
+                    await self._reply(send, 413, "limit_exceeded", "Тело запроса превышает допустимый размер")
+                return
+            await send(message)
+
+        await self.app(scope, counted_receive, guarded_send)
+        if exceeded and not replied:
+            await self._reply(send, 413, "limit_exceeded", "Тело запроса превышает допустимый размер")
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="BlockCode AI 2.0 API", version=__version__,
@@ -55,11 +142,7 @@ def create_app() -> FastAPI:
                        allow_methods=["*"], allow_headers=["*"])
 
     @app.middleware("http")
-    async def limit_and_tag(request: Request, call_next: Any) -> Any:
-        length = request.headers.get("content-length")
-        if length and length.isdigit() and int(length) > settings.max_import_bytes:
-            return JSONResponse(status_code=413, content={"error": {
-                "code": "limit_exceeded", "message": "Тело запроса превышает допустимый размер", "details": None}})
+    async def tag_request(request: Request, call_next: Any) -> Any:
         request.state.request_id = uuid.uuid4().hex[:12]
         response = await call_next(request)
         response.headers["X-Request-Id"] = request.state.request_id
@@ -114,6 +197,8 @@ def create_app() -> FastAPI:
                         (routes_settings, "Settings"), (routes_blocks, "Blocks")):
         app.include_router(module.router, prefix=V2, tags=[tag])
     _mount_static(app)
+    # Внешний слой (добавляется последним): Host и лимит тела проверяются до CORS и маршрутов.
+    app.add_middleware(GuardMiddleware)
     return app
 
 

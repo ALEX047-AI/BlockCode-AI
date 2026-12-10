@@ -66,10 +66,9 @@ export const en = {
     cmdk: { placeholder: 'Command, search or AI question' },
     run: {
       label: 'Run {{entry}}',
+      short: 'Run',
       noProject: 'No open project',
       offline: 'Backend is unavailable',
-      pendingStudio: 'Execution studio is not connected yet',
-      pendingStudioDesc: 'Running arrives together with the Live Execution studio.',
     },
   },
   studio: {
