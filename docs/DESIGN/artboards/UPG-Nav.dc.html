@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>UPG — навигация</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:32px 36px;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;gap:16px">
+<div><div class="k" style="color:var(--acc)">15 · Unified Project Graph · переходы между представлениями</div><h1 style="margin:4px 0 0;font:700 26px 'IBM Plex Sans'">Одна сущность — семь проекций</h1></div>
+<div style="display:flex;gap:20px"><div class="card" style="padding:16px;flex:none"><div style="position:relative;width:950px;height:480px"><div style="position:absolute;left:240px;top:72px;width:50px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:290px;top:72px;width:0;height:164px;border-left:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:290px;top:236px;width:58px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:342px;top:233px;border-left:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:240px;top:250px;width:108px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:342px;top:247px;border-left:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:240px;top:412px;width:50px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:290px;top:264px;width:0;height:148px;border-left:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:290px;top:264px;width:58px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:342px;top:261px;border-left:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:670px;top:72px;width:48px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:670px;top:72px;width:0;height:164px;border-left:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:612px;top:236px;width:58px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:612px;top:233px;border-right:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:612px;top:250px;width:106px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:612px;top:247px;border-right:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:670px;top:412px;width:48px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:670px;top:264px;width:0;height:148px;border-left:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;left:612px;top:264px;width:58px;height:0;border-top:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:612px;top:261px;border-right:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div style="position:absolute;left:480px;top:298px;width:0;height:100px;border-left:1.5px dashed var(--ai)"></div>
+<div style="position:absolute;width:0;height:0;left:477px;top:298px;border-bottom:7px solid var(--ai);border-left:4px solid transparent;border-right:4px solid transparent"></div><div style="position:absolute;left:350px;top:204px;width:260px;height:92px;box-sizing:border-box;background:var(--accbg);border:2px solid var(--acc);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px"><span class="k" style="color:var(--acc)">Сущность UPG · fn#evaluate</span><b class="mono" style="font-size:14px">Evaluator.evaluate</b><span style="font-size:11.5px;color:var(--fg2)">id стабилен между версиями файла</span></div><a href="Block-Main.dc.html" style="position:absolute;left:20px;top:40px;width:220px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--b-fn);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--b-fn)">Блоки</span><b class="mono" style="font-size:12px;font-weight:500">#b-0201 … #b-0231</b><span style="font-size:11px;color:var(--fg2)">функция evaluate · 14 блоков</span></a><a href="Code-Main.dc.html" style="position:absolute;left:20px;top:210px;width:220px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--acc)">Код</span><b class="mono" style="font-size:12px;font-weight:500">evaluator.py : 8–16</b><span style="font-size:11px;color:var(--fg2)">Monaco · текущая версия</span></a><a href="Arch-Main.dc.html" style="position:absolute;left:20px;top:380px;width:220px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--n-mod);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--n-mod)">Карта</span><b class="mono" style="font-size:12px;font-weight:500">узел evaluator › evaluate</b><span style="font-size:11px;color:var(--fg2)">Карта · вызовы функций</span></a><a href="Exec-Replay.dc.html" style="position:absolute;left:720px;top:40px;width:230px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--ok);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--ok)">Исполнение</span><b class="mono" style="font-size:12px;font-weight:500">run-0412 · шаги 19–24</b><span style="font-size:11px;color:var(--fg2)">событие #23 → стр. 15</span></a><a href="Agent-Main.dc.html" style="position:absolute;left:720px;top:210px;width:230px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--n-ag);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--n-ag)">Агенты</span><b class="mono" style="font-size:12px;font-weight:500">Tool calc_engine.evaluate</b><span style="font-size:11px;color:var(--fg2)">агент calc_assistant</span></a><a href="App-Backend.dc.html" style="position:absolute;left:720px;top:380px;width:230px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--n-cls);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--n-cls)">Приложение</span><b class="mono" style="font-size:12px;font-weight:500">CalcService.evaluate</b><span style="font-size:11px;color:var(--fg2)">→ POST /api/evaluate → history</span></a><a href="AIA-Review.dc.html" style="position:absolute;left:365px;top:400px;width:230px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--ai);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px"><span class="k" style="color:var(--ai)">AI · происхождение</span><b class="mono" style="font-size:12px;font-weight:500">changeset #7</b><span style="font-size:11px;color:var(--fg2)">затрагивает 2 проекции</span></a></div></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.5;color:var(--fg2)"><b style="color:var(--fg)">Правила согласованности</b><span>• Каждая проекция показывает крошку UPG одинаково: <span class="mono" style="font-size:11.5px">calculator › evaluator › Evaluator › evaluate</span></span><span>• После перехода целевой элемент подсвечивается акцентной рамкой 2 с; в статус-баре «из: Блоки ← назад».</span><span>• Если проекции нет (например, код-блок без блока), пункт меню неактивен с пояснением.</span><span>• Трасса старше кода сопоставляется по id сущности, отметка ◎ «версия».</span><span>• AI-происхождение — свойство сущности, видно во всех проекциях.</span></div></div>
+<div class="card" style="overflow:hidden"><table class="t"><thead><tr><th>Действие</th><th>Клавиши</th><th>Результат</th></tr></thead><tbody><tr><td>Показать в коде</td><td><span class="kbd">F4</span></td><td style="white-space:normal">Открывает файл на строках сущности; выделение в исходной студии сохраняется</td></tr><tr><td>Показать на карте</td><td><span class="kbd">Alt F7</span></td><td style="white-space:normal">Переключает карту в нужный режим, центрирует и фокусирует узел (1 шаг соседей)</td></tr><tr><td>Показать блоки</td><td><span class="kbd">Alt B</span></td><td style="white-space:normal">Открывает .blocks-файл, выделяет и прокручивает к блоку</td></tr><tr><td>Показать в трассе</td><td><span class="kbd">Alt T</span></td><td style="white-space:normal">Последний запуск, где сущность исполнялась; первое событие с ней</td></tr><tr><td>Все проекции</td><td><span class="kbd">Ctrl Alt U</span></td><td style="white-space:normal">Панель UPG: список проекций сущности с переходами</td></tr><tr><td>Назад / вперёд</td><td><span class="kbd">Alt ← / →</span></td><td style="white-space:normal">История переходов между студиями, как в браузере</td></tr></tbody></table></div>
+<div class="note">Все карточки на схеме — ссылки на соответствующие экраны: в режиме Play можно пройти путь блок → код → карта → трасса.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

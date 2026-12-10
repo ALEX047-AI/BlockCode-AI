@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AI Connection Manager — интерактивный</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+.bt{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-align:left;width:100%;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:var(--sunken);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;position:relative">
+<div style="position:absolute;inset:0;opacity:.35;pointer-events:none"><div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;border-bottom:1px solid var(--line);background:var(--panel)">
+<a href="Hub-Main.dc.html" style="display:flex;align-items:center;gap:8px;font:700 13px 'IBM Plex Sans';color:var(--fg);text-decoration:none"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" fill="var(--acc)"/><rect x="10" y="1" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="1" y="10" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="10" y="10" width="7" height="7" fill="var(--ai)"/></svg>calc_engine</a>
+<span class="mono" style="font-size:11px;color:var(--fg3)">⎇ main*</span>
+<div style="display:flex;margin-left:6px"><a class="tab" href="Hub-Main.dc.html" style="height:40px">Hub</a><a class="tab" href="Block-Main.dc.html" style="height:40px">Блоки</a><a class="tab on" href="Code-Main.dc.html" style="height:40px">Код</a><a class="tab" href="Arch-Main.dc.html" style="height:40px">Карта</a><a class="tab" href="Exec-Live.dc.html" style="height:40px">Исполнение</a><a class="tab" href="Agent-Main.dc.html" style="height:40px">Агенты</a><a class="tab" href="App-UI.dc.html" style="height:40px">Приложение</a></div>
+<div style="flex:1"></div>
+<div class="in ph" style="width:260px;height:26px;justify-content:space-between;font-size:12px">Команда, поиск или вопрос AI<span class="kbd">Ctrl K</span></div>
+
+<a class="chip" href="AICM-Proto.dc.html" style="height:26px;box-sizing:border-box"><span class="dot" style="background:var(--ok)"></span>OpenRouter · codestral-2508</a>
+<a class="btn ic gh" href="Set-Global.dc.html" aria-label="Настройки"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4"/></svg></a>
+<a class="btn pri" href="Exec-Live.dc.html" style="margin-right:10px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--accfg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l10 6-10 6z"/></svg>Запустить main.py</a>
+</div></div>
+<div style="position:absolute;left:110px;top:56px;width:1220px;height:800px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden">
+<div style="height:46px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1.6 4.4L15 8l-4.4 1.6L9 14l-1.6-4.4L3 8l4.4-1.6z"/></svg><b style="font-size:14.5px">AI Connection Manager</b><span class="proto">Прототип · запросы имитируются</span>
+<div style="flex:1"></div><span style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg2)"><span class="dot" style="background:{{ sDot }}"></span>{{ sTitle }}</span>
+<a class="btn ic gh" href="Code-Main.dc.html" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></a></div>
+<div style="flex:1;display:grid;grid-template-columns:230px 1fr 300px;min-height:0">
+<div style="border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px;background:var(--bg)">
+<div class="k" style="padding:2px 8px 6px;display:flex">Профили<span style="margin-left:auto;color:var(--acc)">+ новый</span></div>
+<sc-for list="{{ profiles }}" as="p" hint-placeholder-count="3"><button type="button" class="bt {{ p.cls }}" onClick="{{ p.go }}" style="height:30px;font-size:12.5px"><span class="dot" style="background:{{ p.dot }}"></span>{{ p.n }}<span class="mono" style="margin-left:auto;font-size:10.5px;color:var(--fg3)">{{ p.prov }}</span></button></sc-for>
+<div class="k" style="padding:16px 8px 6px">Провайдер профиля</div>
+<sc-for list="{{ provs }}" as="v" hint-placeholder-count="6"><button type="button" class="bt {{ v.cls }}" onClick="{{ v.go }}" style="height:30px;font-size:12.5px">{{ v.n }}<span class="mono" style="margin-left:auto;font-size:10px;color:var(--fg3)">{{ v.tag }}</span></button></sc-for>
+<div style="flex:1"></div>
+<button type="button" class="bt" onClick="{{ toggleOff }}" style="display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:var(--fg2)"><span style="width:28px;height:16px;border-radius:8px;background:var(--raised);border:1px solid var(--line2);position:relative;display:inline-block"><sc-if value="{{ aiOff }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--err)"></span></sc-if></span>Отключить AI полностью</button>
+</div>
+<div style="display:flex;flex-direction:column;min-width:0">
+<div class="tabs" style="padding:0 8px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="bt {{ t.cls }}" onClick="{{ t.go }}" style="width:auto">{{ t.n }}</button></sc-for></div>
+<div style="flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<sc-if value="{{ tConn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-left:3px solid {{ kindCol }};border-radius:6px;padding:8px 10px;font-size:12px"><b style="white-space:nowrap">{{ kindLbl }}</b><span style="color:var(--fg2)">{{ kindTxt }}</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="fl">Название профиля<span class="in" style="font-family:'IBM Plex Sans'">{{ profName }}</span></label><label class="fl">Провайдер<span class="in" style="font-family:'IBM Plex Sans';justify-content:space-between">{{ provName }}<span style="color:var(--fg3)">▾</span></span></label></div>
+<sc-if value="{{ needKey }}" hint-placeholder-val="{{ true }}"><label class="fl">API Key<span style="display:flex;gap:6px"><input type="{{ keyType }}" value="{{ keyVal }}" aria-label="API Key" readonly style="flex:1;height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);color:var(--fg);font:400 12px 'JetBrains Mono';padding:0 9px;letter-spacing:.04em"><button type="button" class="btn" onClick="{{ toggleKey }}" style="cursor:pointer">{{ eyeLbl }}</button><span class="btn">Вставить</span></span><span style="font-size:11px;color:var(--fg3)">В демо показан фиктивный ключ.</span></label>
+<div class="fl">Где хранить ключ<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><sc-for list="{{ stores }}" as="o" hint-placeholder-count="4"><button type="button" class="bt" onClick="{{ o.go }}" style="border:1px solid var(--line2);border-radius:5px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;{{ o.cls }};{{ o.dis }}"><b style="font-size:12px;color:var(--fg)">{{ o.n }}</b><span style="font-size:11px;color:var(--fg3)">{{ o.d }}</span></button></sc-for></div></div></sc-if>
+<sc-if value="{{ noKey }}" hint-placeholder-val="{{ false }}"><div class="note" style="border-color:var(--ok)"><b style="color:var(--fg)">Ключ не требуется.</b> <sc-if value="{{ isOllama }}" hint-placeholder-val="{{ false }}">Ollama работает локально: код не покидает компьютер. Модели устанавливаются командой «ollama pull».</sc-if><sc-if value="{{ isCompat }}" hint-placeholder-val="{{ false }}">Для OpenAI-совместимого сервера ключ необязателен — заполните, если сервер требует авторизацию.</sc-if></div></sc-if>
+<label class="fl">Base URL<span class="in">{{ url }}</span></label>
+<sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="fl">Формат запросов<span class="in" style="font-family:'IBM Plex Sans'">OpenAI Chat Completions ▾</span></label><label class="fl">Заголовок авторизации<span class="in">X-Api-Token</span></label><label class="fl" style="grid-column:1/3">Доп. заголовки<span class="in">X-Team: blockcode; X-Region: eu</span></label></div></sc-if>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="fl">Модель по умолчанию<span class="in" style="justify-content:space-between">{{ model }}<span style="color:var(--fg3)">▾</span></span></label><label class="fl">Язык ответов<span class="in" style="font-family:'IBM Plex Sans'">как интерфейс (русский) ▾</span></label></div>
+<sc-if value="{{ isOR }}" hint-placeholder-val="{{ true }}"><div class="note">OpenRouter — основной провайдер: один ключ даёт доступ к моделям разных разработчиков. Список моделей, размер контекста, возможности и цены загружаются из /models.</div></sc-if>
+</div></sc-if>
+<sc-if value="{{ tModels }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+<div style="display:flex;gap:8px;align-items:center"><input aria-label="Поиск модели" placeholder="Поиск модели или возможности…" value="{{ q }}" onChange="{{ onQ }}" style="flex:1;height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);color:var(--fg);font:400 12px 'IBM Plex Sans';padding:0 9px"><span class="chip">код</span><span class="chip">tools</span><span class="chip">≥ 32K</span><button type="button" class="btn" onClick="{{ doRefresh }}" style="cursor:pointer"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 11-1.8-4.3M15 3v3.5h-3.5"/></svg>Обновить список</button></div>
+<sc-if value="{{ refreshing }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg2)"><span style="width:10px;height:10px;border:2px solid var(--acc);border-right-color:transparent;border-radius:50%"></span>Загрузка списка моделей от {{ provName }}…</div></sc-if>
+<sc-if value="{{ refreshed }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--ok)">✓ Список обновлён · {{ total }} моделей · только что</div></sc-if>
+<div style="border:1px solid var(--line);border-radius:6px;overflow:hidden"><table class="t"><thead><tr><th style="width:24px"></th><th>Модель</th><th>Контекст</th><th>Возможности</th><th>$/1M вх/вых*</th></tr></thead><tbody>
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="5"><tr style="{{ m.rowcls }}"><td><input type="radio" name="mdl" checked="{{ m.on }}" onChange="{{ m.pick }}" aria-label="{{ m.id }}" style="accent-color:var(--acc)"></td><td class="mono">{{ m.id }}</td><td class="mono">{{ m.ctx }}</td><td>{{ m.caps }}</td><td class="mono">{{ m.price }}</td></tr></sc-for>
+</tbody></table>
+<sc-if value="{{ noModels }}" hint-placeholder-val="{{ false }}"><div style="padding:14px;font-size:12px;color:var(--fg2)">Ничего не найдено. Измените запрос или введите идентификатор вручную.</div></sc-if>
+<div style="padding:6px 10px;font-size:11px;color:var(--fg3);background:var(--bg);border-top:1px solid var(--line)">Показано {{ count }} из {{ total }} · * демо-значения прототипа; «—» — провайдер не сообщает цену</div></div>
+<label class="fl">Ручной ввод модели<span class="in ph">provider/model-name · например anthropic/…</span></label>
+</div></sc-if>
+<sc-if value="{{ tParams }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<label class="fl">Температура · 0.2<input type="range" min="0" max="2" step="0.1" value="0.2" style="accent-color:var(--acc)" aria-label="Температура"><span style="font-size:11px;color:var(--fg3)">0 — детерминированно, 1+ — разнообразно</span></label>
+<label class="fl">Top-p<span class="in">1.0</span></label>
+<label class="fl">Максимальный размер ответа, токенов<span class="in">4096</span></label>
+<label class="fl">Тайм-аут запроса, с<span class="in">60</span></label>
+<label class="fl">Повторы при ошибке сети<span class="in">2 · экспоненциальная задержка</span></label>
+<label class="fl">Параллельных запросов<span class="in">2</span></label>
+<label class="fl">Потоковый вывод<span class="in" style="font-family:'IBM Plex Sans'">включён ▾</span></label>
+<label class="fl">Лимит контекста от проекта<span class="in">24 000 токенов</span></label>
+<div class="note" style="grid-column:1/3">Параметры профиля — значения по умолчанию. Функция может переопределить их на вкладке «Назначение»; узел LLM в Agent Studio — в своём инспекторе.</div>
+</div></sc-if>
+<sc-if value="{{ tAssign }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12.5px;color:var(--fg2)">Какой профиль и модель использует каждая функция BlockCode.</div>
+<div style="border:1px solid var(--line);border-radius:6px;overflow:hidden"><table class="t"><thead><tr><th>Функция</th><th>Профиль</th><th>Модель</th><th>t°</th></tr></thead><tbody>
+<sc-for list="{{ feats }}" as="f" hint-placeholder-count="7"><tr><td>{{ f.a }}</td><td>{{ f.b }} ▾</td><td class="mono">{{ f.c }}</td><td class="mono">{{ f.d }}</td></tr></sc-for></tbody></table></div>
+<div class="k" style="margin-top:4px">Резервный провайдер · явное разрешение</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{ fbs }}" as="fo" hint-placeholder-count="3"><button type="button" class="bt" onClick="{{ fo.go }}" style="border:1px solid var(--line2);border-radius:5px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;{{ fo.cls }}"><b style="font-size:12px;color:var(--fg)">{{ fo.n }}</b><span style="font-size:11px;color:var(--fg3)">{{ fo.d }}</span></button></sc-for></div>
+<div style="font-size:12px;color:var(--fg2)">Цепочка: Основной (OpenRouter · внешнее) → Локально (Ollama · локальное). По умолчанию — «Спрашивать каждый раз».</div>
+<sc-if value="{{ fbAllow }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid var(--warn);background:var(--warnbg);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.45">Если резервом станет другой <b>внешний</b> сервис, контекст запроса (код, фрагменты трассы) будет передан ему без отдельного вопроса. Для перехода на внешний сервис другого владельца BlockCode всё равно покажет предупреждение один раз за сессию.</div></sc-if>
+</div></sc-if>
+<sc-if value="{{ tLog }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:2px;font-size:12px">
+<div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">14:40</span><span class="dot" style="background:var(--ok);margin-top:4px"></span><span>Подключено · codestral-2508 · 412 мс</span></div><div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">14:12</span><span class="dot" style="background:var(--warn);margin-top:4px"></span><span>429 · 3 мин на резерве «Локально»</span></div><div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">11:05</span><span class="dot" style="background:var(--err);margin-top:4px"></span><span>401 · ключ заменён пользователем</span></div><div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">10:58</span><span class="dot" style="background:var(--err);margin-top:4px"></span><span>Ошибка сети · 3 повтора</span></div><div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">10:50</span><span class="dot" style="background:var(--acc);margin-top:4px"></span><span>Список моделей обновлён · 214</span></div><div style="display:grid;grid-template-columns:54px 12px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--fg3)">вчера</span><span class="dot" style="background:var(--fg3);margin-top:4px"></span><span>Профиль «Основной» создан</span></div>
+<div style="font-size:11px;color:var(--fg3);margin-top:6px">В журнал не попадают ключи, промпты и код — только статусы и время.</div></div></sc-if>
+</div></div>
+<div style="border-left:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:12px">
+<div class="k">Проверка подключения</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px"><span class="dot" style="background:{{ sDot }};width:9px;height:9px"></span><b>{{ sTitle }}</b></div>
+<sc-if value="{{ testing }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><div style="height:3px;background:var(--raised);border-radius:2px;overflow:hidden"><div style="width:55%;height:3px;background:var(--acc)"></div></div><span class="mono" style="font-size:11px;color:var(--fg2)">GET /models…</span></div></sc-if>
+<div style="font-size:12px;line-height:1.5;color:var(--fg2)">{{ sText }}</div>
+<sc-if value="{{ hasRes }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px"><sc-for list="{{ steps }}" as="sp" hint-placeholder-count="2"><span class="mono" style="font-size:11px;color:{{ sp.c }}">{{ sp.s }}</span></sc-for></div></sc-if>
+<button type="button" class="btn pri" onClick="{{ runTest }}" style="cursor:pointer"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--accfg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Проверить подключение</button>
+<div class="k" style="margin-top:6px">Симулировать результат</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ sims }}" as="s" hint-placeholder-count="6"><button type="button" class="{{ s.cls }}" onClick="{{ s.go }}" style="cursor:pointer">{{ s.n }}</button></sc-for></div>
+<div style="font-size:11px;color:var(--fg3);line-height:1.45">Только в прототипе: реальная проверка выполняет GET /models и короткий POST /chat с 1 токеном.</div>
+<div style="flex:1"></div>
+<div class="k">Оценка стоимости запроса</div>
+<div style="background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:3px"><b class="mono" style="font-size:12.5px">{{ cost }}</b><span style="font-size:11px;color:var(--fg3)">{{ costNote }}</span></div>
+<div class="k">Индикатор в IDE</div>
+<span class="chip"><span class="dot" style="background:{{ sDot }}"></span>{{ provName }} · {{ model }}</span>
+</div></div>
+<div style="height:54px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px">
+<span class="btn dg">Удалить профиль</span><span class="btn">Дублировать</span><span class="btn">Экспорт профилей (без ключей)</span>
+<div style="flex:1"></div><sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--warn)">Есть несохранённые изменения</span></sc-if>
+<a class="btn" href="Code-Main.dc.html">Отмена</a><a class="btn pri" href="Code-Main.dc.html">Сохранить и сделать активным</a></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'conn', prof: 0, prov: 'or', model: 'mistralai/codestral-2508', showKey: false, q: '', refresh: 'idle', test: 'idle', sim: 'ok', dirty: false, aiOff: false, store: 'session', fb: 'ask' }; }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+  renderVals() {
+    const P = {"or": {"kind": "ext", "name": "OpenRouter", "tag": "основной · внешнее", "url": "https://openrouter.ai/api/v1", "key": true, "keyhint": "sk-or-v1-…", "models": [["mistralai/codestral-2508", "256K", "код · FIM · tools", "0.30 / 0.90"], ["deepseek/deepseek-chat-v3", "128K", "код · reasoning", "0.25 / 1.00"], ["qwen/qwen-2.5-coder-32b-instruct", "32K", "код", "0.07 / 0.16"], ["meta-llama/llama-3.3-70b-instruct", "128K", "общая · tools", "0.12 / 0.30"], ["openai/gpt-4o-mini", "128K", "vision · tools", "0.15 / 0.60"], ["google/gemma-3-27b-it", "96K", "общая", "—"]]}, "mi": {"kind": "ext", "name": "Mistral", "tag": "внешнее", "url": "https://api.mistral.ai/v1", "key": true, "keyhint": "ключ Mistral", "models": [["codestral-latest", "256K", "код · FIM", "0.30 / 0.90"], ["mistral-large-latest", "128K", "общая · tools", "2.00 / 6.00"], ["mistral-small-latest", "128K", "общая", "0.10 / 0.30"]]}, "oa": {"kind": "ext", "name": "OpenAI", "tag": "внешнее", "url": "https://api.openai.com/v1", "key": true, "keyhint": "sk-…", "models": [["gpt-4.1", "1M", "код · tools · vision", "2.00 / 8.00"], ["gpt-4o-mini", "128K", "tools · vision", "0.15 / 0.60"], ["o4-mini", "200K", "reasoning", "1.10 / 4.40"]]}, "oc": {"kind": "srv", "name": "OpenAI-compatible", "tag": "свой сервер", "url": "http://192.168.1.20:8000/v1", "key": false, "keyhint": "необязательно", "models": [["local-coder-7b", "32K", "код", "—"], ["local-chat-13b", "8K", "общая", "—"]]}, "ol": {"kind": "loc", "name": "Ollama", "tag": "локальное", "url": "http://localhost:11434", "key": false, "keyhint": "", "models": [["qwen2.5-coder:14b", "32K", "код · установлена", "локально"], ["llama3.1:8b", "128K", "общая · установлена", "локально"], ["deepseek-coder-v2:16b", "160K", "код · установлена", "локально"]]}, "cu": {"kind": "srv", "name": "Custom Provider", "tag": "свой сервер", "url": "https://llm.internal.example/v2", "key": true, "keyhint": "токен", "models": [["team-coder", "64K", "код", "—"]]}}, PR = [["Основной", "or", "mistralai/codestral-2508"], ["Код · Mistral", "mi", "codestral-latest"], ["Локально", "ol", "qwen2.5-coder:14b"]], R = {"ok": ["var(--ok)", "Подключено", "Ключ принят · модель отвечает · 412 мс", ["✓ DNS / TLS · 38 мс", "✓ GET /models · 200 · 190 мс", "✓ POST /chat/completions · 200 · 18 токенов"]], "401": ["var(--err)", "Неверный ключ · 401", "Провайдер отклонил ключ. Проверьте, что ключ скопирован полностью и не отозван.", ["✓ DNS / TLS · 40 мс", "✕ GET /models · 401 Unauthorized"]], "unreach": ["var(--err)", "Сервер недоступен", "Нет ответа от Base URL. Для Ollama запустите «ollama serve»; для своего сервера проверьте адрес и порт.", ["✕ TCP connect · таймаут 5 с"]], "404": ["var(--warn)", "Модель недоступна · 404", "Модель не найдена или не включена для ключа. Похожие: deepseek-chat-v3, qwen-2.5-coder-32b.", ["✓ DNS / TLS", "✓ GET /models · 200", "✕ POST /chat · 404 model_not_found"]], "429": ["var(--warn)", "Превышен лимит · 429", "Лимит запросов исчерпан, сброс через 3 мин. Резерв «Локально» используется, только если он разрешён на вкладке «Назначение».", ["✓ GET /models · 200", "✕ POST /chat · 429 rate_limited · retry-after 180 с"]], "net": ["var(--err)", "Ошибка сети", "Нет подключения к интернету или прокси отклоняет запрос. Повтор через 5 с.", ["✕ DNS · ENOTFOUND openrouter.ai"]], "off": ["var(--fg3)", "AI отключён", "Глобальный выключатель AI: запросы не отправляются, AI-функции скрыты.", []]}, SIMS = [["ok", "Успех"], ["401", "Неверный ключ"], ["unreach", "Сервер недоступен"], ["404", "Модель недоступна"], ["429", "Лимит 429"], ["net", "Ошибка сети"]], FE = [["AI-помощник · диалог", "Основной", "codestral-2508", "0.2"], ["Ревью и changeset", "Основной", "codestral-2508", "0.1"], ["Блоки · объяснения", "Основной", "codestral-2508", "0.4"], ["Карта · вопросы к графу", "Код · Mistral", "codestral-latest", "0.2"], ["Агенты · LLM-узлы", "в узле", "по умолчанию: Основной", "—"], ["Генерация приложений", "Код · Mistral", "mistral-large-latest", "0.3"], ["Сводки проектов", "Локально", "qwen2.5-coder:14b", "0.3"]];
+    const st = this.state, pv = P[st.prov];
+    const set = (o) => () => this.setState(Object.assign({ dirty: true }, o));
+    const tabs = [['conn','Подключение'],['models','Модели'],['params','Параметры'],['assign','Назначение'],['log','Журнал']].map(([id, n]) => ({ n, cls: st.tab === id ? 'tab on' : 'tab', go: () => this.setState({ tab: id }) }));
+    const profiles = PR.map((p, i) => ({ n: p[0], prov: P[p[1]].name, cls: i === st.prof ? 'tr on' : 'tr', dot: i === 2 ? 'var(--err)' : (i === 0 ? 'var(--ok)' : 'var(--fg3)'), go: () => this.setState({ prof: i, prov: p[1], model: p[2], test: 'idle', refresh: 'idle', q: '' }) }));
+    const provs = Object.keys(P).map(k => ({ n: P[k].name, tag: P[k].tag, cls: k === st.prov ? 'tr on' : 'tr', go: set({ prov: k, model: P[k].models[0][0], test: 'idle', refresh: 'idle', q: '' }) }));
+    const q = st.q.toLowerCase();
+    const models = pv.models.filter(m => !q || m[0].toLowerCase().includes(q) || m[2].includes(q)).map(m => ({ id: m[0], ctx: m[1], caps: m[2], price: m[3], on: m[0] === st.model, rowcls: m[0] === st.model ? 'background:var(--sel)' : '', pick: set({ model: m[0] }) }));
+    const res = R[st.test] || null;
+    const runTest = () => { clearTimeout(this.t1); this.setState({ test: 'running' }); this.t1 = setTimeout(() => this.setState({ test: this.state.sim }), 1100); };
+    const doRefresh = () => { clearTimeout(this.t2); this.setState({ refresh: 'loading' }); this.t2 = setTimeout(() => this.setState({ refresh: 'done' }), 1300); };
+    const sims = SIMS.map(([id, n]) => ({ n, cls: st.sim === id ? 'chip on' : 'chip', go: () => this.setState({ sim: id }) }));
+    const steps = res ? res[3].map(s => ({ s, c: s.startsWith('✓') ? 'var(--ok)' : 'var(--err)' })) : [];
+    const status = st.aiOff ? R.off : (st.test === 'running' ? ['var(--acc)', 'Проверка…', '', []] : (res || ['var(--fg3)', 'Не проверено', 'Нажмите «Проверить подключение»', []]));
+    return { tabs, profiles, provs, models, sims, steps,
+      kindLbl: ({ext:'Внешнее подключение', srv:'Пользовательский сервер', loc:'Локальное подключение'})[pv.kind],
+      kindTxt: ({ext:'Код и контекст уходят внешнему провайдеру ' + pv.name + ' по его условиям обработки данных.', srv:'Данные уходят на сервер, которым управляете вы или ваша организация: ' + pv.url + '.', loc:'Модель работает на этом устройстве; код не покидает компьютер. В веб-версии браузер обращается к localhost напрямую (нужен OLLAMA_ORIGINS).'})[pv.kind],
+      kindCol: ({ext:'var(--warn)', srv:'var(--acc)', loc:'var(--ok)'})[pv.kind],
+      stores: [['session','Только эта сессия браузера','ключ в памяти вкладки, сбрасывается при закрытии'],['browser','Зашифровано в браузере','IndexedDB + WebCrypto, разблокировка паролем или passkey'],['server','Секреты сервера BlockCode','для командной/self-hosted установки; запросы идут через прокси BlockCode'],['os','Хранилище ОС','только в десктопной сборке']].map(([id,n,d]) => ({ n, d, on: st.store === id, cls: st.store === id ? 'border-color:var(--acc);background:var(--accbg)' : '', go: set({ store: id }), dis: id === 'os' ? 'opacity:.5' : '' })),
+      fbs: [['deny','Не использовать резерв','при ошибке запрос завершается ошибкой'],['ask','Спрашивать каждый раз','диалог перед отправкой контекста резерву'],['allow','Разрешить для этого проекта','автоматически, с отметкой в журнале и индикаторе']].map(([id,n,d]) => ({ n, d, cls: st.fb === id ? 'border-color:var(--acc);background:var(--accbg)' : '', go: set({ fb: id }) })),
+      fbAllow: st.fb === 'allow',
+      cost: (() => { const m = pv.models.find(x => x[0] === st.model); if (!m) return 'нет данных'; if (pv.kind === 'loc') return 'локально · без оплаты провайдеру'; const p = m[3].split('/').map(v => parseFloat(v)); if (p.length < 2 || p.some(isNaN)) return 'нет данных о цене — оценка недоступна'; const c = (1900 * p[0] + 4096 * p[1]) / 1e6; return '≈ $' + c.toFixed(4) + ' за запрос'; })(),
+      costNote: 'вход ~1 900 токенов (текущий контекст) + ответ до 4 096 · демо-цены',
+      tConn: st.tab === 'conn', tModels: st.tab === 'models', tParams: st.tab === 'params', tAssign: st.tab === 'assign', tLog: st.tab === 'log',
+      provName: pv.name, url: pv.url, needKey: pv.key, noKey: !pv.key, isOllama: st.prov === 'ol', isCustom: st.prov === 'cu', isCompat: st.prov === 'oc', isOR: st.prov === 'or',
+      keyHint: pv.keyhint, keyType: st.showKey ? 'text' : 'password', keyVal: st.prov === 'ol' ? '' : 'sk-demo-NOT-A-REAL-KEY-0000', eyeLbl: st.showKey ? 'Скрыть' : 'Показать', toggleKey: () => this.setState({ showKey: !st.showKey }),
+      profName: PR[st.prof][0], model: st.model, onQ: (e) => this.setState({ q: e.target.value }), q: st.q, count: models.length, total: pv.models.length, noModels: models.length === 0,
+      refreshing: st.refresh === 'loading', refreshed: st.refresh === 'done', refreshIdle: st.refresh === 'idle', doRefresh,
+      testing: st.test === 'running', hasRes: !!res && st.test !== 'running', runTest, sDot: status[0], sTitle: status[1], sText: status[2],
+      dirty: st.dirty, aiOff: st.aiOff, toggleOff: () => this.setState({ aiOff: !st.aiOff }), feats: FE.map(f => ({ a: f[0], b: f[1], c: f[2], d: f[3] })) };
+  }
+}
+</script>
+</body>
+</html>

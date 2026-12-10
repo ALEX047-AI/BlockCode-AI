@@ -1,0 +1,874 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "00 — Product Brief & Requirements",
+      "page": "p00"
+    },
+    {
+      "file": "A-Board.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Direction Board",
+      "page": "pA"
+    },
+    {
+      "file": "A-Hub.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Project Hub",
+      "page": "pA"
+    },
+    {
+      "file": "A-Block.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Block Studio",
+      "page": "pA"
+    },
+    {
+      "file": "A-Code.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Code Studio",
+      "page": "pA"
+    },
+    {
+      "file": "A-Arch.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Architecture Map",
+      "page": "pA"
+    },
+    {
+      "file": "A-AI.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "A · AI Connection Manager",
+      "page": "pA"
+    },
+    {
+      "file": "A-Mobile.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "A · Mobile",
+      "page": "pA"
+    },
+    {
+      "file": "B-Board.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Direction Board",
+      "page": "pB"
+    },
+    {
+      "file": "B-Hub.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Project Hub",
+      "page": "pB"
+    },
+    {
+      "file": "B-Block.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Block Studio",
+      "page": "pB"
+    },
+    {
+      "file": "B-Code.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Code Studio",
+      "page": "pB"
+    },
+    {
+      "file": "B-Arch.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Architecture Map",
+      "page": "pB"
+    },
+    {
+      "file": "B-AI.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "B · AI Connection Manager",
+      "page": "pB"
+    },
+    {
+      "file": "B-Mobile.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "B · Mobile",
+      "page": "pB"
+    },
+    {
+      "file": "C-Board.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Direction Board",
+      "page": "pC"
+    },
+    {
+      "file": "C-Hub.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Project Hub",
+      "page": "pC"
+    },
+    {
+      "file": "C-Block.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Block Studio",
+      "page": "pC"
+    },
+    {
+      "file": "C-Code.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Code Studio",
+      "page": "pC"
+    },
+    {
+      "file": "C-Arch.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Architecture Map",
+      "page": "pC"
+    },
+    {
+      "file": "C-AI.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "C · AI Connection Manager",
+      "page": "pC"
+    },
+    {
+      "file": "C-Mobile.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "C · Mobile",
+      "page": "pC"
+    },
+    {
+      "file": "Compare.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "02 — Concepts Comparison",
+      "page": "p02"
+    },
+    {
+      "file": "DS-Color.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "DS · Цвет и темы",
+      "page": "p03"
+    },
+    {
+      "file": "DS-Type.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "DS · Типографика и метрики",
+      "page": "p03"
+    },
+    {
+      "file": "DS-Comp.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "DS · Базовые компоненты",
+      "page": "p03"
+    },
+    {
+      "file": "DS-Graph.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "DS · Узлы, блоки, редакторы, AI",
+      "page": "p03"
+    },
+    {
+      "file": "Hub-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Project Hub · основное",
+      "page": "p04",
+      "is_interactive": true
+    },
+    {
+      "file": "Hub-States.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Project Hub · состояния",
+      "page": "p04"
+    },
+    {
+      "file": "Onboarding.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Onboarding · 7 шагов (интерактивно)",
+      "page": "p04",
+      "is_interactive": true
+    },
+    {
+      "file": "Block-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Block Studio · блоки ⇄ Python",
+      "page": "p05",
+      "is_interactive": true
+    },
+    {
+      "file": "Block-Diverge.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Block Studio · разрешение расхождения",
+      "page": "p05",
+      "is_interactive": true
+    },
+    {
+      "file": "Block-States.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Block Studio · состояния",
+      "page": "p05"
+    },
+    {
+      "file": "Code-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Code Studio · split, терминал, AI",
+      "page": "p06",
+      "is_interactive": true
+    },
+    {
+      "file": "Code-Light.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Code Studio · светлая тема",
+      "page": "p06",
+      "is_interactive": true
+    },
+    {
+      "file": "Code-Diff.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Code Studio · diff, поиск, история",
+      "page": "p06",
+      "is_interactive": true
+    },
+    {
+      "file": "Code-States.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Code Studio · состояния",
+      "page": "p06"
+    },
+    {
+      "file": "Arch-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Architecture Map · зависимости модулей",
+      "page": "p07",
+      "is_interactive": true
+    },
+    {
+      "file": "Arch-Modes.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Architecture Map · 5 режимов и большие графы",
+      "page": "p07"
+    },
+    {
+      "file": "Arch-Canvas.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Architecture Map · код на холсте (доп. режим)",
+      "page": "p07",
+      "is_interactive": true
+    },
+    {
+      "file": "Exec-Live.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Live Execution · живой запуск",
+      "page": "p08",
+      "is_interactive": true
+    },
+    {
+      "file": "Exec-Replay.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Live Execution · воспроизведение трассы",
+      "page": "p08",
+      "is_interactive": true
+    },
+    {
+      "file": "Exec-States.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Live Execution · состояния",
+      "page": "p08"
+    },
+    {
+      "file": "AICM-Proto.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Connection Manager · окно (интерактивно)",
+      "page": "p09",
+      "is_interactive": true
+    },
+    {
+      "file": "AICM-States.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Connection Manager · 12 состояний",
+      "page": "p09"
+    },
+    {
+      "file": "AICM-Entry.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Connection Manager · входы, переключатель, Ollama",
+      "page": "p09",
+      "is_interactive": true
+    },
+    {
+      "file": "AIA-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Assistant · диалог и контекст",
+      "page": "p10",
+      "is_interactive": true
+    },
+    {
+      "file": "AIA-Review.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Changeset Review · частичное принятие (интерактивно)",
+      "page": "p10",
+      "is_interactive": true
+    },
+    {
+      "file": "AIA-States.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Assistant · состояния",
+      "page": "p10"
+    },
+    {
+      "file": "Agent-Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Agent Studio · граф calc_assistant",
+      "page": "p11",
+      "is_interactive": true
+    },
+    {
+      "file": "Agent-Run.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Agent Studio · тестовый запуск, журнал, I/O",
+      "page": "p11",
+      "is_interactive": true
+    },
+    {
+      "file": "Agent-States.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Agent Studio · разрешения и состояния",
+      "page": "p11"
+    },
+    {
+      "file": "App-UI.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · UI Designer",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "App-Backend.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · Backend Designer",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "App-API.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · API Designer",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "App-DB.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · Database Designer",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "App-Preview.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · Preview на 3 размерах",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "App-Export.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "App Builder · Export",
+      "page": "p12",
+      "is_interactive": true
+    },
+    {
+      "file": "Set-Global.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Global Settings · внешний вид",
+      "page": "p13",
+      "is_interactive": true
+    },
+    {
+      "file": "Set-Sections.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Global Settings · все разделы",
+      "page": "p13"
+    },
+    {
+      "file": "Set-Project.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Project Settings · AI в проекте",
+      "page": "p13",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · проекты, проект, входящие",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-2.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · код, правка, карта",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-3.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · AI-диалог, ревью, подключение",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-4.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · исполнение, уведомления, preview",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Land.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Tablet · ландшафт, 3 панели",
+      "page": "p14"
+    },
+    {
+      "file": "Tab-Port.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Tablet · портрет: блоки и карта",
+      "page": "p14"
+    },
+    {
+      "file": "ScreenMap.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "title": "Карта экранов и навигации · старт прототипа",
+      "page": "p15",
+      "is_interactive": true
+    },
+    {
+      "file": "UPG-Nav.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "UPG · переходы блок ↔ код ↔ карта ↔ трасса",
+      "page": "p15",
+      "is_interactive": true
+    },
+    {
+      "file": "Flows.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Пользовательские сценарии",
+      "page": "p15",
+      "is_interactive": true
+    },
+    {
+      "file": "HO-Stack.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Handoff 1 · стек, структура, компоненты",
+      "page": "p16"
+    },
+    {
+      "file": "HO-AI.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Handoff 2 · AICM, интеграции, состояния",
+      "page": "p16"
+    },
+    {
+      "file": "HO-Rules.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Handoff 3 · адаптив, взаимодействия, данные, решения",
+      "page": "p16"
+    },
+    {
+      "file": "AICM-Policy.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "AI Connection Manager · типы, резерв, стоимость, ключи",
+      "page": "p09"
+    },
+    {
+      "file": "Mob-5.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · новый проект, файлы, редактор",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-6.dc.html",
+      "x": 1520,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · блоки, исполнение, архитектура",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "Mob-7.dc.html",
+      "x": 3040,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Mobile · AI-workflow, подключения, резерв",
+      "page": "p14",
+      "is_interactive": true
+    },
+    {
+      "file": "QA-Audit.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Финальная проверка согласованности",
+      "page": "p16",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "tA",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "A — Professional Engineering IDE",
+      "kind": "title1",
+      "page": "pA"
+    },
+    {
+      "id": "tB",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "B — Visual Engineering Workspace",
+      "kind": "title1",
+      "page": "pB"
+    },
+    {
+      "id": "tC",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "C — AI-Native Development Environment",
+      "kind": "title1",
+      "page": "pC"
+    },
+    {
+      "id": "dec02",
+      "x": 1520,
+      "y": 0,
+      "w": 420,
+      "text": "Решение владельца (09.12.2026): гибрид A + B + C.\nA — каркас IDE; B — графы и семантический масштаб; C — AI-слой и ревью.\nТёмная тема по умолчанию, IBM Plex Sans + JetBrains Mono, отдельный цвет AI.\nДальнейший дизайн — страницы 03–16. Discovery сохранён как история.",
+      "fill": "blue",
+      "page": "p02"
+    },
+    {
+      "id": "dec00",
+      "x": 1520,
+      "y": 0,
+      "w": 380,
+      "text": "Этап 1 (Discovery) завершён. Выбран гибрид A+B+C — см. 02 Comparison. Полный дизайн: страницы 03–16; старт прототипа — 15 · Карта экранов.",
+      "fill": "blue",
+      "page": "p00"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "p00"
+  },
+  "pages": [
+    {
+      "id": "p00",
+      "name": "00 — Brief"
+    },
+    {
+      "id": "pA",
+      "name": "01·A — Professional IDE"
+    },
+    {
+      "id": "pB",
+      "name": "01·B — Visual Workspace"
+    },
+    {
+      "id": "pC",
+      "name": "01·C — AI-Native"
+    },
+    {
+      "id": "p02",
+      "name": "02 — Comparison"
+    },
+    {
+      "id": "p03",
+      "name": "03 — Design System"
+    },
+    {
+      "id": "p04",
+      "name": "04 — Hub & Onboarding"
+    },
+    {
+      "id": "p05",
+      "name": "05 — Block Studio"
+    },
+    {
+      "id": "p06",
+      "name": "06 — Code Studio"
+    },
+    {
+      "id": "p07",
+      "name": "07 — Architecture Map"
+    },
+    {
+      "id": "p08",
+      "name": "08 — Live Execution"
+    },
+    {
+      "id": "p09",
+      "name": "09 — AI Connection Manager"
+    },
+    {
+      "id": "p10",
+      "name": "10 — AI Assistant & Review"
+    },
+    {
+      "id": "p11",
+      "name": "11 — Agent Studio"
+    },
+    {
+      "id": "p12",
+      "name": "12 — App Builder"
+    },
+    {
+      "id": "p13",
+      "name": "13 — Settings"
+    },
+    {
+      "id": "p14",
+      "name": "14 — Mobile & Tablet"
+    },
+    {
+      "id": "p15",
+      "name": "15 — Flows, UPG & Screen Map"
+    },
+    {
+      "id": "p16",
+      "name": "16 — Developer Handoff"
+    }
+  ]
+}

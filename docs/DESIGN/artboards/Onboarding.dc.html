@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Onboarding</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:var(--sunken);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;position:relative;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;inset:0;opacity:.25;background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:18px 18px"></div>
+<div style="position:relative;width:960px;height:640px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);display:grid;grid-template-columns:220px 1fr;overflow:hidden">
+<div style="background:var(--bg);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;font:700 14px 'IBM Plex Sans';padding:0 8px 16px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" fill="var(--acc)"/><rect x="10" y="1" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="1" y="10" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="10" y="10" width="7" height="7" fill="var(--ai)"/></svg>BlockCode AI 2.0</div>
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="7"><button type="button" onClick="{{ st.go }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:4px;font-size:13px;{{ st.cls }}">{{ st.n }}</button></sc-for>
+<div style="flex:1"></div><span class="proto" style="align-self:flex-start;margin-left:8px">Прототип</span>
+</div>
+<div style="display:flex;flex-direction:column;min-width:0">
+<div style="flex:1;padding:36px 40px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--acc)">Шаг 1 · Приветствие</div><h1 style="margin:0;font:700 30px/1.15 'IBM Plex Sans'">Инженерная среда, где блоки, код, архитектура и исполнение — одна модель</h1>
+<p style="margin:0;font-size:14px;line-height:1.6;color:var(--fg2);max-width:560px">За минуту настроим язык, тему и первый проект. AI можно подключить сейчас или позже — все основные функции работают и без него.</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px"><div class="card" style="padding:12px;font-size:12.5px;color:var(--fg2);line-height:1.45"><b style="color:var(--fg);display:block;margin-bottom:4px">Блоки ⇄ Python</b>Изменение в одном видно в другом</div><div class="card" style="padding:12px;font-size:12.5px;color:var(--fg2);line-height:1.45"><b style="color:var(--fg);display:block;margin-bottom:4px">Unified Project Graph</b>Переход от блока к узлу карты и событию трассы</div><div class="card" style="padding:12px;font-size:12.5px;color:var(--fg2);line-height:1.45"><b style="color:var(--fg);display:block;margin-bottom:4px">AI с ревью</b>Ничего не применяется без вашего решения</div></div>
+</div></sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--acc)">Шаг 2 · Язык интерфейса</div><h1 style="margin:0;font:700 26px 'IBM Plex Sans'">Выберите язык</h1>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button type="button" onClick="{{ pru }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ lru }}"><b style="font-size:14px">Русский</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Интерфейс, подсказки, сообщения об ошибках анализатора</span></button><button type="button" onClick="{{ pen }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ len }}"><b style="font-size:14px">English</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Interface, hints and analyzer messages</span></button></div>
+<div style="font-size:12px;color:var(--fg3)">Язык ответов AI настраивается отдельно в профиле подключения.</div>
+</div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--acc)">Шаг 3 · Тема</div><h1 style="margin:0;font:700 26px 'IBM Plex Sans'">Как будет выглядеть рабочее пространство</h1>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<button type="button" onClick="{{ pdark }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ tdark }}"><b style="font-size:14px">Тёмная</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">По умолчанию. Графит, синий акцент</span><div style="height:70px;border-radius:4px;background:#141619;border:1px solid #3a4048;display:flex;gap:4px;padding:6px"><i style="width:20%;background:#1a1d21;display:block"></i><i style="flex:1;background:#0f1114;display:block"></i></div></button>
+<button type="button" onClick="{{ plight }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ tlight }}"><b style="font-size:14px">Светлая</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Полноценная, для яркого окружения</span><div style="height:70px;border-radius:4px;background:#f4f5f7;border:1px solid #c4cad1;display:flex;gap:4px;padding:6px"><i style="width:20%;background:var(--onfill);display:block"></i><i style="flex:1;background:#e8ebee;display:block"></i></div></button>
+<button type="button" onClick="{{ psys }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ tsys }}"><b style="font-size:14px">Как в системе</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Переключается автоматически</span><div style="height:70px;border-radius:4px;background:linear-gradient(90deg,#141619 50%,#f4f5f7 50%);border:1px solid #3a4048"></div></button>
+</div><div style="font-size:12px;color:var(--fg3)">Плотность интерфейса (компактная / стандартная / просторная) — в Настройках → Внешний вид.</div>
+</div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--acc)">Шаг 4 · Проект</div><h1 style="margin:0;font:700 26px 'IBM Plex Sans'">С чего начнём?</h1>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><button type="button" onClick="{{ pdemo }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ jdemo }}"><b style="font-size:14px">Демо-проект</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Python Calculator — заполнены все студии</span></button><button type="button" onClick="{{ pnew }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ jnew }}"><b style="font-size:14px">Новый проект</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Шаблон: Python CLI, алгоритм, агент, веб-приложение</span></button><button type="button" onClick="{{ popen }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ jopen }}"><b style="font-size:14px">Открыть или импортировать</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Папка, .zip, .bcproj или Git-репозиторий</span></button></div>
+<label class="fl" style="max-width:420px">Папка проектов<span class="in">~/BlockCode/projects</span></label>
+</div></sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--acc)">Шаг 5 · AI · необязательно</div><h1 style="margin:0;font:700 26px 'IBM Plex Sans'">Подключить AI?</h1>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><button type="button" onClick="{{ palater }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ alater }}"><b style="font-size:14px">Позже</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Все студии работают; AI-функции скрыты до подключения</span></button><button type="button" onClick="{{ pacloud }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ acloud }}"><b style="font-size:14px">Облачный провайдер</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">OpenRouter (основной), Mistral, OpenAI или совместимый API — нужен ключ</span></button><button type="button" onClick="{{ palocal }}" style="text-align:left;cursor:pointer;font-family:inherit;color:var(--fg);background:var(--panel);border:1.5px solid var(--line2);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;{{ alocal }}"><b style="font-size:14px">Локальная модель</b><span style="font-size:12px;color:var(--fg2);line-height:1.45">Ollama на этом компьютере, без ключа и без отправки кода в сеть</span></button></div>
+<a class="btn ai" href="AICM-Proto.dc.html" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--aifg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1.6 4.4L15 8l-4.4 1.6L9 14l-1.6-4.4L3 8l4.4-1.6z"/></svg>Открыть AI Connection Manager</a>
+<div style="font-size:12px;color:var(--fg3)">Ключи не попадают в файлы проекта. В веб-версии — в сессии браузера или зашифрованно в браузере; хранилище ОС — только в десктопной сборке.</div>
+</div></sc-if>
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px">
+<div class="k" style="color:var(--acc)">Шаг 6 · Рабочие инструменты</div><h1 style="margin:0 0 4px;font:700 24px 'IBM Plex Sans'">Студии — перспективы одного проекта</h1><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 1</span><div><b style="font-size:13px">Блоки</b><div style="font-size:12px;color:var(--fg2)">Визуальная программа, синхронная с Python</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 2</span><div><b style="font-size:13px">Код</b><div style="font-size:12px;color:var(--fg2)">Monaco, терминал, diff, история</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 3</span><div><b style="font-size:13px">Карта</b><div style="font-size:12px;color:var(--fg2)">Архитектура проекта, 5 режимов</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 4</span><div><b style="font-size:13px">Исполнение</b><div style="font-size:12px;color:var(--fg2)">Живой запуск и запись трассы</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 5</span><div><b style="font-size:13px">Агенты</b><div style="font-size:12px;color:var(--fg2)">Граф AI-агента</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Alt 6</span><div><b style="font-size:13px">Приложение</b><div style="font-size:12px;color:var(--fg2)">UI · Backend · API · БД · Preview · Export</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span class="kbd" style="flex:none;width:52px;text-align:center">Ctrl K</span><div><b style="font-size:13px">Команда или вопрос</b><div style="font-size:12px;color:var(--fg2)">Палитра команд и вопрос AI в одном поле</div></div></div>
+</div></sc-if>
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:var(--ok)">Шаг 7 · Готово</div><h1 style="margin:0;font:700 26px 'IBM Plex Sans'">Открываем Python Calculator</h1>
+<p style="margin:0;font-size:14px;line-height:1.6;color:var(--fg2);max-width:560px">В демо уже есть ошибка исполнения <span class="mono" style="font-size:12.5px">12 / (3 - 3)</span>. Попробуйте пройти её путь: блок → строка Python → узел карты → событие трассы.</p>
+<div class="card" style="padding:12px;display:flex;gap:16px;font-size:12.5px;color:var(--fg2)"><span>RU</span><span>Тёмная тема</span><span>Демо-проект</span><span>AI: позже</span></div>
+<a class="btn pri" href="Block-Main.dc.html" style="align-self:flex-start;height:34px;padding:0 16px">Перейти в Block Studio</a>
+</div></sc-if>
+</div>
+<div style="height:60px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 24px">
+<span class="mono" style="font-size:11.5px;color:var(--fg3)">{{ count }}</span><div style="flex:1"></div>
+<a class="btn gh" href="Hub-Main.dc.html">Пропустить</a>
+<sc-if value="{{ notFirst }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{ back }}" style="cursor:pointer">Назад</button></sc-if>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn pri" onClick="{{ next }}" style="cursor:pointer">Далее</button></sc-if>
+</div>
+</div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step: 0, lang: 'ru', theme: 'dark', proj: 'demo', ai: 'later' }; }
+  renderVals() {
+    const s = this.state.step, names = ["Приветствие", "Язык", "Тема", "Проект", "AI", "Инструменты", "Демо"];
+    const go = (n) => () => this.setState({ step: Math.max(0, Math.min(6, n)) });
+    const steps = names.map((n, i) => ({ n: (i + 1) + '. ' + n, cls: i === s ? 'background:var(--sel);color:var(--fg)' : (i < s ? 'color:var(--fg2)' : 'color:var(--fg3)'), mark: i < s ? '✓' : String(i + 1), go: go(i) }));
+    const pick = (k, v) => () => this.setState({ [k]: v });
+    const ring = (k, v) => this.state[k] === v ? 'border-color:var(--acc);background:var(--accbg)' : '';
+    return { steps, s0: s===0, s1: s===1, s2: s===2, s3: s===3, s4: s===4, s5: s===5, s6: s===6, notFirst: s>0, notLast: s<6, isLast: s===6,
+      next: go(s + 1), back: go(s - 1), count: (s + 1) + ' / 7',
+      lru: ring('lang','ru'), len: ring('lang','en'), pru: pick('lang','ru'), pen: pick('lang','en'),
+      tdark: ring('theme','dark'), tlight: ring('theme','light'), tsys: ring('theme','sys'), pdark: pick('theme','dark'), plight: pick('theme','light'), psys: pick('theme','sys'),
+      jdemo: ring('proj','demo'), jnew: ring('proj','new'), jopen: ring('proj','open'), pdemo: pick('proj','demo'), pnew: pick('proj','new'), popen: pick('proj','open'),
+      alater: ring('ai','later'), acloud: ring('ai','cloud'), alocal: ring('ai','local'), palater: pick('ai','later'), pacloud: pick('ai','cloud'), palocal: pick('ai','local') };
+  }
+}
+</script>
+</body>
+</html>

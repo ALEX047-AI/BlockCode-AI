@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>C — Architecture Map</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4cc2ae}a:hover{color:#7fd8c8}
+.k{font:500 10.5px/1.3 'Fira Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#948d82}
+.btn{font:600 12.5px/1 'Golos Text',sans-serif;height:30px;padding:0 12px;border-radius:6px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:inline-flex;align-items:center;gap:6px}
+.pri{background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b}
+.ai{font:600 10px/1 'Fira Code',monospace;letter-spacing:.04em;color:#1c1208;background:#f0a35e;padding:3px 5px;border-radius:3px;display:inline-block}
+.cx{display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font:500 10px 'Golos Text';color:#948d82;width:64px}
+.rl i{width:20px;height:20px;border:1.5px solid currentColor;border-radius:5px;display:block;box-sizing:border-box}
+.mono{font-family:'Fira Code',monospace}
+.ln{display:grid;grid-template-columns:22px 32px 1fr;font:400 12.5px/22px 'Fira Code',monospace;white-space:pre;color:#edeae4}
+.ln span:nth-child(2){color:#6f695f;text-align:right;padding-right:12px}
+.kw{color:#e59a7a}.fn{color:#8fb4ff}.st{color:#a8d08d}.ty{color:#d4a5f5}.nu{color:#7fd8c8}.cm{color:#948d82}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:#141312;color:#edeae4;font-family:'Golos Text',sans-serif;display:flex;flex-direction:column">
+<div style="height:48px;flex:none;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #34312c;background:#1b1a18">
+<div style="font:700 13.5px 'Golos Text';display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#4cc2ae" stroke-width="1.6"/><path d="M6 9h6M9 6v6" stroke="#4cc2ae" stroke-width="1.6"/></svg>calc_engine</div>
+<span class="mono" style="font-size:11.5px;color:#948d82">⎇ main*</span>
+<div style="flex:1"></div>
+<div style="width:520px;height:32px;border-radius:8px;background:#24221f;border:1px solid #403c36;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#b3ada3"><span style="color:#4cc2ae">›</span>Где может возникнуть деление на ноль?<span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">Ctrl K</span></div>
+<div style="flex:1"></div>
+<span class="cx"><span class="dot" style="background:#6cc58a"></span>OpenRouter · codestral-2508</span>
+<button class="btn">▶ Запуск</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:64px 1fr 340px;min-height:0">
+<div style="background:#1b1a18;border-right:1px solid #34312c;display:flex;flex-direction:column;padding-top:6px"><div class="rl" style=""><i></i>Hub</div><div class="rl" style=""><i></i>Блоки</div><div class="rl" style=""><i></i>Код</div><div class="rl" style="color:#edeae4;box-shadow:inset 2px 0 #4cc2ae"><i></i>Карта</div><div class="rl" style=""><i></i>Запуск</div><div class="rl" style=""><i></i>Агенты</div><div class="rl" style=""><i></i>Прил.</div><div class="rl" style=""><i></i>AI</div></div>
+<div style="min-width:0;display:flex;flex-direction:column;position:relative"><div style="height:38px;flex:none;display:flex;align-items:center;gap:4px;padding:0 14px;border-bottom:1px solid #34312c;font-size:12.5px">
+<span class="cx" style="background:transparent;border-color:transparent;color:#948d82">Обзор</span><span class="cx" style="background:#edeae4;color:#141312;border-color:#edeae4">Модули</span><span class="cx" style="background:transparent;border-color:transparent;color:#948d82">Классы</span><span class="cx" style="background:transparent;border-color:transparent;color:#948d82">Вызовы</span><span class="cx" style="background:transparent;border-color:transparent;color:#948d82">Исполнение</span>
+<div style="flex:1"></div><span class="cx">Фильтры ▾</span><span class="cx">Группировка: пакеты</span><span class="cx">Найти узел</span>
+</div>
+<div style="flex:1;position:relative;overflow:hidden;background-color:#141312;background-image:radial-gradient(#24221f 1px,transparent 1px);background-size:18px 18px">
+<div style="position:absolute;left:40px;top:40px;width:960px;height:560px">
+<div style="position:absolute;left:20px;top:0;right:0;height:28px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#ddd7cd"><span class="ai">AI</span>Вопрос к карте: <b>«Где может возникнуть деление на ноль?»</b> — подсвечен путь из 3 узлов, остальное приглушено. <a href="#">Сбросить</a></div>
+<div style="position:absolute;left:505px;top:110px;width:0;height:208px;border-left:3px solid #edeae4"></div>
+<div style="position:absolute;width:0;height:0;left:501px;top:312px;border-top:7px solid #edeae4;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+<div style="position:absolute;left:470px;top:110px;width:0;height:30px;border-left:1.5px solid #6f695f"></div>
+<div style="position:absolute;left:375px;top:140px;width:95px;height:0;border-top:1.5px solid #6f695f"></div>
+<div style="position:absolute;left:375px;top:140px;width:0;height:48px;border-left:1.5px solid #6f695f"></div>
+<div style="position:absolute;width:0;height:0;left:371px;top:182px;border-top:7px solid #6f695f;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+<div style="position:absolute;left:145px;top:140px;width:325px;height:0;border-top:1.5px solid #6f695f"></div>
+<div style="position:absolute;left:145px;top:140px;width:0;height:48px;border-left:1.5px solid #6f695f"></div>
+<div style="position:absolute;width:0;height:0;left:141px;top:182px;border-top:7px solid #6f695f;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+<div style="position:absolute;left:230px;top:215px;width:58px;height:0;border-top:1.5px solid #6f695f"></div>
+<div style="position:absolute;width:0;height:0;left:282px;top:211px;border-left:7px solid #6f695f;border-top:5px solid transparent;border-bottom:5px solid transparent"></div>
+<div style="position:absolute;left:375px;top:240px;width:0;height:105px;border-left:1.5px solid #6f695f"></div>
+<div style="position:absolute;left:375px;top:345px;width:43px;height:0;border-top:1.5px solid #6f695f"></div>
+<div style="position:absolute;width:0;height:0;left:412px;top:341px;border-left:7px solid #6f695f;border-top:5px solid transparent;border-bottom:5px solid transparent"></div>
+<div style="position:absolute;left:805px;top:240px;width:0;height:105px;border-left:1.5px solid #6f695f"></div>
+<div style="position:absolute;left:592px;top:345px;width:213px;height:0;border-top:1.5px solid #6f695f"></div>
+<div style="position:absolute;width:0;height:0;left:592px;top:341px;border-right:7px solid #6f695f;border-top:5px solid transparent;border-bottom:5px solid transparent"></div>
+<div style="position:absolute;left:470px;top:370px;width:0;height:40px;border-left:3px solid #edeae4"></div>
+<div style="position:absolute;left:385px;top:410px;width:85px;height:0;border-top:3px solid #edeae4"></div>
+<div style="position:absolute;left:385px;top:410px;width:0;height:38px;border-left:3px solid #edeae4"></div>
+<div style="position:absolute;width:0;height:0;left:381px;top:442px;border-top:7px solid #edeae4;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+<div style="position:absolute;left:540px;top:370px;width:0;height:40px;border-left:2px dashed #f0a35e"></div>
+<div style="position:absolute;left:540px;top:410px;width:105px;height:0;border-top:2px dashed #f0a35e"></div>
+<div style="position:absolute;left:645px;top:410px;width:0;height:38px;border-left:2px dashed #f0a35e"></div>
+<div style="position:absolute;width:0;height:0;left:641px;top:442px;border-top:7px solid #f0a35e;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+<div style="position:absolute;left:470px;top:475px;width:88px;height:0;border-top:3px dotted #4cc2ae"></div>
+<div style="position:absolute;width:0;height:0;left:552px;top:471px;border-left:7px solid #4cc2ae;border-top:5px solid transparent;border-bottom:5px solid transparent"></div>
+<div style="position:absolute;left:420px;top:60px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;border:2px solid #edeae4"><span style="position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#edeae4;color:#141312;font:700 11px 'Fira Code';display:flex;align-items:center;justify-content:center">1</span><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#e3b341"></span>main.py</div><div style="font:400 11px 'Fira Code';color:#948d82">entry</div></div>
+<div style="position:absolute;left:60px;top:190px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:.5"><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#8fb4ff"></span>tokenizer</div><div style="font:400 11px 'Fira Code';color:#948d82">Tokenizer</div></div>
+<div style="position:absolute;left:290px;top:190px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:.5"><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#8fb4ff"></span>parser</div><div style="font:400 11px 'Fira Code';color:#948d82">Parser · Node</div></div>
+<div style="position:absolute;left:720px;top:190px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:.5"><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#6cc58a"></span>test_evaluator</div><div style="font:400 11px 'Fira Code';color:#948d82">4 теста</div></div>
+<div style="position:absolute;left:420px;top:320px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;border:2px solid #edeae4"><span style="position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#edeae4;color:#141312;font:700 11px 'Fira Code';display:flex;align-items:center;justify-content:center">2</span><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#8fb4ff"></span>evaluator</div><div style="font:400 11px 'Fira Code';color:#948d82">Evaluator</div></div>
+<div style="position:absolute;left:300px;top:450px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;border:2px solid #f06a5d;background:#2a1715"><span style="position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#edeae4;color:#141312;font:700 11px 'Fira Code';display:flex;align-items:center;justify-content:center">3</span><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#f06a5d"></span>ops</div><div style="font:400 11px 'Fira Code';color:#948d82">apply_op · a / b</div></div>
+<div style="position:absolute;left:560px;top:450px;width:170px;height:50px;box-sizing:border-box;background:#1b1a18;border:1px solid #403c36;border-radius:8px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-style:dashed"><div style="display:flex;align-items:center;gap:7px;font:500 12.5px 'Fira Code';color:#edeae4"><span class="dot" style="background:#948d82"></span>ext/ ×3</div><div style="font:400 11px 'Fira Code';color:#948d82">importlib</div></div>
+<div style="position:absolute;left:574px;top:486px;font:500 10.5px 'Fira Code';color:#4cc2ae">runtime</div>
+<div style="position:absolute;left:560px;top:396px;font:500 10.5px 'Fira Code';color:#f0a35e;background:#141312;padding:0 4px;transform:translateY(-50%)">AI-вывод · 61 %</div>
+</div>
+<div style="position:absolute;left:20px;bottom:16px;background:#1b1a18;border:1px solid #34312c;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:auto auto;gap:6px 16px;font-size:12px;color:#cfc9bf">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:28px;border-top:2px solid #edeae4"></span>подтверждённая</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:28px;border-top:2px dashed #948d82"></span>предполагаемая (эвристика)</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:28px;border-top:3px dotted #4cc2ae"></span>динамическая (трасса)</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:28px;border-top:2px dashed #f0a35e"></span>предполагаемая (AI)</span>
+</div>
+<div style="position:absolute;right:16px;bottom:16px;width:170px;height:100px;background:#1b1a18;border:1px solid #34312c;border-radius:6px"><div style="position:absolute;left:70px;top:12px;width:28px;height:8px;background:#edeae4"></div><div style="position:absolute;left:16px;top:34px;width:28px;height:8px;background:#403c36"></div><div style="position:absolute;left:54px;top:34px;width:28px;height:8px;background:#403c36"></div><div style="position:absolute;left:120px;top:34px;width:28px;height:8px;background:#403c36"></div><div style="position:absolute;left:70px;top:56px;width:28px;height:8px;background:#edeae4"></div><div style="position:absolute;left:50px;top:78px;width:28px;height:8px;background:#f06a5d"></div><div style="position:absolute;left:92px;top:78px;width:28px;height:8px;background:#403c36"></div><div style="position:absolute;left:8px;top:6px;width:150px;height:88px;border:1px solid #4cc2ae"></div></div>
+</div></div>
+<div style="background:#1b1a18;border-left:1px solid #34312c;display:flex;flex-direction:column;min-width:0"><div style="padding:12px 14px;border-bottom:1px solid #34312c;display:flex;flex-direction:column;gap:8px">
+<div class="k">Ответ</div>
+<div style="font-size:13px;line-height:1.55;color:#ddd7cd"><span class="ai">AI</span> Единственная операция деления — <span class="mono" style="font-size:12px">ops.apply_op</span>, стр. 9. Достигается через <b>main → Evaluator.evaluate → apply_op</b>. Делитель приходит из правого поддерева выражения без проверки.</div>
+<div style="font-size:11.5px;color:#948d82">Основано на: статический анализ ✓ · трасса run-0412 ✓ · эвристика имён ✓</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn pri" style="height:28px">Открыть ops.py:9</button><button class="btn" style="height:28px">Как сохранить вид</button></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+<div class="k">Инспектор · ext/ ×3</div>
+<div style="display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:12px"><span style="color:#948d82">Тип</span><span>Группа модулей</span><span style="color:#948d82">Загрузка</span><span class="mono">importlib · runtime</span><span style="color:#948d82">Входящие</span><span class="mono">ops (динам.), evaluator (AI)</span></div>
+<div style="background:#211d16;border:1px solid #6b5520;border-radius:8px;padding:10px;font-size:12px;line-height:1.5;color:#efdcae"><span class="ai">AI</span> Связь evaluator → ext выведена моделью по docstring «плагины могут переопределять операции». Не подтверждена кодом.<div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="height:26px">Подтвердить</button><button class="btn" style="height:26px">Отклонить</button></div></div>
+<div class="k" style="margin-top:4px">Перейти</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="cx">→ код</span><span class="cx">→ блоки</span><span class="cx">→ трасса</span><span class="cx">→ тесты</span></div>
+<div class="k" style="margin-top:4px">Большие графы</div>
+<div style="font-size:12px;line-height:1.5;color:#b3ada3">Вопрос к карте заменяет ручную фильтрацию: AI или запрос UPG оставляют только релевантный подграф; остальное сворачивается в пакеты с числом узлов.</div>
+</div></div>
+</div>
+<div style="height:30px;flex:none;border-top:1px solid #34312c;background:#1b1a18;display:flex;align-items:center;gap:22px;padding:0 14px;font:400 11px 'Fira Code';color:#b3ada3;white-space:nowrap;overflow:hidden"><span style="color:#948d82">Активность</span><span><span class="ai">AI</span> 14:44 предложил changeset · 3 файла · ожидает ревью</span><span>14:52 вы изменили evaluator.py вручную</span><span style="color:#f06a5d">14:31 run-0412 · ZeroDivisionError</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

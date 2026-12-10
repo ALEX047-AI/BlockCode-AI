@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>A — AI Connection Manager</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e8a33d}a:hover{color:#f3bf6c}
+.k{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f97a1}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 12px;border-radius:3px;border:1px solid #3a4048;background:#23272c;color:#e6e8eb;display:inline-flex;align-items:center;gap:6px}
+.chip{font:500 11px/1 'IBM Plex Mono',monospace;padding:4px 7px;border-radius:3px;background:#23272c;border:1px solid #2e333a;color:#c9ced4;display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12.5px;color:#d4d8dd;border-radius:3px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#a3aab3}
+.in{height:28px;background:#15171a;border:1px solid #3a4048;border-radius:3px;color:#e6e8eb;font:400 12.5px 'IBM Plex Mono';padding:0 8px;box-sizing:border-box;display:flex;align-items:center}
+.mono{font-family:'IBM Plex Mono',monospace}
+td{padding:6px 8px;border-bottom:1px solid #23272c;font-size:12px;color:#d4d8dd;white-space:nowrap}
+th{padding:6px 8px;border-bottom:1px solid #2e333a;font:500 10.5px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#8f97a1;text-align:left}
+.s{display:flex;gap:10px;padding:9px 10px;border-bottom:1px solid #2e333a;font-size:12px;line-height:1.4;color:#c2c8cf}
+.s b{color:#e6e8eb;font-weight:600}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:#0d0f11;color:#e6e8eb;font-family:'IBM Plex Sans',sans-serif;position:relative">
+<div style="position:absolute;left:0;top:0;right:0;height:40px;background:#1c1f23;opacity:.5;border-bottom:1px solid #2e333a;display:flex;align-items:center;padding:0 12px;gap:10px;font-size:12.5px;color:#a3aab3"><b style="color:#e6e8eb">calc_engine</b> Hub · Block · Code · Architecture · Run<div style="flex:1"></div><span class="chip" style="outline:2px solid #e8a33d">● OpenRouter · codestral-2508 ▾</span></div>
+<div style="position:absolute;left:28px;top:60px;width:1030px;height:812px;background:#1c1f23;border:1px solid #3a4048;border-radius:6px;box-shadow:0 24px 64px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden">
+<div style="height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #2e333a">
+<b style="font-size:14px">AI Connection Manager</b><span class="chip" style="color:#e8a33d;border-color:#5c4520">Прототип · запросы имитируются</span>
+<div style="flex:1"></div><span style="font-size:12px;color:#8f97a1">Открыт из: верхняя панель</span><button class="btn" aria-label="Закрыть" style="width:28px;padding:0;justify-content:center">✕</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:220px 1fr 270px;min-height:0">
+<div style="border-right:1px solid #2e333a;padding:10px 8px;display:flex;flex-direction:column;gap:2px">
+<div class="k" style="padding:4px 8px">Профили</div>
+<div class="row" style="background:#2a2f35;color:#e6e8eb"><span class="dot" style="background:#4fb477"></span>Основной<span class="mono" style="margin-left:auto;font-size:10.5px;color:#8f97a1">OpenRouter</span></div>
+<div class="row"><span class="dot" style="background:#8f97a1"></span>Код · Mistral<span class="mono" style="margin-left:auto;font-size:10.5px;color:#8f97a1">Mistral</span></div>
+<div class="row"><span class="dot" style="background:#e5534b"></span>Локально<span class="mono" style="margin-left:auto;font-size:10.5px;color:#8f97a1">Ollama</span></div>
+<button class="btn" style="margin:6px 8px;justify-content:center">+ Новый профиль</button>
+<div class="k" style="padding:14px 8px 4px">Провайдер профиля</div>
+<div class="row" style="background:#2a2f35;color:#e6e8eb">OpenRouter<span class="chip" style="margin-left:auto;font-size:10px;padding:2px 5px">основной</span></div>
+<div class="row">Mistral</div>
+<div class="row">OpenAI</div>
+<div class="row">OpenAI-compatible API</div>
+<div class="row">Ollama · без ключа</div>
+<div class="row">Custom Provider</div>
+<div style="flex:1"></div>
+<label class="row" style="color:#a3aab3"><input type="checkbox" style="accent-color:#e8a33d">Отключить AI полностью</label>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<label class="fl">Название профиля<span class="in" style="font-family:'IBM Plex Sans'">Основной</span></label>
+<label class="fl">Base URL<span class="in">https://openrouter.ai/api/v1</span></label>
+</div>
+<label class="fl">API Key <span style="display:flex;gap:6px"><span class="in" style="flex:1;letter-spacing:.1em">sk-or-••••••••••••••••••••••••</span><button class="btn" aria-label="Показать ключ">Показать</button><button class="btn">Вставить</button></span><span style="font-size:11px;color:#8f97a1">Хранится в системном хранилище ключей ОС, не в файле проекта.</span></label>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="k">Модель</div><div style="flex:1"></div>
+<span class="in" style="width:170px;font-family:'IBM Plex Sans';color:#8f97a1">Поиск модели…</span>
+<button class="btn">Код ▾</button><button class="btn">≥ 32K ▾</button><button class="btn" aria-label="Обновить список моделей">⟳</button>
+</div>
+<div style="border:1px solid #2e333a;border-radius:3px;overflow:hidden">
+<table style="border-collapse:collapse;width:100%">
+<thead><tr><th></th><th>Модель</th><th>Контекст</th><th>Возможности</th><th>$/1M вх/вых*</th></tr></thead>
+<tbody>
+<tr style="background:#2a2316"><td><input type="radio" checked aria-label="Выбрать" style="accent-color:#e8a33d"></td><td class="mono">mistralai/codestral-2508</td><td class="mono">256K</td><td>код · FIM · tools</td><td class="mono">0.30 / 0.90</td></tr>
+<tr><td><input type="radio" aria-label="Выбрать"></td><td class="mono">deepseek/deepseek-chat-v3</td><td class="mono">128K</td><td>код · reasoning</td><td class="mono">0.25 / 1.00</td></tr>
+<tr><td><input type="radio" aria-label="Выбрать"></td><td class="mono">qwen/qwen-2.5-coder-32b</td><td class="mono">32K</td><td>код</td><td class="mono">0.07 / 0.16</td></tr>
+<tr><td><input type="radio" aria-label="Выбрать"></td><td class="mono">meta-llama/llama-3.3-70b</td><td class="mono">128K</td><td>общая · tools</td><td class="mono">0.12 / 0.30</td></tr>
+<tr><td><input type="radio" aria-label="Выбрать"></td><td class="mono">openai/gpt-4o-mini</td><td class="mono">128K</td><td>vision · tools</td><td class="mono">0.15 / 0.60</td></tr>
+</tbody></table>
+<div style="padding:6px 8px;font-size:11px;color:#8f97a1;background:#15171a">* демо-значения для прототипа; в продукте — из /models OpenRouter, «—» если данных нет. 214 моделей · обновлено 14:40</div>
+</div>
+<label class="fl">Или ввести идентификатор модели вручную<span class="in" style="color:#8f97a1">provider/model-name</span></label>
+</div>
+<div style="border-left:1px solid #2e333a;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div class="k">Параметры генерации</div>
+<label class="fl">Температура<span style="display:flex;align-items:center;gap:8px"><input type="range" min="0" max="2" step="0.1" value="0.2" style="flex:1;accent-color:#e8a33d"><span class="mono" style="color:#e6e8eb">0.2</span></span></label>
+<label class="fl">Макс. размер ответа, токенов<span class="in">4096</span></label>
+<label class="fl">Тайм-аут, с<span class="in">60</span></label>
+<label class="fl">Параллельных запросов<span class="in">2</span></label>
+<div class="k" style="margin-top:6px">Проверка подключения</div>
+<div style="background:#15171a;border:1px solid #2e5a3c;border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12px">
+<div style="display:flex;align-items:center;gap:8px;color:#7fd19c"><span class="dot" style="background:#4fb477"></span><b>Подключено</b><span class="mono" style="margin-left:auto;color:#a3aab3">412 мс</span></div>
+<div class="mono" style="color:#a3aab3;font-size:11px;line-height:1.5">GET /models ✓ 200<br>POST /chat ✓ 200 · 18 токенов<br>codestral-2508 доступна</div>
+</div>
+<button class="btn" style="justify-content:center">⟳ Проверить снова</button>
+</div>
+</div>
+<div style="height:52px;border-top:1px solid #2e333a;display:flex;align-items:center;gap:8px;padding:0 16px;background:#1c1f23">
+<button class="btn" style="color:#f08a83;border-color:#5a2a27">Удалить профиль</button><button class="btn">Дублировать</button>
+<div style="flex:1"></div>
+<label class="row" style="color:#a3aab3"><input type="checkbox" checked style="accent-color:#e8a33d">Сделать активным</label>
+<button class="btn">Отмена</button><button class="btn" style="background:#e8a33d;border-color:#e8a33d;color:#1a1408">Сохранить</button>
+</div>
+</div>
+<div style="position:absolute;left:1080px;top:60px;width:332px;height:812px;background:#15171a;border:1px solid #2e333a;border-radius:6px;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:12px 12px;border-bottom:1px solid #2e333a"><div class="k" style="color:#e8a33d">Состояния подключения</div><div style="font-size:12px;color:#a3aab3;margin-top:4px">Одна строка-статус в диалоге + индикатор в верхней панели</div></div>
+<div class="s"><span class="dot" style="background:#5f6670;margin-top:4px"></span><div><b>Нет конфигурации</b><br>AI-функции скрыты, кнопка «Подключить AI» в панели.</div></div>
+<div class="s"><span class="dot" style="background:#5b9be6;margin-top:4px"></span><div><b>Подключение…</b><br>Спиннер, кнопка «Отменить», поля заблокированы.</div></div>
+<div class="s"><span class="dot" style="background:#4fb477;margin-top:4px"></span><div><b>Подключено</b> · 412 мс<br>Модель и задержка в индикаторе.</div></div>
+<div class="s"><span class="dot" style="background:#e5534b;margin-top:4px"></span><div><b>Неверный ключ</b> · 401<br>Поле ключа подсвечено; «Открыть страницу ключей».</div></div>
+<div class="s"><span class="dot" style="background:#e5534b;margin-top:4px"></span><div><b>Сервер недоступен</b><br>Проверьте Base URL. Для Ollama: «ollama serve».</div></div>
+<div class="s"><span class="dot" style="background:#d9a23b;margin-top:4px"></span><div><b>Модель недоступна</b> · 404<br>Предложить похожие модели того же провайдера.</div></div>
+<div class="s"><span class="dot" style="background:#d9a23b;margin-top:4px"></span><div><b>Превышен лимит</b> · 429<br>Время до сброса, переключение на другой профиль.</div></div>
+<div class="s"><span class="dot" style="background:#e5534b;margin-top:4px"></span><div><b>Ошибка сети</b><br>Повтор с задержкой; прокси из настроек.</div></div>
+<div class="s" style="border-bottom:0"><span class="dot" style="background:#5f6670;margin-top:4px;outline:1px solid #8f97a1"></span><div><b>AI отключён</b><br>Пользователь выключил AI; данные не отправляются.</div></div>
+<div style="flex:1"></div>
+<div style="padding:12px;border-top:1px solid #2e333a;font-size:11.5px;color:#a3aab3;line-height:1.5">Ollama-профиль: без поля API Key, Base URL <span class="mono">http://localhost:11434</span>, список моделей из <span class="mono">/api/tags</span>.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

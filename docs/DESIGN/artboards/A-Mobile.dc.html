@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>A — Mobile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e8a33d}a:hover{color:#f3bf6c}
+.k{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f97a1}
+.ph{width:320px;height:714px;border-radius:34px;border:8px solid #2b2f35;background:#15171a;overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box}
+.ab{height:52px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #2e333a;background:#1c1f23;font:600 15px 'IBM Plex Sans'}
+.tb{height:60px;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #2e333a;background:#1c1f23}
+.tb span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 10.5px 'IBM Plex Sans';color:#8f97a1}
+.tb i{width:18px;height:18px;border:1.5px solid currentColor;border-radius:4px;display:block;box-sizing:border-box}
+.li{padding:12px 14px;border-bottom:1px solid #23272c;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.btn{font:500 13px/1 'IBM Plex Sans',sans-serif;height:44px;padding:0 14px;border-radius:4px;border:1px solid #3a4048;background:#23272c;color:#e6e8eb;display:inline-flex;align-items:center;justify-content:center}
+.chip{font:500 11px/1 'IBM Plex Mono',monospace;padding:4px 7px;border-radius:3px;background:#23272c;border:1px solid #2e333a;color:#c9ced4;display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ln{font:400 12px/20px 'IBM Plex Mono';white-space:pre;padding:0 10px;color:#e6e8eb}
+.kw{color:#cf8e6d}.fn{color:#56a8f5}.st{color:#6aab73}.ty{color:#c77dbb}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:48px 32px;background:#101214;color:#e6e8eb;font-family:'IBM Plex Sans',sans-serif;display:flex;gap:24px;align-items:flex-start">
+<div style="width:260px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:#e8a33d">Концепция A · Mobile</div>
+<h1 style="margin:0;font:700 28px/1.15 'IBM Plex Sans'">Компаньон IDE, а не уменьшенная IDE</h1>
+<p style="margin:0;font-size:13.5px;line-height:1.55;color:#c2c8cf">Пять вкладок внизу повторяют перспективы десктопа, но каждая — режим просмотра и быстрых действий. Редактирование — точечное: строка, параметр блока, принятие AI-правки.</p>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#d4d8dd;line-height:1.45">
+<div><b style="color:#e8a33d">Проекты</b> — список, статус, последние запуски</div>
+<div><b style="color:#e8a33d">Код</b> — просмотр, поиск, проблемы, правка строки</div>
+<div><b style="color:#e8a33d">Запуски</b> — трасса, ошибки, переменные</div>
+<div><b style="color:#e8a33d">AI</b> — диалоги, ревью правок, профиль</div>
+<div><b style="color:#e8a33d">Ещё</b> — архитектура (список-дерево), уведомления, настройки</div>
+</div>
+<div style="background:#1c1f23;border:1px solid #2e333a;border-radius:4px;padding:12px;font-size:12.5px;line-height:1.5;color:#c2c8cf"><b style="color:#e6e8eb">Планшет:</b> две панели — навигатор слева, контент справа; третья (инспектор / AI) выезжает поверх. Блоки редактируются только на планшете.</div>
+</div>
+<div class="ph">
+<div class="ab">Проекты<div style="flex:1"></div><span class="chip"><span class="dot" style="background:#4fb477"></span>AI</span></div>
+<div style="padding:10px 14px"><div style="height:36px;border:1px solid #3a4048;border-radius:4px;background:#1c1f23;display:flex;align-items:center;padding:0 10px;font-size:13px;color:#8f97a1">Поиск проектов</div></div>
+<div class="li" style="background:#1c1f23"><b>Python Calculator</b><span class="mono" style="font-size:11.5px;color:#8f97a1">calc_engine · сегодня 14:52</span><span><span class="chip"><span class="dot" style="background:#e5534b"></span>run-0412 · ZeroDivisionError</span></span></div>
+<div class="li"><b>Multi-file Python App</b><span class="mono" style="font-size:11.5px;color:#8f97a1">inventory_cli · вчера</span><span><span class="chip"><span class="dot" style="background:#4fb477"></span>Тесты ок</span></span></div>
+<div class="li"><b>Algorithm Explorer</b><span class="mono" style="font-size:11.5px;color:#8f97a1">algo_lab · 7 дек.</span></div>
+<div class="li"><b>AI Workflow</b><span class="mono" style="font-size:11.5px;color:#8f97a1">ticket_triage · 2 дек.</span></div>
+<div class="li"><b>Application Builder</b><span class="mono" style="font-size:11.5px;color:#8f97a1">task_board_app · 28 нояб.</span></div>
+<div style="flex:1"></div>
+<div style="margin:0 14px 12px;background:#2a2316;border:1px solid #5c4520;border-radius:4px;padding:10px;font-size:12.5px;line-height:1.4;color:#f0d9b0">AI предложил правку в calc_engine · 3 файла<div style="margin-top:8px"><a href="#" style="color:#e8a33d">Открыть ревью →</a></div></div>
+<div class="tb"><span style="color:#e8a33d"><i></i>Проекты</span><span><i></i>Код</span><span><i></i>Запуски</span><span><i></i>AI</span><span><i></i>Ещё</span></div>
+</div>
+<div class="ph">
+<div class="ab"><span style="font-size:18px;color:#8f97a1">‹</span><span class="mono" style="font-size:14px">evaluator.py</span><div style="flex:1"></div><span style="color:#8f97a1;font-size:13px">Найти</span></div>
+<div style="padding:8px 0;flex:1;background:#15171a">
+<div class="ln"><span style="color:#5f6670"> 8 </span><span class="kw">def</span> <span class="fn">evaluate</span>(self, node):</div>
+<div class="ln"><span style="color:#5f6670"> 9 </span>  <span class="kw">if</span> node.kind == <span class="st">"num"</span>:</div>
+<div class="ln"><span style="color:#5f6670">10 </span>    <span class="kw">return</span> node.value</div>
+<div class="ln"><span style="color:#5f6670">11 </span>  left = self.evaluate(</div>
+<div class="ln"><span style="color:#5f6670">   </span>    node.left)</div>
+<div class="ln"><span style="color:#5f6670">12 </span>  right = self.evaluate(</div>
+<div class="ln"><span style="color:#5f6670">   </span>    node.right)</div>
+<div class="ln" style="background:#2a2316"><span style="color:#d9a23b">13 </span>  <span class="kw">if</span> node.op == <span class="st">"/"</span> <span class="kw">and</span></div>
+<div class="ln" style="background:#2a2316"><span style="color:#5f6670">   </span>     right == 0:</div>
+<div class="ln" style="background:#2a2316"><span style="color:#d9a23b">14 </span>    <span class="kw">raise</span> <span class="ty">CalcError</span>(…)</div>
+<div class="ln"><span style="color:#5f6670">15 </span>  <span class="kw">return</span> round(apply_op(</div>
+<div class="ln"><span style="color:#5f6670">   </span>    node.op, left, right),</div>
+<div class="ln"><span style="color:#5f6670">16 </span>    self.precision)</div>
+<div style="font:400 11px 'IBM Plex Sans';color:#8f97a1;padding:8px 10px">Перенос строк включён · только чтение</div>
+</div>
+<div style="background:#1c1f23;border-top:1px solid #3a4048;border-radius:14px 14px 0 0;padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px">
+<div style="width:36px;height:4px;border-radius:2px;background:#3a4048;align-self:center"></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><b>Проблемы</b><span class="mono" style="color:#e5534b;font-size:12px">● 1  ▲ 1</span></div>
+<div style="font-size:12.5px;line-height:1.4;color:#d4d8dd">ZeroDivisionError · ops.py:9</div>
+<div style="font-size:12.5px;line-height:1.4;color:#d4d8dd">Код без блока · стр. 13–14</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn">Правка строки</button><button class="btn" style="color:#c9a6ef">Спросить AI</button></div>
+</div>
+<div class="tb"><span><i></i>Проекты</span><span style="color:#e8a33d"><i></i>Код</span><span><i></i>Запуски</span><span><i></i>AI</span><span><i></i>Ещё</span></div>
+</div>
+<div class="ph">
+<div class="ab">AI-ревью<div style="flex:1"></div><span class="chip">Основной ▾</span></div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="background:#1c1f23;border:1px solid #2e333a;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span class="dot" style="background:#4fb477"></span><b>OpenRouter</b><span class="mono" style="margin-left:auto;font-size:11px;color:#8f97a1">412 мс</span></div>
+<div class="mono" style="font-size:12px;color:#c2c8cf">mistralai/codestral-2508</div>
+<div style="display:flex;gap:6px"><span class="chip">Сменить модель</span><span class="chip">Профили</span></div>
+</div>
+<div style="font-size:13px;line-height:1.45;color:#d4d8dd">Перенести проверку деления на ноль в <span class="mono">apply_op</span> и добавить тест.</div>
+<div style="border:1px solid #2e333a;border-radius:4px;overflow:hidden">
+<label style="display:flex;align-items:center;gap:10px;padding:0 12px;height:44px;border-bottom:1px solid #2e333a;font-size:13px"><input type="checkbox" checked style="accent-color:#e8a33d;width:18px;height:18px"><span class="mono">ops.py</span><span class="mono" style="margin-left:auto;color:#4fb477;font-size:12px">+3</span></label>
+<label style="display:flex;align-items:center;gap:10px;padding:0 12px;height:44px;border-bottom:1px solid #2e333a;font-size:13px"><input type="checkbox" checked style="accent-color:#e8a33d;width:18px;height:18px"><span class="mono">evaluator.py</span><span class="mono" style="margin-left:auto;color:#f08a83;font-size:12px">−2</span></label>
+<label style="display:flex;align-items:center;gap:10px;padding:0 12px;height:44px;font-size:13px"><input type="checkbox" style="accent-color:#e8a33d;width:18px;height:18px"><span class="mono">test_evaluator.py</span><span class="mono" style="margin-left:auto;color:#4fb477;font-size:12px">+5</span></label>
+</div>
+<div style="background:#15171a;border:1px solid #2e333a;border-radius:4px;padding:6px 0">
+<div class="ln" style="font-size:11.5px;color:#a3aab3">  if op == "/":</div>
+<div class="ln" style="font-size:11.5px;background:#1d3324;color:#b8e6c6">+   if b == 0:</div>
+<div class="ln" style="font-size:11.5px;background:#1d3324;color:#b8e6c6">+     raise CalcError(…)</div>
+<div class="ln" style="font-size:11.5px;color:#a3aab3">    return a / b</div>
+</div>
+<div style="flex:1"></div>
+<div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px"><button class="btn">Отклонить</button><button class="btn" style="background:#e8a33d;border-color:#e8a33d;color:#1a1408">Принять 2 из 3</button></div>
+</div>
+<div class="tb"><span><i></i>Проекты</span><span><i></i>Код</span><span><i></i>Запуски</span><span style="color:#e8a33d"><i></i>AI</span><span><i></i>Ещё</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

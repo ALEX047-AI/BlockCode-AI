@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>C — Direction Board</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4cc2ae}a:hover{color:#7fd8c8}
+.k{font:500 10.5px/1.3 'Fira Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#948d82}
+.box{background:#1b1a18;border:1px solid #34312c;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;flex-direction:column;gap:4px;font:400 11px/1.3 'Fira Code',monospace;color:#b3ada3}
+.sw i{display:block;height:34px;border-radius:5px;border:1px solid #34312c}
+.wf{border:1px dashed #5a554d;border-radius:4px;display:flex;align-items:center;justify-content:center;font:500 10px/1.3 'Fira Code',monospace;color:#b3ada3;text-align:center;padding:4px}
+.btn{font:600 12.5px/1 'Golos Text',sans-serif;height:30px;padding:0 12px;border-radius:6px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:inline-flex;align-items:center;gap:6px}
+.ai{font:600 10px/1 'Fira Code',monospace;letter-spacing:.04em;color:#1c1208;background:#f0a35e;padding:3px 5px;border-radius:3px}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:40px 48px;background:#141312;color:#edeae4;font-family:'Golos Text',sans-serif;display:grid;grid-template-columns:400px 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="k" style="color:#4cc2ae">Концепция C · Direction Board</div>
+<h1 style="margin:0;font:800 36px/1.1 'Golos Text';letter-spacing:-.015em">AI-Native Development Environment</h1>
+<p style="margin:0;font-size:14.5px;line-height:1.55;color:#cfc9bf">AI — <b>слой</b> поверх всех студий, а не отдельное окно. Единая строка намерений принимает и команды, и вопросы. Всё, что предлагает AI, проходит через <b>очередь ревью</b> и несёт метку происхождения. Без AI среда остаётся полноценной IDE.</p>
+<div class="box">
+<div class="k">Принципы взаимодействия</div>
+<div style="display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45;color:#ddd7cd">
+<div><b style="color:#4cc2ae">01</b>  Строка намерений <span style="font-family:'Fira Code';font-size:12px">Ctrl K</span>: команда, поиск или вопрос — одно поле</div>
+<div><b style="color:#4cc2ae">02</b>  Явный контекст: чипы показывают, что именно уйдёт в модель</div>
+<div><b style="color:#4cc2ae">03</b>  AI ничего не применяет молча — только changeset с частичным принятием</div>
+<div><b style="color:#4cc2ae">04</b>  Происхождение: <span class="ai">AI</span> на строках, блоках, узлах и в истории</div>
+<div><b style="color:#4cc2ae">05</b>  Отключённый AI убирает слой, а не функции</div>
+</div>
+</div>
+<div class="box">
+<div class="k">Ориентиры (принципы, не облик)</div>
+<div style="font-size:12.5px;line-height:1.5;color:#cfc9bf">Linear — строка команд и клавиатурная скорость · VS Code — ревью изменений · n8n — граф агентов · Git-клиенты — частичное принятие ханков</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:16px">
+<div class="box" style="grid-column:1/3">
+<div class="k">Каркас рабочего пространства</div>
+<div style="display:grid;grid-template-columns:64px 1fr 260px;grid-template-rows:30px 200px 40px;gap:4px;height:282px">
+<div class="wf" style="grid-column:1/4">Проект · ветка · <b style="color:#edeae4">Строка намерений Ctrl K</b> (команды + вопросы + поиск) · статус AI · Run</div>
+<div class="wf">Рейл студий с подписями</div>
+<div class="wf">Рабочая область студии. AI-подсказки — призрачными элементами внутри: блок, строка, узел</div>
+<div class="wf">Контекст (что видит AI)<br>+ Очередь ревью changeset’ов<br>+ Диалог</div>
+<div class="wf" style="grid-column:1/4">Лента активности: действия человека и AI вперемешку, запуски, проверки · строка состояния</div>
+</div>
+</div>
+<div class="box">
+<div class="k">Цветовая система · тёмная тёплая (основная)</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+<div class="sw"><i style="background:#141312"></i>bg<br>#141312</div>
+<div class="sw"><i style="background:#1b1a18"></i>panel<br>#1B1A18</div>
+<div class="sw"><i style="background:#24221f"></i>raised<br>#24221F</div>
+<div class="sw"><i style="background:#34312c"></i>border<br>#34312C</div>
+<div class="sw"><i style="background:#edeae4"></i>fg<br>#EDEAE4</div>
+<div class="sw"><i style="background:#948d82"></i>fg.muted<br>#948D82</div>
+<div class="sw"><i style="background:#4cc2ae"></i>accent<br>#4CC2AE</div>
+<div class="sw"><i style="background:#f0a35e"></i>ai.origin<br>#F0A35E</div>
+<div class="sw"><i style="background:#6cc58a"></i>success<br>#6CC58A</div>
+<div class="sw"><i style="background:#e3b341"></i>warning<br>#E3B341</div>
+<div class="sw"><i style="background:#f06a5d"></i>danger<br>#F06A5D</div>
+<div class="sw"><i style="background:#8fb4ff"></i>info<br>#8FB4FF</div>
+</div>
+<div style="font:400 11px 'Fira Code';color:#b3ada3;line-height:1.5">Абрикосовый закреплён только за происхождением AI — он не используется для кнопок и статусов. Светлая тема: bg #FAF8F4, AI #B35F12.</div>
+</div>
+<div class="box">
+<div class="k">Типографика · Golos Text + Fira Code</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="font:700 24px/1.15 'Golos Text'">Очередь ревью <span style="color:#948d82;font-size:13px;font-weight:400">Title 24/700</span></div>
+<div style="font:600 14.5px/1.3 'Golos Text'">Заголовок панели · Panel title <span style="color:#948d82;font-size:12px;font-weight:400">14.5/600</span></div>
+<div style="font:400 13.5px/1.5 'Golos Text';color:#ddd7cd">Текст диалога и объяснений AI <span style="color:#948d82;font-size:12px">13.5/400</span></div>
+<div style="font:400 13px/1.6 'Fira Code'"><span style="color:#e59a7a">def</span> <span style="color:#8fb4ff">evaluate</span>(self, node) <span style="color:#948d82">Code 13 · лигатуры выкл.</span></div>
+<div class="k">Label 10.5 · Fira Code</div>
+</div>
+</div>
+<div class="box" style="grid-column:1/3">
+<div class="k">Компоненты</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<div style="width:300px;height:34px;border-radius:8px;background:#24221f;border:1px solid #4cc2ae;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#cfc9bf"><span style="color:#4cc2ae">›</span>Почему run-0412 упал?<span style="margin-left:auto;font:11px 'Fira Code';color:#948d82">Enter</span></div>
+<button class="btn" style="background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b">Принять выбранное</button>
+<button class="btn">Отклонить</button>
+<span style="display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd">◎ ops.py:9</span>
+<span style="display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd">◎ run-0412</span>
+<div style="border:1px dashed #f0a35e;border-radius:6px;padding:6px 10px;font:500 12px 'Fira Code';color:#f6c99d;display:flex;gap:8px;align-items:center"><span class="ai">AI</span>если b == 0 → CalcError<span style="color:#948d82">Tab</span></div>
+<div style="display:flex;align-items:center;gap:6px;font:400 11px 'Fira Code';color:#b3ada3"><span style="width:28px;border-top:2px solid #edeae4"></span>подтв.<span style="width:28px;border-top:2px dashed #948d82"></span>предп.<span style="width:28px;border-top:2px dashed #f0a35e"></span>AI-вывод<span style="width:28px;border-top:3px dotted #4cc2ae"></span>динам.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

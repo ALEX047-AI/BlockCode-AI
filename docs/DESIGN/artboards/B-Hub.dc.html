@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B — Project Hub</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2453c2}a:hover{color:#173a8f}
+.k{font:600 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5e665b}
+.btn{font:600 12.5px/1 'Manrope',sans-serif;height:32px;padding:0 14px;border-radius:8px;border:1px solid #d0d4cb;background:#fff;color:#1a1d19;display:inline-flex;align-items:center;gap:6px}
+.tag{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 8px;border-radius:20px;background:#eceee9;color:#3c4239;display:inline-flex}
+.fi{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;color:#2c3129}
+.pan{background:#fff;border:1px solid #dcdfd7;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,20,.06)}
+.st{background:#fff;border:1px solid #dcdfd7;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.45;color:#3c4239}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background-color:#f3f4f1;background-image:radial-gradient(#dfe2da 1px,transparent 1px);background-size:16px 16px;color:#1a1d19;font-family:'Manrope',sans-serif;display:flex;flex-direction:column">
+<div style="height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;background:#fff;border-bottom:1px solid #dcdfd7">
+<div style="font:800 15px 'Manrope';display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="3" fill="#2453c2"/><circle cx="16" cy="4" r="3" fill="none" stroke="#2453c2" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="none" stroke="#2453c2" stroke-width="1.6"/><path d="M7 9l6-4M7 11l6 4" stroke="#2453c2" stroke-width="1.6"/></svg>BlockCode</div>
+<span style="font:600 13px 'Manrope';color:#5e665b">Атлас проектов</span>
+<div style="flex:1"></div>
+<div style="width:360px;height:34px;border-radius:8px;background:#f3f4f1;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#5e665b;justify-content:space-between">Найти проект, шаблон или сущность…<span style="font:500 11px 'JetBrains Mono'">Ctrl K</span></div>
+<div style="flex:1"></div>
+<span class="tag" style="background:#e6ecfa;color:#173a8f">● OpenRouter · codestral</span>
+<button class="btn" style="background:#2453c2;border-color:#2453c2;color:#fff">+ Новый проект</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px 24px;min-height:0">
+<div class="pan" style="padding:12px;display:flex;flex-direction:column;gap:2px;align-self:start">
+<div class="fi" style="background:#e6ecfa;color:#173a8f;font-weight:700">Все проекты<span style="margin-left:auto;font:500 11px 'JetBrains Mono'">6</span></div>
+<div class="fi">Недавние</div><div class="fi">Избранные</div><div class="fi">Шаблоны</div><div class="fi">Архив</div>
+<div class="k" style="padding:14px 10px 6px">Тип</div>
+<label class="fi"><input type="checkbox" checked style="accent-color:#2453c2">Python</label>
+<label class="fi"><input type="checkbox" checked style="accent-color:#2453c2">AI-агенты</label>
+<label class="fi"><input type="checkbox" checked style="accent-color:#2453c2">Приложения</label>
+<div class="k" style="padding:14px 10px 6px">Действия</div>
+<div class="fi">Открыть папку…</div><div class="fi">Импорт: .bcproj · .zip · Git</div><div class="fi">Восстановить</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px">
+<h1 style="margin:0;font:800 22px 'Manrope';letter-spacing:-.01em">Все проекты</h1>
+<span style="font-size:13px;color:#5e665b">Превью — живая мини-карта UPG проекта</span>
+<div style="flex:1"></div>
+<button class="btn">Сортировка: изменён ↓</button><button class="btn" aria-label="Вид сеткой">▦</button><button class="btn" aria-label="Вид списком">☰</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:2px solid #2453c2;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:55px;top:57px;width:26px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:117px;top:57px;width:33px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:186px;top:27px;width:24px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:246px;top:27px;width:27px;height:0px;border-top:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:19px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:81px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:150px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #7a45b0;border-radius:5px"></div>
+<div style="position:absolute;left:210px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:273px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">Python Calculator</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">calc_engine · 7 файлов · сегодня 14:52</div>
+<div><span class="tag" style="background:#fde8e6;color:#9b231a">● run-0412: ошибка</span></div>
+</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:58px;top:27px;width:15px;height:60px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:109px;top:27px;width:16px;height:60px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:161px;top:57px;width:22px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:219px;top:27px;width:13px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:268px;top:27px;width:14px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:22px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:73px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:125px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:183px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #7a45b0;border-radius:5px"></div>
+<div style="position:absolute;left:232px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #7a45b0;border-radius:5px"></div>
+<div style="position:absolute;left:282px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">Multi-file Python App</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">inventory_cli · 14 файлов · вчера</div>
+<div><span class="tag" style="background:#e3f3ea;color:#1d6b40">● тесты ок</span></div>
+</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:55px;top:27px;width:45px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:136px;top:27px;width:43px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:215px;top:27px;width:45px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:19px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:100px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:179px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:260px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">Algorithm Explorer</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">algo_lab · 9 файлов · 7 дек.</div>
+<div><span class="tag">трасса записана</span></div>
+</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:57px;top:27px;width:44px;height:60px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:137px;top:87px;width:45px;height:0px;border-top:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:218px;top:27px;width:41px;height:60px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:21px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:101px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #4f6b12;border-radius:5px"></div>
+<div style="position:absolute;left:182px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:259px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #7a45b0;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">AI Code Assistant</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">code_helper · 11 файлов · 5 дек.</div>
+<div><span class="tag" style="background:#fff3d6;color:#7a5200">AI-профиль не выбран</span></div>
+</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:55px;top:27px;width:29px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:120px;top:27px;width:32px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:188px;top:57px;width:20px;height:0px;border-top:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:244px;top:57px;width:32px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:19px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #4f6b12;border-radius:5px"></div>
+<div style="position:absolute;left:84px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #4f6b12;border-radius:5px"></div>
+<div style="position:absolute;left:152px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #4f6b12;border-radius:5px"></div>
+<div style="position:absolute;left:208px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #0e7a6b;border-radius:5px"></div>
+<div style="position:absolute;left:276px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #a85a12;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">AI Workflow</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">ticket_triage · 1 граф · 2 дек.</div>
+<div><span class="tag">черновик</span></div>
+</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,30,20,.05)">
+<div style="position:relative;height:110px;background-color:#f3f4f1;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:12px 12px;border-bottom:1px solid #e6e8e2">
+<div style="position:absolute;left:55px;top:57px;width:31px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:122px;top:57px;width:26px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:184px;top:27px;width:31px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:251px;top:27px;width:24px;height:30px;border-top:1.5px solid #b9beb3;border-right:1.5px solid #b9beb3;"></div>
+<div style="position:absolute;left:19px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #b0306a;border-radius:5px"></div>
+<div style="position:absolute;left:86px;top:78px;width:36px;height:18px;background:#fff;border:1.5px solid #b0306a;border-radius:5px"></div>
+<div style="position:absolute;left:148px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #2453c2;border-radius:5px"></div>
+<div style="position:absolute;left:215px;top:18px;width:36px;height:18px;background:#fff;border:1.5px solid #a85a12;border-radius:5px"></div>
+<div style="position:absolute;left:275px;top:48px;width:36px;height:18px;background:#fff;border:1.5px solid #a85a12;border-radius:5px"></div>
+</div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 15px 'Manrope'">Application Builder</div>
+<div style="font:400 11.5px 'JetBrains Mono';color:#5e665b">task_board_app · 4 слоя · 28 нояб.</div>
+<div><span class="tag">экспорт: React + FastAPI</span></div>
+</div></div>
+</div>
+<div class="k" style="margin-top:4px">Состояния экрана</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="st"><b style="color:#1a1d19;font-size:13.5px">Первый запуск</b>Пустой холст с тремя фреймами-входами: «Новый проект», «Демо: Python Calculator», «Импорт». Подсказка о масштабировании.</div>
+<div class="st"><b style="color:#1a1d19;font-size:13.5px">Пустая библиотека</b>Холст-приёмник: «Перетащите папку проекта сюда» + лента шаблонов с превью-картами.</div>
+<div class="st" style="border-color:#e6cf7a;background:#fffbea"><b style="color:#5c4a00;font-size:13.5px">Восстановление</b>calc_engine закрыт аварийно 14:58 — найдено автосохранение карты и 2 файлов.<span style="display:flex;gap:8px"><button class="btn">Сравнить</button><button class="btn" style="background:#2453c2;border-color:#2453c2;color:#fff">Восстановить</button></span></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1673 @@
+{
+  "product": "BlockCode AI 2.0",
+  "canvas": "BlockCode AI 2.0 — Design",
+  "screenCount": 78,
+  "navigation": {
+    "topBar": {
+      "studios": [
+        [
+          "Hub",
+          "Hub-Main"
+        ],
+        [
+          "Блоки",
+          "Block-Main"
+        ],
+        [
+          "Код",
+          "Code-Main"
+        ],
+        [
+          "Карта",
+          "Arch-Main"
+        ],
+        [
+          "Исполнение",
+          "Exec-Live"
+        ],
+        [
+          "Агенты",
+          "Agent-Main"
+        ],
+        [
+          "Приложение",
+          "App-UI"
+        ]
+      ],
+      "aiChip": "AICM-Proto",
+      "settings": "Set-Global",
+      "run": "Exec-Live"
+    },
+    "appSubNav": [
+      "App-UI",
+      "App-Backend",
+      "App-API",
+      "App-DB",
+      "App-Preview",
+      "App-Export"
+    ],
+    "mobileTabs": [
+      [
+        "Проекты",
+        "Mob-1"
+      ],
+      [
+        "Входящие",
+        "Mob-1"
+      ],
+      [
+        "Код",
+        "Mob-2"
+      ],
+      [
+        "Карта",
+        "Mob-2"
+      ],
+      [
+        "AI",
+        "Mob-3"
+      ]
+    ],
+    "upgReveal": {
+      "F4": "code",
+      "Alt+F7": "map",
+      "Alt+B": "blocks",
+      "Alt+T": "trace",
+      "Ctrl+Alt+U": "allProjections",
+      "Alt+Left/Right": "history"
+    },
+    "prototypeStart": [
+      "ScreenMap",
+      "Onboarding",
+      "Hub-Main"
+    ]
+  },
+  "screens": [
+    {
+      "id": "Main",
+      "file": "project/Main.dc.html",
+      "page": "p00",
+      "pageName": "00 — Brief",
+      "title": "00 — Product Brief & Requirements",
+      "kind": "discovery",
+      "size": [
+        1440,
+        1000
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-AI",
+      "file": "project/A-AI.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · AI Connection Manager",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Arch",
+      "file": "project/A-Arch.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Architecture Map",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Block",
+      "file": "project/A-Block.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Block Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Board",
+      "file": "project/A-Board.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Direction Board",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Code",
+      "file": "project/A-Code.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Code Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Hub",
+      "file": "project/A-Hub.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Project Hub",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "A-Mobile",
+      "file": "project/A-Mobile.dc.html",
+      "page": "pA",
+      "pageName": "01·A — Professional IDE",
+      "title": "A · Mobile",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-AI",
+      "file": "project/B-AI.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · AI Connection Manager",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Arch",
+      "file": "project/B-Arch.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Architecture Map",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Block",
+      "file": "project/B-Block.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Block Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Board",
+      "file": "project/B-Board.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Direction Board",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Code",
+      "file": "project/B-Code.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Code Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Hub",
+      "file": "project/B-Hub.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Project Hub",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "B-Mobile",
+      "file": "project/B-Mobile.dc.html",
+      "page": "pB",
+      "pageName": "01·B — Visual Workspace",
+      "title": "B · Mobile",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-AI",
+      "file": "project/C-AI.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · AI Connection Manager",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Arch",
+      "file": "project/C-Arch.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Architecture Map",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Block",
+      "file": "project/C-Block.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Block Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Board",
+      "file": "project/C-Board.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Direction Board",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Code",
+      "file": "project/C-Code.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Code Studio",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Hub",
+      "file": "project/C-Hub.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Project Hub",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "C-Mobile",
+      "file": "project/C-Mobile.dc.html",
+      "page": "pC",
+      "pageName": "01·C — AI-Native",
+      "title": "C · Mobile",
+      "kind": "discovery",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Compare",
+      "file": "project/Compare.dc.html",
+      "page": "p02",
+      "pageName": "02 — Comparison",
+      "title": "02 — Concepts Comparison",
+      "kind": "discovery",
+      "size": [
+        1440,
+        1100
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "DS-Color",
+      "file": "project/DS-Color.dc.html",
+      "page": "p03",
+      "pageName": "03 — Design System",
+      "title": "DS · Цвет и темы",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "DS-Comp",
+      "file": "project/DS-Comp.dc.html",
+      "page": "p03",
+      "pageName": "03 — Design System",
+      "title": "DS · Базовые компоненты",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "DS-Graph",
+      "file": "project/DS-Graph.dc.html",
+      "page": "p03",
+      "pageName": "03 — Design System",
+      "title": "DS · Узлы, блоки, редакторы, AI",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "DS-Type",
+      "file": "project/DS-Type.dc.html",
+      "page": "p03",
+      "pageName": "03 — Design System",
+      "title": "DS · Типографика и метрики",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Hub-Main",
+      "file": "project/Hub-Main.dc.html",
+      "page": "p04",
+      "pageName": "04 — Hub & Onboarding",
+      "title": "Project Hub · основное",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Onboarding",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Hub-States",
+      "file": "project/Hub-States.dc.html",
+      "page": "p04",
+      "pageName": "04 — Hub & Onboarding",
+      "title": "Project Hub · состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Onboarding",
+      "file": "project/Onboarding.dc.html",
+      "page": "p04",
+      "pageName": "04 — Hub & Onboarding",
+      "title": "Onboarding · 7 шагов (интерактивно)",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Block-Main",
+        "Hub-Main"
+      ]
+    },
+    {
+      "id": "Block-Diverge",
+      "file": "project/Block-Diverge.dc.html",
+      "page": "p05",
+      "pageName": "05 — Block Studio",
+      "title": "Block Studio · разрешение расхождения",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Block-Main"
+      ]
+    },
+    {
+      "id": "Block-Main",
+      "file": "project/Block-Main.dc.html",
+      "page": "p05",
+      "pageName": "05 — Block Studio",
+      "title": "Block Studio · блоки ⇄ Python",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Diverge",
+        "Code-Main",
+        "Exec-Live",
+        "Exec-Replay",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global",
+        "UPG-Nav"
+      ]
+    },
+    {
+      "id": "Block-States",
+      "file": "project/Block-States.dc.html",
+      "page": "p05",
+      "pageName": "05 — Block Studio",
+      "title": "Block Studio · состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Code-Diff",
+      "file": "project/Code-Diff.dc.html",
+      "page": "p06",
+      "pageName": "06 — Code Studio",
+      "title": "Code Studio · diff, поиск, история",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Code-Light",
+      "file": "project/Code-Light.dc.html",
+      "page": "p06",
+      "pageName": "06 — Code Studio",
+      "title": "Code Studio · светлая тема",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Review",
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Diff",
+        "Code-Main",
+        "Exec-Live",
+        "Exec-Replay",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Code-Main",
+      "file": "project/Code-Main.dc.html",
+      "page": "p06",
+      "pageName": "06 — Code Studio",
+      "title": "Code Studio · split, терминал, AI",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Review",
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Diff",
+        "Exec-Live",
+        "Exec-Replay",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Code-States",
+      "file": "project/Code-States.dc.html",
+      "page": "p06",
+      "pageName": "06 — Code Studio",
+      "title": "Code Studio · состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Arch-Canvas",
+      "file": "project/Arch-Canvas.dc.html",
+      "page": "p07",
+      "pageName": "07 — Architecture Map",
+      "title": "Architecture Map · код на холсте (доп. режим)",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Arch-Main",
+      "file": "project/Arch-Main.dc.html",
+      "page": "p07",
+      "pageName": "07 — Architecture Map",
+      "title": "Architecture Map · зависимости модулей",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Canvas",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Exec-Replay",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global",
+        "UPG-Nav"
+      ]
+    },
+    {
+      "id": "Arch-Modes",
+      "file": "project/Arch-Modes.dc.html",
+      "page": "p07",
+      "pageName": "07 — Architecture Map",
+      "title": "Architecture Map · 5 режимов и большие графы",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Exec-Live",
+      "file": "project/Exec-Live.dc.html",
+      "page": "p08",
+      "pageName": "08 — Live Execution",
+      "title": "Live Execution · живой запуск",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Exec-Replay",
+      "file": "project/Exec-Replay.dc.html",
+      "page": "p08",
+      "pageName": "08 — Live Execution",
+      "title": "Live Execution · воспроизведение трассы",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Main",
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Exec-States",
+      "file": "project/Exec-States.dc.html",
+      "page": "p08",
+      "pageName": "08 — Live Execution",
+      "title": "Live Execution · состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "AICM-Entry",
+      "file": "project/AICM-Entry.dc.html",
+      "page": "p09",
+      "pageName": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · входы, переключатель, Ollama",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto"
+      ]
+    },
+    {
+      "id": "AICM-Policy",
+      "file": "project/AICM-Policy.dc.html",
+      "page": "p09",
+      "pageName": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · типы, резерв, стоимость, ключи",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "AICM-Proto",
+      "file": "project/AICM-Proto.dc.html",
+      "page": "p09",
+      "pageName": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · окно (интерактивно)",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "AICM-States",
+      "file": "project/AICM-States.dc.html",
+      "page": "p09",
+      "pageName": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · 12 состояний",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "AIA-Main",
+      "file": "project/AIA-Main.dc.html",
+      "page": "p10",
+      "pageName": "10 — AI Assistant & Review",
+      "title": "AI Assistant · диалог и контекст",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Review",
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "AIA-Review",
+      "file": "project/AIA-Review.dc.html",
+      "page": "p10",
+      "pageName": "10 — AI Assistant & Review",
+      "title": "AI Changeset Review · частичное принятие (интерактивно)",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "AIA-States",
+      "file": "project/AIA-States.dc.html",
+      "page": "p10",
+      "pageName": "10 — AI Assistant & Review",
+      "title": "AI Assistant · состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": [
+        "AICM-Proto"
+      ]
+    },
+    {
+      "id": "Agent-Main",
+      "file": "project/Agent-Main.dc.html",
+      "page": "p11",
+      "pageName": "11 — Agent Studio",
+      "title": "Agent Studio · граф calc_assistant",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Run",
+        "App-UI",
+        "Arch-Main",
+        "Arch-Modes",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Agent-Run",
+      "file": "project/Agent-Run.dc.html",
+      "page": "p11",
+      "pageName": "11 — Agent Studio",
+      "title": "Agent Studio · тестовый запуск, журнал, I/O",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "Agent-States",
+      "file": "project/Agent-States.dc.html",
+      "page": "p11",
+      "pageName": "11 — Agent Studio",
+      "title": "Agent Studio · разрешения и состояния",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": [
+        "AICM-Proto"
+      ]
+    },
+    {
+      "id": "App-API",
+      "file": "project/App-API.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · API Designer",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-Backend",
+        "App-DB",
+        "App-Export",
+        "App-Preview",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "App-Backend",
+      "file": "project/App-Backend.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · Backend Designer",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-API",
+        "App-DB",
+        "App-Export",
+        "App-Preview",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "App-DB",
+      "file": "project/App-DB.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · Database Designer",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-API",
+        "App-Backend",
+        "App-Export",
+        "App-Preview",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "App-Export",
+      "file": "project/App-Export.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · Export",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-API",
+        "App-Backend",
+        "App-DB",
+        "App-Preview",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "App-Preview",
+      "file": "project/App-Preview.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · Preview на 3 размерах",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-API",
+        "App-Backend",
+        "App-DB",
+        "App-Export",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global"
+      ]
+    },
+    {
+      "id": "App-UI",
+      "file": "project/App-UI.dc.html",
+      "page": "p12",
+      "pageName": "12 — App Builder",
+      "title": "App Builder · UI Designer",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-API",
+        "App-Backend",
+        "App-DB",
+        "App-Export",
+        "App-Preview",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global",
+        "UPG-Nav"
+      ]
+    },
+    {
+      "id": "Set-Global",
+      "file": "project/Set-Global.dc.html",
+      "page": "p13",
+      "pageName": "13 — Settings",
+      "title": "Global Settings · внешний вид",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Project",
+        "Set-Sections"
+      ]
+    },
+    {
+      "id": "Set-Project",
+      "file": "project/Set-Project.dc.html",
+      "page": "p13",
+      "pageName": "13 — Settings",
+      "title": "Project Settings · AI в проекте",
+      "kind": "screen",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AICM-Proto",
+        "Agent-Main",
+        "App-UI",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Live",
+        "Hub-Main",
+        "ScreenMap",
+        "Set-Global",
+        "Set-Sections"
+      ]
+    },
+    {
+      "id": "Set-Sections",
+      "file": "project/Set-Sections.dc.html",
+      "page": "p13",
+      "pageName": "13 — Settings",
+      "title": "Global Settings · все разделы",
+      "kind": "states",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": [
+        "AICM-Proto"
+      ]
+    },
+    {
+      "id": "Mob-1",
+      "file": "project/Mob-1.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · проекты, проект, входящие",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-2",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-2",
+      "file": "project/Mob-2.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · код, правка, карта",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-3",
+      "file": "project/Mob-3.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · AI-диалог, ревью, подключение",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-2",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-4",
+      "file": "project/Mob-4.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · исполнение, уведомления, preview",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-2",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-5",
+      "file": "project/Mob-5.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · новый проект, файлы, редактор",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-2",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-6",
+      "file": "project/Mob-6.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · блоки, исполнение, архитектура",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-2",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Mob-7",
+      "file": "project/Mob-7.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Mobile · AI-workflow, подключения, резерв",
+      "kind": "mobile",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "Mob-1",
+        "Mob-2",
+        "Mob-3",
+        "ScreenMap"
+      ]
+    },
+    {
+      "id": "Tab-Land",
+      "file": "project/Tab-Land.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Tablet · ландшафт, 3 панели",
+      "kind": "tablet",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Tab-Port",
+      "file": "project/Tab-Port.dc.html",
+      "page": "p14",
+      "pageName": "14 — Mobile & Tablet",
+      "title": "Tablet · портрет: блоки и карта",
+      "kind": "tablet",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "Flows",
+      "file": "project/Flows.dc.html",
+      "page": "p15",
+      "pageName": "15 — Flows, UPG & Screen Map",
+      "title": "Пользовательские сценарии",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Main",
+        "AIA-Review",
+        "AICM-Proto",
+        "AICM-States",
+        "Agent-Main",
+        "Agent-Run",
+        "Agent-States",
+        "App-API",
+        "App-Backend",
+        "App-DB",
+        "App-Export",
+        "App-Preview",
+        "App-UI",
+        "Arch-Main",
+        "Block-Diverge",
+        "Block-Main",
+        "Code-Diff",
+        "Code-Main",
+        "Exec-Replay",
+        "Hub-Main",
+        "Mob-1",
+        "Mob-3",
+        "Mob-5",
+        "Mob-6",
+        "Mob-7",
+        "Onboarding"
+      ]
+    },
+    {
+      "id": "ScreenMap",
+      "file": "project/ScreenMap.dc.html",
+      "page": "p15",
+      "pageName": "15 — Flows, UPG & Screen Map",
+      "title": "Карта экранов и навигации · старт прототипа",
+      "kind": "doc",
+      "size": [
+        1440,
+        1200
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Main",
+        "AIA-Review",
+        "AIA-States",
+        "AICM-Entry",
+        "AICM-Policy",
+        "AICM-Proto",
+        "AICM-States",
+        "Agent-Main",
+        "Agent-Run",
+        "Agent-States",
+        "App-API",
+        "App-Backend",
+        "App-DB",
+        "App-Export",
+        "App-Preview",
+        "App-UI",
+        "Arch-Canvas",
+        "Arch-Main",
+        "Arch-Modes",
+        "Block-Diverge",
+        "Block-Main",
+        "Block-States",
+        "Code-Diff",
+        "Code-Light",
+        "Code-Main",
+        "Code-States",
+        "DS-Color",
+        "DS-Comp",
+        "DS-Graph",
+        "DS-Type",
+        "Exec-Live",
+        "Exec-Replay",
+        "Exec-States",
+        "Flows",
+        "HO-AI",
+        "HO-Rules",
+        "HO-Stack",
+        "Hub-Main",
+        "Hub-States",
+        "Mob-1",
+        "Mob-2",
+        "Mob-3",
+        "Mob-4",
+        "Mob-5",
+        "Mob-6",
+        "Mob-7",
+        "Onboarding",
+        "QA-Audit",
+        "Set-Global",
+        "Set-Project",
+        "Set-Sections",
+        "Tab-Land",
+        "Tab-Port",
+        "UPG-Nav"
+      ]
+    },
+    {
+      "id": "UPG-Nav",
+      "file": "project/UPG-Nav.dc.html",
+      "page": "p15",
+      "pageName": "15 — Flows, UPG & Screen Map",
+      "title": "UPG · переходы блок ↔ код ↔ карта ↔ трасса",
+      "kind": "doc",
+      "size": [
+        1440,
+        1000
+      ],
+      "interactive": true,
+      "linksTo": [
+        "AIA-Review",
+        "Agent-Main",
+        "App-Backend",
+        "Arch-Main",
+        "Block-Main",
+        "Code-Main",
+        "Exec-Replay"
+      ]
+    },
+    {
+      "id": "HO-AI",
+      "file": "project/HO-AI.dc.html",
+      "page": "p16",
+      "pageName": "16 — Developer Handoff",
+      "title": "Handoff 2 · AICM, интеграции, состояния",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "HO-Rules",
+      "file": "project/HO-Rules.dc.html",
+      "page": "p16",
+      "pageName": "16 — Developer Handoff",
+      "title": "Handoff 3 · адаптив, взаимодействия, данные, решения",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "HO-Stack",
+      "file": "project/HO-Stack.dc.html",
+      "page": "p16",
+      "pageName": "16 — Developer Handoff",
+      "title": "Handoff 1 · стек, структура, компоненты",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": false,
+      "linksTo": []
+    },
+    {
+      "id": "QA-Audit",
+      "file": "project/QA-Audit.dc.html",
+      "page": "p16",
+      "pageName": "16 — Developer Handoff",
+      "title": "Финальная проверка согласованности",
+      "kind": "doc",
+      "size": [
+        1440,
+        900
+      ],
+      "interactive": true,
+      "linksTo": [
+        "ScreenMap"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "p00",
+      "name": "00 — Brief"
+    },
+    {
+      "id": "pA",
+      "name": "01·A — Professional IDE"
+    },
+    {
+      "id": "pB",
+      "name": "01·B — Visual Workspace"
+    },
+    {
+      "id": "pC",
+      "name": "01·C — AI-Native"
+    },
+    {
+      "id": "p02",
+      "name": "02 — Comparison"
+    },
+    {
+      "id": "p03",
+      "name": "03 — Design System"
+    },
+    {
+      "id": "p04",
+      "name": "04 — Hub & Onboarding"
+    },
+    {
+      "id": "p05",
+      "name": "05 — Block Studio"
+    },
+    {
+      "id": "p06",
+      "name": "06 — Code Studio"
+    },
+    {
+      "id": "p07",
+      "name": "07 — Architecture Map"
+    },
+    {
+      "id": "p08",
+      "name": "08 — Live Execution"
+    },
+    {
+      "id": "p09",
+      "name": "09 — AI Connection Manager"
+    },
+    {
+      "id": "p10",
+      "name": "10 — AI Assistant & Review"
+    },
+    {
+      "id": "p11",
+      "name": "11 — Agent Studio"
+    },
+    {
+      "id": "p12",
+      "name": "12 — App Builder"
+    },
+    {
+      "id": "p13",
+      "name": "13 — Settings"
+    },
+    {
+      "id": "p14",
+      "name": "14 — Mobile & Tablet"
+    },
+    {
+      "id": "p15",
+      "name": "15 — Flows, UPG & Screen Map"
+    },
+    {
+      "id": "p16",
+      "name": "16 — Developer Handoff"
+    }
+  ]
+}

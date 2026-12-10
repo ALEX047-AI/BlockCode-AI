@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Block Studio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;border-bottom:1px solid var(--line);background:var(--panel)">
+<a href="Hub-Main.dc.html" style="display:flex;align-items:center;gap:8px;font:700 13px 'IBM Plex Sans';color:var(--fg);text-decoration:none"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" fill="var(--acc)"/><rect x="10" y="1" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="1" y="10" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="10" y="10" width="7" height="7" fill="var(--ai)"/></svg>calc_engine</a>
+<span class="mono" style="font-size:11px;color:var(--fg3)">⎇ main*</span>
+<div style="display:flex;margin-left:6px"><a class="tab" href="Hub-Main.dc.html" style="height:40px">Hub</a><a class="tab on" href="Block-Main.dc.html" style="height:40px">Блоки</a><a class="tab" href="Code-Main.dc.html" style="height:40px">Код</a><a class="tab" href="Arch-Main.dc.html" style="height:40px">Карта</a><a class="tab" href="Exec-Live.dc.html" style="height:40px">Исполнение</a><a class="tab" href="Agent-Main.dc.html" style="height:40px">Агенты</a><a class="tab" href="App-UI.dc.html" style="height:40px">Приложение</a></div>
+<div style="flex:1"></div>
+<div class="in ph" style="width:260px;height:26px;justify-content:space-between;font-size:12px">Команда, поиск или вопрос AI<span class="kbd">Ctrl K</span></div>
+
+<a class="chip" href="AICM-Proto.dc.html" style="height:26px;box-sizing:border-box"><span class="dot" style="background:var(--ok)"></span>OpenRouter · codestral-2508</a>
+<a class="btn ic gh" href="Set-Global.dc.html" aria-label="Настройки"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4"/></svg></a>
+<a class="btn pri" href="Exec-Live.dc.html" style="margin-right:10px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--accfg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l10 6-10 6z"/></svg>Запустить main.py</a>
+</div>
+<div style="flex:1;display:flex;min-height:0">
+<div style="width:44px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column"><div title="Проект" style="height:40px;display:flex;align-items:center;justify-content:center;box-shadow:inset 2px 0 var(--acc);"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l2 2h5v10H3z"/></svg></div><div title="Поиск" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></div><div title="UPG" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="9" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="14" cy="14" r="2.2"/><path d="M6 8l6-3M6 10l6 3"/></svg></div><div title="Git" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="5" cy="14" r="2"/><circle cx="13" cy="7" r="2"/><path d="M5 6v6M13 9c0 3-4 3-8 3"/></svg></div><div title="AI" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1.6 4.4L15 8l-4.4 1.6L9 14l-1.6-4.4L3 8l4.4-1.6z"/></svg></div><div title="Входящие" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V8a4 4 0 018 0v4l1.5 2h-11z"/><path d="M7.5 15.5a1.5 1.5 0 003 0"/></svg></div><div style="flex:1"></div><div style="height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4"/></svg></div></div>
+<div style="flex:1;display:grid;grid-template-columns:200px minmax(0,1fr) 280px;min-height:0;min-width:0">
+<div style="background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden"><div style="padding:8px;display:flex;flex-direction:column;gap:2px">
+<div class="in ph" style="margin-bottom:8px;justify-content:space-between">Найти блок…<span class="kbd">/</span></div>
+<div class="k" style="padding:2px 8px 4px">Категории</div>
+<div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-logic)"></span>Логика<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">12</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-loop)"></span>Циклы<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">6</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-math)"></span>Математика<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">18</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-var)"></span>Переменные<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">4</span></div><div class="tr on"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-fn)"></span>Функции<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">7</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-cls)"></span>Классы и объекты<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">9</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-io)"></span>Ввод / вывод<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">5</span></div><div class="tr"><span style="width:10px;height:10px;border-radius:2px;background:var(--b-exc)"></span>Исключения<span class="mono" style="margin-left:auto;font-size:11px;color:var(--fg3)">4</span></div>
+<div class="k" style="padding:12px 8px 4px;display:flex;justify-content:space-between">Переменные<span style="color:var(--acc)">+</span></div>
+<div class="tr mono" style="font-size:12px">node<span style="margin-left:auto;color:var(--fg3);font-size:11px">Node</span></div><div class="tr mono" style="font-size:12px">left<span style="margin-left:auto;color:var(--fg3);font-size:11px">float</span></div><div class="tr mono" style="font-size:12px">right<span style="margin-left:auto;color:var(--fg3);font-size:11px">float</span></div><div class="tr mono" style="font-size:12px">precision<span style="margin-left:auto;color:var(--fg3);font-size:11px">int</span></div>
+<div class="k" style="padding:12px 8px 4px;display:flex;justify-content:space-between">Функции проекта<span style="color:var(--acc)">+</span></div>
+<div class="tr mono" style="font-size:12px">evaluate(node)</div><div class="tr mono" style="font-size:12px">apply_op(op, a, b)</div><div class="tr mono" style="font-size:12px">tokenize(src)</div><div class="tr mono" style="font-size:12px">Parser.parse_expr()</div>
+</div></div>
+<div style="display:flex;flex-direction:column;min-width:0;min-height:0;position:relative">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden"><div style="height:32px;flex:none;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--panel)">
+<span class="etab on">evaluator.blocks</span><span class="etab">ops.blocks</span><span class="etab">main.blocks</span><div style="flex:1"></div>
+<span class="mono" style="font-size:11px;color:var(--fg3);padding:0 8px">UPG: calculator › evaluator › Evaluator › evaluate</span>
+<span class="chip" style="margin-right:6px">Вид: блоки | код ▾</span></div>
+<div style="padding:7px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--warnbg);border-bottom:1px solid var(--line);font-size:12px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--warn)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l7.5 13h-15z"/><path d="M9 7v4M9 13v.5"/></svg><span style="flex:1 1 300px"><b>Расхождение:</b> evaluator.py изменён вручную (стр. 13–14), 1 конструкция без блока.</span><a class="btn sm" href="Block-Diverge.dc.html">Разобрать…</a><span class="btn sm ai">AI: создать блоки</span></div>
+<div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0">
+<div style="position:relative;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:20px 20px">
+<div style="position:absolute;left:24px;top:24px"><div style="display:flex;flex-direction:column;gap:4px">
+<div><span class="blk" style="background:var(--b-fn);border-radius:4px 4px 4px 0">функция <span class="sl">evaluate</span>( <span class="sl">node</span> ) → <span class="sl">float</span></span></div>
+<div style="border-left:12px solid var(--b-fn);padding:4px 0 4px 6px;display:flex;flex-direction:column;gap:4px"><div><span class="blk" style="background:var(--b-logic);">если <span class="sl">node.kind</span> = <span class="sl">"num"</span></span></div><div style="border-left:10px solid var(--b-logic);padding:2px 0 2px 6px;margin-top:-4px"><div><span class="blk" style="background:var(--b-fn);">вернуть <span class="sl">node.value</span></span></div></div><div><span class="blk" style="background:var(--b-var);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)">задать <span class="sl">left</span> = evaluate( <span class="sl">node.left</span> )</span></div><div><span class="blk" style="background:var(--b-var);">задать <span class="sl">right</span> = evaluate( <span class="sl">node.right</span> )</span></div><div><span class="blk" style="background:var(--b-io);border:1.5px dashed var(--warn)">⧉ код-блок · стр. 13–14 · только чтение</span></div><div><span class="blk" style="background:var(--b-fn);outline:2px solid var(--err);outline-offset:1px">вернуть <span class="sl" style="background:var(--b-math)">round( apply_op(op, left, right), precision )</span></span></div></div>
+<div style="width:110px;height:10px;background:var(--b-fn);border-radius:0 0 4px 4px"></div></div></div>
+<div class="menu" style="position:absolute;left:250px;top:150px;width:220px">
+<div class="mi">Показать в Python<span class="kbd">F4</span></div><a class="mi" href="Arch-Main.dc.html" style="text-decoration:none">Показать на карте<span class="kbd">Alt F7</span></a><a class="mi" href="Exec-Replay.dc.html" style="text-decoration:none">Показать в трассе</a>
+<div class="mi">Свернуть в функцию…</div><div class="mi">Отключить блок</div><div class="mi">Дублировать<span class="kbd">Ctrl D</span></div>
+<div style="border-top:1px solid var(--line);margin:3px 0"></div><div class="mi" style="color:var(--ai)"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1.6 4.4L15 8l-4.4 1.6L9 14l-1.6-4.4L3 8l4.4-1.6z"/></svg>Объяснить блок</div><div class="mi" style="color:var(--err)">Удалить<span class="kbd">Del</span></div></div>
+<div style="position:absolute;left:12px;bottom:12px;display:flex;gap:4px"><span class="btn sm ic">−</span><span class="chip">100 %</span><span class="btn sm ic">+</span><span class="btn sm">Вписать</span><span class="btn sm">Упорядочить</span></div>
+<div style="position:absolute;right:12px;bottom:12px;width:150px;height:92px;background:var(--panel);border:1px solid var(--line);border-radius:4px">
+<div style="position:absolute;left:10px;top:10px;width:56px;height:7px;background:var(--b-fn)"></div><div style="position:absolute;left:18px;top:21px;width:44px;height:5px;background:var(--b-logic)"></div><div style="position:absolute;left:18px;top:31px;width:70px;height:5px;background:var(--b-var)"></div><div style="position:absolute;left:18px;top:41px;width:70px;height:5px;background:var(--b-var)"></div><div style="position:absolute;left:18px;top:51px;width:74px;height:5px;background:var(--b-io)"></div><div style="position:absolute;left:18px;top:61px;width:84px;height:5px;background:var(--b-fn)"></div>
+<div style="position:absolute;left:5px;top:5px;width:118px;height:70px;border:1px solid var(--acc)"></div></div>
+</div>
+<div style="border-left:1px solid var(--line);background:var(--sunken);display:flex;flex-direction:column;min-width:0">
+<div class="tabs" style="background:var(--panel)"><span class="tab on">Python</span><span class="tab">Diff</span><div style="flex:1"></div><span class="chip" style="align-self:center;margin-right:6px">⇄ синхр.</span></div>
+<div style="padding:6px 0;flex:1;font-size:12px" class="py12"><div class="ln "><span style="text-align:center"></span><span>4</span><span><span class="kw">class</span> <span class="ty">Evaluator</span>:</span></div><div class="ln "><span style="text-align:center"></span><span>5</span><span>    <span class="kw">def</span> <span class="fn">__init__</span>(self, precision: int = <span class="nu">10</span>):</span></div><div class="ln "><span style="text-align:center"></span><span>6</span><span>        self.precision = precision</span></div><div class="ln "><span style="text-align:center"></span><span>7</span><span> </span></div><div class="ln "><span style="text-align:center"></span><span>8</span><span>    <span class="kw">def</span> <span class="fn">evaluate</span>(self, node: <span class="ty">Node</span>) -&gt; float:</span></div><div class="ln "><span style="text-align:center"></span><span>9</span><span>        <span class="kw">if</span> node.kind == <span class="st">"num"</span>:</span></div><div class="ln "><span style="text-align:center"></span><span>10</span><span>            <span class="kw">return</span> node.value</span></div><div class="ln hl"><span style="text-align:center"></span><span>11</span><span>        left = self.evaluate(node.left)</span></div><div class="ln "><span style="text-align:center"></span><span>12</span><span>        right = self.evaluate(node.right)</span></div><div class="ln wr"><span style="text-align:center"><span style="color:var(--warn)">✎</span></span><span>13</span><span>        <span class="kw">if</span> node.op == <span class="st">"/"</span> <span class="kw">and</span> right == <span class="nu">0</span>:</span></div><div class="ln wr"><span style="text-align:center"><span style="color:var(--warn)">✎</span></span><span>14</span><span>            <span class="kw">raise</span> <span class="ty">CalcError</span>(<span class="st">"деление на ноль"</span>)</span></div><div class="ln er"><span style="text-align:center"><span style="color:var(--err)">✕</span></span><span>15</span><span>        <span class="kw">return</span> round(apply_op(node.op, left, right),</span></div><div class="ln "><span style="text-align:center"></span><span>16</span><span>                     self.precision)</span></div></div>
+<div style="padding:7px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--fg3);display:flex;gap:8px"><span>Только чтение · правка в</span><a href="Code-Main.dc.html">Code Studio</a><div style="flex:1"></div><span class="mono">стр. 11 ↔ #b-0217</span></div>
+</div></div></div>
+<div style="height:120px;flex:none;border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;overflow:hidden"><div class="tabs"><span class="tab on">Проблемы <span class="mono" style="color:var(--err)">2</span></span><span class="tab">История изменений</span><span class="tab">Вывод</span><span class="tab">Терминал</span></div>
+<div style="padding:6px 12px;display:flex;flex-direction:column;gap:5px;font-size:12.5px">
+<div style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:var(--err)"></span>ZeroDivisionError при right = 0 в «вернуть round(apply_op…)» · run-0412<a class="mono" href="Exec-Replay.dc.html" style="margin-left:auto;font-size:11.5px">ops.py:9 · шаг 23</a></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:var(--warn)"></span>Код-блок без визуального представления<span class="mono" style="margin-left:auto;font-size:11.5px;color:var(--fg2)">evaluator.py:13–14</span></div>
+<div style="display:flex;gap:10px;align-items:center;color:var(--fg2)"><span class="dot" style="background:var(--acc)"></span>precision не изменяется после __init__ — можно сделать константой<span class="mono" style="margin-left:auto;font-size:11.5px">evaluator.py:6</span></div>
+</div></div>
+</div>
+<div style="background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden"><div class="tabs"><span class="tab on">Инспектор</span><span class="tab">AI</span><span class="tab">UPG</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="font:600 14px 'IBM Plex Sans'">Блок «задать»</div>
+<div style="display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:12px">
+<span style="color:var(--fg3)">ID</span><span class="mono">variables_set · #b-0217</span>
+<span style="color:var(--fg3)">Переменная</span><span class="in" style="height:24px">left</span>
+<span style="color:var(--fg3)">Тип</span><span class="mono">float (выведен)</span>
+<span style="color:var(--fg3)">Значение</span><span class="mono">evaluate(node.left)</span>
+<span style="color:var(--fg3)">Python</span><span class="mono" style="color:var(--acc)">evaluator.py:11</span>
+<span style="color:var(--fg3)">В трассе</span><span class="mono">12.0 · run-0412 · шаг 20</span></div>
+<div class="k">Показать это же в</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><a class="btn sm" href="Code-Main.dc.html">Код · F4</a><a class="btn sm" href="Arch-Main.dc.html">Карта · Alt F7</a><a class="btn sm" href="Exec-Replay.dc.html">Трасса</a><a class="btn sm" href="UPG-Nav.dc.html">UPG-связи</a></div>
+<div class="k">Комментарий к блоку</div><div class="in ph" style="height:48px;align-items:flex-start;padding-top:6px">Добавить комментарий…</div>
+<label style="display:flex;gap:8px;align-items:center;font-size:12px"><input type="checkbox" style="accent-color:var(--acc)">Отключить блок (исключить из кода)</label>
+<div class="note" style="border-color:var(--ai);background:var(--aibg);color:var(--fg)"><span class="aib">AI</span> Объяснение доступно в вкладке AI. Контекст: этот блок, evaluator.py, run-0412.</div>
+</div></div>
+</div>
+</div>
+<div style="height:22px;flex:none;border-top:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:16px;padding:0 12px;font:400 11px 'JetBrains Mono';color:var(--fg2);white-space:nowrap;overflow:hidden"><span>⎇ main*</span><span style="color:var(--err)">● 1</span><span style="color:var(--warn)">▲ 1</span><span>Блоки: 14 · связано с кодом 13/14</span><div style="flex:1"></div><span>OpenRouter · codestral-2508</span><span>Python 3.12 (venv)</span><span>UTF-8</span><span>RU</span><a href="ScreenMap.dc.html" style="color:var(--fg2)">⌂ Карта экранов · прототип</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

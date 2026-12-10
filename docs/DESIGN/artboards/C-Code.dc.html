@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>C — Code Studio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4cc2ae}a:hover{color:#7fd8c8}
+.k{font:500 10.5px/1.3 'Fira Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#948d82}
+.btn{font:600 12.5px/1 'Golos Text',sans-serif;height:30px;padding:0 12px;border-radius:6px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:inline-flex;align-items:center;gap:6px}
+.pri{background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b}
+.ai{font:600 10px/1 'Fira Code',monospace;letter-spacing:.04em;color:#1c1208;background:#f0a35e;padding:3px 5px;border-radius:3px;display:inline-block}
+.cx{display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font:500 10px 'Golos Text';color:#948d82;width:64px}
+.rl i{width:20px;height:20px;border:1.5px solid currentColor;border-radius:5px;display:block;box-sizing:border-box}
+.mono{font-family:'Fira Code',monospace}
+.ln{display:grid;grid-template-columns:22px 32px 1fr;font:400 12.5px/22px 'Fira Code',monospace;white-space:pre;color:#edeae4}
+.ln span:nth-child(2){color:#6f695f;text-align:right;padding-right:12px}
+.kw{color:#e59a7a}.fn{color:#8fb4ff}.st{color:#a8d08d}.ty{color:#d4a5f5}.nu{color:#7fd8c8}.cm{color:#948d82}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.dl{display:grid;grid-template-columns:30px 1fr;font:400 12px/21px 'Fira Code',monospace;white-space:pre;color:#ddd7cd}
+.dl span:first-child{color:#6f695f;text-align:right;padding-right:10px}
+.add{background:#17301f}.add span:first-child{color:#6cc58a}
+.del{background:#3a1c19}.del span:first-child{color:#f06a5d}
+.fl{display:flex;align-items:center;gap:8px;padding:7px 10px;font:400 12px 'Fira Code';color:#ddd7cd;border-radius:6px}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:#141312;color:#edeae4;font-family:'Golos Text',sans-serif;display:flex;flex-direction:column">
+<div style="height:48px;flex:none;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #34312c;background:#1b1a18">
+<div style="font:700 13.5px 'Golos Text';display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#4cc2ae" stroke-width="1.6"/><path d="M6 9h6M9 6v6" stroke="#4cc2ae" stroke-width="1.6"/></svg>calc_engine</div>
+<span class="mono" style="font-size:11.5px;color:#948d82">⎇ main*</span>
+<div style="flex:1"></div>
+<div style="width:520px;height:32px;border-radius:8px;background:#24221f;border:1px solid #403c36;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#b3ada3"><span style="color:#4cc2ae">›</span>Спросить, найти или выполнить команду…<span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">Ctrl K</span></div>
+<div style="flex:1"></div>
+<span class="cx"><span class="dot" style="background:#6cc58a"></span>OpenRouter · codestral-2508</span>
+<button class="btn">▶ Запуск</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:64px 1fr 340px;min-height:0">
+<div style="background:#1b1a18;border-right:1px solid #34312c;display:flex;flex-direction:column;padding-top:6px"><div class="rl" style=""><i></i>Hub</div><div class="rl" style=""><i></i>Блоки</div><div class="rl" style="color:#edeae4;box-shadow:inset 2px 0 #4cc2ae"><i></i>Код</div><div class="rl" style=""><i></i>Карта</div><div class="rl" style=""><i></i>Запуск</div><div class="rl" style=""><i></i>Агенты</div><div class="rl" style=""><i></i>Прил.</div><div class="rl" style=""><i></i>AI</div></div>
+<div style="min-width:0;display:flex;flex-direction:column;position:relative"><div style="height:38px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #34312c;font-size:12.5px">
+<span class="ai">AI</span><b>Ревью: проверка деления на ноль в apply_op</b><span class="mono" style="font-size:11px;color:#948d82">changeset #7 · codestral-2508 · 14:44</span><div style="flex:1"></div><span class="cx">Было | Станет</span><span class="cx" style="color:#948d82">Единый diff</span>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:220px 1fr;min-height:0">
+<div style="border-right:1px solid #34312c;padding:10px 8px;display:flex;flex-direction:column;gap:2px;background:#171615">
+<div class="k" style="padding:2px 10px 6px">Затронутые файлы · 3</div>
+<label class="fl" style="background:#24221f"><input type="checkbox" checked style="accent-color:#4cc2ae">ops.py<span style="margin-left:auto;color:#6cc58a">+2</span></label>
+<label class="fl"><input type="checkbox" checked style="accent-color:#4cc2ae">evaluator.py<span style="margin-left:auto;color:#f06a5d">−2</span></label>
+<label class="fl"><input type="checkbox" style="accent-color:#4cc2ae">test_evaluator.py<span style="margin-left:auto;color:#6cc58a">+5</span></label>
+<div class="k" style="padding:16px 10px 6px">Последствия</div>
+<div style="padding:0 10px;font-size:12px;line-height:1.5;color:#b3ada3">Блоки evaluate будут перегенерированы (−2 блока).<br>Связь evaluator → CalcError исчезнет с карты.<br>Тесты: не запускались.</div>
+<div class="k" style="padding:16px 10px 6px">Проект</div>
+<div class="fl" style="color:#b3ada3">main.py</div><div class="fl" style="color:#b3ada3">calculator/</div><div class="fl" style="color:#b3ada3;padding-left:22px">parser.py</div><div class="fl" style="color:#b3ada3;padding-left:22px">tokenizer.py</div>
+</div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="font-size:13px;line-height:1.55;color:#ddd7cd;background:#1b1a18;border:1px solid #34312c;border-radius:8px;padding:10px 12px"><span class="ai">AI</span> <b>Объяснение.</b> Проверка в evaluator.py решает проблему только для одного вызывающего. <span class="mono" style="font-size:12px">apply_op</span> — единственное место деления, поэтому защиту лучше поставить там; ручная ветка становится лишней. Тест фиксирует поведение для <span class="mono" style="font-size:12px">12 / (3 - 3)</span>.</div>
+<div style="border:1px solid #34312c;border-radius:8px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b1a18;border-bottom:1px solid #34312c;font-size:12.5px"><input type="checkbox" checked aria-label="ops.py" style="accent-color:#4cc2ae"><b class="mono" style="font-size:12.5px">ops.py</b><span class="mono" style="font-size:11px;color:#948d82">@@ 8 → 8,4</span><div style="flex:1"></div><span style="font-size:12px;color:#b3ada3">ханк 1 из 1</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr">
+<div style="border-right:1px solid #34312c;padding:4px 0"><div class="k" style="padding:2px 10px 4px">Было</div><div class="dl "><span>3</span><span><span class="kw">def</span> <span class="fn">apply_op</span>(op, a, b):</span></div><div class="dl "><span>4</span><span>    <span class="kw">if</span> op == <span class="st">"+"</span>: <span class="kw">return</span> a + b</span></div><div class="dl "><span>⋮</span><span></span></div><div class="dl "><span>8</span><span>    <span class="kw">if</span> op == <span class="st">"/"</span>:</span></div><div class="dl add" style="background:transparent"><span></span><span></span></div><div class="dl add" style="background:transparent"><span></span><span></span></div><div class="dl "><span>9</span><span>        <span class="kw">return</span> a / b</span></div><div class="dl "><span>10</span><span>    <span class="kw">raise</span> <span class="ty">ValueError</span>(op)</span></div></div><div style="padding:4px 0"><div class="k" style="padding:2px 10px 4px">Станет</div><div class="dl "><span>3</span><span><span class="kw">def</span> <span class="fn">apply_op</span>(op, a, b):</span></div><div class="dl "><span>4</span><span>    <span class="kw">if</span> op == <span class="st">"+"</span>: <span class="kw">return</span> a + b</span></div><div class="dl "><span>⋮</span><span></span></div><div class="dl "><span>8</span><span>    <span class="kw">if</span> op == <span class="st">"/"</span>:</span></div><div class="dl add"><span>+9</span><span>        <span class="kw">if</span> b == 0:</span></div><div class="dl add"><span>+10</span><span>            <span class="kw">raise</span> <span class="ty">CalcError</span>(<span class="st">"деление на ноль"</span>)</span></div><div class="dl "><span>11</span><span>        <span class="kw">return</span> a / b</span></div><div class="dl "><span>12</span><span>    <span class="kw">raise</span> <span class="ty">ValueError</span>(op)</span></div></div></div></div>
+<div style="border:1px solid #34312c;border-radius:8px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b1a18;border-bottom:1px solid #34312c;font-size:12.5px"><input type="checkbox" checked aria-label="evaluator.py" style="accent-color:#4cc2ae"><b class="mono" style="font-size:12.5px">evaluator.py</b><span class="mono" style="font-size:11px;color:#948d82">@@ 12,4 → 12,2</span><div style="flex:1"></div><span style="font-size:12px;color:#b3ada3">удаляет вашу ручную правку ✎</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr">
+<div style="border-right:1px solid #34312c;padding:4px 0"><div class="dl "><span>12</span><span>    right = self.evaluate(node.right)</span></div><div class="dl del"><span>13</span><span>    <span class="kw">if</span> node.op == <span class="st">"/"</span> <span class="kw">and</span> right == 0:</span></div><div class="dl del"><span>14</span><span>        <span class="kw">raise</span> <span class="ty">CalcError</span>(…)</span></div><div class="dl "><span>15</span><span>    <span class="kw">return</span> round(apply_op(…</span></div></div><div style="padding:4px 0"><div class="dl "><span>12</span><span>    right = self.evaluate(node.right)</span></div><div class="dl del" style="background:transparent"><span></span><span></span></div><div class="dl del" style="background:transparent"><span></span><span></span></div><div class="dl "><span>13</span><span>    <span class="kw">return</span> round(apply_op(…</span></div></div></div></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px"><button class="btn">Применить и запустить тесты</button><div style="flex:1"></div><span style="font-size:12px;color:#b3ada3">Выбрано 2 из 3 файлов</span><button class="btn">Отклонить всё</button><button class="btn pri">Принять выбранное</button></div>
+</div>
+</div></div>
+<div style="background:#1b1a18;border-left:1px solid #34312c;display:flex;flex-direction:column;min-width:0"><div style="height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #34312c;font-size:12.5px"><b>Диалог</b><span class="cx" style="padding:2px 8px">История ▾</span><div style="flex:1"></div><span class="cx" style="padding:2px 8px"><span class="dot" style="background:#6cc58a"></span>codestral</span></div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:hidden">
+<div style="align-self:flex-end;max-width:260px;background:#24221f;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45">Почему run-0412 упал? Исправь так, чтобы такого не было в других местах.</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="cx">◎ run-0412</span><span class="cx">◎ ops.py</span><span class="cx">◎ evaluator.py</span></div>
+<div style="font-size:13px;line-height:1.55;color:#ddd7cd"><span class="ai">AI</span> Ошибка на шаге 23: <span class="mono" style="font-size:12px">apply_op("/", 12.0, 0.0)</span>. Ваша проверка в evaluator.py срабатывает только при вызове через Evaluator. Подготовил changeset #7 — он открыт слева.</div>
+<div style="border:1px solid #6b5520;background:#211d16;border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px;font-size:12.5px"><span class="ai">AI</span><b>changeset #7</b><span style="color:#b3ada3">3 файла</span><span style="margin-left:auto;color:#e3b341;font-size:12px">ожидает ревью</span></div>
+<div style="align-self:flex-end;max-width:260px;background:#24221f;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45">Добавь ещё тест на ^ с отрицательной степенью.</div>
+<div style="font-size:13px;color:#b3ada3;display:flex;align-items:center;gap:10px"><span class="ai">AI</span>Генерирую тест…<span style="display:inline-block;width:40px;height:3px;background:#f0a35e;border-radius:2px"></span></div>
+<button class="btn" style="align-self:flex-start">■ Остановить генерацию</button>
+</div>
+<div style="padding:10px 12px;border-top:1px solid #34312c;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:6px"><span class="cx" style="color:#948d82">+ Файл</span><span class="cx" style="color:#948d82">+ Выделение</span><span class="cx" style="color:#948d82">/ Команды</span></div>
+<div style="height:34px;border-radius:8px;background:#24221f;border:1px solid #403c36;display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:#948d82">Сообщение… (Enter — отправить)</div>
+</div></div>
+</div>
+<div style="height:30px;flex:none;border-top:1px solid #34312c;background:#1b1a18;display:flex;align-items:center;gap:22px;padding:0 14px;font:400 11px 'Fira Code';color:#b3ada3;white-space:nowrap;overflow:hidden"><span style="color:#948d82">Активность</span><span><span class="ai">AI</span> генерирует тест…</span><span>14:52 вы изменили evaluator.py</span><span style="color:#f06a5d">$ python main.py "12 / (3 - 3)" → ZeroDivisionError</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

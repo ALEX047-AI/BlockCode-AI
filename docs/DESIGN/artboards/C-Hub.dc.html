@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>C — Project Hub</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4cc2ae}a:hover{color:#7fd8c8}
+.k{font:500 10.5px/1.3 'Fira Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#948d82}
+.btn{font:600 12.5px/1 'Golos Text',sans-serif;height:30px;padding:0 12px;border-radius:6px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:inline-flex;align-items:center;gap:6px}
+.pri{background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b}
+.ai{font:600 10px/1 'Fira Code',monospace;letter-spacing:.04em;color:#1c1208;background:#f0a35e;padding:3px 5px;border-radius:3px;display:inline-block}
+.cx{display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font:500 10px 'Golos Text';color:#948d82;width:64px}
+.rl i{width:20px;height:20px;border:1.5px solid currentColor;border-radius:5px;display:block;box-sizing:border-box}
+.mono{font-family:'Fira Code',monospace}
+.ln{display:grid;grid-template-columns:22px 32px 1fr;font:400 12.5px/22px 'Fira Code',monospace;white-space:pre;color:#edeae4}
+.ln span:nth-child(2){color:#6f695f;text-align:right;padding-right:12px}
+.kw{color:#e59a7a}.fn{color:#8fb4ff}.st{color:#a8d08d}.ty{color:#d4a5f5}.nu{color:#7fd8c8}.cm{color:#948d82}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:#141312;color:#edeae4;font-family:'Golos Text',sans-serif;display:flex;flex-direction:column">
+<div style="height:48px;flex:none;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #34312c;background:#1b1a18">
+<div style="font:700 13.5px 'Golos Text';display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#4cc2ae" stroke-width="1.6"/><path d="M6 9h6M9 6v6" stroke="#4cc2ae" stroke-width="1.6"/></svg>BlockCode</div>
+<span class="mono" style="font-size:11.5px;color:#948d82">Hub</span>
+<div style="flex:1"></div>
+<div style="width:520px;height:32px;border-radius:8px;background:#24221f;border:1px solid #403c36;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#b3ada3"><span style="color:#4cc2ae">›</span>Создать, открыть или найти проект…<span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">Ctrl K</span></div>
+<div style="flex:1"></div>
+<span class="cx"><span class="dot" style="background:#6cc58a"></span>OpenRouter · codestral-2508</span>
+<button class="btn">▶ Запуск</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:64px 1fr 340px;min-height:0">
+<div style="background:#1b1a18;border-right:1px solid #34312c;display:flex;flex-direction:column;padding-top:6px"><div class="rl" style="color:#edeae4;box-shadow:inset 2px 0 #4cc2ae"><i></i>Hub</div><div class="rl" style=""><i></i>Блоки</div><div class="rl" style=""><i></i>Код</div><div class="rl" style=""><i></i>Карта</div><div class="rl" style=""><i></i>Запуск</div><div class="rl" style=""><i></i>Агенты</div><div class="rl" style=""><i></i>Прил.</div><div class="rl" style=""><i></i>AI</div></div>
+<div style="min-width:0;display:flex;flex-direction:column;position:relative"><div style="padding:28px 40px;display:flex;flex-direction:column;gap:18px;overflow:hidden">
+<div style="display:flex;flex-direction:column;gap:6px"><div class="k">Начало работы</div><h1 style="margin:0;font:700 26px 'Golos Text'">Что будем делать?</h1></div>
+<div style="height:52px;border-radius:10px;background:#24221f;border:1.5px solid #4cc2ae;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:15px;color:#cfc9bf"><span style="color:#4cc2ae;font-size:18px">›</span>Новый проект: калькулятор выражений со скобками и тестами<span style="margin-left:auto;display:flex;gap:6px"><span class="cx">шаблон: Python CLI</span><span class="cx">Enter</span></span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">+ Пустой проект</button><button class="btn">Открыть папку…</button><button class="btn">Импорт .bcproj / .zip / Git</button><button class="btn">Шаблоны (6)</button><button class="btn">Восстановить…</button></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="k">Проекты · 6</div><div style="flex:1"></div><span class="cx">Сортировка: изменён ↓</span><span class="cx">Фильтр</span></div>
+<div style="border:1px solid #34312c;border-radius:8px;overflow:hidden;background:#1b1a18"><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;background:#24221f;box-shadow:inset 2px 0 #4cc2ae">
+<div><div style="font:600 14px 'Golos Text'">Python Calculator</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">calc_engine</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Последняя сессия: run-0412 упал на делении на ноль; AI-правка из 3 файлов ждёт ревью.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">сегодня 14:52</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#f06a5d"></span>1 ошибка</span></div><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;">
+<div><div style="font:600 14px 'Golos Text'">Multi-file Python App</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">inventory_cli</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Добавлены CLI-команды export/import; все 22 теста проходят.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">вчера 19:08</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#6cc58a"></span>тесты ок</span></div><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;">
+<div><div style="font:600 14px 'Golos Text'">Algorithm Explorer</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">algo_lab</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Записана трасса quicksort на 40 элементах для разбора.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">7 дек.</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#948d82"></span>трасса</span></div><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;">
+<div><div style="font:600 14px 'Golos Text'">AI Code Assistant</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">code_helper</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Профиль AI для проекта не выбран — используются функции без AI.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">5 дек.</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#e3b341"></span>без AI</span></div><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;">
+<div><div style="font:600 14px 'Golos Text'">AI Workflow</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">ticket_triage</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Граф из 9 узлов; узел Human Approval не настроен.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">2 дек.</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#948d82"></span>черновик</span></div><div style="display:grid;grid-template-columns:230px 1fr 110px 90px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #2a2825;">
+<div><div style="font:600 14px 'Golos Text'">Application Builder</div><div class="mono" style="font-size:11.5px;color:#948d82;margin-top:2px">task_board_app</div></div>
+<div style="font-size:12.5px;line-height:1.45;color:#cfc9bf"><span class="ai" style="margin-right:6px">AI</span>Экспортирован React + FastAPI, 3 экрана и 4 эндпоинта.</div>
+<span class="mono" style="font-size:11.5px;color:#b3ada3">28 нояб.</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cfc9bf"><span class="dot" style="background:#948d82"></span>экспорт</span></div></div>
+<div style="font-size:12px;color:#948d82">Сводки помечены <span class="ai">AI</span> и создаются локально только при включённом AI; без AI показывается последнее действие из истории.</div>
+</div></div>
+<div style="background:#1b1a18;border-left:1px solid #34312c;display:flex;flex-direction:column;min-width:0"><div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+<div class="k">Состояния Hub</div>
+<div style="background:#24221f;border:1px solid #34312c;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.5;color:#cfc9bf"><b style="color:#edeae4">Первый запуск</b><br>Строка намерений с примерами: «Открыть демо Python Calculator», «Создать проект из шаблона». Предложение подключить AI — только кнопкой, необязательно.</div>
+<div style="background:#24221f;border:1px solid #34312c;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.5;color:#cfc9bf"><b style="color:#edeae4">Пустая библиотека</b><br>Список заменяется шаблонами и зоной «Перетащите папку проекта».</div>
+<div style="background:#2a2414;border:1px solid #6b5520;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.5;color:#efdcae;display:flex;flex-direction:column;gap:8px"><b style="color:#f3e2b5">Восстановление проекта</b>calc_engine закрыт аварийно в 14:58: автосохранение UPG, 2 несохранённых файла, 1 непринятый changeset.<span style="display:flex;gap:6px"><button class="btn">Сравнить</button><button class="btn pri">Восстановить</button></span></div>
+<div class="k" style="margin-top:6px">AI</div>
+<div style="background:#24221f;border:1px solid #34312c;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px"><span style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#6cc58a"></span><b>Основной · OpenRouter</b></span><span class="mono" style="font-size:11.5px;color:#b3ada3">codestral-2508 · 412 мс</span><a href="#" style="font-size:12.5px">Управление подключениями →</a></div>
+</div></div>
+</div>
+<div style="height:30px;flex:none;border-top:1px solid #34312c;background:#1b1a18;display:flex;align-items:center;gap:22px;padding:0 14px;font:400 11px 'Fira Code';color:#b3ada3;white-space:nowrap;overflow:hidden"><span style="color:#948d82">Активность</span><span>Автосохранение включено</span><span>6 проектов · ~/BlockCode/projects</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

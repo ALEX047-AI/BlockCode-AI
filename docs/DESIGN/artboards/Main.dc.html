@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BlockCode AI 2.0 — Brief</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f4fbf}a:hover{color:#163a8c}
+.k{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5c5c58}
+.c{background:#fff;border:1px solid #dcdcd6;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.c h3{margin:0;font:600 16px/1.3 'IBM Plex Sans',sans-serif;color:#161616}
+.c p,.c li{margin:0;font:400 13px/1.5 'IBM Plex Sans',sans-serif;color:#33332f}
+.c ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.m{font-family:'IBM Plex Mono',monospace;font-size:12px}
+</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:56px 64px;background:#f4f4f1;font-family:'IBM Plex Sans',sans-serif;color:#161616;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="k">Sukharev Engineering Lab · Product Design &amp; UX Engineering · 00</div>
+<h1 style="margin:0;font:700 44px/1.1 'IBM Plex Sans',sans-serif;letter-spacing:-.01em">BlockCode AI 2.0 — Product Brief &amp; Requirements</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#3d3d39;max-width:920px">Единая инженерная среда: визуальное программирование, код, архитектурный анализ, наблюдение за исполнением, AI-помощник, разработка AI-агентов и конструктор приложений — поверх общей модели проекта UPG.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+<div class="k">Текущий этап</div>
+<div style="font:600 18px/1.2 'IBM Plex Sans',sans-serif;background:#161616;color:#fff;padding:8px 14px;border-radius:4px">1 · Design Discovery</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="c"><div class="k">Позиционирование</div><h3>Инструмент инженера, не игрушка</h3><ul><li>Не аналог Scratch, не SaaS-панель, не оболочка чат-бота.</li><li>Одинаково пригоден новичку и опытному разработчику — через уровни плотности, а не через упрощение.</li><li>AI встроен во все инструменты, но не заменяет ни один.</li><li>AI необязателен: всё основное работает без подключения.</li></ul></div>
+<div class="c"><div class="k">Подсистемы</div><h3>9 студий на одной модели</h3><ul><li>Project Hub · Onboarding</li><li>Block Studio ↔ Python</li><li>Code Studio (Monaco)</li><li>Architecture Map</li><li>Live Execution</li><li>AI Assistant · AI Connection Manager</li><li>AI &amp; Agent Studio</li><li>App Builder: UI · Backend · API · DB · Preview · Export</li><li>Settings (глобальные / проекта)</li></ul></div>
+<div class="c"><div class="k">Сквозная модель</div><h3>Unified Project Graph</h3><p>Блок, строка кода, файл, класс, функция, узел архитектуры, событие исполнения, AI-агент, API-маршрут, модель данных и UI-компонент — это проекции одной сущности UPG. Любое представление умеет «показать это же» в другом.</p><p class="m" style="color:#5c5c58">Block#evaluate ⇄ evaluator.py:L8–16 ⇄ Evaluator.evaluate ⇄ trace#run-0412</p></div>
+<div class="c"><div class="k">Стек реализации</div><h3>React · TypeScript</h3><ul><li>Blockly — Block Studio</li><li>Monaco Editor — Code Studio, diff, AI-правки</li><li>React Flow — Architecture Map, Agent Studio, Backend Designer</li><li>Design tokens → CSS variables, светлая и тёмная темы</li><li>RU — основной язык, EN без поломки компоновки (+30 % длины строк в запасе)</li></ul></div>
+</div>
+<div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px">
+<div class="c">
+<div class="k">Канонический демо-проект (одинаков на всех экранах)</div>
+<h3>Python Calculator — <span class="m" style="font-size:14px">calc_engine</span></h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="m" style="line-height:1.7;color:#33332f;white-space:pre">calc_engine/
+├─ main.py
+├─ calculator/
+│  ├─ __init__.py
+│  ├─ tokenizer.py   Tokenizer
+│  ├─ parser.py      Parser, Node
+│  ├─ evaluator.py   Evaluator
+│  ├─ ops.py         apply_op()
+│  └─ ext/           (importlib)
+└─ tests/test_evaluator.py</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p><b>Сценарий ошибки:</b> ввод <span class="m">12 / (3 - 3)</span> → <span class="m">ZeroDivisionError</span> в <span class="m">ops.py:9</span>, вызов из <span class="m">Evaluator.evaluate</span>.</p>
+<p><b>AI-правка:</b> защита от деления на ноль + тест <span class="m">test_div_zero</span>.</p>
+<p><b>Профиль AI:</b> OpenRouter · «Основной». Ключи — только маски.</p>
+<p style="color:#5c5c58">Остальные демо-проекты: Multi-file App, Algorithm Explorer, AI Code Assistant, AI Workflow, Application Builder — на этапе 2.</p>
+</div>
+</div>
+</div>
+<div class="c">
+<div class="k">Порядок работ</div>
+<h3>Этапы и решения</h3>
+<ul>
+<li><b>1. Discovery</b> — три концепции, 7 экранов каждая, сравнение. <i>Сейчас.</i></li>
+<li><b>2. Выбор направления</b> — решение владельца проекта.</li>
+<li><b>3. Design System</b> — токены, компоненты, обе темы.</li>
+<li><b>4. Все подсистемы</b> — состояния: основное, пустое, ошибка, загрузка.</li>
+<li><b>5. Кликабельный прототип</b> — все имитации помечены «Прототип».</li>
+<li><b>6. Handoff</b> для Claude Code.</li>
+</ul>
+</div>
+<div class="c">
+<div class="k">Исходные материалы</div>
+<h3>Что было учтено</h3>
+<ul>
+<li>ТЗ BlockCode AI 2.0 (этот документ).</li>
+<li>Принципы организации: VS Code, JetBrains, Figma, n8n, Linear, Node-RED, UE Blueprint, Blender — без копирования интерфейсов.</li>
+<li style="color:#8a3a12">Материалы BlockCode 1.x и прототип Base44 в доступе не было — при наличии их нужно сверить до этапа 3.</li>
+</ul>
+</div>
+</div>
+<div class="c" style="flex-direction:row;align-items:center;gap:24px;padding:16px 20px">
+<div class="k" style="flex:none">Страницы артефакта</div>
+<div class="m" style="display:flex;flex-wrap:wrap;gap:6px 18px;color:#33332f"><b>00 Brief</b><b>01 Discovery A · B · C</b><b>02 Comparison</b><span style="color:#686863">03 Design System · 04 Hub &amp; Onboarding · 05 Block · 06 Code · 07 Architecture · 08 Execution · 09 AI Connection · 10 AI Assistant · 11 Agent Studio · 12 App Builder · 13 Settings · 14 Mobile &amp; Tablet · 15 Flows · 16 Handoff — после выбора</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

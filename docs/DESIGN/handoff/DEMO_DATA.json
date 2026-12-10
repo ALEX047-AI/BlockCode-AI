@@ -1,0 +1,368 @@
+{
+  "project": {
+    "id": "calc_engine",
+    "name": "Python Calculator",
+    "python": "3.12 (venv)",
+    "path": "~/BlockCode/projects/calc_engine",
+    "created": "2026-11-18",
+    "files": [
+      "main.py",
+      "calculator/__init__.py",
+      "calculator/tokenizer.py",
+      "calculator/parser.py",
+      "calculator/errors.py",
+      "calculator/evaluator.py",
+      "calculator/ops.py",
+      "calculator/ext/",
+      "tests/test_evaluator.py",
+      "pyproject.toml"
+    ],
+    "upg": {
+      "files": 7,
+      "classes": 4,
+      "functions": 11,
+      "edges": {
+        "confirmed": 7,
+        "aiInferred": 1,
+        "dynamic": 1,
+        "bundles": 1
+      },
+      "entities": [
+        {
+          "id": "fn#evaluate",
+          "name": "Evaluator.evaluate",
+          "file": "calculator/evaluator.py",
+          "lines": [
+            8,
+            16
+          ],
+          "blocks": "#b-0201…#b-0231",
+          "mapNode": "calculator.evaluator"
+        },
+        {
+          "id": "fn#apply_op",
+          "name": "apply_op",
+          "file": "calculator/ops.py",
+          "lines": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "assign#left",
+          "block": "#b-0217",
+          "file": "calculator/evaluator.py",
+          "line": 11
+        }
+      ]
+    }
+  },
+  "code": {
+    "evaluator.py": {
+      "manualEdit": {
+        "lines": [
+          13,
+          14
+        ],
+        "at": "14:52",
+        "studio": "Code Studio"
+      },
+      "blocksDivergence": "lines 13–14 have no block"
+    },
+    "ops.py": {
+      "errorLine": 9
+    }
+  },
+  "runs": [
+    {
+      "id": "run-0413",
+      "input": "2 * (3 + 4)",
+      "mode": "live",
+      "state": "paused at breakpoint evaluator.py:11",
+      "step": 14
+    },
+    {
+      "id": "run-0412",
+      "input": "12 / (3 - 3)",
+      "at": "14:31",
+      "mode": "recorded",
+      "steps": 31,
+      "errorStep": 23,
+      "error": "ZeroDivisionError",
+      "errorAt": "ops.py:9",
+      "codeVersion": "14:31",
+      "tracebackLine": "evaluator.py line 13 (= current line 15 via UPG)",
+      "events": [
+        [
+          1,
+          "call",
+          "main()"
+        ],
+        [
+          2,
+          "call",
+          "tokenize(\"12 / (3 - 3)\")"
+        ],
+        [
+          8,
+          "ret",
+          "7 tokens"
+        ],
+        [
+          9,
+          "call",
+          "Parser.parse_expr()"
+        ],
+        [
+          18,
+          "ret",
+          "Node(op=\"/\")"
+        ],
+        [
+          19,
+          "call",
+          "evaluate(root)"
+        ],
+        [
+          20,
+          "ret",
+          "left = 12.0"
+        ],
+        [
+          21,
+          "call",
+          "evaluate(right)"
+        ],
+        [
+          22,
+          "ret",
+          "apply_op(\"-\", 3, 3) → 0.0"
+        ],
+        [
+          23,
+          "exc",
+          "apply_op(\"/\", 12.0, 0.0)"
+        ],
+        [
+          24,
+          "exc",
+          "ZeroDivisionError ↑ evaluate"
+        ],
+        [
+          31,
+          "end",
+          "exit 1"
+        ]
+      ]
+    },
+    {
+      "id": "run-0411",
+      "input": "2 ^ 10",
+      "result": 1024
+    },
+    {
+      "id": "run-0410",
+      "input": "(1 + 2) * 3",
+      "result": 9
+    },
+    {
+      "id": "tests-07",
+      "tool": "pytest",
+      "passed": 4,
+      "total": 5
+    }
+  ],
+  "changesets": [
+    {
+      "id": 7,
+      "origin": "AI · codestral-2508",
+      "at": "14:44",
+      "title": "Проверка деления на ноль в apply_op",
+      "hunks": [
+        {
+          "id": "h1",
+          "file": "calculator/ops.py",
+          "delta": "+2"
+        },
+        {
+          "id": "h2",
+          "file": "calculator/ops.py",
+          "delta": "+1",
+          "note": "import CalcError"
+        },
+        {
+          "id": "h3",
+          "file": "calculator/evaluator.py",
+          "delta": "-2",
+          "note": "removes manual edit"
+        },
+        {
+          "id": "h4",
+          "file": "tests/test_evaluator.py",
+          "delta": "+4",
+          "note": "test_div_zero"
+        }
+      ],
+      "totals": {
+        "ops.py": "+3",
+        "evaluator.py": "-2",
+        "tests/test_evaluator.py": "+4",
+        "all": "+7 -2"
+      }
+    }
+  ],
+  "ai": {
+    "profiles": [
+      {
+        "name": "Основной",
+        "provider": "openrouter",
+        "kind": "external",
+        "model": "mistralai/codestral-2508",
+        "latencyMs": 412,
+        "active": true
+      },
+      {
+        "name": "Код · Mistral",
+        "provider": "mistral",
+        "kind": "external",
+        "model": "codestral-latest"
+      },
+      {
+        "name": "Локально",
+        "provider": "ollama",
+        "kind": "local",
+        "model": "qwen2.5-coder:14b",
+        "status": "unreachable"
+      },
+      {
+        "name": "Сервер команды",
+        "provider": "custom",
+        "kind": "customServer",
+        "baseUrl": "https://llm.internal.example/v2"
+      }
+    ],
+    "fallback": {
+      "chain": [
+        "Основной",
+        "Локально"
+      ],
+      "policy": "ask"
+    },
+    "keyStorage": "session",
+    "demoKey": "sk-demo-NOT-A-REAL-KEY-0000",
+    "pricesAreDemo": true,
+    "costExample": {
+      "inputTokens": 1900,
+      "maxOutput": 4096,
+      "priceInOutPer1M": [
+        0.3,
+        0.9
+      ],
+      "estimateUSD": 0.0043
+    }
+  },
+  "agent": {
+    "id": "calc_assistant",
+    "version": "v3",
+    "nodes": [
+      "Trigger",
+      "Input",
+      "Restricted Code",
+      "Prompt",
+      "Memory",
+      "LLM",
+      "Router",
+      "Tool:calc_engine.evaluate",
+      "Condition",
+      "Transform",
+      "Structured Output",
+      "Human Approval",
+      "API Request:POST /api/history",
+      "Output"
+    ],
+    "testRun": {
+      "id": "t-019",
+      "input": "сколько будет 12 / (3 - 3)?",
+      "state": "waiting Human Approval"
+    }
+  },
+  "app": {
+    "id": "calc_web",
+    "basedOn": "calc_engine",
+    "ui": [
+      "CalcScreen",
+      "Header",
+      "ExpressionInput",
+      "ErrorAlert",
+      "Keypad",
+      "EvaluateButton",
+      "HistoryList"
+    ],
+    "api": [
+      [
+        "POST",
+        "/api/evaluate"
+      ],
+      [
+        "GET",
+        "/api/history"
+      ],
+      [
+        "DELETE",
+        "/api/history/{id}"
+      ],
+      [
+        "GET",
+        "/api/health"
+      ]
+    ],
+    "backend": [
+      "evaluate_handler",
+      "history_handler",
+      "validate_expression",
+      "CalcService.evaluate",
+      "HistoryRepo"
+    ],
+    "db": {
+      "history": [
+        "id uuid PK",
+        "session_id uuid FK",
+        "expression text",
+        "result float?",
+        "error text?",
+        "created_at timestamptz"
+      ],
+      "sessions": [
+        "id uuid PK",
+        "client text",
+        "created_at timestamptz"
+      ]
+    },
+    "export": {
+      "format": "React + FastAPI",
+      "files": 38
+    }
+  },
+  "otherProjects": [
+    [
+      "Multi-file Python App",
+      "inventory_cli"
+    ],
+    [
+      "Algorithm Explorer",
+      "algo_lab"
+    ],
+    [
+      "AI Code Assistant",
+      "code_helper"
+    ],
+    [
+      "AI Workflow",
+      "ticket_triage"
+    ],
+    [
+      "Application Builder",
+      "task_board_app"
+    ]
+  ]
+}

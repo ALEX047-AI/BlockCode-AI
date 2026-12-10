@@ -1,0 +1,161 @@
+# BlockCode AI 2.0 — контракт API v2 (единый источник для backend и frontend)
+
+Статус: утверждён ведущим инженером 2026-12-09. Изменения контракта фиксируются в `docs/DECISIONS`.
+
+## 0. Общие правила
+- Базовый путь: `/api/v2`. Совместимость с Increment 03: `GET /api/health`, `POST /api/analyze {code, filename?}`, `POST /api/execute {code, stdin?}` сохранены.
+- JSON на проводе — **snake_case** везде (frontend-типы повторяют проводной формат, без маппинга).
+- Ошибки: HTTP-статус + `{"error": {"code": str, "message": str (рус.), "details": any, "request_id": str}}`. Класс `blockcode.errors.BCError` и наследники (`NotFound` 404, `Conflict` 409, `ValidationFailed` 422, `Forbidden` 403, `LimitExceeded` 413).
+- Идентификаторы: `project_id` — slug `^[a-z0-9][a-z0-9_-]{0,63}$`; `revision` — целое, ревизия проекта, растёт при каждом зафиксированном изменении; `version` файла — `sha256:<16 hex>` (`blockcode.core.upg.file_version`). Операции/запуски — `run_…`, `cs_…`, `wf_…`, `req_…`.
+- Хранилище: SQLite `$BLOCKCODE_DATA_DIR/blockcode.db` (по умолчанию `~/.blockcode`), подсистемы регистрируют DDL через `blockcode.storage.db.register_schema(name, ddl)`; транзакции — `with transaction() as conn:`.
+- Ни один ответ API не содержит API-ключей. Логи не содержат ключей, промптов и исходного кода.
+- Backend по умолчанию слушает только `127.0.0.1:8765`.
+- Каждый маршрутный модуль `blockcode/api/routes_<area>.py` экспортирует `router = APIRouter()` (префикс `/api/v2` добавляет `app.py`).
+
+## 1. Проекты и файлы (`routes_projects.py`, пакет `blockcode/storage`)
+| Метод и путь | Тело / параметры | Ответ |
+|---|---|---|
+| GET `/templates` | — | `Template[] {id, name, description, kind, files:int}` (id: `empty_python`, `python_calculator`, `algorithm`, `multi_file`, `ai_agent`, `web_app`, `api_service`, `calc_engine`) |
+| GET `/projects` | `?query=&sort=updated|name|created|opened` | `ProjectSummary[]` |
+| POST `/projects` | `{name, template_id?, description?}` | `Project` |
+| GET `/projects/{pid}` | — | `Project` |
+| PATCH `/projects/{pid}` | `{name?, description?, version?, settings?, base_revision?}` | `Project` (409 при несовпадении `base_revision`) |
+| POST `/projects/{pid}/duplicate` | `{name}` | `Project` |
+| DELETE `/projects/{pid}` | `?confirm=<pid>` (обязателен) | `{deleted: true}` |
+| POST `/projects/{pid}/open` | — | `Project` (отметка «недавние») |
+| GET `/projects/{pid}/export` | — | `application/zip` (`<pid>.bcproj.zip`, без секретов) |
+| POST `/projects/import` | multipart `file` (`.bcproj.zip` или legacy `.json`) | `Project` или 422 с `details.problems[]` |
+| GET `/projects/{pid}/integrity` | — | `{ok, problems[], checked_files}` |
+| GET `/projects/{pid}/revisions` | — | `Revision[] {revision, at, source, message, changeset_id?, files[]}` |
+| POST `/projects/{pid}/restore` | `{revision}` | `Project` (восстановление = новая ревизия) |
+| GET `/projects/{pid}/files` | — | `FileMeta[] {path, version, size, language, updated_at, origin}` |
+| GET `/projects/{pid}/files/content` | `?path=` | `{path, content, version, language}` |
+| PUT `/projects/{pid}/files/content` | `{path, content, base_version?, source?: "code"|"blocks"|"ai"|"app_builder"|"mobile"}` | `FileMeta` (409 `version_conflict`, `details.current_version`) |
+| POST `/projects/{pid}/files/rename` | `{path, new_path}` | `FileMeta` |
+| DELETE `/projects/{pid}/files` | `?path=` | `{deleted:true}` |
+| GET `/projects/{pid}/files/history` | `?path=` | `Snapshot[] {id, path, version, at, source, size}` |
+| GET `/projects/{pid}/files/history/{snapshot_id}` | — | `{path, content, version, at, source}` |
+
+`Project = ProjectSummary + {settings: ProjectSettings, files: FileMeta[]}`;
+`ProjectSummary = {id, name, description, version, template, created_at, updated_at, opened_at?, revision, file_count, demo: bool}`;
+`ProjectSettings = {language: "ru"|"en", generation: {indent: 4, debounce_ms: 300}, analysis: {include: ["**/*.py"], exclude: []}, execution: {timeout_s, max_steps, max_events, max_output_chars, entry: "main.py"}, autosave: {enabled: true, interval_ms: 1500}}`.
+
+Пути: относительные POSIX, без `..`, без абсолютных, ≤ 240 символов, без управляющих символов; размер файла ≤ 2 МБ. Нарушение — 422 `invalid_path`.
+
+### Блоки
+| GET `/projects/{pid}/blocks` | `?path=` | `BlockState {path, workspace (Blockly JSON|null), workspace_version:int, code_version?: str, generated_hash?: str, source_map: SourceMapEntry[], last_source: "blocks"|"code"|null}` |
+| PUT `/projects/{pid}/blocks` | `BlockState` без path в теле + `?path=` | `BlockState` (409 если `workspace_version` устарел) |
+| POST `/blocks/from-python` | `{code, path?}` | `{workspace, source_map, unsupported: [{line, end_line, construct, message}], coverage: {supported_statements, total_statements}}` |
+| GET `/blocks/supported` | — | таблица поддерживаемых конструкций |
+
+`SourceMapEntry = {block_id, line, end_line, upg_id?}`.
+
+## 2. Анализ и UPG (`routes_analysis.py`)
+| POST `/analyze` | `{files: {path: content}, project_id?}` | `AnalysisResult` (stateless) |
+| POST `/projects/{pid}/analyze` | — | `AnalysisResult` + граф сохраняется как UPG проекта |
+| GET `/projects/{pid}/graph` | — | `{graph: UPGGraph, stale: {path: "modified"|"deleted"|"not_analyzed"}, analyzed_revision}` |
+| GET `/projects/{pid}/graph/outline` | `?path=` | символы файла |
+| POST `/projects/{pid}/graph/edges/{edge_id}/review` | `{decision: "confirm"|"reject"}` | `UPGEdge` |
+| GET `/projects/{pid}/graph/export` | — | JSON (attachment) |
+
+UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_analysis` (анализатор), `blocks` (Block → MAPS_TO код), `execution` (EXECUTES/CALLS dynamic), `workflow` (Agent/Tool/Workflow), `app_builder` (UIComponent/APIEndpoint/DataModel + GENERATED_FROM). Поле `attrs.ai_inferred=true` + `confidence=inferred` — вывод AI; `attrs.review="rejected"` — отклонённая связь.
+
+## 3. Исполнение (`routes_exec.py`, `core/interpreter.py`, `core/sandbox.py`)
+| POST `/execute` | `{files: {path: content}, entry, stdin?: str[], limits?}` | `RunResult` (stateless) |
+| POST `/projects/{pid}/runs` | `{entry?, stdin?, limits?, label?}` | `RunResult` (mode `recorded`, сохраняется) |
+| POST `/projects/{pid}/runs/stream` | то же | SSE: `event: start|event|stdout|end|error`, `data: JSON`; mode `live` |
+| POST `/runs/{run_id}/cancel` | — | `{cancelled: bool}` |
+| GET `/projects/{pid}/runs` | — | `RunSummary[]` |
+| GET `/projects/{pid}/runs/{run_id}` | — | `RunResult` |
+| GET `/projects/{pid}/runs/{run_id}/export` | — | JSON трассы (attachment) |
+
+`RunResult = {run_id, project_id?, mode: "live"|"recorded", status: "ok"|"error"|"unsupported"|"syntax_error"|"timeout"|"limit"|"cancelled", entry, stdout, error?: {type, message, file, line, traceback: [{file, line, func}]}, events: ExecEvent[], events_truncated: bool, steps, duration_ms, unsupported: [{file, line, construct, message}], file_versions: {path: version}, revision?, calls: [[caller_qualname, callee_qualname, count]], final_vars: {name: repr}, limits, started_at}`.
+`ExecEvent = {seq, kind: "start"|"line"|"call"|"return"|"assign"|"branch"|"loop"|"stdout"|"exception"|"except"|"end", file, line, func, stack: str[], vars: {name: repr}, text?: str, t_ms: float}`.
+
+## 4. AI (`routes_ai.py`, пакет `blockcode/ai`)
+Модели данных — по `docs/DESIGN/handoff/AI_CONNECTION_SPEC.md §12`, в snake_case:
+`AiProfile {id, name, provider: "openrouter"|"mistral"|"openai"|"openai_compatible"|"ollama"|"custom", kind: "local"|"custom_server"|"external", base_url, key_storage: "session"|"server_secret"|"browser_encrypted", key_ref?: str, has_key: bool, default_model, language: "ui"|"ru"|"en", params: {temperature, top_p, max_tokens, timeout_sec, retries, parallel, stream, context_limit}, custom?: {request_format: "openai_chat", auth_header?, headers?}, status: ConnStatus, last_checked_at?, latency_ms?}`.
+`ConnStatus = "unconfigured"|"connecting"|"ok"|"invalid_key"|"unreachable"|"model_unavailable"|"rate_limited"|"network_error"|"timeout"|"provider_error"|"disabled"`.
+
+| GET `/ai/providers` | — | `ProviderInfo[] {provider, title, default_base_url, kind, key_required, models_endpoint, docs_url}` |
+| GET `/ai/status` | — | `{enabled, active_profile_id?, profile?, status}` |
+| POST `/ai/enable`, POST `/ai/disable` | — | статус |
+| GET/POST `/ai/profiles` | `AiProfileInput` | `AiProfile[]` / `AiProfile` |
+| PUT/DELETE `/ai/profiles/{id}` | `AiProfileInput` | `AiProfile` / `{deleted}` (удаляет и секрет) |
+| POST `/ai/profiles/{id}/duplicate`, POST `/ai/profiles/{id}/activate` | — | `AiProfile` |
+| PUT `/ai/profiles/{id}/key` | `{api_key, storage: "session"|"server_secret"}` | `AiProfile` (ключ не возвращается) |
+| DELETE `/ai/profiles/{id}/key` | — | `AiProfile` |
+| GET `/ai/profiles/export` | — | JSON профилей без ключей и key_ref |
+| GET `/ai/profiles/{id}/models` | `?refresh=1` | `{models: ModelInfo[], state: "ok"|"partial", fetched_at, cached: bool}` |
+| POST `/ai/profiles/{id}/test` | `{model?, include_generation: bool}` | `{status, stages: [{id: "reachability"|"auth"|"model"|"generation", status: "ok"|"failed"|"skipped", latency_ms?, detail?}], latency_ms}` |
+| GET/PUT `/ai/assignments` | `FeatureAssignment[]` | то же |
+| GET `/ai/logs` | — | `ConnectionLogEntry[]` |
+| POST `/ai/estimate` | `{profile_id?, model?, input_tokens, max_tokens}` | `{input_tokens, max_tokens, cost_usd?: float, note}` |
+| GET/PUT `/projects/{pid}/ai-policy` | `ProjectAiPolicy {profile_id?, fallback_chain: str[], fallback: "deny"|"ask"|"allow", never_send: str[], external_consent_given: bool, require_review: true}` | то же |
+| POST `/projects/{pid}/ai/context-preview` | `ChatRequest` | `{profile, model, kind, destination, items: [{type, ref, tokens}], excluded: [{ref, reason}], input_tokens, cost}` |
+| POST `/projects/{pid}/ai/chat` | `ChatRequest {feature, messages: [{role, content}], context: {files?: str[], selection?: {path, start_line, end_line}, entity_id?, include_graph?, include_diagnostics?, run_id?}, fallback_consent?: profile_id}` | SSE: `meta {request_id, profile, model, kind}`, `delta {text}`, `fallback_required {...}`, `consent_required {...}`, `done {text, usage?, proposals: [{path, content}]}`, `error {status, message}` |
+| POST `/ai/requests/{request_id}/cancel` | — | `{cancelled}` |
+
+`ModelInfo {id, name?, context_length?, capabilities: str[], pricing?: {in_per_1m, out_per_1m}, installed?, description?}`.
+`FeatureId = assistant_chat|changeset_review|blocks_explain|map_questions|agents_llm|app_generation|project_summaries`; `FeatureAssignment {feature, profile_id, model?, params_override?}`.
+Стоимость: `(input_tokens·in_per_1m + max_tokens·out_per_1m)/1e6`; без цены — `cost_usd=null`, `note="оценка недоступна"`; локальное — `note="без оплаты провайдеру"`.
+Сетевая политика (SSRF): только http/https, без перенаправлений; loopback разрешён лишь для kind=`local`; частные сети — только при `BLOCKCODE_ALLOW_PRIVATE_AI=1`; link-local/metadata (169.254.0.0/16, fd00:ec2::254) запрещены всегда.
+
+### Changesets (все AI-изменения)
+| POST `/projects/{pid}/changesets` | `{title, explanation?, origin: {kind: "ai"|"user"|"app_builder", model?, profile_id?}, files: [{path, base_version?: str|null, new_content: str|null}]}` | `Changeset` |
+| GET `/projects/{pid}/changesets`, GET `/projects/{pid}/changesets/{cid}` | — | `Changeset[]` / `Changeset` |
+| POST `/projects/{pid}/changesets/{cid}/apply` | `{hunk_ids?: str[]}` (нет = все) | `Changeset` (атомарно; 409 `revision_conflict` если файл изменился после base_version) |
+| POST `/projects/{pid}/changesets/{cid}/reject` | — | `Changeset` |
+| POST `/projects/{pid}/changesets/{cid}/revert` | — | `Changeset` (атомарный откат применённого) |
+`Changeset {id, title, explanation, origin, status: "pending"|"applied"|"partially_applied"|"rejected"|"reverted"|"conflict", created_at, applied_at?, files: [{path, base_version, old_content, new_content, status: "added"|"modified"|"deleted"}], hunks: [{id, path, old_start, old_lines, new_start, new_lines, header, lines: str[], accepted?: bool}], revision_before?, revision_after?}`.
+
+## 5. Workflows (`routes_workflows.py`, пакет `blockcode/workflows`)
+| GET `/workflows/node-types` | — | `NodeType[] {type, title, category, inputs: [{name, type}], outputs: [{name, type}], config_schema, requires: [...]}` |
+| GET/POST `/projects/{pid}/workflows` | `Workflow` | `Workflow[]` / `Workflow` |
+| GET/PUT/DELETE `/projects/{pid}/workflows/{wid}` | | |
+| POST `/projects/{pid}/workflows/{wid}/validate` | — | `{ok, issues: [{level, code, message, node_id?, edge_id?}]}` |
+| POST `/projects/{pid}/workflows/{wid}/runs` | `{input: any}` | `WorkflowRun` |
+| GET `/projects/{pid}/workflows/{wid}/runs` | — | `WorkflowRun[]` |
+| POST `/workflow-runs/{rid}/approve` | `{approved: bool, comment?}` | `WorkflowRun` |
+| POST `/workflow-runs/{rid}/cancel` | — | `WorkflowRun` |
+| POST `/projects/{pid}/workflows/import` / GET `/projects/{pid}/workflows/{wid}/export` | JSON | |
+`Workflow {id, name, description, version, nodes: [{id, type, title?, config: {}, position: {x, y}}], edges: [{id, source, source_port, target, target_port}], permissions: {tools: str[], api_hosts: str[], allow_llm: bool, allow_restricted_code: bool}, limits: {max_steps, timeout_s, max_llm_calls}}`.
+`WorkflowRun {id, workflow_id, status: "running"|"ok"|"error"|"cancelled"|"awaiting_approval"|"blocked", input, output?, node_states: {node_id: {status: "pending"|"running"|"ok"|"error"|"skipped"|"waiting"|"blocked", started_ms?, ended_ms?, output?, error?}}, log: [{t_ms, node_id, level, message}], started_at, finished_at?}`.
+
+## 6. App Builder (`routes_app.py`, пакет `blockcode/appbuilder`)
+| GET/PUT `/projects/{pid}/app` | `AppModel` | `AppModel` |
+| POST `/projects/{pid}/app/validate` | — | `{ok, issues[]}` |
+| POST `/projects/{pid}/app/generate` | — | `{files: [{path, content, language}], diagnostics[]}` (не записывает) |
+| GET `/projects/{pid}/app/openapi` | — | OpenAPI 3.1 JSON |
+| GET `/projects/{pid}/app/preview` | `?page=` | `{html}` — для `<iframe sandbox="allow-scripts" srcdoc>` |
+| POST `/projects/{pid}/app/export/check` | — | `{ok, checks: [{id, status, message}]}` |
+| POST `/projects/{pid}/app/export` | — | `application/zip` |
+| POST `/projects/{pid}/app/write` | — | `Changeset` (origin `app_builder`, генерированные файлы в `app/`) |
+`AppModel {version: 1, name, ui: {pages: [{id, name, route, root: UiNode}]}, backend: {services: [{id, name, functions: [{id, name, params: [{name, type}], returns, logic: LogicSpec, description}]}]}, api: {routes: [{id, method, path, summary, params: [{name, location: "path"|"query", type, required}], request_model?, response_model?, errors: [{status, description}], handler: {kind: "crud"|"service", entity?, op?, service_id?, function_id?}}]}, db: {entities: [{id, name, table, fields: [{name, type: "uuid"|"int"|"float"|"text"|"bool"|"datetime", primary_key, nullable, unique, default?, foreign_key?: {entity, field}}]}]}}`.
+`UiNode {id, type: Container|Text|Heading|Button|Input|Textarea|Select|Checkbox|Image|Card|Table|Form|Navigation, props: {}, style: {}, events: {on_click?: {action: "call_api"|"navigate"|"set_text", route_id?, target?}}, responsive?: {}, children: UiNode[]}`.
+
+## 7. Настройки и прочее (`routes_settings.py`)
+| GET/PUT `/settings` | `GlobalSettings {theme: "dark"|"light"|"system", language: "ru"|"en", density: "compact"|"standard"|"comfortable", editor: {font_size, tab_size, word_wrap, minimap}, keymap: {}, layout: {}, privacy: {telemetry: false}, onboarding_done: bool}` |
+| GET `/inbox` | — | `InboxItem[] {id, kind: "approval"|"run_failed"|"changeset", project_id, title, at, ref}` |
+
+## 8. Внутренние Python-интерфейсы между подсистемами
+Владельцы модулей обязаны предоставить эти функции с указанными сигнатурами (остальное — на их усмотрение).
+
+`blockcode.storage.projects` (хранилище):
+- `get_project(pid: str) -> dict` (как `Project`, 404 `NotFound`), `project_exists(pid) -> bool`
+- `read_all_files(pid: str) -> dict[str, str]` — все текстовые файлы проекта
+- `read_file(pid, path) -> tuple[str, str]` — `(content, version)`
+- `write_files(pid, changes: list[tuple[path, content|None]], *, source: str, message: str, changeset_id: str|None = None, base_versions: dict[str, str|None] | None = None) -> int` — атомарно, возвращает новую ревизию; 409 `Conflict(code="revision_conflict")` при несовпадении базовых версий
+- `current_revision(pid) -> int`, `file_versions(pid) -> dict[str, str]`
+- `get_project_settings(pid) -> dict`
+- `get_graph(pid) -> UPGGraph | None`, `save_graph(pid, graph: UPGGraph) -> None`, `merge_graph_contribution(pid, contribution: UPGGraph, origin: Origin) -> UPGGraph`
+
+`blockcode.core.sandbox` (исполнение):
+- `run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None = None, limits: Limits | None = None, on_event: Callable[[dict], None] | None = None, cancel: threading.Event | None = None) -> RunResult` — исполнение в отдельном процессе с лимитами; без сети, без записи на диск.
+- `Limits` (pydantic): `timeout_s=5, max_steps=200_000, max_events=5000, max_output_chars=65536, max_depth=64, max_collection=100_000, memory_mb=512`.
+
+`blockcode.ai.gateway` (AI):
+- `async def generate(messages: list[dict], *, feature: str, profile_id: str | None = None, model: str | None = None, project_id: str | None = None, max_tokens: int | None = None) -> GenerationResult {text, model, profile_id, usage}` — бросает `AiUnavailable(status: ConnStatus, message)` если AI выключен/не настроен/ошибка; никогда не имитирует ответ.
+- `def ai_available(feature: str) -> bool`.
+
+`blockcode.core.analyzer` и `blockcode.core.upg` — уже реализованы (см. модули).

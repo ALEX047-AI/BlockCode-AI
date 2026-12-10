@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Architecture Map — режимы</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:28px 32px;background:var(--sunken);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:14px"><div class="k" style="color:var(--acc)">07 · Architecture Map · пять режимов и большие графы</div><span style="font-size:12px;color:var(--fg2)">Режим меняет тип узлов и связей, но выделение, фокус и фильтры сохраняются при переключении.</span></div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:14px;min-height:0">
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Обзор проекта<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Project Overview</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div class="nd" style="left:20px;top:20px;width:130px;height:44px;"><b><span class="sh" style="background:var(--n-mod);color:var(--n-mod);border-radius:2px"></span>calc_engine</b><small>проект</small></div>
+<div class="nd" style="left:190px;top:20px;width:130px;height:44px;border-style:dashed"><b><span class="sh" style="background:var(--n-mod);color:var(--n-mod);border-radius:2px"></span>calculator</b><small>5 модулей</small></div>
+<div class="nd" style="left:190px;top:90px;width:130px;height:44px;"><b><span class="sh" style="background:var(--n-mod);color:var(--n-mod);border-radius:2px"></span>tests</b><small>1 модуль</small></div>
+<div class="nd" style="left:20px;top:90px;width:130px;height:44px;"><b><span class="sh" style="background:var(--n-ag);color:var(--n-ag);border-radius:50% 50% 2px 2px"></span>calc_assistant</b><small>AI-агент</small></div>
+<div class="nd" style="left:20px;top:160px;width:130px;height:44px;"><b><span class="sh" style="background:var(--n-ui);color:var(--n-ui);border-radius:2px;border:2px solid currentColor;background:transparent!important"></span>Calculator Web</b><small>приложение</small></div>
+<div class="nd" style="left:190px;top:160px;width:130px;height:44px;"><b><span class="sh" style="background:var(--n-dat);color:var(--n-dat);border-radius:1px;height:6px;width:11px"></span>history</b><small>таблица</small></div>
+<div style="position:absolute;left:150px;top:42px;width:38px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:182px;top:39px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:255px;top:134px;width:0;height:24px;border-left:1.5px solid var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:252px;top:152px;border-top:7px solid var(--fg3);border-left:4px solid transparent;border-right:4px solid transparent"></div>
+<div style="position:absolute;left:150px;top:112px;width:38px;height:0;border-top:1.5px dashed var(--fg3)"></div>
+<div style="position:absolute;left:188px;top:52px;width:0;height:60px;border-left:1.5px dashed var(--fg3)"></div>
+<div style="position:absolute;left:150px;top:182px;width:38px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:182px;top:179px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Пакеты, агенты, приложение и данные calc_engine на одном экране; связь агент → calculator через инструмент evaluate.</div></div>
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Зависимости модулей<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Module Dependencies</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div style="padding:12px;font-size:12px;color:var(--fg2)">Основной режим — см. артборд «Architecture Map · зависимости модулей».</div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Импорты; эвристика и вывод AI различаются стилем и цветом.</div></div>
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Связи классов<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Class Relationships</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div class="nd" style="left:20px;top:20px;width:120px;height:44px;"><b><span class="sh" style="background:var(--n-cls);color:var(--n-cls);transform:rotate(45deg);width:8px;height:8px"></span>Parser</b><small>класс</small></div>
+<div class="nd" style="left:170px;top:20px;width:120px;height:44px;"><b><span class="sh" style="background:var(--n-cls);color:var(--n-cls);transform:rotate(45deg);width:8px;height:8px"></span>Node</b><small>dataclass</small></div>
+<div class="nd" style="left:20px;top:100px;width:120px;height:44px;border-color:var(--acc)"><b><span class="sh" style="background:var(--n-cls);color:var(--n-cls);transform:rotate(45deg);width:8px;height:8px"></span>Evaluator</b><small>класс</small></div>
+<div class="nd" style="left:170px;top:100px;width:120px;height:44px;"><b><span class="sh" style="background:var(--n-cls);color:var(--n-cls);transform:rotate(45deg);width:8px;height:8px"></span>CalcError</b><small>Exception</small></div>
+<div style="position:absolute;left:140px;top:42px;width:28px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:162px;top:39px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:140px;top:122px;width:28px;height:0;border-top:1.5px dashed var(--fg3)"></div>
+<div style="position:absolute;width:0;height:0;left:162px;top:119px;border-left:7px solid var(--fg3);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:80px;top:144px;width:0;height:26px;border-left:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;left:80px;top:170px;width:150px;height:0;border-top:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;left:230px;top:146px;width:0;height:24px;border-left:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;width:0;height:0;left:227px;top:146px;border-bottom:7px solid var(--fg2);border-left:4px solid transparent;border-right:4px solid transparent"></div>
+<div class="mono" style="position:absolute;left:96px;top:174px;font-size:10px;color:var(--fg3)">использует Node</div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Наследование — сплошная, использование — пунктир, композиция — с ромбом в React Flow.</div></div>
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Вызовы функций<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Function Calls</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div class="nd" style="left:14px;top:20px;width:110px;height:40px;"><b><span class="sh" style="background:var(--n-fn);color:var(--n-fn);border-radius:50%"></span>main()</b><small>1×</small></div>
+<div class="nd" style="left:140px;top:20px;width:120px;height:40px;border-color:var(--acc)"><b><span class="sh" style="background:var(--n-fn);color:var(--n-fn);border-radius:50%"></span>evaluate()</b><small>12× рекурсия</small></div>
+<div class="nd" style="left:276px;top:20px;width:100px;height:40px;border-color:var(--err)"><b><span class="sh" style="background:var(--n-fn);color:var(--n-fn);border-radius:50%"></span>apply_op()</b><small>5×</small></div>
+<div class="nd" style="left:140px;top:100px;width:120px;height:40px;"><b><span class="sh" style="background:var(--n-fn);color:var(--n-fn);border-radius:50%"></span>parse_expr()</b><small>1×</small></div>
+<div class="nd" style="left:14px;top:100px;width:110px;height:40px;"><b><span class="sh" style="background:var(--n-fn);color:var(--n-fn);border-radius:50%"></span>tokenize()</b><small>1×</small></div>
+<div style="position:absolute;left:124px;top:40px;width:14px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:132px;top:37px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:260px;top:40px;width:14px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:268px;top:37px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:69px;top:60px;width:0;height:38px;border-left:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:66px;top:92px;border-top:7px solid var(--line2);border-left:4px solid transparent;border-right:4px solid transparent"></div>
+<div style="position:absolute;left:124px;top:120px;width:14px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:132px;top:117px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:200px;top:8px;width:0;height:12px;border-left:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;left:200px;top:8px;width:40px;height:0;border-top:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;left:240px;top:8px;width:0;height:10px;border-left:1.5px solid var(--fg2)"></div>
+<div style="position:absolute;width:0;height:0;left:237px;top:12px;border-top:7px solid var(--fg2);border-left:4px solid transparent;border-right:4px solid transparent"></div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Число вызовов из трассы; рекурсия — петля; ошибка — красная рамка.</div></div>
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Исполнение<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Execution Relationships</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div style="position:absolute;left:18px;top:30px;width:50px;height:28px;border-radius:4px;background:var(--n-fn);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#18</div><div style="position:absolute;left:76px;top:80px;width:50px;height:28px;border-radius:4px;background:var(--n-fn);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#20</div><div style="position:absolute;left:134px;top:30px;width:50px;height:28px;border-radius:4px;background:var(--n-fn);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#22</div><div style="position:absolute;left:192px;top:80px;width:50px;height:28px;border-radius:4px;background:var(--err);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#23</div><div style="position:absolute;left:250px;top:30px;width:50px;height:28px;border-radius:4px;background:var(--fg3);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#24</div><div style="position:absolute;left:308px;top:80px;width:50px;height:28px;border-radius:4px;background:var(--fg3);display:flex;align-items:center;justify-content:center;font:500 10px 'JetBrains Mono';color:var(--onfill)">#25</div><div style="position:absolute;left:18px;top:120px;width:342px;height:0;border-top:3px dotted var(--ok)"></div>
+<div style="position:absolute;width:0;height:0;left:354px;top:117px;border-left:7px solid var(--ok);border-top:4px solid transparent;border-bottom:4px solid transparent"></div><div class="mono" style="position:absolute;left:18px;top:134px;font-size:10.5px;color:var(--fg2)">run-0412 · время →</div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Узлы — события трассы во времени; переход к шагу открывает Live Execution.</div></div>
+<div class="card" style="display:flex;flex-direction:column;overflow:hidden"><div class="ph">Читаемость при 600+ узлах<span style="margin-left:auto;text-transform:none;font-weight:400;color:var(--fg3)">Large graph</span></div><div style="flex:1;position:relative;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden"><div style="position:absolute;left:16px;top:16px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">api ×42</div><div style="position:absolute;left:108px;top:16px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">core ×118</div><div style="position:absolute;left:200px;top:16px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">db ×36</div><div style="position:absolute;left:292px;top:16px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">ui ×74</div><div style="position:absolute;left:16px;top:72px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">auth ×12</div><div style="position:absolute;left:108px;top:72px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">jobs ×27</div><div style="position:absolute;left:200px;top:72px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">utils ×55</div><div style="position:absolute;left:292px;top:72px;width:80px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 10.5px 'JetBrains Mono';color:var(--fg2)">tests ×210</div><div class="chip" style="position:absolute;left:100px;top:46px;padding:1px 4px">×31</div><div class="chip" style="position:absolute;left:190px;top:46px;padding:1px 4px">×9</div></div><div style="padding:8px 12px;font-size:11.5px;color:var(--fg2);line-height:1.45;border-top:1px solid var(--line)">Свёртка пакетов, пучки «×N», подписи от 60 % масштаба, фокус «N шагов», поиск подсвечивает путь.</div></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

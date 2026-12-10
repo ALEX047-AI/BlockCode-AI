@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>App Builder — Backend Designer</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;border-bottom:1px solid var(--line);background:var(--panel)">
+<a href="Hub-Main.dc.html" style="display:flex;align-items:center;gap:8px;font:700 13px 'IBM Plex Sans';color:var(--fg);text-decoration:none"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" fill="var(--acc)"/><rect x="10" y="1" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="1" y="10" width="7" height="7" fill="none" stroke="var(--acc)" stroke-width="1.5"/><rect x="10" y="10" width="7" height="7" fill="var(--ai)"/></svg>calc_engine</a>
+<span class="mono" style="font-size:11px;color:var(--fg3)">⎇ main*</span>
+<div style="display:flex;margin-left:6px"><a class="tab" href="Hub-Main.dc.html" style="height:40px">Hub</a><a class="tab" href="Block-Main.dc.html" style="height:40px">Блоки</a><a class="tab" href="Code-Main.dc.html" style="height:40px">Код</a><a class="tab" href="Arch-Main.dc.html" style="height:40px">Карта</a><a class="tab" href="Exec-Live.dc.html" style="height:40px">Исполнение</a><a class="tab" href="Agent-Main.dc.html" style="height:40px">Агенты</a><a class="tab on" href="App-UI.dc.html" style="height:40px">Приложение</a></div>
+<div style="flex:1"></div>
+<div class="in ph" style="width:260px;height:26px;justify-content:space-between;font-size:12px">Команда, поиск или вопрос AI<span class="kbd">Ctrl K</span></div>
+
+<a class="chip" href="AICM-Proto.dc.html" style="height:26px;box-sizing:border-box"><span class="dot" style="background:var(--ok)"></span>OpenRouter · codestral-2508</a>
+<a class="btn ic gh" href="Set-Global.dc.html" aria-label="Настройки"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4"/></svg></a>
+<a class="btn pri" href="Exec-Live.dc.html" style="margin-right:10px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--accfg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l10 6-10 6z"/></svg>Запустить main.py</a>
+</div>
+<div style="flex:1;display:flex;min-height:0">
+<div style="width:44px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column"><div title="Проект" style="height:40px;display:flex;align-items:center;justify-content:center;box-shadow:inset 2px 0 var(--acc);"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l2 2h5v10H3z"/></svg></div><div title="Поиск" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></div><div title="UPG" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="9" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="14" cy="14" r="2.2"/><path d="M6 8l6-3M6 10l6 3"/></svg></div><div title="Git" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="5" cy="14" r="2"/><circle cx="13" cy="7" r="2"/><path d="M5 6v6M13 9c0 3-4 3-8 3"/></svg></div><div title="AI" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l1.6 4.4L15 8l-4.4 1.6L9 14l-1.6-4.4L3 8l4.4-1.6z"/></svg></div><div title="Входящие" style="height:40px;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V8a4 4 0 018 0v4l1.5 2h-11z"/><path d="M7.5 15.5a1.5 1.5 0 003 0"/></svg></div><div style="flex:1"></div><div style="height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 2v2.2M9 13.8V16M2 9h2.2M13.8 9H16M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4"/></svg></div></div>
+<div style="flex:1;display:grid;grid-template-columns:210px minmax(0,1fr) 300px;min-height:0;min-width:0">
+<div style="background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden"><div class="ph">Слой backend</div><div style="padding:6px"><div class="k" style="padding:8px 6px 4px">Обработчики</div><div class="tr">evaluate_handler</div><div class="tr">history_handler</div><div class="tr">delete_handler</div><div class="k" style="padding:8px 6px 4px">Сервисы</div><div class="tr on">CalcService</div><div class="k" style="padding:8px 6px 4px">Правила</div><div class="tr">validate_expression</div><div class="k" style="padding:8px 6px 4px">Репозитории</div><div class="tr">HistoryRepo</div></div></div>
+<div style="display:flex;flex-direction:column;min-width:0;min-height:0;position:relative">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden"><div style="height:36px;flex:none;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--panel);padding-left:6px"><b style="font-size:12.5px;padding:0 10px">calc_web</b><span class="mono" style="font-size:11px;color:var(--fg3);margin-right:8px">на базе calc_engine</span><a class="tab" href="App-UI.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="14" height="13" rx="1"/><path d="M2 6h14M6 6v9.5"/></svg>UI</a><a class="tab on" href="App-Backend.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="5" rx="1"/><rect x="2.5" y="10.5" width="13" height="5" rx="1"/></svg>Backend</a><a class="tab" href="App-API.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12M3 12h12M6 3v12M12 3v12"/></svg>API</a><a class="tab" href="App-DB.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="4" rx="6" ry="2"/><path d="M3 4v10c0 1.1 2.7 2 6 2s6-.9 6-2V4M3 9c0 1.1 2.7 2 6 2s6-.9 6-2"/></svg>База данных</a><a class="tab" href="App-Preview.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="15" height="10" rx="1"/><path d="M6 16h6"/></svg>Preview</a><a class="tab" href="App-Export.dc.html" style="height:36px"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="var(--fg3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5L9 2l6.5 3.5v7L9 16l-6.5-3.5z"/><path d="M2.5 5.5L9 9l6.5-3.5M9 9v7"/></svg>Export</a><div style="flex:1"></div></div><div style="flex:1;position:relative;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:16px 16px"><div style="position:absolute;left:20px;top:30px;width:960px;height:300px"><div style="position:absolute;left:20px;top:40px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-mod);border-radius:5px;padding:6px 10px;"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-mod)">Обработчик</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">evaluate_handler</div><div style="font-size:11px;color:var(--fg3)">POST /api/evaluate</div></div>
+<div style="position:absolute;left:20px;top:200px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-mod);border-radius:5px;padding:6px 10px;"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-mod)">Обработчик</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">history_handler</div><div style="font-size:11px;color:var(--fg3)">GET /api/history</div></div>
+<div style="position:absolute;left:240px;top:40px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-fn);border-radius:5px;padding:6px 10px;"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-fn)">Правило</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">validate_expression</div><div style="font-size:11px;color:var(--fg3)">длина ≤ 200, символы</div></div>
+<div style="position:absolute;left:460px;top:40px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-cls);border-radius:5px;padding:6px 10px;border:2px solid var(--acc);border-top:3px solid var(--n-cls)"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-cls)">Сервис</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">CalcService.evaluate</div><div style="font-size:11px;color:var(--fg3)">обёртка над Evaluator</div></div>
+<div style="position:absolute;left:460px;top:200px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-dat);border-radius:5px;padding:6px 10px;"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-dat)">Репозиторий</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">HistoryRepo</div><div style="font-size:11px;color:var(--fg3)">save · list · delete</div></div>
+<div style="position:absolute;left:680px;top:40px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-ext);border-radius:5px;padding:6px 10px;border-style:dashed"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-ext)">calc_engine</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">Evaluator.evaluate</div><div style="font-size:11px;color:var(--fg3)">evaluator.py:8</div></div>
+<div style="position:absolute;left:680px;top:200px;width:180px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--n-dat);border-radius:5px;padding:6px 10px;"><span style="font:500 9.5px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--n-dat)">Таблица</span><div style="font:500 12px 'JetBrains Mono';color:var(--fg);margin-top:2px">history</div><div style="font-size:11px;color:var(--fg3)">PostgreSQL / SQLite</div></div>
+<div style="position:absolute;left:200px;top:70px;width:38px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:232px;top:67px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:420px;top:70px;width:38px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:452px;top:67px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:640px;top:70px;width:38px;height:0;border-top:1.5px dashed var(--fg2)"></div>
+<div style="position:absolute;width:0;height:0;left:672px;top:67px;border-left:7px solid var(--fg2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:550px;top:104px;width:0;height:94px;border-left:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:547px;top:192px;border-top:7px solid var(--line2);border-left:4px solid transparent;border-right:4px solid transparent"></div>
+<div style="position:absolute;left:200px;top:230px;width:258px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:452px;top:227px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<div style="position:absolute;left:640px;top:230px;width:38px;height:0;border-top:1.5px solid var(--line2)"></div>
+<div style="position:absolute;width:0;height:0;left:672px;top:227px;border-left:7px solid var(--line2);border-top:4px solid transparent;border-bottom:4px solid transparent"></div>
+<span class="mono" style="position:absolute;left:556px;top:140px;font-size:10px;color:var(--fg2)">save(result)</span>
+<span class="mono" style="position:absolute;left:644px;top:52px;font-size:10px;color:var(--fg2)">импорт</span></div>
+<div class="note" style="position:absolute;left:40px;top:330px;width:620px">Обработчики, правила, сервисы и репозитории — узлы React Flow. Пунктирная рамка — код из calc_engine: открывается в Code Studio, на этом холсте только связывается. Код сервисов генерируется в FastAPI-модули при экспорте.</div></div></div>
+
+</div>
+<div style="background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden"><div class="ph">Сервис · CalcService.evaluate</div><div style="padding:12px;display:flex;flex-direction:column;gap:10px;font-size:12px">
+<label class="fl">Сигнатура<span class="in">evaluate(expression: str) -&gt; CalcResult</span></label>
+<div class="k">Шаги</div>
+<div style="display:flex;flex-direction:column;gap:4px" class="mono"><span style="font-size:11.5px">1. validate_expression(expression)</span><span style="font-size:11.5px">2. tree = parse(expression)</span><span style="font-size:11.5px">3. value = Evaluator().evaluate(tree)</span><span style="font-size:11.5px">4. HistoryRepo.save(expression, value)</span><span style="font-size:11.5px">5. except CalcError → error</span></div>
+<div class="k">Ошибки</div><table class="t"><tbody><tr><td class="mono">CalcError</td><td>400 · сообщение</td></tr><tr><td class="mono">ValidationError</td><td>422</td></tr></tbody></table>
+<span class="btn sm" style="align-self:flex-start">Открыть код сервиса</span></div></div>
+</div>
+</div>
+<div style="height:22px;flex:none;border-top:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:16px;padding:0 12px;font:400 11px 'JetBrains Mono';color:var(--fg2);white-space:nowrap;overflow:hidden"><span>⎇ main*</span><span style="color:var(--err)">● 1</span><span style="color:var(--warn)">▲ 1</span><div style="flex:1"></div><span>OpenRouter · codestral-2508</span><span>Python 3.12 (venv)</span><span>UTF-8</span><span>RU</span><a href="ScreenMap.dc.html" style="color:var(--fg2)">⌂ Карта экранов · прототип</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

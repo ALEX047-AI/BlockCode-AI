@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Финальная проверка</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--panel:#1a1d21;--raised:#22262b;--sunken:#0f1114;--line:#2c3137;--line2:#3a4048;
+--fg:#e6e8eb;--fg2:#aab1b9;--fg3:#868e98;--acc:#4d8dff;--accfg:#06142e;--accbg:#18284a;
+--ai:#b392f0;--aibg:#2a2340;--aifg:#1c1030;--ok:#4fb477;--okbg:#17301f;--warn:#d9a23b;--warnbg:#2e2614;
+--err:#e5534b;--errbg:#3a1c1a;--sel:#26344d;--grid:#1f2328;--shadow:0 10px 28px rgba(0,0,0,.45);
+--kw:#cf8e6d;--fn:#6aa9f5;--st:#8fbf7a;--ty:#c9a0e8;--nu:#4cc2c4;--cm:#7d858f;--gut:#5b636d;
+--n-mod:#6b9cf5;--n-cls:#d08770;--n-fn:#5fb3a8;--n-dat:#c9a227;--n-ui:#d16fa0;--n-ag:#8fa3b8;--n-ext:#6c737c;
+--b-logic:#3d6fb6;--b-loop:#4e8a3e;--b-math:#2f8577;--b-var:#a8692a;--b-fn:#9b4f6e;--b-cls:#5f6f8c;--b-io:#5e6670;--b-exc:#b0473c;--onfill:#ffffff;--device:#2b2f35;}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+.k{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 11px;border-radius:4px;border:1px solid var(--line2);background:var(--raised);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--aifg)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--fg2)}
+.btn.dg{color:var(--err);border-color:var(--errbg)}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ic{width:28px;padding:0}
+.chip{font:500 11px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:4px;background:var(--raised);border:1px solid var(--line);color:var(--fg2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.aib{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--aifg);background:var(--ai);padding:3px 4px;border-radius:3px;display:inline-block;vertical-align:1px}
+.in{height:28px;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);display:flex;align-items:center;padding:0 9px;font:400 12px 'JetBrains Mono',monospace;color:var(--fg);box-sizing:border-box;gap:6px;white-space:nowrap;overflow:hidden}
+.in.ph{color:var(--fg3);font-family:'IBM Plex Sans',sans-serif}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fg2)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.tab{padding:0 12px;height:32px;display:flex;align-items:center;gap:6px;color:var(--fg3);white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--fg);box-shadow:inset 0 -2px var(--acc)}
+.etab{padding:0 12px;height:30px;display:flex;align-items:center;gap:6px;color:var(--fg3);border-right:1px solid var(--line);font-size:12px;white-space:nowrap}
+.etab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.ph{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:600 11.5px 'IBM Plex Sans';color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;font-size:12.5px;color:var(--fg2);border-radius:3px;white-space:nowrap}
+.tr.on{background:var(--sel);color:var(--fg)}
+.ln{display:grid;grid-template-columns:16px 34px 1fr;font:400 12.5px/21px 'JetBrains Mono',monospace;white-space:pre;color:var(--fg)}
+.ln>span:nth-child(2){color:var(--gut);text-align:right;padding-right:12px}
+.ln.hl{background:var(--sel)}.ln.ex{background:var(--okbg);box-shadow:inset 2px 0 var(--ok)}.ln.er{background:var(--errbg)}.ln.wr{background:var(--warnbg)}.ln.ad{background:var(--okbg)}.ln.dl{background:var(--errbg)}.ln.ai{background:var(--aibg)}
+.py12 .ln{font-size:12px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.st{color:var(--st)}.ty{color:var(--ty)}.nu{color:var(--nu)}.cm{color:var(--cm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.menu{background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:4px;box-shadow:var(--shadow);font-size:12px}
+.mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:3px;color:var(--fg)}
+.mi .kbd{margin-left:auto}
+.kbd{font:500 10.5px 'JetBrains Mono',monospace;color:var(--fg3);border:1px solid var(--line2);border-radius:3px;padding:1px 4px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.blk{height:30px;border-radius:4px;color:var(--onfill);font:500 12px 'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:6px;padding:0 9px;box-sizing:border-box;white-space:nowrap}
+.sl{background:rgba(0,0,0,.28);padding:3px 6px;border-radius:3px}
+.blk.ghost{background:var(--aibg);border:1.5px dashed var(--ai);color:var(--fg)}
+.nd{position:absolute;box-sizing:border-box;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nd b{font:500 12px 'JetBrains Mono',monospace;color:var(--fg);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nd small{font:400 10.5px 'JetBrains Mono',monospace;color:var(--fg3);white-space:nowrap}
+.sh{width:9px;height:9px;flex:none;display:inline-block}
+.note{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--fg2)}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-warn{color:var(--warn)}
+.proto{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);padding:3px 5px;border-radius:3px;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:28px 32px;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:flex-end;gap:16px"><div><div class="k" style="color:var(--acc)">16 · Финальная проверка согласованности</div><h1 style="margin:4px 0 0;font:700 26px 'IBM Plex Sans'">Design Refinement · результаты аудита</h1></div><div style="flex:1"></div><a class="btn" href="ScreenMap.dc.html">⌂ Карта экранов</a></div>
+<div class="card" style="overflow:hidden"><table class="t"><thead><tr><th>Область</th><th>Проверка</th><th>Итог</th><th>Что изменено</th></tr></thead><tbody><tr><td><b>Дизайн-система</b></td><td style="white-space:normal">Шрифты только IBM Plex Sans / JetBrains Mono на 50 продуктовых артбордах</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)">автопроверка</td></tr><tr><td><b>Цветовые токены</b></td><td style="white-space:normal">Литералы заменены токенами; новые --onfill и --device. Исключение: палитра превью calc_web (светлая тема приложения, намеренно)</td><td><span class="chip" style="color:var(--acc);border-color:var(--acc)">исправлено</span></td><td style="white-space:normal;color:var(--fg2)">#fff → --onfill, рамки устройств → --device</td></tr><tr><td><b>Навигация</b></td><td style="white-space:normal">Единая верхняя панель IDE во всех студиях; вкладки Приложения; ссылка «⌂ Карта экранов» в статус-баре</td><td><span class="chip" style="color:var(--acc);border-color:var(--acc)">исправлено</span></td><td style="white-space:normal;color:var(--fg2)">добавлена ссылка</td></tr><tr><td><b>Терминология</b></td><td style="white-space:normal">«Исполнение» вместо «Запуски», «Приложение» вместо «Прил.» в мобильной и планшетной версиях</td><td><span class="chip" style="color:var(--acc);border-color:var(--acc)">исправлено</span></td><td style="white-space:normal;color:var(--fg2)">Mob-2, Tab-Land, Tab-Port, Hub</td></tr><tr><td><b>Размеры панелей</b></td><td style="white-space:normal">Топбар 40, rail 44, статус 22, вкладки 32, левая 200–250, правая 280–320 — в пределах токенов size.*</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)"></td></tr><tr><td><b>Состояния</b></td><td style="white-space:normal">Основное / пусто / ошибка / промежуточное — для 9 областей (см. HO-AI)</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)"></td></tr><tr><td><b>Демо calc_engine</b></td><td style="white-space:normal">run-0412 · шаг 23/31 · ops.py:9; ручная правка 13–14; changeset #7 = ops +3, evaluator −2, tests +4</td><td><span class="chip" style="color:var(--acc);border-color:var(--acc)">исправлено</span></td><td style="white-space:normal;color:var(--fg2)">DS-Graph: «+8 −2» → «+7 −2»</td></tr><tr><td><b>Версии трассы</b></td><td style="white-space:normal">Traceback записи 14:31 указывает evaluator.py line 13; в текущей версии — стр. 15, сопоставление через UPG</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)"></td></tr><tr><td><b>UPG-переходы</b></td><td style="white-space:normal">Все «Показать в…» ведут на существующие артборды; 0 битых ссылок</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)">автопроверка ссылок</td></tr><tr><td><b>Интерактивность</b></td><td style="white-space:normal">Onboarding (20 обработчиков), AICM (≈ 45), Changeset Review (7): renderVals и все обработчики выполняются без ошибок</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)">node-прогон</td></tr><tr><td><b>Имитации</b></td><td style="white-space:normal">Все имитации помечены «Прототип»; проверка подключения — с явным выбором результата</td><td><span class="chip" style="color:var(--ok);border-color:var(--ok)">ок</span></td><td style="white-space:normal;color:var(--fg2)"></td></tr><tr><td><b>AI Connection Manager</b></td><td style="white-space:normal">Тип подключения, хранение ключа для веба, явный резерв, оценка стоимости</td><td><span class="chip" style="color:var(--ai);border-color:var(--ai)">добавлено</span></td><td style="white-space:normal;color:var(--fg2)">AICM-Proto, AICM-Policy</td></tr><tr><td><b>Ключи в веб-версии</b></td><td style="white-space:normal">Хранилище ОС больше не обязательно: сессия браузера по умолчанию</td><td><span class="chip" style="color:var(--acc);border-color:var(--acc)">исправлено</span></td><td style="white-space:normal;color:var(--fg2)">Onboarding, Settings, Handoff</td></tr><tr><td><b>Мобильная версия</b></td><td style="white-space:normal">+9 экранов: проект, файлы, редактор, блоки, исполнение, архитектура, workflow, подключения, согласие на резерв</td><td><span class="chip" style="color:var(--ai);border-color:var(--ai)">добавлено</span></td><td style="white-space:normal;color:var(--fg2)">Mob-5…7</td></tr></tbody></table></div>
+<div class="note">Машиночитаемый комплект: tokens.json · HANDOFF.md · SCREEN_MAP.json · COMPONENTS.md · INTERACTION_SPEC.md · AI_CONNECTION_SPEC.md · RESPONSIVE_SPEC.md · DEMO_DATA.json · DESIGN_DECISIONS.md — лежат в project/handoff/ этого холста и в архиве экспорта.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>A — Direction Board</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e8a33d}a:hover{color:#f3bf6c}
+.k{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f97a1}
+.box{background:#1c1f23;border:1px solid #2e333a;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;flex-direction:column;gap:4px;font:400 11px/1.3 'IBM Plex Mono',monospace;color:#a3aab3}
+.sw i{display:block;height:36px;border-radius:3px;border:1px solid #2e333a}
+.wf{border:1px dashed #4a515a;border-radius:2px;display:flex;align-items:center;justify-content:center;font:500 10px/1.2 'IBM Plex Mono',monospace;color:#a3aab3;text-align:center}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:28px;padding:0 12px;border-radius:3px;border:1px solid #3a4048;background:#23272c;color:#e6e8eb}
+.chip{font:500 11px/1 'IBM Plex Mono',monospace;padding:4px 7px;border-radius:3px;background:#23272c;border:1px solid #2e333a;color:#c9ced4;display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:40px 48px;background:#15171a;color:#e6e8eb;font-family:'IBM Plex Sans',sans-serif;display:grid;grid-template-columns:400px 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="k" style="color:#e8a33d">Концепция A · Direction Board</div>
+<h1 style="margin:0;font:700 36px/1.1 'IBM Plex Sans',sans-serif;letter-spacing:-.01em">Professional Engineering IDE</h1>
+<p style="margin:0;font-size:14px;line-height:1.55;color:#c2c8cf">Плотная, предсказуемая среда «как у инженеров»: всё под рукой, ничего не плавает. Студии — это <b>перспективы</b> одного окна: меняется центральный редактор и набор панелей, но каркас, дерево проекта, инспектор и нижняя панель остаются на своих местах.</p>
+<div class="box">
+<div class="k">Принципы взаимодействия</div>
+<div style="display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45;color:#d4d8dd">
+<div><b style="color:#e8a33d">01</b>  Клавиатура первична: всё доступно из палитры команд <span class="chip">Ctrl Shift P</span></div>
+<div><b style="color:#e8a33d">02</b>  Док-панели: перетаскивание, разделение, сохранение раскладок по студиям</div>
+<div><b style="color:#e8a33d">03</b>  Плотность 3 уровней: Compact / Default / Comfortable — так же для новичков</div>
+<div><b style="color:#e8a33d">04</b>  AI — правая док-панель и действия в контекстном меню, без отдельного «мира»</div>
+<div><b style="color:#e8a33d">05</b>  UPG-навигация: <span class="chip">Alt F7</span> «Показать в…» из любой сущности</div>
+</div>
+</div>
+<div class="box">
+<div class="k">Ориентиры (принципы, не облик)</div>
+<div style="font-size:12.5px;line-height:1.5;color:#c2c8cf">VS Code — activity bar, палитра команд · JetBrains — перспективы, tool windows, инспекции · Blender — сохраняемые рабочие пространства по задачам</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:16px">
+<div class="box" style="grid-column:1/3">
+<div class="k">Каркас рабочего пространства</div>
+<div style="display:grid;grid-template-columns:36px 150px 1fr 170px;grid-template-rows:26px 22px 150px 70px 18px;gap:3px;height:300px">
+<div class="wf" style="grid-column:1/5">Верхняя панель · студии-перспективы · ⌘ палитра · индикатор AI · Run</div>
+<div class="wf" style="grid-row:2/5">Activity</div>
+<div class="wf" style="grid-row:2/5">Дерево проекта · Outline · UPG</div>
+<div class="wf">Вкладки · split · breadcrumbs</div>
+<div class="wf" style="grid-row:2/5">Инспектор / AI-помощник (переключаемые вкладки)</div>
+<div class="wf">Центральный редактор студии (Blockly / Monaco / React Flow)</div>
+<div class="wf">Нижняя панель: Problems · Terminal · Output · Trace · History</div>
+<div class="wf" style="grid-column:1/5">Строка состояния: ветка · ошибки · интерпретатор · провайдер AI / модель · кодировка</div>
+</div>
+</div>
+<div class="box">
+<div class="k">Цветовая система · тёмная (основная)</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+<div class="sw"><i style="background:#15171a"></i>bg.base<br>#15171A</div>
+<div class="sw"><i style="background:#1c1f23"></i>bg.panel<br>#1C1F23</div>
+<div class="sw"><i style="background:#23272c"></i>bg.raised<br>#23272C</div>
+<div class="sw"><i style="background:#2e333a"></i>border<br>#2E333A</div>
+<div class="sw"><i style="background:#e6e8eb"></i>fg<br>#E6E8EB</div>
+<div class="sw"><i style="background:#8f97a1"></i>fg.muted<br>#8F97A1</div>
+<div class="sw"><i style="background:#e8a33d"></i>accent<br>#E8A33D</div>
+<div class="sw"><i style="background:#5b9be6"></i>info/link<br>#5B9BE6</div>
+<div class="sw"><i style="background:#4fb477"></i>success<br>#4FB477</div>
+<div class="sw"><i style="background:#d9a23b;"></i>warning<br>#D9A23B</div>
+<div class="sw"><i style="background:#e5534b"></i>danger<br>#E5534B</div>
+<div class="sw"><i style="background:#b083e0"></i>ai.mark<br>#B083E0</div>
+</div>
+<div style="display:flex;gap:6px;align-items:center;font:400 11px 'IBM Plex Mono',monospace;color:#a3aab3">Светлая тема: <i style="width:18px;height:18px;background:#f7f7f5;border:1px solid #2e333a;display:inline-block"></i><i style="width:18px;height:18px;background:#ffffff;border:1px solid #2e333a;display:inline-block"></i><i style="width:18px;height:18px;background:#1b1d20;display:inline-block;border:1px solid #2e333a"></i><i style="width:18px;height:18px;background:#b36b00;display:inline-block"></i> — та же семантика, акцент темнее для контраста 4.5:1</div>
+</div>
+<div class="box">
+<div class="k">Типографика · IBM Plex (кириллица + латиница)</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="font:600 22px/1.2 'IBM Plex Sans'">Архитектура проекта <span style="color:#8f97a1;font-size:13px;font-weight:400">Title 22/600</span></div>
+<div style="font:600 14px/1.3 'IBM Plex Sans'">Заголовок панели · Panel title <span style="color:#8f97a1;font-size:12px;font-weight:400">14/600</span></div>
+<div style="font:400 13px/1.45 'IBM Plex Sans';color:#d4d8dd">Основной текст интерфейса и инспектора <span style="color:#8f97a1;font-size:12px">13/400</span></div>
+<div style="font:400 12px/1.4 'IBM Plex Sans';color:#c2c8cf">Плотные списки, дерево, вкладки <span style="color:#8f97a1">12/400</span></div>
+<div style="font:400 13px/1.6 'IBM Plex Mono';color:#e6e8eb"><span style="color:#cf8e6d">def</span> <span style="color:#56a8f5">evaluate</span>(self, node: <span style="color:#c77dbb">Node</span>) <span style="color:#8f97a1">Code 13/1.6</span></div>
+<div class="k">Label 10.5 · mono · uppercase</div>
+</div>
+</div>
+<div class="box" style="grid-column:1/3">
+<div class="k">Компоненты</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<button class="btn" style="background:#e8a33d;border-color:#e8a33d;color:#1a1408">▶ Запустить</button>
+<button class="btn">Открыть</button>
+<button class="btn" style="background:transparent;border-color:transparent;color:#c2c8cf">Отмена</button>
+<button class="btn" style="border-color:#5a2a27;color:#f08a83">Удалить</button>
+<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a3aab3">Модель <input value="mistralai/codestral" style="height:26px;width:180px;background:#15171a;border:1px solid #3a4048;border-radius:3px;color:#e6e8eb;font:400 12px 'IBM Plex Mono';padding:0 8px"></label>
+<div style="display:flex;border-bottom:1px solid #2e333a;font-size:12px"><span style="padding:6px 12px;border-bottom:2px solid #e8a33d;color:#e6e8eb">evaluator.py</span><span style="padding:6px 12px;color:#8f97a1">ops.py ●</span></div>
+<span class="chip"><span class="dot" style="background:#4fb477"></span>OpenRouter · codestral</span>
+<span class="chip"><span class="dot" style="background:#e5534b"></span>2 ошибки</span>
+<span class="chip"><span class="dot" style="background:#d9a23b"></span>Расхождение блоков</span>
+<div style="display:flex;align-items:center;font:500 12px 'IBM Plex Mono'"><span style="background:#3a5d8f;padding:6px 10px;border-radius:3px 0 0 3px">если</span><span style="background:#2b4466;padding:6px 10px">node.kind == "num"</span><span style="background:#3a5d8f;padding:6px 10px;border-radius:0 3px 3px 0">→</span></div>
+<div style="display:flex;align-items:center;gap:6px;font:400 11px 'IBM Plex Mono';color:#a3aab3"><span style="width:28px;border-top:2px solid #c2c8cf"></span>подтв.<span style="width:28px;border-top:2px dashed #c2c8cf"></span>предп.<span style="width:28px;border-top:2px dotted #e8a33d"></span>динам.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B — Mobile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2453c2}a:hover{color:#173a8f}
+.k{font:600 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5e665b}
+.ph{width:320px;height:714px;border-radius:34px;border:8px solid #1a1d19;background:#f3f4f1;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.tag{font:500 11px/1 'JetBrains Mono',monospace;padding:5px 9px;border-radius:20px;background:#eceee9;color:#3c4239;display:inline-flex;align-items:center;gap:5px}
+.btn{font:700 13px/1 'Manrope',sans-serif;height:44px;padding:0 14px;border-radius:10px;border:1px solid #d0d4cb;background:#fff;color:#1a1d19;display:inline-flex;align-items:center;justify-content:center}
+.n{position:absolute;background:#fff;border:1.5px solid #2453c2;border-radius:9px;padding:6px 9px;font:700 11.5px 'JetBrains Mono';box-shadow:0 1px 3px rgba(20,30,20,.08)}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(20,30,20,.12);padding:10px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.ev{display:grid;grid-template-columns:44px 14px 1fr;gap:8px;align-items:start;font-size:12.5px;line-height:1.4}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:48px 32px;background:#e9ebe5;color:#1a1d19;font-family:'Manrope',sans-serif;display:flex;gap:24px;align-items:flex-start">
+<div style="width:260px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:#2453c2">Концепция B · Mobile</div>
+<h1 style="margin:0;font:800 28px/1.15 'Manrope';letter-spacing:-.01em">Карта в кармане</h1>
+<p style="margin:0;font-size:13.5px;line-height:1.55;color:#3c4239">Главный экран — карта проекта с щипковым зумом. Всё остальное — нижний лист, который поднимается по уровням: сводка → детали → код. Нет таб-бара: переходы идут по связям.</p>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45;color:#2c3129">
+<div><b style="color:#2453c2">Карта</b> — архитектура, касание узла открывает лист</div>
+<div><b style="color:#2453c2">Лента исполнения</b> — вертикальная трасса запуска</div>
+<div><b style="color:#2453c2">Атлас</b> — проекты с мини-картами и уведомлениями</div>
+<div><b style="color:#2453c2">Лист AI</b> — вызывается с любого узла</div>
+</div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.5;color:#3c4239"><b style="color:#1a1d19">Планшет:</b> карта слева 60 %, справа закреплённый лист — код, блоки или AI. Карандашом можно перетаскивать блоки.</div>
+</div>
+<div class="ph">
+<div style="position:absolute;inset:0;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:14px 14px"></div>
+<div style="position:absolute;left:12px;right:12px;top:14px;display:flex;gap:6px;align-items:center"><div style="flex:1;height:40px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(20,30,20,.1);display:flex;align-items:center;padding:0 12px;font-size:13px;color:#5e665b">calc_engine · поиск</div></div>
+<div style="position:absolute;left:50%;top:66px;transform:translateX(-50%)"><span class="tag" style="background:#1a1d19;color:#fff">Модули ▾</span></div>
+<div style="position:absolute;left:96px;top:110px;width:200px;height:250px;border:1.5px dashed #9fb3e3;border-radius:12px;background:rgba(36,83,194,.04)"></div>
+<div class="n" style="left:14px;top:200px;border-color:#c25e0c">main</div>
+<div class="n" style="left:110px;top:130px;opacity:.5">tokenizer</div>
+<div class="n" style="left:110px;top:200px">parser</div>
+<div class="n" style="left:190px;top:250px;border-width:2.5px;box-shadow:0 0 0 5px rgba(36,83,194,.15)">evaluator</div>
+<div class="n" style="left:220px;top:150px;border-color:#c8372d;color:#9b231a">ops ✕</div>
+<div style="position:absolute;left:62px;top:214px;width:48px;border-top:1.5px solid #1a1d19"></div>
+<div style="position:absolute;left:170px;top:214px;width:20px;height:44px;border-top:1.5px solid #1a1d19;border-right:1.5px solid #1a1d19"></div>
+<div style="position:absolute;left:240px;top:178px;height:72px;border-left:1.5px solid #1a1d19"></div>
+<div class="sh">
+<div style="width:36px;height:4px;border-radius:2px;background:#d0d4cb;align-self:center"></div>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;background:#2453c2;border-radius:2px"></span><b style="font:700 15px 'JetBrains Mono'">evaluator</b><span class="tag" style="margin-left:auto;background:#fff3d6;color:#7a5200">изменён</span></div>
+<div style="font-size:12.5px;color:#3c4239;line-height:1.45">Evaluator · 2 метода · 12 вызовов в run-0412 · ошибка ниже по цепочке (ops)</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">← main</span><span class="tag">← parser</span><span class="tag">→ ops</span><span class="tag" style="border:1px dashed #5e665b;background:#fff">→ ext?</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="#">Код</a><a class="btn" href="#" style="background:#2453c2;border-color:#2453c2;color:#fff">Спросить AI</a></div>
+</div>
+</div>
+<div class="ph" style="background:#fff">
+<div style="height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #eceee9"><span style="font-size:20px;color:#5e665b">‹</span><b style="font-size:15px">run-0412</b><span class="tag" style="margin-left:auto;background:#fde8e6;color:#9b231a">ошибка</span></div>
+<div style="padding:12px 16px;border-bottom:1px solid #eceee9;display:flex;flex-direction:column;gap:6px"><div style="font:500 12px 'JetBrains Mono';color:#5e665b">python main.py "12 / (3 - 3)"</div><div style="display:flex;gap:2px;height:8px"><span style="flex:22;background:#2453c2;border-radius:2px"></span><span style="flex:1;background:#c8372d;border-radius:2px"></span><span style="flex:8;background:#eceee9;border-radius:2px"></span></div><div style="font:400 11px 'JetBrains Mono';color:#5e665b">шаг 23 из 31 · 14:31 · записанная трасса</div></div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div class="ev"><span style="font:400 11px 'JetBrains Mono';color:#5e665b">#18</span><span style="width:10px;height:10px;border-radius:50%;background:#0e7a6b;margin-top:3px"></span><div><b style="font-family:'JetBrains Mono';font-size:12px">parse()</b><br><span style="color:#5e665b">→ Node(op="/")</span></div></div>
+<div class="ev"><span style="font:400 11px 'JetBrains Mono';color:#5e665b">#20</span><span style="width:10px;height:10px;border-radius:50%;background:#0e7a6b;margin-top:3px"></span><div><b style="font-family:'JetBrains Mono';font-size:12px">evaluate(left)</b><br><span style="color:#5e665b">left = 12.0</span></div></div>
+<div class="ev"><span style="font:400 11px 'JetBrains Mono';color:#5e665b">#22</span><span style="width:10px;height:10px;border-radius:50%;background:#0e7a6b;margin-top:3px"></span><div><b style="font-family:'JetBrains Mono';font-size:12px">evaluate(right)</b><br><span style="color:#5e665b">right = 0.0  (3 − 3)</span></div></div>
+<div class="ev" style="background:#fde8e6;margin:0 -8px;padding:8px;border-radius:10px"><span style="font:400 11px 'JetBrains Mono';color:#9b231a">#23</span><span style="width:10px;height:10px;border-radius:50%;background:#c8372d;margin-top:3px"></span><div><b style="font-family:'JetBrains Mono';font-size:12px;color:#9b231a">apply_op("/", 12.0, 0.0)</b><br><span style="color:#7a1c14">ZeroDivisionError · ops.py:9</span></div></div>
+<div style="background:#f7f8f5;border-radius:10px;padding:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:400 12px 'JetBrains Mono'"><span style="color:#5e665b">op</span><span>"/"</span><span style="color:#5e665b">a</span><span>12.0</span><span style="color:#5e665b">b</span><span>0.0</span></div>
+<div style="flex:1"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="#">На карте</a><a class="btn" href="#" style="background:#2453c2;border-color:#2453c2;color:#fff">Исправить с AI</a></div>
+</div>
+</div>
+<div class="ph">
+<div style="height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;background:#fff;border-bottom:1px solid #eceee9"><b style="font:800 17px 'Manrope'">Атлас</b><div style="flex:1"></div><span class="tag" style="background:#e6ecfa;color:#173a8f">● AI</span></div>
+<div style="margin:12px 12px 0;background:#fff;border:1px solid #9fb3e3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px"><div style="font:700 13px 'Manrope'">AI-предложение для calc_engine</div><div style="font-size:12px;color:#3c4239">3 файла · проверка в apply_op</div><a href="#" style="font:700 12.5px 'Manrope'">Посмотреть на карте →</a></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="background:#fff;border:2px solid #2453c2;border-radius:12px;overflow:hidden"><div style="height:64px;position:relative;background-image:radial-gradient(#d5d8d0 1px,transparent 1px);background-size:10px 10px;background-color:#f3f4f1"><span style="position:absolute;left:16px;top:24px;width:30px;height:14px;border:1.5px solid #c25e0c;border-radius:4px;background:#fff"></span><span style="position:absolute;left:70px;top:14px;width:30px;height:14px;border:1.5px solid #2453c2;border-radius:4px;background:#fff"></span><span style="position:absolute;left:124px;top:30px;width:30px;height:14px;border:1.5px solid #2453c2;border-radius:4px;background:#fff"></span><span style="position:absolute;left:178px;top:18px;width:30px;height:14px;border:1.5px solid #c8372d;border-radius:4px;background:#fff"></span></div><div style="padding:10px 12px"><b style="font-size:14px">Python Calculator</b><div style="font:400 11px 'JetBrains Mono';color:#5e665b;margin-top:3px">calc_engine · сегодня 14:52</div></div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:12px;padding:10px 12px"><b style="font-size:14px">Multi-file Python App</b><div style="font:400 11px 'JetBrains Mono';color:#5e665b;margin-top:3px">inventory_cli · вчера · тесты ок</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:12px;padding:10px 12px"><b style="font-size:14px">AI Workflow</b><div style="font:400 11px 'JetBrains Mono';color:#5e665b;margin-top:3px">ticket_triage · черновик</div></div>
+<div style="background:#fff;border:1px solid #dcdfd7;border-radius:12px;padding:10px 12px"><b style="font-size:14px">Application Builder</b><div style="font:400 11px 'JetBrains Mono';color:#5e665b;margin-top:3px">task_board_app · превью 3 экранов</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

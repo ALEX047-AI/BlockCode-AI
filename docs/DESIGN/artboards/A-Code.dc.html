@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>A — Code Studio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e8a33d}a:hover{color:#f3bf6c}
+.k{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f97a1}
+.btn{font:500 12px/1 'IBM Plex Sans',sans-serif;height:26px;padding:0 10px;border-radius:3px;border:1px solid #3a4048;background:#23272c;color:#e6e8eb;display:inline-flex;align-items:center;gap:6px}
+.chip{font:500 11px/1 'IBM Plex Mono',monospace;padding:4px 7px;border-radius:3px;background:#23272c;border:1px solid #2e333a;color:#c9ced4;display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ptab{padding:0 12px;height:40px;display:flex;align-items:center;font-size:12.5px;color:#a3aab3}
+.f{font:400 12.5px/22px 'IBM Plex Sans';color:#c2c8cf;padding-left:8px;white-space:nowrap}
+.ln{display:grid;grid-template-columns:18px 30px 1fr;font:400 12px/21px 'IBM Plex Mono',monospace;white-space:pre}
+.ln span:nth-child(2){color:#5f6670;text-align:right;padding-right:12px}
+.kw{color:#cf8e6d}.fn{color:#56a8f5}.st{color:#6aab73}.ty{color:#c77dbb}.cm{color:#8f97a1}.nu{color:#2aacb8}
+.et{display:flex;font-size:12px;background:#1c1f23;border-bottom:1px solid #2e333a;height:30px;align-items:stretch}
+.et span{padding:0 12px;display:flex;align-items:center;gap:6px;color:#8f97a1;border-right:1px solid #2e333a}
+.d{font:400 11.5px/20px 'IBM Plex Mono',monospace;white-space:pre;padding:0 8px}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;background:#15171a;color:#e6e8eb;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;padding:0 0 0 12px;border-bottom:1px solid #2e333a;background:#1c1f23">
+<div style="font:700 13px 'IBM Plex Sans';margin-right:14px">calc_engine</div>
+<div class="ptab">Hub</div><div class="ptab">Block</div><div class="ptab" style="color:#e6e8eb;box-shadow:inset 0 -2px #e8a33d">Code</div><div class="ptab">Architecture</div><div class="ptab">Run</div><div class="ptab">Agents</div><div class="ptab">App</div>
+<div style="flex:1"></div>
+<span class="chip" style="margin-right:8px;color:#e8a33d">◉ Воспроизведение трассы run-0412 · шаг 23/31</span>
+<button class="btn" style="margin-right:12px">▶ Запустить</button>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:40px 220px 1fr 380px;min-height:0">
+<div style="background:#1c1f23;border-right:1px solid #2e333a"></div>
+<div style="background:#1c1f23;border-right:1px solid #2e333a;padding:8px 6px;display:flex;flex-direction:column">
+<div class="k" style="padding:4px 8px 8px;display:flex;justify-content:space-between">Проект<span>⋯</span></div>
+<div class="f">▾ calc_engine</div>
+<div class="f" style="padding-left:20px">main.py</div>
+<div class="f" style="padding-left:20px">▾ calculator</div>
+<div class="f" style="padding-left:34px">__init__.py</div>
+<div class="f" style="padding-left:34px">tokenizer.py</div>
+<div class="f" style="padding-left:34px">parser.py</div>
+<div class="f" style="padding-left:34px;background:#2a2f35;color:#e6e8eb">evaluator.py <span style="color:#d9a23b">M</span></div>
+<div class="f" style="padding-left:34px;color:#f08a83">ops.py ●</div>
+<div class="f" style="padding-left:34px">▸ ext</div>
+<div class="f" style="padding-left:20px">▾ tests</div>
+<div class="f" style="padding-left:34px">test_evaluator.py</div>
+<div class="f" style="padding-left:20px;color:#8f97a1">pyproject.toml</div>
+<div class="k" style="padding:18px 8px 8px">Outline · evaluator.py</div>
+<div class="f mono" style="font-family:'IBM Plex Mono';font-size:12px">ⓒ Evaluator</div>
+<div class="f" style="font-family:'IBM Plex Mono';font-size:12px;padding-left:22px">ⓜ __init__</div>
+<div class="f" style="font-family:'IBM Plex Mono';font-size:12px;padding-left:22px;color:#e8a33d">ⓜ evaluate</div>
+<div class="k" style="padding:18px 8px 8px">История файла</div>
+<div class="f" style="font-size:12px">14:52 Ручная правка, стр. 13–14</div>
+<div class="f" style="font-size:12px">14:31 Генерация из блоков</div>
+<div class="f" style="font-size:12px">11:02 Коммит «parser: скобки»</div>
+</div>
+<div style="display:flex;flex-direction:column;min-width:0">
+<div style="flex:1;display:grid;grid-template-columns:1.2fr 1fr;min-height:0">
+<div style="display:flex;flex-direction:column;border-right:1px solid #2e333a;min-width:0">
+<div class="et"><span style="background:#15171a;color:#e6e8eb;box-shadow:inset 0 2px #e8a33d">evaluator.py</span><span>main.py</span><span>parser.py</span></div>
+<div style="padding:4px 10px;font:400 11px 'IBM Plex Mono';color:#8f97a1;border-bottom:1px solid #23272c">calculator › evaluator.py › Evaluator › evaluate</div>
+<div style="padding:6px 0;flex:1;position:relative">
+<div class="ln"><span></span><span>4</span><span><span class="kw">class</span> <span class="ty">Evaluator</span>:</span></div>
+<div class="ln"><span></span><span>5</span><span>    <span class="kw">def</span> <span class="fn">__init__</span>(self, precision=<span class="nu">10</span>):</span></div>
+<div class="ln"><span></span><span>6</span><span>        self.precision = precision</span></div>
+<div class="ln"><span></span><span>7</span><span> </span></div>
+<div class="ln"><span></span><span>8</span><span>    <span class="kw">def</span> <span class="fn">evaluate</span>(self, node: <span class="ty">Node</span>):</span></div>
+<div class="ln"><span></span><span>9</span><span>        <span class="kw">if</span> node.kind == <span class="st">"num"</span>:</span></div>
+<div class="ln"><span></span><span>10</span><span>            <span class="kw">return</span> node.value</span></div>
+<div class="ln"><span style="color:#e5534b;text-align:center">●</span><span>11</span><span>        left = self.evaluate(node.left)</span></div>
+<div class="ln"><span></span><span>12</span><span>        right = self.evaluate(node.right)</span></div>
+<div class="ln" style="background:#2a2316"><span></span><span>13</span><span>        <span class="kw">if</span> node.op == <span class="st">"/"</span> <span class="kw">and</span> right == <span class="nu">0</span>:</span></div>
+<div class="ln" style="background:#2a2316"><span></span><span>14</span><span>            <span class="kw">raise</span> <span class="ty">CalcError</span>(<span class="st">"деление на ноль"</span>)</span></div>
+<div class="ln" style="background:#33402a;box-shadow:inset 2px 0 #4fb477"><span style="color:#4fb477;text-align:center">▶</span><span>15</span><span>        <span class="kw">return</span> round(apply_op(node.op, left, right),</span></div>
+<div class="ln"><span></span><span>16</span><span>                     self.precision)</span></div>
+<div style="margin:6px 0 0 58px;display:inline-flex;gap:10px;font:400 11px 'IBM Plex Mono';color:#a3aab3;background:#23272c;border:1px solid #2e333a;padding:4px 8px;border-radius:3px">left = <span class="nu">12.0</span>  right = <span class="nu">0.0</span>  node.op = <span class="st">"/"</span></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;min-width:0">
+<div class="et"><span style="background:#15171a;color:#e6e8eb;box-shadow:inset 0 2px #5b9be6">ops.py</span><span>test_evaluator.py</span></div>
+<div style="padding:4px 10px;font:400 11px 'IBM Plex Mono';color:#8f97a1;border-bottom:1px solid #23272c">calculator › ops.py › apply_op</div>
+<div style="padding:6px 0;flex:1;position:relative">
+<div style="position:absolute;right:0;top:0;bottom:0;width:40px;border-left:1px solid #23272c;padding:6px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px">
+<i style="height:3px;width:30px;background:#3a4048;display:block"></i><i style="height:3px;width:20px;background:#3a4048;display:block"></i><i style="height:3px;width:36px;background:#3a4048;display:block"></i><i style="height:3px;width:28px;background:#4fb477;display:block"></i><i style="height:3px;width:24px;background:#3a4048;display:block"></i><i style="height:3px;width:34px;background:#d9a23b;display:block"></i>
+</div>
+<div class="ln"><span></span><span>1</span><span>OPS = {<span class="st">"+"</span>, <span class="st">"-"</span>, <span class="st">"*"</span>, <span class="st">"/"</span>, <span class="st">"^"</span>}</span></div>
+<div class="ln"><span></span><span>2</span><span> </span></div>
+<div class="ln"><span></span><span>3</span><span><span class="kw">def</span> <span class="fn">apply_op</span>(op, a, b):</span></div>
+<div class="ln"><span></span><span>4</span><span>    <span class="kw">if</span> op == <span class="st">"+"</span>: <span class="kw">return</span> a + b</span></div>
+<div class="ln"><span></span><span>5</span><span>    <span class="kw">if</span> op == <span class="st">"-"</span>: <span class="kw">return</span> a - b</span></div>
+<div class="ln"><span></span><span>6</span><span>    <span class="kw">if</span> op == <span class="st">"*"</span>: <span class="kw">return</span> a * b</span></div>
+<div class="ln"><span></span><span>7</span><span>    <span class="kw">if</span> op == <span class="st">"^"</span>: <span class="kw">return</span> a ** b</span></div>
+<div class="ln"><span></span><span>8</span><span>    <span class="kw">if</span> op == <span class="st">"/"</span>:</span></div>
+<div class="ln" style="background:#3a1f1e"><span style="color:#e5534b;text-align:center">✕</span><span>9</span><span>        <span class="kw">return</span> <span style="text-decoration:underline wavy #e5534b">a / b</span></span></div>
+<div class="ln"><span></span><span>10</span><span>    <span class="kw">raise</span> <span class="ty">ValueError</span>(op)</span></div>
+<div style="margin:8px 12px 0 58px;background:#23272c;border:1px solid #5a2a27;border-radius:3px;padding:8px 10px;font-size:12px;line-height:1.45;color:#e6e8eb;max-width:270px">ZeroDivisionError: division by zero<br><span style="color:#a3aab3">run-0412 · вызвано из Evaluator.evaluate:15</span><div style="display:flex;gap:6px;margin-top:6px"><button class="btn">Трасса</button><button class="btn" style="color:#c9a6ef">AI: исправить</button></div></div>
+</div>
+</div>
+</div>
+<div style="height:170px;flex:none;border-top:1px solid #2e333a;background:#1c1f23;display:flex;flex-direction:column">
+<div style="display:flex;font-size:12px;border-bottom:1px solid #2e333a"><span style="padding:7px 12px;color:#8f97a1">Проблемы 2</span><span style="padding:7px 12px;box-shadow:inset 0 -2px #e8a33d">Терминал</span><span style="padding:7px 12px;color:#8f97a1">Вывод</span><span style="padding:7px 12px;color:#8f97a1">Поиск</span><span style="padding:7px 12px;color:#8f97a1">Diff</span></div>
+<div style="padding:8px 12px;font:400 12px/19px 'IBM Plex Mono';white-space:pre;color:#c2c8cf"><span style="color:#4fb477">calc_engine</span> $ python main.py "12 / (3 - 3)"   <span style="color:#8f97a1"># 14:31, run-0412</span>
+Traceback (most recent call last):
+  File "<span style="color:#5b9be6;text-decoration:underline">calculator/evaluator.py</span>", line 15, in evaluate
+  File "<span style="color:#5b9be6;text-decoration:underline">calculator/ops.py</span>", line 9, in apply_op
+<span style="color:#f08a83">ZeroDivisionError: division by zero</span>
+<span style="color:#4fb477">calc_engine</span> $ <span style="background:#c2c8cf"> </span></div>
+</div>
+</div>
+<div style="border-left:1px solid #2e333a;background:#1c1f23;display:flex;flex-direction:column;min-width:0">
+<div style="display:flex;font-size:12px;border-bottom:1px solid #2e333a;align-items:center"><span style="padding:9px 12px;box-shadow:inset 0 -2px #b083e0">AI-помощник</span><span style="padding:9px 12px;color:#8f97a1">Инспектор</span><div style="flex:1"></div><span class="chip" style="margin-right:8px"><span class="dot" style="background:#4fb477"></span>codestral-2508</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Контекст: ops.py</span><span class="chip">evaluator.py:13–15</span><span class="chip">run-0412</span><span class="chip">+ добавить</span></div>
+<div style="background:#23272c;border-radius:4px;padding:8px 10px;font-size:12.5px;line-height:1.45">Перенеси проверку деления на ноль в apply_op и добавь тест.</div>
+<div style="font-size:12.5px;line-height:1.5;color:#d4d8dd">Проверка в evaluator.py дублирует ответственность ops.py. Предлагаю поднять <span style="font-family:'IBM Plex Mono'">CalcError</span> в <span style="font-family:'IBM Plex Mono'">apply_op</span> и удалить ручную ветку.</div>
+<div style="border:1px solid #3a4048;border-radius:4px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#23272c;font-size:12px"><b>Предложенные изменения</b><span style="color:#8f97a1">3 файла · +8 −2</span><div style="flex:1"></div><span style="color:#8f97a1;font:11px 'IBM Plex Mono'">◐ частично</span></div>
+<div style="padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;border-top:1px solid #2e333a"><input type="checkbox" checked aria-label="ops.py" style="accent-color:#e8a33d"><span style="font-family:'IBM Plex Mono'">ops.py</span><span style="color:#4fb477;margin-left:auto;font:11px 'IBM Plex Mono'">+3</span></div>
+<div style="background:#15171a;padding:4px 0">
+<div class="d" style="color:#a3aab3">  8     if op == "/":</div>
+<div class="d" style="background:#1d3324;color:#b8e6c6">+ 9         if b == 0:</div>
+<div class="d" style="background:#1d3324;color:#b8e6c6">+10             raise CalcError("деление на ноль")</div>
+<div class="d" style="color:#a3aab3"> 11         return a / b</div>
+</div>
+<div style="padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;border-top:1px solid #2e333a"><input type="checkbox" checked aria-label="evaluator.py" style="accent-color:#e8a33d"><span style="font-family:'IBM Plex Mono'">evaluator.py</span><span style="color:#f08a83;margin-left:auto;font:11px 'IBM Plex Mono'">−2</span></div>
+<div style="padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;border-top:1px solid #2e333a"><input type="checkbox" aria-label="test_evaluator.py" style="accent-color:#e8a33d"><span style="font-family:'IBM Plex Mono'">tests/test_evaluator.py</span><span style="color:#4fb477;margin-left:auto;font:11px 'IBM Plex Mono'">+5 · новый тест</span></div>
+<div style="display:flex;gap:6px;padding:8px 10px;border-top:1px solid #2e333a;background:#23272c"><button class="btn">Открыть diff</button><div style="flex:1"></div><button class="btn">Отклонить</button><button class="btn" style="background:#e8a33d;border-color:#e8a33d;color:#1a1408">Принять 2 из 3</button></div>
+</div>
+<div style="font-size:11.5px;color:#a3aab3;line-height:1.45">Блоки evaluator.blocks будут перегенерированы после принятия. Изменения попадут в историю как «AI · codestral-2508».</div>
+</div>
+<div style="padding:10px 12px;border-top:1px solid #2e333a;display:flex;gap:6px;align-items:center"><input aria-label="Сообщение AI" placeholder="Спросить о коде… (Ctrl L)" style="flex:1;height:28px;background:#15171a;border:1px solid #3a4048;border-radius:3px;color:#e6e8eb;font:400 12px 'IBM Plex Sans';padding:0 8px"><button class="btn" aria-label="Прикрепить файл">⊕</button></div>
+</div>
+</div>
+<div style="height:22px;flex:none;border-top:1px solid #2e333a;background:#1c1f23;display:flex;align-items:center;gap:16px;padding:0 12px;font:400 11px 'IBM Plex Mono';color:#a3aab3"><span>⎇ main*</span><span style="color:#e5534b">● 1</span><span style="color:#d9a23b">▲ 1</span><span>Стр. 15, кол. 9</span><div style="flex:1"></div><span>OpenRouter · codestral-2508</span><span>Python 3.12 (venv)</span><span>LF</span><span>UTF-8</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

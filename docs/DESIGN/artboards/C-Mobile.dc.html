@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>C — Mobile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4cc2ae}a:hover{color:#7fd8c8}
+.k{font:500 10.5px/1.3 'Fira Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#948d82}
+.btn{font:600 12.5px/1 'Golos Text',sans-serif;height:30px;padding:0 12px;border-radius:6px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:inline-flex;align-items:center;gap:6px}
+.pri{background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b}
+.ai{font:600 10px/1 'Fira Code',monospace;letter-spacing:.04em;color:#1c1208;background:#f0a35e;padding:3px 5px;border-radius:3px;display:inline-block}
+.cx{display:inline-flex;gap:6px;align-items:center;font:500 11.5px 'Fira Code';background:#24221f;border:1px solid #403c36;border-radius:14px;padding:4px 9px;color:#ddd7cd}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font:500 10px 'Golos Text';color:#948d82;width:64px}
+.rl i{width:20px;height:20px;border:1.5px solid currentColor;border-radius:5px;display:block;box-sizing:border-box}
+.mono{font-family:'Fira Code',monospace}
+.ln{display:grid;grid-template-columns:22px 32px 1fr;font:400 12.5px/22px 'Fira Code',monospace;white-space:pre;color:#edeae4}
+.ln span:nth-child(2){color:#6f695f;text-align:right;padding-right:12px}
+.kw{color:#e59a7a}.fn{color:#8fb4ff}.st{color:#a8d08d}.ty{color:#d4a5f5}.nu{color:#7fd8c8}.cm{color:#948d82}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.ph{width:320px;height:714px;border-radius:34px;border:8px solid #2b2925;background:#141312;overflow:hidden;display:flex;flex-direction:column}
+.ab{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #34312c;font:700 16px 'Golos Text'}
+.ib{margin:10px 12px 14px;height:48px;border-radius:12px;background:#24221f;border:1.5px solid #4cc2ae;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;color:#b3ada3;flex:none}
+.cd{background:#1b1a18;border:1px solid #34312c;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45}
+.mb{font:600 13px/1 'Golos Text';height:44px;border-radius:10px;border:1px solid #403c36;background:#24221f;color:#edeae4;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:48px 32px;background:#0f0e0d;color:#edeae4;font-family:'Golos Text',sans-serif;display:flex;gap:24px;align-items:flex-start">
+<div style="width:260px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div class="k" style="color:#4cc2ae">Концепция C · Mobile</div>
+<h1 style="margin:0;font:800 28px/1.15 'Golos Text'">Входящие и строка намерений</h1>
+<p style="margin:0;font-size:13.5px;line-height:1.55;color:#cfc9bf">Телефон — место для решений, а не для набора кода. Главный экран — очередь событий: упавшие запуски, changeset’ы AI на ревью, уведомления. Строка намерений внизу, в зоне большого пальца.</p>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45;color:#ddd7cd">
+<div><b style="color:#4cc2ae">Входящие</b> — ревью, ошибки, уведомления</div>
+<div><b style="color:#4cc2ae">Диалог</b> — с явным контекстом-чипами</div>
+<div><b style="color:#4cc2ae">Подключение</b> — смена профиля и модели в 2 касания</div>
+<div><b style="color:#4cc2ae">Проекты, код, карта</b> — из строки намерений</div>
+</div>
+<div style="background:#1b1a18;border:1px solid #34312c;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.5;color:#cfc9bf"><b style="color:#edeae4">Планшет:</b> рабочая область + правая колонка контекста и ревью, как на десктопе; рейл студий сворачивается в нижнюю панель.</div>
+</div>
+<div class="ph">
+<div class="ab">Входящие<span class="cx" style="margin-left:auto;font-size:11px">calc_engine ▾</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden">
+<div class="cd" style="border-color:#6b5520;background:#211d16"><div style="display:flex;align-items:center;gap:8px"><span class="ai">AI</span><b>changeset #7 · 3 файла</b></div><span style="color:#cfc9bf;font-size:12.5px">Проверка деления на ноль в apply_op</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px"><span class="mb">Отклонить</span><span class="mb" style="background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b">Ревью</span></div></div>
+<div class="cd"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#f06a5d"></span><b>run-0412 упал</b><span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">14:31</span></div><span class="mono" style="font-size:12px;color:#cfc9bf">ZeroDivisionError · ops.py:9</span></div>
+<div class="cd"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#e3b341"></span><b>Блоки разошлись с кодом</b></div><span style="font-size:12.5px;color:#cfc9bf">evaluator.py стр. 13–14</span></div>
+<div class="cd"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#e3b341"></span><b>Лимит OpenRouter</b><span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">14:12</span></div><span style="font-size:12.5px;color:#cfc9bf">3 мин работал резерв «Локально»</span></div>
+<div class="cd"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#6cc58a"></span><b>inventory_cli · тесты ок</b></div></div>
+</div>
+<div class="ib"><span style="color:#4cc2ae">›</span>Спросить или открыть…</div>
+</div>
+<div class="ph">
+<div class="ab"><span style="color:#948d82;font-size:20px">‹</span>Диалог<span class="cx" style="margin-left:auto;font-size:11px"><span class="dot" style="background:#6cc58a"></span>codestral</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden">
+<div style="align-self:flex-end;max-width:230px;background:#24221f;border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.45">Почему run-0412 упал?</div>
+<div style="font-size:13.5px;line-height:1.55;color:#ddd7cd"><span class="ai">AI</span> На шаге 23 вызван <span class="mono" style="font-size:12px">apply_op("/", 12.0, 0.0)</span>. Делитель 0 получился из <span class="mono" style="font-size:12px">(3 - 3)</span>.</div>
+<div class="cd" style="padding:0;overflow:hidden"><div style="padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;border-bottom:1px solid #34312c"><b class="mono" style="font-size:12px">ops.py</b><span class="mono" style="margin-left:auto;font-size:11px;color:#6cc58a">+2</span></div><div style="font:400 11.5px/20px 'Fira Code';white-space:pre;padding:4px 0"><div style="padding:0 10px;color:#948d82">  if op == "/":</div><div style="padding:0 10px;background:#17301f;color:#bfe6c9">+   if b == 0:</div><div style="padding:0 10px;background:#17301f;color:#bfe6c9">+     raise CalcError(…)</div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="mb">Все файлы (3)</span><span class="mb" style="background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b">Принять ops.py</span></div>
+<div style="flex:1"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="cx">◎ run-0412</span><span class="cx">◎ ops.py</span><span class="cx" style="color:#948d82">+ контекст</span></div>
+</div>
+<div class="ib"><span style="color:#4cc2ae">›</span>Сообщение…</div>
+</div>
+<div class="ph">
+<div class="ab"><span style="color:#948d82;font-size:20px">‹</span>AI-подключение</div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden">
+<div class="cd" style="border-color:#2f6b5f"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:#6cc58a"></span><b>Подключено</b><span class="mono" style="margin-left:auto;font-size:11px;color:#948d82">412 мс</span></div><span class="mono" style="font-size:12px;color:#cfc9bf">OpenRouter · mistralai/codestral-2508</span></div>
+<div class="k" style="padding:4px 4px 0">Профиль</div>
+<label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;border-radius:10px;background:#16302b;border:1px solid #4cc2ae;font-size:14px"><input type="radio" checked style="accent-color:#4cc2ae;width:18px;height:18px">Основной<span class="mono" style="margin-left:auto;font-size:11px;color:#b3ada3">OpenRouter</span></label>
+<label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;border-radius:10px;background:#1b1a18;border:1px solid #34312c;font-size:14px"><input type="radio" style="width:18px;height:18px">Код · Mistral<span class="mono" style="margin-left:auto;font-size:11px;color:#b3ada3">Mistral</span></label>
+<label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;border-radius:10px;background:#1b1a18;border:1px solid #34312c;font-size:14px"><input type="radio" style="width:18px;height:18px">Локально<span class="mono" style="margin-left:auto;font-size:11px;color:#f06a5d">недоступен</span></label>
+<div class="k" style="padding:4px 4px 0">Модель</div>
+<div style="display:flex;align-items:center;height:48px;padding:0 12px;border-radius:10px;background:#1b1a18;border:1px solid #34312c;font:400 13px 'Fira Code'">codestral-2508<span style="margin-left:auto;color:#948d82;font-family:'Golos Text'">›</span></div>
+<div style="display:flex;align-items:center;height:48px;padding:0 12px;border-radius:10px;background:#1b1a18;border:1px solid #34312c;font-size:14px">API Key<span class="mono" style="margin-left:auto;font-size:12px;color:#948d82">sk-or-••••</span></div>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;padding:0 4px"><input type="checkbox" style="width:18px;height:18px">Отключить AI на этом устройстве</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="mb">⟳ Проверить</span><span class="mb" style="background:#4cc2ae;border-color:#4cc2ae;color:#0d1f1b">Сохранить</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
