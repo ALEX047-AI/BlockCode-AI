@@ -20,3 +20,5 @@ frontend/test-results/
 frontend/playwright-report/
 *.tsbuildinfo
 frontend/e2e/screens/
+dist/
+build/

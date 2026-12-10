@@ -32,6 +32,20 @@ from . import (
 V2 = "/api/v2"
 
 
+class LegacyAnalyzeRequest(BaseModel):
+    """Запрос совместимого анализа (Increment 03)."""
+
+    code: str = Field(max_length=500_000)
+    filename: str = "main.py"
+
+
+class LegacyExecuteRequest(BaseModel):
+    """Запрос совместимого исполнения (Increment 03)."""
+
+    code: str = Field(max_length=200_000)
+    stdin: list[str] = Field(default_factory=list)
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="BlockCode AI 2.0 API", version=__version__,
@@ -79,10 +93,6 @@ def create_app() -> FastAPI:
         return health_payload()
 
     # ---------------------------------------------------------------- legacy
-    class LegacyAnalyzeRequest(BaseModel):
-        code: str = Field(max_length=500_000)
-        filename: str = "main.py"
-
     @app.post("/api/analyze", tags=["Analysis"], summary="Совместимый анализ одного файла")
     def legacy_analyze(req: LegacyAnalyzeRequest) -> dict[str, Any]:
         from ..core.analyzer import analyze_code, outline
@@ -92,10 +102,6 @@ def create_app() -> FastAPI:
                 "diagnostics": [d.model_dump() for d in res.diagnostics],
                 "symbols": outline(res, req.filename), "metrics": res.metrics,
                 "graph": res.graph.model_dump(mode="json")}
-
-    class LegacyExecuteRequest(BaseModel):
-        code: str = Field(max_length=200_000)
-        stdin: list[str] = Field(default_factory=list)
 
     @app.post("/api/execute", tags=["Execution"], summary="Совместимое ограниченное исполнение")
     def legacy_execute(req: LegacyExecuteRequest) -> dict[str, Any]:
@@ -107,7 +113,38 @@ def create_app() -> FastAPI:
                         (routes_ai, "AI"), (routes_workflows, "Workflows"), (routes_app, "App Builder"),
                         (routes_settings, "Settings"), (routes_blocks, "Blocks")):
         app.include_router(module.router, prefix=V2, tags=[tag])
+    _mount_static(app)
     return app
+
+
+def _mount_static(app: FastAPI) -> None:
+    """Раздача собранного frontend (production-режим и настольная сборка).
+
+    Каталог задаётся BLOCKCODE_STATIC_DIR; неизвестные пути вне /api отдают index.html (SPA).
+    """
+    import os
+    from pathlib import Path
+
+    from fastapi.responses import FileResponse
+
+    raw = os.environ.get("BLOCKCODE_STATIC_DIR")
+    if not raw:
+        return
+    root = Path(raw).resolve()
+    index = root / "index.html"
+    if not index.is_file():
+        return
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str) -> FileResponse:
+        if full_path.startswith("api/"):
+            from ..errors import NotFound
+
+            raise NotFound("Маршрут API не найден")
+        candidate = (root / full_path).resolve()
+        if full_path and candidate.is_file() and candidate.is_relative_to(root):
+            return FileResponse(candidate)
+        return FileResponse(index)
 
 
 app = create_app()
