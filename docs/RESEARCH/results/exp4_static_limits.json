@@ -3,25 +3,30 @@
   "cases": 18,
   "totals": {
     "expected": 63,
-    "found": 29,
+    "found": 30,
     "absent": 5,
     "absent_reported": 2,
     "other_fp": 0,
     "dynamic_edges": 56,
     "dynamic_not_in_expected": 0,
-    "recall": 0.4603
+    "recall": 0.4762
   },
   "rows": [
     {
       "case": "c01_getattr",
       "construct": "getattr(obj, имя)() и getattr(модуль, имя)()",
       "expected": 4,
-      "found": 1,
+      "found": 2,
       "found_edges": [
         [
           "main.main",
           "main.Greeter",
           "прямое создание экземпляра"
+        ],
+        [
+          "main.main",
+          "helpers.shout",
+          "getattr по строке у модуля"
         ]
       ],
       "missed_edges": [
@@ -34,11 +39,6 @@
           "main.main",
           "main.Greeter.method_bye",
           "getattr по строке"
-        ],
-        [
-          "main.main",
-          "helpers.shout",
-          "getattr по строке у модуля"
         ]
       ],
       "absent": 0,

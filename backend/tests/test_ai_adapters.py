@@ -537,6 +537,10 @@ def test_secret_detector_and_mask() -> None:
     assert detect_secrets("-----BEGIN RSA PRIVATE KEY-----\nabc")
     assert detect_secrets('api_key = "abcd1234efgh5678"')
     assert not detect_secrets("token = tokenize(text)\nprint('hello')")
+    # D5 (эксперимент 8): пароль в строке подключения не распознавался и уходил в контекст модели
+    assert detect_secrets('DB_URL = "postgres://admin:S3cretPassw0rd@db.internal:5432/app"')
+    assert not detect_secrets('URL = "https://example.com:8080/path"\nREPO = "git@github.com:org/repo.git"')
+    assert not detect_secrets('DSN = "postgres://user@localhost/app"')
     masked, kinds = mask_secrets(f"мой ключ {FAKE_KEY}")
     assert FAKE_KEY not in masked and kinds
 

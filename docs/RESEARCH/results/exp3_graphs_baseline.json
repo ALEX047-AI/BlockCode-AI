@@ -1,6 +1,7 @@
 {
   "experiment": "3. Корректность архитектурных графов",
   "tag": "baseline",
+  "blockcode_path": "/tmp/bc-research-baseline-c8956f8/backend/blockcode",
   "projects": 11,
   "totals": {
     "entities": {

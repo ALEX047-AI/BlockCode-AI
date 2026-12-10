@@ -58,6 +58,8 @@ SECRET_DETECTORS: list[tuple[str, re.Pattern[str]]] = [
     ("токен GitHub", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}")),
     ("токен Slack", re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}")),
     ("ключ Google API", re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}")),
+    ("пароль в URL подключения", re.compile(
+        r"\b[A-Za-z][A-Za-z0-9+.\-]*://[^\s:/@\"'<>]+:[^\s:/@\"'<>]{3,}@[^\s/\"'<>]")),
     ("секрет в присваивании", re.compile(
         r"(?i)\b(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|password|passwd|secret)\b"
         r"[\"']?\s*[:=]\s*[\"'][^\"'\s]{12,}[\"']")),

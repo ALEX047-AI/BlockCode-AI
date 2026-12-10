@@ -60,10 +60,10 @@ def _files_for(pid: str) -> dict[str, str]:
 # ---------------------------------------------------------------------------- (a) повторный анализ
 
 def _digest_in_subprocess(pid: str, seed: int) -> str:
-    code = ("import sys; sys.path.insert(0, %r)\n"
+    code = (f"import sys; sys.path.insert(0, {str(BACKEND)!r})\n"
             "from research.exp_upg import _files_for, digest\n"
             "from blockcode.core.analyzer import analyze_project\n"
-            "print(digest(analyze_project(_files_for(%r), 'research').graph))") % (str(BACKEND), pid)
+            f"print(digest(analyze_project(_files_for({pid!r}), 'research').graph))")
     env = dict(os.environ, PYTHONHASHSEED=str(seed))
     cp = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env, timeout=300,
                         cwd=str(BACKEND))
@@ -193,7 +193,6 @@ def _referenced_function(files: dict[str, str]) -> tuple[str, str, str] | None:
 def run() -> dict[str, Any]:
     stability = [repeat_stability(p) for p in (*PROJECTS, "backend")]
 
-    shift_rows = []
     inc_rows = []
     stale_rows = []
     agg_nodes: dict[str, dict[str, list[int]]] = {"M1_append": {}, "M2_shift": {}}

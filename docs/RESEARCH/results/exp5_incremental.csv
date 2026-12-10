@@ -2,65 +2,65 @@ project,file,edit,A_identical,A_node_ids_equal,A_edge_ids_equal,A_edges_only_inc
 template/algorithm,algorithms/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/algorithm,algorithms/search.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/algorithm,algorithms/sorting.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/algorithm,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 5, ""DEPENDS_ON"": 2, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+template/algorithm,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 5, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
 template/algorithm,algorithms/sorting.py,M3_rename bubble_sort,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/algorithm,algorithms/sorting.py,M4_restore bubble_sort (вызов из main.py),False,True,False,{},"{""CALLS"": 1}",0,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
 template/multi_file,inventory/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/multi_file,inventory/models.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/multi_file,inventory/report.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/multi_file,inventory/storage.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-template/multi_file,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 2, ""DEPENDS_ON"": 2, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-template/multi_file,inventory/storage.py,M3_rename load_inventory,False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 2, ""IMPORTS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-template/multi_file,inventory/storage.py,M4_restore load_inventory (вызов из main.py),False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""CALLS"": 3, ""IMPORTS"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
+template/multi_file,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+template/multi_file,inventory/storage.py,M3_rename load_inventory,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/multi_file,inventory/storage.py,M4_restore load_inventory (вызов из main.py),False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 3, ""DEPENDS_ON"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
 template/ai_agent,helper/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 template/ai_agent,helper/agent.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/ai_agent,helper/rules.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/ai_agent,main.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""CALLS"": 1, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/ai_agent,main.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 1, ""DEPENDS_ON"": 1, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/web_app,app/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/web_app,app/main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/web_app,app/main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/web_app,app/models.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/web_app,app/store.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/web_app,app/store.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""DEPENDS_ON"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/api_service,service/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/api_service,service/main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-template/api_service,service/repository.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""CALLS"": 1, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/api_service,service/main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/api_service,service/repository.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""DEPENDS_ON"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/api_service,service/schemas.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/calc_engine,calculator/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 4}","{""IMPORTS"": 4, ""CALLS"": 4, ""DEPENDS_ON"": 4}",1,0,0,True,True,True,{},{},0,0,0,0
+template/calc_engine,calculator/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 4}","{""DEPENDS_ON"": 4, ""CALLS"": 4, ""IMPORTS"": 4}",1,0,0,True,True,True,{},{},0,0,0,0
 template/calc_engine,calculator/errors.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/calc_engine,calculator/evaluator.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 2, ""DEPENDS_ON"": 2, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+template/calc_engine,calculator/evaluator.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
 template/calc_engine,calculator/ops.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-template/calc_engine,calculator/parser.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""CALLS"": 2, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/calc_engine,calculator/parser.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
 template/calc_engine,calculator/tokenizer.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-template/calc_engine,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 1, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+template/calc_engine,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/calc_engine,tests/test_evaluator.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""CALLS"": 5, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-template/calc_engine,calculator/tokenizer.py,M3_rename tokenize,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""DEPENDS_ON"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+template/calc_engine,calculator/tokenizer.py,M3_rename tokenize,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 template/calc_engine,calculator/tokenizer.py,M4_restore tokenize (вызов из calculator/__init__.py),False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
-project/mm_library,library/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 4, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_library,library/catalog.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""CALLS"": 5, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_library,library/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 4, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_library,library/catalog.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 5, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
 project/mm_library,library/errors.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 project/mm_library,library/models.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 project/mm_library,library/report.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-project/mm_library,main.py,M1_append,False,False,False,"{""IMPORTS"": 3}","{""DEPENDS_ON"": 3, ""CALLS"": 2, ""IMPORTS"": 3}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_library,library/__init__.py,M3_rename build_catalog,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 4, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_library,library/__init__.py,M4_restore build_catalog (вызов из main.py),False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 5, ""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
-project/mm_geometry,geometry/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_geometry,geometry/shapes.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2, ""CALLS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_geometry,geometry/utils.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_library,main.py,M1_append,False,False,False,"{""IMPORTS"": 3}","{""CALLS"": 2, ""IMPORTS"": 3, ""DEPENDS_ON"": 3}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_library,library/__init__.py,M3_rename build_catalog,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 4, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_library,library/__init__.py,M4_restore build_catalog (вызов из main.py),False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 5, ""DEPENDS_ON"": 2}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
+project/mm_geometry,geometry/__init__.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_geometry,geometry/shapes.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""CALLS"": 2, ""DEPENDS_ON"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_geometry,geometry/utils.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 project/mm_geometry,geometry/vector.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-project/mm_geometry,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""CALLS"": 2, ""DEPENDS_ON"": 2, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_geometry,geometry/utils.py,M3_rename close,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_geometry,geometry/utils.py,M4_restore close (вызов из geometry/shapes.py),False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
-project/mm_pipeline,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""CALLS"": 3, ""IMPORTS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_geometry,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2, ""CALLS"": 2}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_geometry,geometry/utils.py,M3_rename close,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_geometry,geometry/utils.py,M4_restore close (вызов из geometry/shapes.py),False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 2, ""DEPENDS_ON"": 1, ""IMPORTS"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
+project/mm_pipeline,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2, ""CALLS"": 3}",1,0,0,True,True,True,{},{},0,0,0,0
 project/mm_pipeline,pipeline/__init__.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-project/mm_pipeline,pipeline/runner.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_pipeline,pipeline/runner.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""CALLS"": 1, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
 project/mm_pipeline,pipeline/stages.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 project/mm_pipeline,pipeline/stages.py,M3_rename clean,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
 project/mm_pipeline,pipeline/stages.py,M4_restore clean (вызов из main.py),False,True,False,{},"{""CALLS"": 1}",0,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
-project/mm_cycles,a_child.py,M1_append,False,False,False,"{""INHERITS"": 1, ""IMPORTS"": 1}","{""CALLS"": 2, ""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""INHERITS"": 1}",2,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,alpha.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,beta.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 1, ""DEPENDS_ON"": 1, ""IMPORTS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,gamma.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,m_mid.py,M1_append,False,False,False,"{""INHERITS"": 1, ""IMPORTS"": 1}","{""INHERITS"": 1, ""DEPENDS_ON"": 1, ""IMPORTS"": 1}",2,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""IMPORTS"": 2, ""DEPENDS_ON"": 2, ""CALLS"": 2}",2,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,a_child.py,M1_append,False,False,False,"{""INHERITS"": 1, ""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1, ""INHERITS"": 1}",2,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,alpha.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 1, ""IMPORTS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,beta.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""DEPENDS_ON"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,gamma.py,M1_append,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,m_mid.py,M1_append,False,False,False,"{""INHERITS"": 1, ""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""INHERITS"": 1, ""IMPORTS"": 1}",2,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,main.py,M1_append,False,False,False,"{""IMPORTS"": 2}","{""DEPENDS_ON"": 2, ""IMPORTS"": 2, ""CALLS"": 2}",2,0,0,True,True,True,{},{},0,0,0,0
 project/mm_cycles,z_base.py,M1_append,True,True,True,{},{},0,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,beta.py,M3_rename step,False,False,False,"{""IMPORTS"": 1}","{""DEPENDS_ON"": 1, ""IMPORTS"": 1, ""CALLS"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
-project/mm_cycles,beta.py,M4_restore step (вызов из alpha.py),False,False,False,"{""IMPORTS"": 1}","{""CALLS"": 2, ""DEPENDS_ON"": 1, ""IMPORTS"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0
+project/mm_cycles,beta.py,M3_rename step,False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 1, ""DEPENDS_ON"": 1}",1,0,0,True,True,True,{},{},0,0,0,0
+project/mm_cycles,beta.py,M4_restore step (вызов из alpha.py),False,False,False,"{""IMPORTS"": 1}","{""IMPORTS"": 1, ""CALLS"": 2, ""DEPENDS_ON"": 1}",1,0,0,False,True,False,{},"{""CALLS"": 1}",0,0,0,0

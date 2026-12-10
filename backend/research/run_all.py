@@ -2,7 +2,7 @@
 
 Запуск из каталога ``backend``::
 
-    /path/to/venv/bin/python -m research.run_all              # все эксперименты (≈ 15–25 мин)
+    /path/to/venv/bin/python -m research.run_all              # все эксперименты (≈ 20 мин, из них ≈ 15 мин — замер исходного кода)
     /path/to/venv/bin/python -m research.run_all --only 1,3,5 # выбранные эксперименты
     /path/to/venv/bin/python -m research.run_all --skip-baseline
 
@@ -96,8 +96,9 @@ def main(argv: list[str] | None = None) -> int:
     prev = RESULTS / "summary.json"
     if prev.exists() and only != set(range(1, 10)):
         old = json.loads(prev.read_text(encoding="utf-8"))
+        timings = {**old.get("timings_s", {}), **summary["timings_s"]}
         old.update(summary)
-        old["timings_s"] = {**old.get("timings_s", {}), **summary["timings_s"]}
+        old["timings_s"] = timings
         summary = old
     save_json("summary.json", summary)
     print(f"Результаты: {RESULTS}")

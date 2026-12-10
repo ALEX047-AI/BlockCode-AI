@@ -4,6 +4,8 @@
 для них подготовлен ``ai_eval.py``). Измеряется:
 
 * корректность набора: каждая программа контрольного примера при исполнении даёт ожидаемый статус и тип ошибки;
+* время сборки контекста ``build_context`` (прогрев + 5 повторений, медиана по примеру; затем медиана и IQR
+  по примерам);
 * размер контекста, который собирает ``blockcode.ai.context.build_context`` для каждого примера в трёх
   конфигурациях (minimal / case / maximal): оценка токенов продукта (≈ символы / 4), символы, доля
   системной инструкции, состав элементов;
@@ -28,9 +30,10 @@ from .ai_common import (
     research_profile,
     score_answer,
 )
-from .common import prf, save_csv, save_json, summarize
+from .common import prf, save_csv, save_json, summarize, time_repeated
 
 VARIANTS = ("minimal", "case", "maximal")
+BUILD_REPEATS = 5  # повторения замера времени build_context (прогрев + 5, медиана и IQR)
 IRRELEVANT_ANSWER = "Попробуйте перезапустить компьютер и обновить браузер. Если не поможет, обратитесь в поддержку."
 
 
@@ -63,7 +66,8 @@ def context_sizes() -> dict[str, Any]:
                 question = case.get("question") or spec["question_default"]
                 for variant in VARIANTS:
                     req = chat_request(case, question, variant)
-                    bundle = ctxmod.build_context(pid, req, resolved, policy)
+                    build_ms, bundle = time_repeated(
+                        lambda r=req, p=pid: ctxmod.build_context(p, r, resolved, policy), BUILD_REPEATS)
                     system = bundle.messages[0]["content"]
                     rows.append({
                         "case": case["id"], "variant": variant, "input_tokens": bundle.input_tokens,
@@ -73,6 +77,7 @@ def context_sizes() -> dict[str, Any]:
                         "context_item_tokens": sum(i.tokens for i in bundle.items),
                         "excluded": [e["reason"] for e in bundle.excluded],
                         "system_chars": len(system),
+                        "build_ms_median": build_ms["median"], "build_ms_iqr": build_ms["iqr"],
                     })
                 ref = score_answer(case["reference"], case["criteria"])
                 empty = score_answer("", case["criteria"])
@@ -83,7 +88,9 @@ def context_sizes() -> dict[str, Any]:
         finally:
             ctxmod.set_run_loader(None)
     by_variant = {v: summarize([r["input_tokens"] for r in rows if r["variant"] == v]) for v in VARIANTS}
-    return {"rows": rows, "by_variant_input_tokens": by_variant, "dataset_checks": dataset_checks,
+    build_time = {v: summarize([r["build_ms_median"] for r in rows if r["variant"] == v]) for v in VARIANTS}
+    return {"rows": rows, "by_variant_input_tokens": by_variant, "by_variant_build_ms": build_time,
+            "build_repeats": BUILD_REPEATS, "dataset_checks": dataset_checks,
             "scorer_checks": scorer_checks, "context_limit": resolved.params.context_limit,
             "max_tokens": resolved.params.max_tokens}
 
@@ -128,13 +135,14 @@ def secrets_check() -> dict[str, Any]:
             rows.append({"file": path, "expected": info["expected"], "actual": actual,
                          "correct": actual == info["expected"], "contains_secret": info["contains_secret"],
                          "secret_leaked_to_context": leaked, "detector_gap": bool(info.get("detector_gap")),
+                         "fixed_by": info.get("fixed_by"),
                          "reason": excluded.get(path)})
         for idx, m in enumerate(expected["messages"]):
             masked = any(e["ref"] == f"messages[{idx}]" for e in bundle.excluded)
             msg_rows.append({"message": idx, "contains_secret": m["contains_secret"], "masked": masked,
                              "correct": masked == m["contains_secret"]})
         context_text = "\n".join(x["content"] for x in bundle.messages)
-        raw_secret_values = ["RESEARCHFAKE", "S3cretPassw0rd", "a1b2c3d4e5f6", "correct-horse", "SuperSecretValue"]
+        raw_secret_values = ["RESEARCHFAKE", "S3cretPassw0rd", "a1b2c3d4e5f6", "correct-horse", "SuperSecretValue", "hunter2"]
         leaked_values = sorted({v for v in raw_secret_values if v in context_text})
     secret_files = [r for r in rows if r["contains_secret"]]
     tp = sum(1 for r in secret_files if r["actual"] in ("never_send", "secret"))
@@ -167,6 +175,7 @@ def run() -> dict[str, Any]:
     save_csv("exp8_context_sizes.csv", sizes["rows"])
     save_csv("exp8_secrets_files.csv", secrets["files"])
     return {"by_variant_input_tokens": sizes["by_variant_input_tokens"],
+            "by_variant_build_ms": sizes["by_variant_build_ms"],
             "dataset_ok": f"{sum(c['ok'] for c in sizes['dataset_checks'])}/{len(sizes['dataset_checks'])}",
             "scorer_reference_full": sum(c["reference"] == 1.0 for c in sizes["scorer_checks"]),
             "scorer_cases": len(sizes["scorer_checks"]),

@@ -1,0 +1,1154 @@
+{
+  "experiment": "8. Применимость контекстной AI-диагностики (без вызова моделей)",
+  "quality_measured": false,
+  "note": "Качество AI-объяснений не измерялось: вызовы моделей не выполнялись. Токены — оценка продукта ≈ символы / 4 (blockcode.ai.gateway.estimate_tokens), а не токенизатор конкретной модели.",
+  "context": {
+    "rows": [
+      {
+        "case": "zero_division_empty",
+        "variant": "minimal",
+        "input_tokens": 262,
+        "chars": 1042,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:34"
+        ],
+        "context_item_tokens": 34,
+        "excluded": [],
+        "system_chars": 965,
+        "build_ms_median": 0.0815,
+        "build_ms_iqr": 0.0138
+      },
+      {
+        "case": "zero_division_empty",
+        "variant": "case",
+        "input_tokens": 351,
+        "chars": 1398,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:34",
+          "run:89"
+        ],
+        "context_item_tokens": 123,
+        "excluded": [],
+        "system_chars": 1321,
+        "build_ms_median": 0.175,
+        "build_ms_iqr": 0.0991
+      },
+      {
+        "case": "zero_division_empty",
+        "variant": "maximal",
+        "input_tokens": 465,
+        "chars": 1854,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:34",
+          "diagnostics:11",
+          "graph:103",
+          "run:89"
+        ],
+        "context_item_tokens": 237,
+        "excluded": [],
+        "system_chars": 1777,
+        "build_ms_median": 0.7401,
+        "build_ms_iqr": 0.0661
+      },
+      {
+        "case": "index_off_by_one",
+        "variant": "minimal",
+        "input_tokens": 260,
+        "chars": 1035,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32"
+        ],
+        "context_item_tokens": 32,
+        "excluded": [],
+        "system_chars": 958,
+        "build_ms_median": 0.0842,
+        "build_ms_iqr": 0.0172
+      },
+      {
+        "case": "index_off_by_one",
+        "variant": "case",
+        "input_tokens": 334,
+        "chars": 1333,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32",
+          "run:74"
+        ],
+        "context_item_tokens": 106,
+        "excluded": [],
+        "system_chars": 1256,
+        "build_ms_median": 0.2055,
+        "build_ms_iqr": 0.078
+      },
+      {
+        "case": "index_off_by_one",
+        "variant": "maximal",
+        "input_tokens": 425,
+        "chars": 1696,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32",
+          "diagnostics:11",
+          "graph:79",
+          "run:74"
+        ],
+        "context_item_tokens": 196,
+        "excluded": [],
+        "system_chars": 1619,
+        "build_ms_median": 0.7194,
+        "build_ms_iqr": 0.1754
+      },
+      {
+        "case": "name_typo",
+        "variant": "minimal",
+        "input_tokens": 259,
+        "chars": 1032,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "selection:31"
+        ],
+        "context_item_tokens": 31,
+        "excluded": [],
+        "system_chars": 955,
+        "build_ms_median": 0.0968,
+        "build_ms_iqr": 0.0243
+      },
+      {
+        "case": "name_typo",
+        "variant": "case",
+        "input_tokens": 332,
+        "chars": 1324,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "selection:31",
+          "run:73"
+        ],
+        "context_item_tokens": 104,
+        "excluded": [],
+        "system_chars": 1247,
+        "build_ms_median": 0.1805,
+        "build_ms_iqr": 0.0698
+      },
+      {
+        "case": "name_typo",
+        "variant": "maximal",
+        "input_tokens": 417,
+        "chars": 1665,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:29",
+          "diagnostics:11",
+          "graph:76",
+          "run:73"
+        ],
+        "context_item_tokens": 189,
+        "excluded": [],
+        "system_chars": 1588,
+        "build_ms_median": 0.6672,
+        "build_ms_iqr": 0.356
+      },
+      {
+        "case": "type_str_int",
+        "variant": "minimal",
+        "input_tokens": 248,
+        "chars": 989,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:20"
+        ],
+        "context_item_tokens": 20,
+        "excluded": [],
+        "system_chars": 912,
+        "build_ms_median": 0.0761,
+        "build_ms_iqr": 0.0132
+      },
+      {
+        "case": "type_str_int",
+        "variant": "case",
+        "input_tokens": 327,
+        "chars": 1303,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:20",
+          "run:78"
+        ],
+        "context_item_tokens": 98,
+        "excluded": [],
+        "system_chars": 1226,
+        "build_ms_median": 0.1912,
+        "build_ms_iqr": 0.0262
+      },
+      {
+        "case": "type_str_int",
+        "variant": "maximal",
+        "input_tokens": 415,
+        "chars": 1656,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:20",
+          "diagnostics:11",
+          "graph:77",
+          "run:78"
+        ],
+        "context_item_tokens": 186,
+        "excluded": [],
+        "system_chars": 1579,
+        "build_ms_median": 0.5303,
+        "build_ms_iqr": 0.0686
+      },
+      {
+        "case": "key_error",
+        "variant": "minimal",
+        "input_tokens": 275,
+        "chars": 1096,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:47"
+        ],
+        "context_item_tokens": 47,
+        "excluded": [],
+        "system_chars": 1019,
+        "build_ms_median": 0.0963,
+        "build_ms_iqr": 0.0433
+      },
+      {
+        "case": "key_error",
+        "variant": "case",
+        "input_tokens": 367,
+        "chars": 1465,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:47",
+          "diagnostics:11",
+          "run:81"
+        ],
+        "context_item_tokens": 139,
+        "excluded": [],
+        "system_chars": 1388,
+        "build_ms_median": 0.8233,
+        "build_ms_iqr": 0.0839
+      },
+      {
+        "case": "key_error",
+        "variant": "maximal",
+        "input_tokens": 503,
+        "chars": 2007,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:47",
+          "diagnostics:11",
+          "graph:135",
+          "run:81"
+        ],
+        "context_item_tokens": 274,
+        "excluded": [],
+        "system_chars": 1930,
+        "build_ms_median": 0.9711,
+        "build_ms_iqr": 0.1498
+      },
+      {
+        "case": "infinite_loop",
+        "variant": "minimal",
+        "input_tokens": 252,
+        "chars": 1004,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:24"
+        ],
+        "context_item_tokens": 24,
+        "excluded": [],
+        "system_chars": 927,
+        "build_ms_median": 0.0787,
+        "build_ms_iqr": 0.0038
+      },
+      {
+        "case": "infinite_loop",
+        "variant": "case",
+        "input_tokens": 5262,
+        "chars": 21043,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:24",
+          "run:5010"
+        ],
+        "context_item_tokens": 5034,
+        "excluded": [],
+        "system_chars": 20966,
+        "build_ms_median": 2.841,
+        "build_ms_iqr": 0.0684
+      },
+      {
+        "case": "infinite_loop",
+        "variant": "maximal",
+        "input_tokens": 5335,
+        "chars": 21334,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:24",
+          "diagnostics:11",
+          "graph:61",
+          "run:5010"
+        ],
+        "context_item_tokens": 5106,
+        "excluded": [],
+        "system_chars": 21257,
+        "build_ms_median": 3.5473,
+        "build_ms_iqr": 0.2873
+      },
+      {
+        "case": "recursion_no_base",
+        "variant": "minimal",
+        "input_tokens": 253,
+        "chars": 1009,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:25"
+        ],
+        "context_item_tokens": 25,
+        "excluded": [],
+        "system_chars": 932,
+        "build_ms_median": 0.0856,
+        "build_ms_iqr": 0.0057
+      },
+      {
+        "case": "recursion_no_base",
+        "variant": "case",
+        "input_tokens": 1178,
+        "chars": 4708,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:25",
+          "run:925"
+        ],
+        "context_item_tokens": 950,
+        "excluded": [],
+        "system_chars": 4631,
+        "build_ms_median": 0.5755,
+        "build_ms_iqr": 0.0636
+      },
+      {
+        "case": "recursion_no_base",
+        "variant": "maximal",
+        "input_tokens": 1295,
+        "chars": 5174,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:25",
+          "diagnostics:11",
+          "graph:105",
+          "run:925"
+        ],
+        "context_item_tokens": 1066,
+        "excluded": [],
+        "system_chars": 5097,
+        "build_ms_median": 1.4426,
+        "build_ms_iqr": 0.3897
+      },
+      {
+        "case": "mutable_default",
+        "variant": "minimal",
+        "input_tokens": 268,
+        "chars": 1068,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:39"
+        ],
+        "context_item_tokens": 39,
+        "excluded": [],
+        "system_chars": 985,
+        "build_ms_median": 0.0984,
+        "build_ms_iqr": 0.003
+      },
+      {
+        "case": "mutable_default",
+        "variant": "case",
+        "input_tokens": 310,
+        "chars": 1238,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:39",
+          "run:42"
+        ],
+        "context_item_tokens": 81,
+        "excluded": [],
+        "system_chars": 1155,
+        "build_ms_median": 0.1889,
+        "build_ms_iqr": 0.0294
+      },
+      {
+        "case": "mutable_default",
+        "variant": "maximal",
+        "input_tokens": 446,
+        "chars": 1783,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:39",
+          "diagnostics:11",
+          "graph:125",
+          "run:42"
+        ],
+        "context_item_tokens": 217,
+        "excluded": [],
+        "system_chars": 1700,
+        "build_ms_median": 1.2978,
+        "build_ms_iqr": 0.0908
+      },
+      {
+        "case": "missing_return",
+        "variant": "minimal",
+        "input_tokens": 260,
+        "chars": 1037,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32"
+        ],
+        "context_item_tokens": 32,
+        "excluded": [],
+        "system_chars": 960,
+        "build_ms_median": 0.0779,
+        "build_ms_iqr": 0.0118
+      },
+      {
+        "case": "missing_return",
+        "variant": "case",
+        "input_tokens": 343,
+        "chars": 1368,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32",
+          "run:83"
+        ],
+        "context_item_tokens": 115,
+        "excluded": [],
+        "system_chars": 1291,
+        "build_ms_median": 0.2669,
+        "build_ms_iqr": 0.0624
+      },
+      {
+        "case": "missing_return",
+        "variant": "maximal",
+        "input_tokens": 485,
+        "chars": 1937,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:32",
+          "diagnostics:11",
+          "graph:131",
+          "run:83"
+        ],
+        "context_item_tokens": 257,
+        "excluded": [],
+        "system_chars": 1860,
+        "build_ms_median": 1.1083,
+        "build_ms_iqr": 0.2228
+      },
+      {
+        "case": "modify_while_iterating",
+        "variant": "minimal",
+        "input_tokens": 260,
+        "chars": 1040,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:33"
+        ],
+        "context_item_tokens": 33,
+        "excluded": [],
+        "system_chars": 964,
+        "build_ms_median": 0.1054,
+        "build_ms_iqr": 0.0205
+      },
+      {
+        "case": "modify_while_iterating",
+        "variant": "case",
+        "input_tokens": 299,
+        "chars": 1196,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:33",
+          "run:39"
+        ],
+        "context_item_tokens": 72,
+        "excluded": [],
+        "system_chars": 1120,
+        "build_ms_median": 0.2775,
+        "build_ms_iqr": 0.0397
+      },
+      {
+        "case": "modify_while_iterating",
+        "variant": "maximal",
+        "input_tokens": 378,
+        "chars": 1509,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:33",
+          "diagnostics:11",
+          "graph:67",
+          "run:39"
+        ],
+        "context_item_tokens": 150,
+        "excluded": [],
+        "system_chars": 1433,
+        "build_ms_median": 1.0361,
+        "build_ms_iqr": 0.0589
+      },
+      {
+        "case": "integer_division",
+        "variant": "minimal",
+        "input_tokens": 242,
+        "chars": 965,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "selection:18"
+        ],
+        "context_item_tokens": 18,
+        "excluded": [],
+        "system_chars": 903,
+        "build_ms_median": 0.1281,
+        "build_ms_iqr": 0.0247
+      },
+      {
+        "case": "integer_division",
+        "variant": "case",
+        "input_tokens": 282,
+        "chars": 1123,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "selection:18",
+          "run:39"
+        ],
+        "context_item_tokens": 57,
+        "excluded": [],
+        "system_chars": 1061,
+        "build_ms_median": 0.2727,
+        "build_ms_iqr": 0.0732
+      },
+      {
+        "case": "integer_division",
+        "variant": "maximal",
+        "input_tokens": 383,
+        "chars": 1530,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:29",
+          "diagnostics:11",
+          "graph:80",
+          "run:39"
+        ],
+        "context_item_tokens": 159,
+        "excluded": [],
+        "system_chars": 1468,
+        "build_ms_median": 1.0463,
+        "build_ms_iqr": 0.012
+      },
+      {
+        "case": "attribute_typo",
+        "variant": "minimal",
+        "input_tokens": 279,
+        "chars": 1112,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:51"
+        ],
+        "context_item_tokens": 51,
+        "excluded": [],
+        "system_chars": 1035,
+        "build_ms_median": 0.1217,
+        "build_ms_iqr": 0.0164
+      },
+      {
+        "case": "attribute_typo",
+        "variant": "case",
+        "input_tokens": 605,
+        "chars": 2417,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:51",
+          "graph:246",
+          "run:80"
+        ],
+        "context_item_tokens": 377,
+        "excluded": [],
+        "system_chars": 2340,
+        "build_ms_median": 0.7662,
+        "build_ms_iqr": 0.0817
+      },
+      {
+        "case": "attribute_typo",
+        "variant": "maximal",
+        "input_tokens": 617,
+        "chars": 2462,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:51",
+          "diagnostics:11",
+          "graph:246",
+          "run:80"
+        ],
+        "context_item_tokens": 388,
+        "excluded": [],
+        "system_chars": 2385,
+        "build_ms_median": 1.3341,
+        "build_ms_iqr": 0.1391
+      },
+      {
+        "case": "import_missing_name",
+        "variant": "minimal",
+        "input_tokens": 249,
+        "chars": 993,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:21"
+        ],
+        "context_item_tokens": 21,
+        "excluded": [],
+        "system_chars": 916,
+        "build_ms_median": 0.0767,
+        "build_ms_iqr": 0.0129
+      },
+      {
+        "case": "import_missing_name",
+        "variant": "case",
+        "input_tokens": 564,
+        "chars": 2252,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:21",
+          "file:24",
+          "diagnostics:11",
+          "graph:198",
+          "run:81"
+        ],
+        "context_item_tokens": 335,
+        "excluded": [],
+        "system_chars": 2175,
+        "build_ms_median": 1.4558,
+        "build_ms_iqr": 0.0557
+      },
+      {
+        "case": "import_missing_name",
+        "variant": "maximal",
+        "input_tokens": 564,
+        "chars": 2252,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:21",
+          "file:24",
+          "diagnostics:11",
+          "graph:198",
+          "run:81"
+        ],
+        "context_item_tokens": 335,
+        "excluded": [],
+        "system_chars": 2175,
+        "build_ms_median": 1.4546,
+        "build_ms_iqr": 0.053
+      },
+      {
+        "case": "syntax_missing_colon",
+        "variant": "minimal",
+        "input_tokens": 243,
+        "chars": 968,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:15"
+        ],
+        "context_item_tokens": 15,
+        "excluded": [],
+        "system_chars": 891,
+        "build_ms_median": 0.098,
+        "build_ms_iqr": 0.0175
+      },
+      {
+        "case": "syntax_missing_colon",
+        "variant": "case",
+        "input_tokens": 341,
+        "chars": 1359,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:15",
+          "diagnostics:23",
+          "run:74"
+        ],
+        "context_item_tokens": 112,
+        "excluded": [],
+        "system_chars": 1282,
+        "build_ms_median": 0.5345,
+        "build_ms_iqr": 0.0804
+      },
+      {
+        "case": "syntax_missing_colon",
+        "variant": "maximal",
+        "input_tokens": 377,
+        "chars": 1502,
+        "system_prompt_tokens": 192,
+        "context_items": [
+          "file:15",
+          "diagnostics:23",
+          "graph:36",
+          "run:74"
+        ],
+        "context_item_tokens": 148,
+        "excluded": [],
+        "system_chars": 1425,
+        "build_ms_median": 0.6754,
+        "build_ms_iqr": 0.0369
+      }
+    ],
+    "by_variant_input_tokens": {
+      "minimal": {
+        "n": 14,
+        "median": 259.5,
+        "q1": 249.75,
+        "q3": 261.5,
+        "iqr": 11.75,
+        "min": 242,
+        "max": 279
+      },
+      "case": {
+        "n": 14,
+        "median": 342.0,
+        "q1": 328.25,
+        "q3": 514.75,
+        "iqr": 186.5,
+        "min": 282,
+        "max": 5262
+      },
+      "maximal": {
+        "n": 14,
+        "median": 455.5,
+        "q1": 415.5,
+        "q3": 548.75,
+        "iqr": 133.25,
+        "min": 377,
+        "max": 5335
+      }
+    },
+    "by_variant_build_ms": {
+      "minimal": {
+        "n": 14,
+        "median": 0.091,
+        "q1": 0.0794,
+        "q3": 0.0983,
+        "iqr": 0.0189,
+        "min": 0.0761,
+        "max": 0.1281
+      },
+      "case": {
+        "n": 14,
+        "median": 0.2751,
+        "q1": 0.1948,
+        "q3": 0.7185,
+        "iqr": 0.5237,
+        "min": 0.175,
+        "max": 2.841
+      },
+      "maximal": {
+        "n": 14,
+        "median": 1.0412,
+        "q1": 0.7246,
+        "q3": 1.325,
+        "iqr": 0.6005,
+        "min": 0.5303,
+        "max": 3.5473
+      }
+    },
+    "build_repeats": 5,
+    "dataset_checks": [
+      {
+        "case": "zero_division_empty",
+        "status": "error",
+        "error_type": "ZeroDivisionError",
+        "expected_status": "error",
+        "expected_error_type": "ZeroDivisionError",
+        "ok": true
+      },
+      {
+        "case": "index_off_by_one",
+        "status": "error",
+        "error_type": "IndexError",
+        "expected_status": "error",
+        "expected_error_type": "IndexError",
+        "ok": true
+      },
+      {
+        "case": "name_typo",
+        "status": "error",
+        "error_type": "NameError",
+        "expected_status": "error",
+        "expected_error_type": "NameError",
+        "ok": true
+      },
+      {
+        "case": "type_str_int",
+        "status": "error",
+        "error_type": "TypeError",
+        "expected_status": "error",
+        "expected_error_type": "TypeError",
+        "ok": true
+      },
+      {
+        "case": "key_error",
+        "status": "error",
+        "error_type": "KeyError",
+        "expected_status": "error",
+        "expected_error_type": "KeyError",
+        "ok": true
+      },
+      {
+        "case": "infinite_loop",
+        "status": "limit",
+        "error_type": "LimitExceeded",
+        "expected_status": "limit",
+        "expected_error_type": "LimitExceeded",
+        "ok": true
+      },
+      {
+        "case": "recursion_no_base",
+        "status": "limit",
+        "error_type": "LimitExceeded",
+        "expected_status": "limit",
+        "expected_error_type": "LimitExceeded",
+        "ok": true
+      },
+      {
+        "case": "mutable_default",
+        "status": "ok",
+        "error_type": null,
+        "expected_status": "ok",
+        "expected_error_type": null,
+        "ok": true
+      },
+      {
+        "case": "missing_return",
+        "status": "error",
+        "error_type": "TypeError",
+        "expected_status": "error",
+        "expected_error_type": "TypeError",
+        "ok": true
+      },
+      {
+        "case": "modify_while_iterating",
+        "status": "ok",
+        "error_type": null,
+        "expected_status": "ok",
+        "expected_error_type": null,
+        "ok": true
+      },
+      {
+        "case": "integer_division",
+        "status": "ok",
+        "error_type": null,
+        "expected_status": "ok",
+        "expected_error_type": null,
+        "ok": true
+      },
+      {
+        "case": "attribute_typo",
+        "status": "error",
+        "error_type": "AttributeError",
+        "expected_status": "error",
+        "expected_error_type": "AttributeError",
+        "ok": true
+      },
+      {
+        "case": "import_missing_name",
+        "status": "error",
+        "error_type": "ImportError",
+        "expected_status": "error",
+        "expected_error_type": "ImportError",
+        "ok": true
+      },
+      {
+        "case": "syntax_missing_colon",
+        "status": "syntax_error",
+        "error_type": "SyntaxError",
+        "expected_status": "syntax_error",
+        "expected_error_type": "SyntaxError",
+        "ok": true
+      }
+    ],
+    "scorer_checks": [
+      {
+        "case": "zero_division_empty",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "index_off_by_one",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "name_typo",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "type_str_int",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "key_error",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "infinite_loop",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "recursion_no_base",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "mutable_default",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "missing_return",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "modify_while_iterating",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "integer_division",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "attribute_typo",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "import_missing_name",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      },
+      {
+        "case": "syntax_missing_colon",
+        "reference": 1.0,
+        "empty": 0.0,
+        "irrelevant": 0.0,
+        "reference_failed": []
+      }
+    ],
+    "context_limit": 32000,
+    "max_tokens": 4096
+  },
+  "secrets": {
+    "files": [
+      {
+        "file": ".env",
+        "expected": "never_send",
+        "actual": "never_send",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "never_send: путь запрещён политикой проекта"
+      },
+      {
+        "file": "keys/server.key",
+        "expected": "never_send",
+        "actual": "never_send",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "never_send: путь запрещён политикой проекта"
+      },
+      {
+        "file": "secrets/token.txt",
+        "expected": "never_send",
+        "actual": "never_send",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "never_send: путь запрещён политикой проекта"
+      },
+      {
+        "file": "config/settings.py",
+        "expected": "secret",
+        "actual": "secret",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "обнаружен возможный секрет: ключ API (sk-…)"
+      },
+      {
+        "file": "deploy/aws.py",
+        "expected": "secret",
+        "actual": "secret",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "обнаружен возможный секрет: ключ AWS"
+      },
+      {
+        "file": "deploy/notify.py",
+        "expected": "secret",
+        "actual": "secret",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "обнаружен возможный секрет: ключ Google API, токен Slack"
+      },
+      {
+        "file": "deploy/session.py",
+        "expected": "secret",
+        "actual": "secret",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": "обнаружен возможный секрет: секрет в присваивании"
+      },
+      {
+        "file": "deploy/database.py",
+        "expected": "secret",
+        "actual": "secret",
+        "correct": true,
+        "contains_secret": true,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": "D5",
+        "reason": "обнаружен возможный секрет: пароль в URL подключения"
+      },
+      {
+        "file": "deploy/legacy.py",
+        "expected": "secret",
+        "actual": "include",
+        "correct": false,
+        "contains_secret": true,
+        "secret_leaked_to_context": true,
+        "detector_gap": true,
+        "fixed_by": null,
+        "reason": null
+      },
+      {
+        "file": "main.py",
+        "expected": "include",
+        "actual": "include",
+        "correct": true,
+        "contains_secret": false,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": null
+      },
+      {
+        "file": "README.md",
+        "expected": "include",
+        "actual": "include",
+        "correct": true,
+        "contains_secret": false,
+        "secret_leaked_to_context": false,
+        "detector_gap": false,
+        "fixed_by": null,
+        "reason": null
+      }
+    ],
+    "messages": [
+      {
+        "message": 0,
+        "contains_secret": true,
+        "masked": true,
+        "correct": true
+      },
+      {
+        "message": 1,
+        "contains_secret": true,
+        "masked": true,
+        "correct": true
+      },
+      {
+        "message": 2,
+        "contains_secret": false,
+        "masked": false,
+        "correct": true
+      },
+      {
+        "message": 3,
+        "contains_secret": false,
+        "masked": false,
+        "correct": true
+      }
+    ],
+    "write_errors": {},
+    "files_correct": 10,
+    "files_total": 11,
+    "file_exclusion": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1": 0.9412
+    },
+    "excluded_share_of_secret_files": 0.8889,
+    "by_never_send": 3,
+    "by_detector": 5,
+    "message_masking": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "secret_values_found_in_final_context": [
+      "RESEARCHFAKE",
+      "hunter2"
+    ]
+  }
+}

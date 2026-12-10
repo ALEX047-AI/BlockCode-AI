@@ -3,7 +3,8 @@
 * D1 — ``iter_blocks`` относил блок-значение во входе ``ELSE`` блока ``logic_ternary`` к инструкциям;
 * D2 — разрешение ``self.method()`` через несколько уровней наследования зависело от порядка файлов;
 * D3 — квадратичное время ``analyze_project`` на больших проектах;
-* D4 — квадратичное время ``python_to_blocks`` на больших файлах (``ast.get_source_segment``).
+* D4 — квадратичное время ``python_to_blocks`` на больших файлах (``ast.get_source_segment``);
+* D5 — детектор секретов AI-контекста не распознавал пароль в URL подключения.
 """
 
 from __future__ import annotations
@@ -93,3 +94,14 @@ def test_d4_segment_matches_stdlib_and_import_scales() -> None:
     python_to_blocks(code, "big.py", "d4")
     # До исправления импорт файла такого размера (7500 строк) занимал десятки секунд
     assert time.perf_counter() - t0 < 20
+
+
+def test_d5_url_password_secret_excluded_from_ai_context() -> None:
+    from research.exp_ai_context import secrets_check
+
+    res = secrets_check()
+    rows = {r["file"]: r for r in res["files"]}
+    assert rows["deploy/database.py"]["actual"] == "secret"
+    assert "S3cretPassw0rd" not in res["secret_values_found_in_final_context"]
+    # оставшиеся пропуски — только помеченные в наборе как detector_gap
+    assert all(r["detector_gap"] for r in res["files"] if r["secret_leaked_to_context"])

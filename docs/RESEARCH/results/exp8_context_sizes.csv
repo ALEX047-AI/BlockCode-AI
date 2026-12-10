@@ -1,0 +1,43 @@
+case,variant,input_tokens,chars,system_prompt_tokens,context_items,context_item_tokens,excluded,system_chars,build_ms_median,build_ms_iqr
+zero_division_empty,minimal,262,1042,192,"[""file:34""]",34,[],965,0.0815,0.0138
+zero_division_empty,case,351,1398,192,"[""file:34"", ""run:89""]",123,[],1321,0.175,0.0991
+zero_division_empty,maximal,465,1854,192,"[""file:34"", ""diagnostics:11"", ""graph:103"", ""run:89""]",237,[],1777,0.7401,0.0661
+index_off_by_one,minimal,260,1035,192,"[""file:32""]",32,[],958,0.0842,0.0172
+index_off_by_one,case,334,1333,192,"[""file:32"", ""run:74""]",106,[],1256,0.2055,0.078
+index_off_by_one,maximal,425,1696,192,"[""file:32"", ""diagnostics:11"", ""graph:79"", ""run:74""]",196,[],1619,0.7194,0.1754
+name_typo,minimal,259,1032,192,"[""selection:31""]",31,[],955,0.0968,0.0243
+name_typo,case,332,1324,192,"[""selection:31"", ""run:73""]",104,[],1247,0.1805,0.0698
+name_typo,maximal,417,1665,192,"[""file:29"", ""diagnostics:11"", ""graph:76"", ""run:73""]",189,[],1588,0.6672,0.356
+type_str_int,minimal,248,989,192,"[""file:20""]",20,[],912,0.0761,0.0132
+type_str_int,case,327,1303,192,"[""file:20"", ""run:78""]",98,[],1226,0.1912,0.0262
+type_str_int,maximal,415,1656,192,"[""file:20"", ""diagnostics:11"", ""graph:77"", ""run:78""]",186,[],1579,0.5303,0.0686
+key_error,minimal,275,1096,192,"[""file:47""]",47,[],1019,0.0963,0.0433
+key_error,case,367,1465,192,"[""file:47"", ""diagnostics:11"", ""run:81""]",139,[],1388,0.8233,0.0839
+key_error,maximal,503,2007,192,"[""file:47"", ""diagnostics:11"", ""graph:135"", ""run:81""]",274,[],1930,0.9711,0.1498
+infinite_loop,minimal,252,1004,192,"[""file:24""]",24,[],927,0.0787,0.0038
+infinite_loop,case,5262,21043,192,"[""file:24"", ""run:5010""]",5034,[],20966,2.841,0.0684
+infinite_loop,maximal,5335,21334,192,"[""file:24"", ""diagnostics:11"", ""graph:61"", ""run:5010""]",5106,[],21257,3.5473,0.2873
+recursion_no_base,minimal,253,1009,192,"[""file:25""]",25,[],932,0.0856,0.0057
+recursion_no_base,case,1178,4708,192,"[""file:25"", ""run:925""]",950,[],4631,0.5755,0.0636
+recursion_no_base,maximal,1295,5174,192,"[""file:25"", ""diagnostics:11"", ""graph:105"", ""run:925""]",1066,[],5097,1.4426,0.3897
+mutable_default,minimal,268,1068,192,"[""file:39""]",39,[],985,0.0984,0.003
+mutable_default,case,310,1238,192,"[""file:39"", ""run:42""]",81,[],1155,0.1889,0.0294
+mutable_default,maximal,446,1783,192,"[""file:39"", ""diagnostics:11"", ""graph:125"", ""run:42""]",217,[],1700,1.2978,0.0908
+missing_return,minimal,260,1037,192,"[""file:32""]",32,[],960,0.0779,0.0118
+missing_return,case,343,1368,192,"[""file:32"", ""run:83""]",115,[],1291,0.2669,0.0624
+missing_return,maximal,485,1937,192,"[""file:32"", ""diagnostics:11"", ""graph:131"", ""run:83""]",257,[],1860,1.1083,0.2228
+modify_while_iterating,minimal,260,1040,192,"[""file:33""]",33,[],964,0.1054,0.0205
+modify_while_iterating,case,299,1196,192,"[""file:33"", ""run:39""]",72,[],1120,0.2775,0.0397
+modify_while_iterating,maximal,378,1509,192,"[""file:33"", ""diagnostics:11"", ""graph:67"", ""run:39""]",150,[],1433,1.0361,0.0589
+integer_division,minimal,242,965,192,"[""selection:18""]",18,[],903,0.1281,0.0247
+integer_division,case,282,1123,192,"[""selection:18"", ""run:39""]",57,[],1061,0.2727,0.0732
+integer_division,maximal,383,1530,192,"[""file:29"", ""diagnostics:11"", ""graph:80"", ""run:39""]",159,[],1468,1.0463,0.012
+attribute_typo,minimal,279,1112,192,"[""file:51""]",51,[],1035,0.1217,0.0164
+attribute_typo,case,605,2417,192,"[""file:51"", ""graph:246"", ""run:80""]",377,[],2340,0.7662,0.0817
+attribute_typo,maximal,617,2462,192,"[""file:51"", ""diagnostics:11"", ""graph:246"", ""run:80""]",388,[],2385,1.3341,0.1391
+import_missing_name,minimal,249,993,192,"[""file:21""]",21,[],916,0.0767,0.0129
+import_missing_name,case,564,2252,192,"[""file:21"", ""file:24"", ""diagnostics:11"", ""graph:198"", ""run:81""]",335,[],2175,1.4558,0.0557
+import_missing_name,maximal,564,2252,192,"[""file:21"", ""file:24"", ""diagnostics:11"", ""graph:198"", ""run:81""]",335,[],2175,1.4546,0.053
+syntax_missing_colon,minimal,243,968,192,"[""file:15""]",15,[],891,0.098,0.0175
+syntax_missing_colon,case,341,1359,192,"[""file:15"", ""diagnostics:23"", ""run:74""]",112,[],1282,0.5345,0.0804
+syntax_missing_colon,maximal,377,1502,192,"[""file:15"", ""diagnostics:23"", ""graph:36"", ""run:74""]",148,[],1425,0.6754,0.0369

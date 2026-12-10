@@ -1,5 +1,5 @@
 case,construct,expected,found,missed,false_positive_absent,other_static_edges,dynamic_not_in_expected
-c01_getattr,"getattr(obj, имя)() и getattr(модуль, имя)()",4,1,main.main→main.Greeter.method_hello; main.main→main.Greeter.method_bye; main.main→helpers.shout,,,
+c01_getattr,"getattr(obj, имя)() и getattr(модуль, имя)()",4,2,main.main→main.Greeter.method_hello; main.main→main.Greeter.method_bye,,,
 c02_dynamic_import,importlib.import_module / __import__ по строке,3,1,main.main→plugins.alpha.run; main.main→plugins.beta.run,,,
 c03_call_via_variable,функция/связанный метод в локальной переменной,3,1,main.main→main.helper; main.main→main.Counter.inc,,,
 c04_dispatch_dict,словарь функций ACTIONS[name](...),3,1,main.dispatch→main.do_add; main.dispatch→main.do_mul,,,

@@ -25,8 +25,8 @@
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
       "sandbox_stdout_equals_in_process": false,
-      "stdout_seed42": "банан\nвишня\nслива\nяблоко\nгруша\nабрикос\n",
-      "stdout_seed7": "банан\nвишня\nслива\nяблоко\nгруша\nабрикос\n",
+      "stdout_seed42": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
+      "stdout_seed7": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
       "hashseed_stdouts": [
         "абрикос\nгруша\nбанан\nслива\nяблоко\nвишня\n",
         "абрикос\nяблоко\nгруша\nвишня\nбанан\nслива\n",

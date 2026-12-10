@@ -134,9 +134,9 @@ def summarize(samples: list[float]) -> dict[str, Any]:
     """Медиана, квартили (метод inclusive), IQR, min/max; единицы — как у выборки."""
     xs = sorted(samples)
     if len(xs) >= 2:
-        q1, q2, q3 = statistics.quantiles(xs, n=4, method="inclusive")
+        q1, _q2, q3 = statistics.quantiles(xs, n=4, method="inclusive")
     else:
-        q1 = q2 = q3 = xs[0]
+        q1 = q3 = xs[0]
     return {"n": len(xs), "median": round(statistics.median(xs), 4), "q1": round(q1, 4), "q3": round(q3, 4),
             "iqr": round(q3 - q1, 4), "min": round(xs[0], 4), "max": round(xs[-1], 4)}
 

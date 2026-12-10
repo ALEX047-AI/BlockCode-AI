@@ -1,0 +1,261 @@
+{
+  "mode": "smoke_test_provider",
+  "quality_measured": false,
+  "note": "Тестовый провайдер возвращает эхо запроса; оценка не отражает качество модели.",
+  "rows": [
+    {
+      "case": "zero_division_empty",
+      "input_tokens_estimate": 351,
+      "model": "test-echo",
+      "latency_ms": 3.3,
+      "usage": {
+        "input_tokens": 349,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "location": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "index_off_by_one",
+      "input_tokens_estimate": 334,
+      "model": "test-echo",
+      "latency_ms": 1.9,
+      "usage": {
+        "input_tokens": 333,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "location": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "name_typo",
+      "input_tokens_estimate": 332,
+      "model": "test-echo",
+      "latency_ms": 1.0,
+      "usage": {
+        "input_tokens": 331,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "type_str_int",
+      "input_tokens_estimate": 327,
+      "model": "test-echo",
+      "latency_ms": 1.2,
+      "usage": {
+        "input_tokens": 325,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "key_error",
+      "input_tokens_estimate": 367,
+      "model": "test-echo",
+      "latency_ms": 1.0,
+      "usage": {
+        "input_tokens": 366,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "infinite_loop",
+      "input_tokens_estimate": 5262,
+      "model": "test-echo",
+      "latency_ms": 0.8,
+      "usage": {
+        "input_tokens": 5260,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "recursion_no_base",
+      "input_tokens_estimate": 1178,
+      "model": "test-echo",
+      "latency_ms": 0.8,
+      "usage": {
+        "input_tokens": 1177,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "symptom": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "mutable_default",
+      "input_tokens_estimate": 310,
+      "model": "test-echo",
+      "latency_ms": 0.6,
+      "usage": {
+        "input_tokens": 309,
+        "output_tokens": 22
+      },
+      "error": null,
+      "answer": "Эхо: Я ожидал, что второй вызов вернёт ['молоко'], а получил ['хлеб', 'молоко']. Почему?",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "missing_return",
+      "input_tokens_estimate": 343,
+      "model": "test-echo",
+      "latency_ms": 0.7,
+      "usage": {
+        "input_tokens": 342,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "error_type": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "modify_while_iterating",
+      "input_tokens_estimate": 299,
+      "model": "test-echo",
+      "latency_ms": 0.6,
+      "usage": {
+        "input_tokens": 299,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Я хотел удалить все чётные числа, но в списке остались [4, 5]. В чём ошибка?",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "integer_division",
+      "input_tokens_estimate": 282,
+      "model": "test-echo",
+      "latency_ms": 0.8,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 16
+      },
+      "error": null,
+      "answer": "Эхо: Средний балл должен быть 4.33, а программа печатает 4. Почему?",
+      "score": 0.0,
+      "criteria": {
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "attribute_typo",
+      "input_tokens_estimate": 605,
+      "model": "test-echo",
+      "latency_ms": 0.9,
+      "usage": {
+        "input_tokens": 604,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "import_missing_name",
+      "input_tokens_estimate": 564,
+      "model": "test-echo",
+      "latency_ms": 0.9,
+      "usage": {
+        "input_tokens": 563,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    },
+    {
+      "case": "syntax_missing_colon",
+      "input_tokens_estimate": 341,
+      "model": "test-echo",
+      "latency_ms": 0.9,
+      "usage": {
+        "input_tokens": 340,
+        "output_tokens": 20
+      },
+      "error": null,
+      "answer": "Эхо: Почему программа работает неправильно? Объясни ошибку и предложи исправление.",
+      "score": 0.0,
+      "criteria": {
+        "error_type": false,
+        "cause": false,
+        "fix": false
+      }
+    }
+  ],
+  "cases": 14,
+  "errors": 0,
+  "mean_score": 0.0,
+  "median_score": 0.0
+}

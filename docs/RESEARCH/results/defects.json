@@ -1,0 +1,74 @@
+{
+  "baseline_commit": "c8956f8",
+  "baseline": {
+    "blockcode_path": "/tmp/bc-research-baseline-c8956f8/backend/blockcode",
+    "D1": {
+      "statement_blocks": [
+        "variables_set",
+        "text"
+      ],
+      "expected": [
+        "variables_set"
+      ],
+      "ok": false
+    },
+    "D2": {
+      "child_sorted_first": [],
+      "base_sorted_first": [
+        "z_child.Child.run→a_base.Base.base_method"
+      ],
+      "ok": false
+    },
+    "D3": {
+      "files_100_s": 3.333,
+      "files_200_s": 12.74,
+      "ratio_200_to_100": 3.82
+    },
+    "D4": {
+      "file": "email/_header_value_parser.py",
+      "lines": 3165,
+      "seconds": 3.567
+    },
+    "D5": {
+      "detected": [],
+      "ok": false
+    }
+  },
+  "current": {
+    "blockcode_path": "/home/user/blockcode-ai/backend/blockcode",
+    "D1": {
+      "statement_blocks": [
+        "variables_set"
+      ],
+      "expected": [
+        "variables_set"
+      ],
+      "ok": true
+    },
+    "D2": {
+      "child_sorted_first": [
+        "a_child.Child.run→z_base.Base.base_method"
+      ],
+      "base_sorted_first": [
+        "z_child.Child.run→a_base.Base.base_method"
+      ],
+      "ok": true
+    },
+    "D3": {
+      "files_100_s": 0.744,
+      "files_200_s": 1.19,
+      "ratio_200_to_100": 1.6
+    },
+    "D4": {
+      "file": "email/_header_value_parser.py",
+      "lines": 3165,
+      "seconds": 0.348
+    },
+    "D5": {
+      "detected": [
+        "пароль в URL подключения"
+      ],
+      "ok": true
+    }
+  }
+}

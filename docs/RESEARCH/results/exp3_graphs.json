@@ -1,6 +1,7 @@
 {
   "experiment": "3. Корректность архитектурных графов",
   "tag": "current",
+  "blockcode_path": "/home/user/blockcode-ai/backend/blockcode",
   "projects": 11,
   "totals": {
     "entities": {

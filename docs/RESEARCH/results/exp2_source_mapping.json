@@ -12,7 +12,8 @@
       "gen_line_correct": 1640,
       "upg_ids": 386,
       "upg_ids_correct": 386,
-      "upg_defs_expected": 261,
+      "upg_nodes_expected": 391,
+      "upg_nodes_with_block": 386,
       "same_start_line": 1283,
       "elif_merged": 8,
       "files": 84,
@@ -22,6 +23,7 @@
       "code_to_block_src_accuracy": 0.9923,
       "code_to_block_gen_accuracy": 0.9915,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 0.9872,
       "same_start_line_ratio": 0.824
     },
     "fixture": {
@@ -35,7 +37,8 @@
       "gen_line_correct": 169,
       "upg_ids": 65,
       "upg_ids_correct": 65,
-      "upg_defs_expected": 17,
+      "upg_nodes_expected": 67,
+      "upg_nodes_with_block": 65,
       "same_start_line": 157,
       "elif_merged": 2,
       "files": 12,
@@ -45,6 +48,7 @@
       "code_to_block_src_accuracy": 0.9883,
       "code_to_block_gen_accuracy": 0.9883,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 0.9701,
       "same_start_line_ratio": 1.0
     },
     "fixture_control": {
@@ -58,7 +62,8 @@
       "gen_line_correct": 109,
       "upg_ids": 31,
       "upg_ids_correct": 31,
-      "upg_defs_expected": 12,
+      "upg_nodes_expected": 33,
+      "upg_nodes_with_block": 31,
       "same_start_line": 8,
       "elif_merged": 1,
       "files": 2,
@@ -68,6 +73,7 @@
       "code_to_block_src_accuracy": 0.9098,
       "code_to_block_gen_accuracy": 0.9008,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 0.9394,
       "same_start_line_ratio": 0.087
     },
     "own_program": {
@@ -81,7 +87,8 @@
       "gen_line_correct": 631,
       "upg_ids": 121,
       "upg_ids_correct": 121,
-      "upg_defs_expected": 93,
+      "upg_nodes_expected": 122,
+      "upg_nodes_with_block": 121,
       "same_start_line": 502,
       "elif_merged": 3,
       "files": 18,
@@ -91,6 +98,7 @@
       "code_to_block_src_accuracy": 1.0,
       "code_to_block_gen_accuracy": 1.0,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 0.9918,
       "same_start_line_ratio": 0.8311
     },
     "own_project": {
@@ -104,7 +112,8 @@
       "gen_line_correct": 269,
       "upg_ids": 68,
       "upg_ids_correct": 68,
-      "upg_defs_expected": 61,
+      "upg_nodes_expected": 68,
+      "upg_nodes_with_block": 68,
       "same_start_line": 251,
       "elif_merged": 0,
       "files": 22,
@@ -114,6 +123,7 @@
       "code_to_block_src_accuracy": 1.0,
       "code_to_block_gen_accuracy": 1.0,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 1.0,
       "same_start_line_ratio": 0.9401
     },
     "template": {
@@ -127,7 +137,8 @@
       "gen_line_correct": 462,
       "upg_ids": 101,
       "upg_ids_correct": 101,
-      "upg_defs_expected": 78,
+      "upg_nodes_expected": 101,
+      "upg_nodes_with_block": 101,
       "same_start_line": 365,
       "elif_merged": 2,
       "files": 30,
@@ -137,6 +148,7 @@
       "code_to_block_src_accuracy": 1.0,
       "code_to_block_gen_accuracy": 1.0,
       "upg_id_precision": 1.0,
+      "upg_id_recall": 1.0,
       "same_start_line_ratio": 0.8352
     }
   },
@@ -163,7 +175,8 @@
       "same_start_line": 13,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "fixture/classes",
@@ -187,7 +200,8 @@
       "same_start_line": 13,
       "upg_ids": 7,
       "upg_ids_correct": 7,
-      "upg_defs_expected": 5
+      "upg_nodes_expected": 7,
+      "upg_nodes_with_block": 7
     },
     {
       "program": "fixture/collections_demo",
@@ -211,7 +225,8 @@
       "same_start_line": 17,
       "upg_ids": 15,
       "upg_ids_correct": 15,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 16,
+      "upg_nodes_with_block": 15
     },
     {
       "program": "fixture/exceptions",
@@ -235,7 +250,8 @@
       "same_start_line": 8,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "fixture/functions",
@@ -259,7 +275,8 @@
       "same_start_line": 15,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "fixture/generator_only",
@@ -283,7 +300,8 @@
       "same_start_line": 12,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "fixture/logic_conditions",
@@ -307,7 +325,8 @@
       "same_start_line": 15,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "fixture/loops",
@@ -331,7 +350,8 @@
       "same_start_line": 19,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "fixture/modules",
@@ -355,7 +375,8 @@
       "same_start_line": 7,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "fixture/text_io",
@@ -379,7 +400,8 @@
       "same_start_line": 9,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "fixture/unsupported",
@@ -403,7 +425,8 @@
       "same_start_line": 10,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 7,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "fixture/variables_math",
@@ -427,7 +450,8 @@
       "same_start_line": 19,
       "upg_ids": 15,
       "upg_ids_correct": 15,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 15,
+      "upg_nodes_with_block": 15
     },
     {
       "program": "fixture_control/comments_and_raw",
@@ -451,7 +475,8 @@
       "same_start_line": 4,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "fixture_control/mixed_features",
@@ -494,7 +519,8 @@
       "same_start_line": 4,
       "upg_ids": 27,
       "upg_ids_correct": 27,
-      "upg_defs_expected": 9
+      "upg_nodes_expected": 29,
+      "upg_nodes_with_block": 27
     },
     {
       "program": "template/empty_python",
@@ -518,7 +544,8 @@
       "same_start_line": 4,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "template/python_calculator",
@@ -542,7 +569,8 @@
       "same_start_line": 23,
       "upg_ids": 7,
       "upg_ids_correct": 7,
-      "upg_defs_expected": 6
+      "upg_nodes_expected": 7,
+      "upg_nodes_with_block": 7
     },
     {
       "program": "template/algorithm",
@@ -566,7 +594,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "template/algorithm",
@@ -590,7 +619,8 @@
       "same_start_line": 19,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/algorithm",
@@ -614,7 +644,8 @@
       "same_start_line": 43,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "template/algorithm",
@@ -638,7 +669,8 @@
       "same_start_line": 2,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "template/multi_file",
@@ -662,7 +694,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "template/multi_file",
@@ -686,7 +719,8 @@
       "same_start_line": 25,
       "upg_ids": 8,
       "upg_ids_correct": 8,
-      "upg_defs_expected": 8
+      "upg_nodes_expected": 8,
+      "upg_nodes_with_block": 8
     },
     {
       "program": "template/multi_file",
@@ -710,7 +744,8 @@
       "same_start_line": 10,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/multi_file",
@@ -734,7 +769,8 @@
       "same_start_line": 3,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/multi_file",
@@ -758,7 +794,8 @@
       "same_start_line": 19,
       "upg_ids": 3,
       "upg_ids_correct": 3,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 3,
+      "upg_nodes_with_block": 3
     },
     {
       "program": "template/ai_agent",
@@ -782,7 +819,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "template/ai_agent",
@@ -806,7 +844,8 @@
       "same_start_line": 12,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 6
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "template/ai_agent",
@@ -830,7 +869,8 @@
       "same_start_line": 20,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "template/ai_agent",
@@ -854,7 +894,8 @@
       "same_start_line": 8,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/web_app",
@@ -878,7 +919,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "template/web_app",
@@ -902,7 +944,8 @@
       "same_start_line": 3,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "template/web_app",
@@ -926,7 +969,8 @@
       "same_start_line": 10,
       "upg_ids": 8,
       "upg_ids_correct": 8,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 8,
+      "upg_nodes_with_block": 8
     },
     {
       "program": "template/web_app",
@@ -950,7 +994,8 @@
       "same_start_line": 19,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 5
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "template/api_service",
@@ -974,7 +1019,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "template/api_service",
@@ -998,7 +1044,8 @@
       "same_start_line": 2,
       "upg_ids": 7,
       "upg_ids_correct": 7,
-      "upg_defs_expected": 5
+      "upg_nodes_expected": 7,
+      "upg_nodes_with_block": 7
     },
     {
       "program": "template/api_service",
@@ -1022,7 +1069,8 @@
       "same_start_line": 18,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 6
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "template/api_service",
@@ -1046,7 +1094,8 @@
       "same_start_line": 8,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "template/calc_engine",
@@ -1070,7 +1119,8 @@
       "same_start_line": 12,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "template/calc_engine",
@@ -1094,7 +1144,8 @@
       "same_start_line": 3,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "template/calc_engine",
@@ -1118,7 +1169,8 @@
       "same_start_line": 1,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/calc_engine",
@@ -1142,7 +1194,8 @@
       "same_start_line": 49,
       "upg_ids": 8,
       "upg_ids_correct": 8,
-      "upg_defs_expected": 8
+      "upg_nodes_expected": 8,
+      "upg_nodes_with_block": 8
     },
     {
       "program": "template/calc_engine",
@@ -1166,7 +1219,8 @@
       "same_start_line": 20,
       "upg_ids": 3,
       "upg_ids_correct": 3,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 3,
+      "upg_nodes_with_block": 3
     },
     {
       "program": "template/calc_engine",
@@ -1190,7 +1244,8 @@
       "same_start_line": 10,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "template/calc_engine",
@@ -1214,7 +1269,8 @@
       "same_start_line": 17,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 5
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "own/p01_gcd_lcm",
@@ -1238,7 +1294,8 @@
       "same_start_line": 14,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "own/p02_primes_sieve",
@@ -1262,7 +1319,8 @@
       "same_start_line": 30,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "own/p03_fibonacci_memo",
@@ -1286,7 +1344,8 @@
       "same_start_line": 25,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "own/p04_quicksort",
@@ -1310,7 +1369,8 @@
       "same_start_line": 30,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "own/p05_binary_search_tree",
@@ -1334,7 +1394,8 @@
       "same_start_line": 51,
       "upg_ids": 12,
       "upg_ids_correct": 12,
-      "upg_defs_expected": 11
+      "upg_nodes_expected": 12,
+      "upg_nodes_with_block": 12
     },
     {
       "program": "own/p06_stack_queue",
@@ -1358,7 +1419,8 @@
       "same_start_line": 47,
       "upg_ids": 13,
       "upg_ids_correct": 13,
-      "upg_defs_expected": 12
+      "upg_nodes_expected": 13,
+      "upg_nodes_with_block": 13
     },
     {
       "program": "own/p07_bank_account",
@@ -1382,7 +1444,8 @@
       "same_start_line": 50,
       "upg_ids": 13,
       "upg_ids_correct": 13,
-      "upg_defs_expected": 11
+      "upg_nodes_expected": 13,
+      "upg_nodes_with_block": 13
     },
     {
       "program": "own/p08_matrix",
@@ -1406,7 +1469,8 @@
       "same_start_line": 43,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "own/p09_text_stats",
@@ -1430,7 +1494,8 @@
       "same_start_line": 27,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "own/p10_roman_numerals",
@@ -1454,7 +1519,8 @@
       "same_start_line": 2,
       "upg_ids": 3,
       "upg_ids_correct": 3,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 3,
+      "upg_nodes_with_block": 3
     },
     {
       "program": "own/p11_shapes_polymorphism",
@@ -1478,7 +1544,8 @@
       "same_start_line": 41,
       "upg_ids": 17,
       "upg_ids_correct": 17,
-      "upg_defs_expected": 15
+      "upg_nodes_expected": 17,
+      "upg_nodes_with_block": 17
     },
     {
       "program": "own/p12_random_walk",
@@ -1502,7 +1569,8 @@
       "same_start_line": 24,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "own/p13_exceptions_chain",
@@ -1526,7 +1594,8 @@
       "same_start_line": 40,
       "upg_ids": 6,
       "upg_ids_correct": 6,
-      "upg_defs_expected": 6
+      "upg_nodes_expected": 6,
+      "upg_nodes_with_block": 6
     },
     {
       "program": "own/p14_graph_bfs_dfs",
@@ -1550,7 +1619,8 @@
       "same_start_line": 2,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     },
     {
       "program": "own/p15_bisection_newton",
@@ -1574,7 +1644,8 @@
       "same_start_line": 29,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "own/p16_vending_state_machine",
@@ -1598,7 +1669,8 @@
       "same_start_line": 27,
       "upg_ids": 8,
       "upg_ids_correct": 8,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 8,
+      "upg_nodes_with_block": 8
     },
     {
       "program": "own/p17_statistics_report",
@@ -1622,7 +1694,8 @@
       "same_start_line": 4,
       "upg_ids": 4,
       "upg_ids_correct": 4,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 4,
+      "upg_nodes_with_block": 4
     },
     {
       "program": "own/p18_hanoi",
@@ -1646,7 +1719,8 @@
       "same_start_line": 16,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_cycles",
@@ -1670,7 +1744,8 @@
       "same_start_line": 5,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_cycles",
@@ -1694,7 +1769,8 @@
       "same_start_line": 6,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_cycles",
@@ -1718,7 +1794,8 @@
       "same_start_line": 4,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "project/mm_cycles",
@@ -1742,7 +1819,8 @@
       "same_start_line": 3,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "project/mm_cycles",
@@ -1766,7 +1844,8 @@
       "same_start_line": 5,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_cycles",
@@ -1790,7 +1869,8 @@
       "same_start_line": 5,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "project/mm_cycles",
@@ -1814,7 +1894,8 @@
       "same_start_line": 4,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_geometry",
@@ -1838,7 +1919,8 @@
       "same_start_line": 3,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "project/mm_geometry",
@@ -1862,7 +1944,8 @@
       "same_start_line": 34,
       "upg_ids": 8,
       "upg_ids_correct": 8,
-      "upg_defs_expected": 8
+      "upg_nodes_expected": 8,
+      "upg_nodes_with_block": 8
     },
     {
       "program": "project/mm_geometry",
@@ -1886,7 +1969,8 @@
       "same_start_line": 11,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_geometry",
@@ -1910,7 +1994,8 @@
       "same_start_line": 16,
       "upg_ids": 7,
       "upg_ids_correct": 7,
-      "upg_defs_expected": 7
+      "upg_nodes_expected": 7,
+      "upg_nodes_with_block": 7
     },
     {
       "program": "project/mm_geometry",
@@ -1934,7 +2019,8 @@
       "same_start_line": 8,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_library",
@@ -1958,7 +2044,8 @@
       "same_start_line": 9,
       "upg_ids": 1,
       "upg_ids_correct": 1,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 1,
+      "upg_nodes_with_block": 1
     },
     {
       "program": "project/mm_library",
@@ -1982,7 +2069,8 @@
       "same_start_line": 41,
       "upg_ids": 9,
       "upg_ids_correct": 9,
-      "upg_defs_expected": 9
+      "upg_nodes_expected": 9,
+      "upg_nodes_with_block": 9
     },
     {
       "program": "project/mm_library",
@@ -2006,7 +2094,8 @@
       "same_start_line": 7,
       "upg_ids": 3,
       "upg_ids_correct": 3,
-      "upg_defs_expected": 3
+      "upg_nodes_expected": 3,
+      "upg_nodes_with_block": 3
     },
     {
       "program": "project/mm_library",
@@ -2030,7 +2119,8 @@
       "same_start_line": 28,
       "upg_ids": 12,
       "upg_ids_correct": 12,
-      "upg_defs_expected": 12
+      "upg_nodes_expected": 12,
+      "upg_nodes_with_block": 12
     },
     {
       "program": "project/mm_library",
@@ -2054,7 +2144,8 @@
       "same_start_line": 15,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_library",
@@ -2078,7 +2169,8 @@
       "same_start_line": 21,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 1
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_pipeline",
@@ -2102,7 +2194,8 @@
       "same_start_line": 4,
       "upg_ids": 3,
       "upg_ids_correct": 3,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 3,
+      "upg_nodes_with_block": 3
     },
     {
       "program": "project/mm_pipeline",
@@ -2126,7 +2219,8 @@
       "same_start_line": 1,
       "upg_ids": 0,
       "upg_ids_correct": 0,
-      "upg_defs_expected": 0
+      "upg_nodes_expected": 0,
+      "upg_nodes_with_block": 0
     },
     {
       "program": "project/mm_pipeline",
@@ -2150,7 +2244,8 @@
       "same_start_line": 2,
       "upg_ids": 2,
       "upg_ids_correct": 2,
-      "upg_defs_expected": 2
+      "upg_nodes_expected": 2,
+      "upg_nodes_with_block": 2
     },
     {
       "program": "project/mm_pipeline",
@@ -2174,7 +2269,8 @@
       "same_start_line": 19,
       "upg_ids": 5,
       "upg_ids_correct": 5,
-      "upg_defs_expected": 4
+      "upg_nodes_expected": 5,
+      "upg_nodes_with_block": 5
     }
   ]
 }

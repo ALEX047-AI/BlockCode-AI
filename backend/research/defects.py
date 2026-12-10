@@ -1,4 +1,4 @@
-"""Минимальные воспроизведения дефектов, найденных экспериментами (D1–D4).
+"""Минимальные воспроизведения дефектов, найденных экспериментами (D1–D5).
 
 Каждая проверка возвращает наблюдаемое значение; ``run()`` выполняет проверки в текущем коде и
 (отдельным процессом) в коде коммита ``BASELINE_COMMIT`` и сохраняет ``results/defects.json``.
@@ -11,6 +11,8 @@
   вызов; поиск унаследованного метода перебирал все рёбра).
 * D4 — квадратичное время ``python_to_blocks`` на больших файлах (``ast.get_source_segment`` разбивал весь
   исходник на строки при каждом вызове).
+* D5 — детектор секретов контекста AI не распознавал пароль в URL подключения
+  (``postgres://user:password@host``): файл с таким секретом попадал в контекст модели.
 """
 
 from __future__ import annotations
@@ -77,8 +79,16 @@ def d4_py2blocks_time() -> dict[str, Any]:
             "seconds": round(time.perf_counter() - t0, 3)}
 
 
+def d5_url_password_secret() -> dict[str, Any]:
+    from blockcode.ai.context import detect_secrets
+
+    found = detect_secrets('DB_URL = "postgres://admin:S3cretPassw0rd@db.internal:5432/app"\n')
+    return {"detected": found, "ok": bool(found)}
+
+
 CHECKS = {"D1": d1_ternary_statement_blocks, "D2": d2_inherited_self_call, "D3": d3_analyzer_time,
-          "D4": d4_py2blocks_time}
+          "D4": d4_py2blocks_time,
+          "D5": d5_url_password_secret}
 
 
 def observe() -> dict[str, Any]:

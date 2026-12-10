@@ -50,11 +50,11 @@ def fingerprint(r: RunResult | dict[str, Any]) -> str:
 
 
 def _subprocess_fingerprint(files: dict[str, str], entry: str, hashseed: int, seed: int = 42) -> str:
-    code = ("import sys, json; sys.path.insert(0, %r)\n"
+    code = (f"import sys, json; sys.path.insert(0, {str(BACKEND)!r})\n"
             "from research.exp_repro import fingerprint, LIMITS\n"
             "from blockcode.core.interpreter import run_program\n"
             "files = json.loads(sys.stdin.read())\n"
-            "print(fingerprint(run_program(files, %r, limits=LIMITS, seed=%d)))") % (str(BACKEND), entry, seed)
+            f"print(fingerprint(run_program(files, {entry!r}, limits=LIMITS, seed={seed:d})))")
     env = dict(os.environ, PYTHONHASHSEED=str(hashseed))
     cp = subprocess.run([sys.executable, "-c", code], input=json.dumps(files), capture_output=True, text=True,
                         env=env, timeout=300, cwd=str(BACKEND))
@@ -122,9 +122,9 @@ def run() -> dict[str, Any]:
 
 
 def _subprocess_stdout(files: dict[str, str], hashseed: int) -> str:
-    code = ("import sys, json; sys.path.insert(0, %r)\n"
+    code = (f"import sys, json; sys.path.insert(0, {str(BACKEND)!r})\n"
             "from blockcode.core.interpreter import run_program\n"
-            "print(json.dumps(run_program(json.loads(sys.stdin.read()), 'main.py').stdout))") % str(BACKEND)
+            "print(json.dumps(run_program(json.loads(sys.stdin.read()), 'main.py').stdout))")
     env = dict(os.environ, PYTHONHASHSEED=str(hashseed))
     cp = subprocess.run([sys.executable, "-c", code], input=json.dumps(files), capture_output=True, text=True,
                         env=env, timeout=120, cwd=str(BACKEND))
