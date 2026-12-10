@@ -7,6 +7,7 @@ import { useCreateProject, useDeleteProject, useDuplicateProject, usePatchProjec
 import type { Project, ProjectSummary } from '../../api/types';
 import { toast } from '../../state/notifications';
 import { errorText } from './actions';
+import { templateText } from './format';
 
 /* ---------------------------------------------------------------- создание */
 
@@ -32,7 +33,7 @@ export function CreateProjectDialog({ open, onClose, initialTemplate, onCreated 
     if (!open) return;
     setTemplate(initialTemplate ?? 'empty_python');
     const tpl = templates.data?.find((x) => x.id === initialTemplate);
-    setName(tpl && tpl.id !== 'empty_python' ? tpl.name : '');
+    setName(tpl && tpl.id !== 'empty_python' ? templateText(tpl, t).name : '');
     setDescription('');
     setTouched(false);
     reset();
@@ -83,9 +84,9 @@ export function CreateProjectDialog({ open, onClose, initialTemplate, onCreated 
           label={t('hub.create.template')}
           value={template}
           searchable
-          options={(templates.data ?? []).map((x) => ({ value: x.id, label: x.name, hint: t('hub.templates.files', { count: x.files }) }))}
+          options={(templates.data ?? []).map((x) => ({ value: x.id, label: templateText(x, t).name, hint: t('hub.templates.files', { count: x.files }) }))}
           onChange={setTemplate}
-          hint={selected?.description}
+          hint={selected ? templateText(selected, t).description : undefined}
           error={templates.error ? t('hub.templates.failed') : undefined}
         />
         <TextArea label={t('hub.create.description')} value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />

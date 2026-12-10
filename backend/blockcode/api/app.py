@@ -66,8 +66,49 @@ def _host_allowed(host_header: str, settings: Any) -> bool:
     return host in allowed
 
 
+_UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+def _origin_host(origin: str) -> str | None:
+    """Имя хоста из заголовка Origin (``scheme://host[:port]``) без порта; None — не разобрать."""
+    if "://" not in origin:
+        return None
+    rest = origin.split("://", 1)[1].strip().lower()
+    if rest.startswith("["):
+        return rest[1:rest.find("]")] if "]" in rest else None
+    return rest.split(":", 1)[0].split("/", 1)[0] or None
+
+
+def _origin_allowed(origin: str | None, host_header: str, settings: Any) -> bool:
+    """Защита от CSRF для изменяющих запросов (POST/PUT/PATCH/DELETE).
+
+    Браузер отправляет «простые» запросы (form/multipart/text/plain, POST без тела) с чужих страниц
+    без предварительного CORS-запроса: ответ странице недоступен, но действие (импорт проекта,
+    применение changeset, включение AI) было бы выполнено. Поэтому при наличии заголовка Origin
+    запрос принимается, только если источник — сам backend (то же имя хоста), разрешённый CORS-источник
+    или локальный адрес из списка allowed_hosts (dev-сервер Vite на любом порту). Запросы без Origin
+    (CLI, тесты, настольная оболочка) не затрагиваются. Origin «null» (sandbox-iframe, file://) отклоняется.
+    """
+    if origin is None:
+        return True
+    origin = origin.strip()
+    if origin in settings.cors_origins:
+        return True
+    oh = _origin_host(origin)
+    if oh is None:
+        return False
+    host = host_header.strip().lower()
+    if host.startswith("["):
+        host = host[1:host.find("]")] if "]" in host else host[1:]
+    elif host.count(":") == 1:
+        host = host.split(":", 1)[0]
+    if oh == host:
+        return True
+    return oh in settings.allowed_hosts and oh != "testserver"
+
+
 class GuardMiddleware:
-    """ASGI-защита на входе: заголовок Host и лимит размера тела.
+    """ASGI-защита на входе: заголовок Host, Origin изменяющих запросов (CSRF) и лимит размера тела.
 
     Лимит действует и для запросов без Content-Length (chunked): тело считается по мере чтения,
     при превышении — 413 ``limit_exceeded``. Импорт архивов (``…/import``) — до ``max_import_bytes``,
@@ -94,6 +135,11 @@ class GuardMiddleware:
         if not _host_allowed(headers.get("host", ""), settings):
             await self._reply(send, 403, "forbidden_host",
                               "Недопустимый заголовок Host: backend BlockCode принимает только локальные адреса")
+            return
+        if scope.get("method", "GET").upper() in _UNSAFE_METHODS and not _origin_allowed(
+                headers.get("origin"), headers.get("host", ""), settings):
+            await self._reply(send, 403, "forbidden_origin",
+                              "Запрос с чужой страницы отклонён: изменять данные BlockCode может только его интерфейс")
             return
         path = scope.get("path", "")
         limit = settings.max_import_bytes if path.endswith("/import") else settings.max_request_bytes

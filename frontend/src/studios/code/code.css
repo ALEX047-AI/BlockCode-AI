@@ -24,6 +24,11 @@
 .bc-code-editor__host { position: absolute; inset: 0; }
 .bc-code-editor__overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); }
 .bc-code-status { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2); border-top: 1px solid var(--line); font-size: 11px; color: var(--fg2); min-height: 24px; }
+/* Строка состояния редактора — всегда одна строка: при узком редакторе (планшет, открытая правая панель)
+   пояснения сокращаются многоточием (полный текст — в подсказке), версия и кнопка не сжимаются. */
+.bc-code-status { white-space: nowrap; overflow: hidden; }
+.bc-code-status > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bc-code-status > .bc-mono, .bc-code-status > .bc-btn { flex: none; }
 
 .bc-filetree { display: flex; flex-direction: column; min-height: 0; height: 100%; }
 .bc-filetree__bar { display: flex; align-items: center; gap: 2px; padding: 6px; }

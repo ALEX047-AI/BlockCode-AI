@@ -16,7 +16,7 @@ import { useCommand } from '../../shell/commands';
 import { useProjectGraph, useRevealTarget } from '../../upg';
 import { errorIndex, stepIndex, type RunState } from './model';
 import { registerExecPanels } from './panels';
-import { CallStack, EventInspector, EventList, ExportButton, OutputView, RunBadge, RunControls, RunHistory, RunStatusLine, SourceView, Timeline, VarsTable, VersionBadge, useVisibleEvents } from './parts';
+import { CallStack, EventInspector, EventList, ExportButton, OutputView, RunBadge, RunControls, RunHistory, RunStatusLine, SourceView, useRunList, Timeline, VarsTable, VersionBadge, useVisibleEvents } from './parts';
 import { cancelRun, installExecLineEmitter, setExecLineMapper, setExecQueryClient, startRun } from './runner';
 import { useExecStore } from './store';
 import { useFileMapping, useVersionDiff } from './versions';
@@ -70,6 +70,7 @@ export default function ExecutionStudio({ pid }: StudioProps) {
   const project = useProject(pid);
   const graphQ = useProjectGraph(pid);
   const run = useExecStore((s) => s.run);
+  const hasRuns = (useRunList(pid).data?.length ?? 0) > 0;
   const cursor = useExecStore((s) => s.cursor);
   const visible = useVisibleEvents();
   const live = run.phase === 'running' || run.phase === 'starting';
@@ -174,8 +175,8 @@ export default function ExecutionStudio({ pid }: StudioProps) {
           {run.phase === 'idle' ? (
             <EmptyState
               icon={Play}
-              title={tr('exec.empty.title')}
-              description={tr('exec.empty.desc')}
+              title={hasRuns ? tr('exec.empty.pickTitle') : tr('exec.empty.title')}
+              description={hasRuns ? tr('exec.empty.pickDesc') : tr('exec.empty.desc')}
               actions={
                 <Button variant="primary" icon={Play} onClick={() => void startRun(pid, { mode: useExecStore.getState().modeChoice, entry })}>
                   {tr('exec.empty.run', { entry })}

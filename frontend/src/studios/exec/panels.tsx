@@ -8,12 +8,17 @@ import { useTranslation } from 'react-i18next';
 import { Activity, FileText, SquareTerminal, Variable } from 'lucide-react';
 import { EmptyState } from '../../ds';
 import { registerBottomTab, type DockPanelProps } from '../../shell/dockRegistry';
-import { CallStack, EventList, OutputView, RunBadge, RunStatusLine, Timeline, VarsTable } from './parts';
+import { CallStack, EventList, OutputView, RunBadge, RunStatusLine, Timeline, VarsTable, useRunList } from './parts';
+import { useShellLocation } from '../../shell/useShellLocation';
 import { useExecStore } from './store';
 
 function NoRun() {
   const { t: tr } = useTranslation();
-  return <EmptyState icon={Activity} title={tr('exec.empty.title')} description={tr('exec.empty.desc')} />;
+  const { pid } = useShellLocation();
+  const hasRuns = (useRunList(pid).data?.length ?? 0) > 0;
+  return hasRuns
+    ? <EmptyState icon={Activity} title={tr('exec.empty.pickTitle')} description={tr('exec.empty.pickDesc')} />
+    : <EmptyState icon={Activity} title={tr('exec.empty.title')} description={tr('exec.empty.desc')} />;
 }
 
 function TraceTab(_: DockPanelProps) {

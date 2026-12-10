@@ -9,7 +9,7 @@ import { Banner, Button, ContextMenu, EmptyState, IconButton, Input, SkeletonRow
 import { useCreateProject, useFiles, useOpenProject, useProject, useProjects, useTemplates } from '../../api/hooks';
 import { isApiError, problemsOf } from '../../api/errors';
 import type { RunStatus } from '../../api/types';
-import { formatWhen } from '../../studios/hub/format';
+import { formatWhen, templateText } from '../../studios/hub/format';
 import { toast } from '../../state/notifications';
 import { useChangesets, useRuns } from '../data';
 import { useMt } from '../i18n';
@@ -194,6 +194,7 @@ function ProjectOverview({ pid }: { pid: string }) {
 
 function CreateProject() {
   const mt = useMt();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const templates = useTemplates();
   const create = useCreateProject();
@@ -244,8 +245,8 @@ function CreateProject() {
               data-testid={`m-tpl-${tpl.id}`}
               selected={template === tpl.id}
               leading={<span className={`bc-m-radio${template === tpl.id ? ' bc-m-radio--on' : ''}`} aria-hidden="true" />}
-              title={tpl.name}
-              subtitle={tpl.description}
+              title={templateText(tpl, t).name}
+              subtitle={templateText(tpl, t).description}
               onTap={() => setTemplate(String(tpl.id))}
             />
           ))}

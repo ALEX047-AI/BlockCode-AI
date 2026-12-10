@@ -283,6 +283,17 @@ export const ru = {
     templates: {
       all: 'Все {{count}}',
       failed: 'Не удалось загрузить шаблоны.',
+      // Каталог шаблонов (id из GET /templates); для неизвестного id показывается текст backend.
+      items: {
+        empty_python: { name: 'Пустой Python-проект', desc: 'Минимальный проект с main.py' },
+        python_calculator: { name: 'Python Calculator (простой)', desc: 'Однофайловый калькулятор: функции, словарь операций, обработка ошибок' },
+        algorithm: { name: 'Algorithm Explorer', desc: 'Сортировки и поиск с пошаговой записью состояний' },
+        multi_file: { name: 'Multi-file Python App', desc: 'Учёт склада: несколько модулей, классы, импорты' },
+        ai_agent: { name: 'AI Code Assistant', desc: 'Агент-помощник по коду на правилах + заготовка workflow с LLM-узлом' },
+        web_app: { name: 'Application Builder: Task Board', desc: 'Веб-приложение FastAPI + статическая страница (код анализируется, не исполняется)' },
+        api_service: { name: 'API Service: Notes', desc: 'REST API на FastAPI с Pydantic-схемами (код анализируется, не исполняется)' },
+        calc_engine: { name: 'Python Calculator', desc: 'Демо-проект: калькулятор выражений (токенизатор, парсер, вычислитель)' },
+      },
       files_one: '{{count}} файл',
       files_few: '{{count}} файла',
       files_many: '{{count}} файлов',

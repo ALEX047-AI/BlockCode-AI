@@ -20,6 +20,7 @@
  *     пользовательского содержимого (код, блоки, граф, имена проекта).
  *  6. Метрики оболочки против RESPONSIVE_SPEC/артбордов: TopBar 40, Rail 44, заголовок панели 32,
  *     вкладки редактора 30, StatusBar 22, строка дерева 24.
+ *  7. Слои: при открытом AICM ручки изменения размера dockview не оказываются поверх окна (1440×900, 1023×768).
  * Итог — таблица в stdout и JSON e2e/screens/vqa-report.json. Код возврата 1 при нарушениях.
  */
 import { chromium } from '@playwright/test';
@@ -72,12 +73,12 @@ const SCREENS = [
   ['settings', '/settings'],
 ];
 
-// VQA_ONLY=screens,metrics,focus,contrast,i18n — выборочный прогон разделов.
+// VQA_ONLY=screens,metrics,layers,focus,contrast,i18n — выборочный прогон разделов.
 const ONLY = (process.env.VQA_ONLY ?? '').split(',').filter(Boolean);
 const want = (section) => !ONLY.length || ONLY.includes(section);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true });
-const report = { overflow: [], tabs: [], focus: [], contrast: [], i18n: [], metrics: [], console: [] };
+const report = { overflow: [], tabs: [], focus: [], contrast: [], i18n: [], metrics: [], layers: [], console: [] };
 let current = '';
 
 async function newPage(w, h) {
@@ -165,6 +166,39 @@ if (want('metrics')) {
   });
   for (const [k, [got, want]] of Object.entries(m)) report.metrics.push({ metric: k, got, want, ok: got === want });
   await ctx.close();
+}
+
+/* ------------------------------------------- 7. слои: док под модальными окнами */
+// Ручки изменения размера dockview (.dv-sash, собственный z-index 99) не должны быть доступны
+// поверх модальных окон: в центре каждой ручки верхний элемент — окно AICM или его подложка.
+if (want('layers')) {
+  for (const [w, h] of [[1440, 900], [1023, 768]]) {
+    const { ctx, page } = await newPage(w, h);
+    current = `слои ${w}×${h}`;
+    await page.goto(`${BASE}/p/${PID}/code`);
+    await settle(page);
+    await page.locator('[data-testid="ai-chip"]').first().click();
+    const aicm = page.locator('[data-testid="aicm"], [role="dialog"]').first();
+    const opened = await aicm.waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    const r = opened
+      ? await page.evaluate(() => {
+          const sashes = [...document.querySelectorAll('.dv-sash')].filter((s) => {
+            const b = s.getBoundingClientRect();
+            return b.width > 0 && b.height > 0 && b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight;
+          });
+          const leaks = [];
+          for (const s of sashes) {
+            const b = s.getBoundingClientRect();
+            const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+            if (top && top.closest('.bc-dock, .dv-dockview')) leaks.push(`${Math.round(b.left)},${Math.round(b.top)}`);
+          }
+          return { sashes: sashes.length, leaks };
+        })
+      : { sashes: 0, leaks: ['модальное окно не открылось'] };
+    report.layers.push({ screen: `${w}×${h}`, ...r });
+    await page.keyboard.press('Escape');
+    await ctx.close();
+  }
 }
 
 /* ------------------------------------------------------- 3. фокус */
@@ -395,6 +429,9 @@ console.log(report.tabs.length ? report.tabs.join('\n') : 'все видны');
 if (report.tabs.length) fails.push('tabs');
 console.log('\n== Метрики оболочки (1440×900, плотность standard) ==');
 for (const m of report.metrics) console.log(`${m.ok ? 'ok ' : 'DIFF'} ${m.metric}: ${m.got} (спецификация ${m.want})`);
+console.log('\n== Слои: ручки дока под модальным окном ==');
+for (const l of report.layers) console.log(`${l.leaks.length ? 'FAIL' : 'ok  '} ${l.screen}: ручек на экране ${l.sashes}${l.leaks.length ? `; поверх окна: ${l.leaks.join('; ')}` : ''}`);
+if (report.layers.some((l) => l.leaks.length)) fails.push('layers');
 console.log('\n== BC-TC-071 фокус (Tab) ==');
 for (const f of report.focus) console.log(`${f.missing.length ? 'FAIL' : 'ok  '} ${f.screen}: элементов в фокусе ${f.focused}${f.missing.length ? `; без индикатора: ${f.missing.join(', ')}` : ''}`);
 if (report.focus.some((f) => f.missing.length)) fails.push('focus');

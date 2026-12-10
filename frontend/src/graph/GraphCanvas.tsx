@@ -14,6 +14,7 @@ import {
   Panel,
   ReactFlow,
   ReactFlowProvider,
+  useNodesInitialized,
   useReactFlow,
   type Edge,
   type Node,
@@ -22,6 +23,15 @@ import {
   type EdgeTypes,
   type Viewport,
 } from '@xyflow/react';
+
+/**
+ * Отступ «Вписать». В @xyflow 13 число в padding — пиксели (0.15 округлялось до 0: граф упирался в края
+ * холста и уходил под мини-карту), доля задаётся строкой с «%». Снизу запас больше: там легенда и мини-карта,
+ * сверху — строка раскладки и кнопки масштаба.
+ */
+const FIT_PADDING = { top: '56px', bottom: '84px', left: '5%', right: '5%' } as const;
+/** С мини-картой (160 px в правом нижнем углу) снизу оставляется её высота. */
+const FIT_PADDING_MINIMAP = { ...FIT_PADDING, bottom: '176px' } as const;
 import { GraphCallbacksContext, GraphNodeView, PackageFrame, type GraphCallbacks, type GraphNodeData } from './GraphNode';
 import { GraphEdgeView, type GraphEdgeData } from './GraphEdge';
 import { NODE_KINDS, edgeStyle } from './styles';
@@ -160,6 +170,7 @@ const EDGE_TYPES: EdgeTypes = { bcedge: GraphEdgeView as EdgeTypes[string] };
 
 function Inner(props: GraphCanvasProps) {
   const { model, layout, direction, labelsMinZoom = 0.6, minimap = true } = props;
+  const fitPadding = minimap ? FIT_PADDING_MINIMAP : FIT_PADDING;
   const rf = useReactFlow();
   const [zoom, setZoom] = useState(1);
   const host = useRef<HTMLDivElement>(null);
@@ -178,8 +189,13 @@ function Inner(props: GraphCanvasProps) {
     [model, layout, direction, props.selectedId, props.selectedEdgeId, props.focus, props.matches, props.flashId],
   );
 
+  // Автовписывание: после раскладки и при изменении размера холста (док, панель фильтров, поворот
+  // планшета), пока пользователь сам не сдвинул/не масштабировал вид и не было перехода к узлу.
+  const autoFit = useRef(true);
+  const nodesReady = useNodesInitialized();
   const centerOn = useCallback(
     (id: string, z?: number): HTMLElement | null => {
+      autoFit.current = false;
       const n = rf.getInternalNode(id);
       if (n) {
         const p = n.internals.positionAbsolute;
@@ -197,20 +213,42 @@ function Inner(props: GraphCanvasProps) {
     props.apiRef,
     () => ({
       centerOn,
-      fit: () => void rf.fitView({ padding: 0.15, duration: 200 }),
+      fit: () => {
+        autoFit.current = true;
+        void rf.fitView({ padding: fitPadding, duration: 200 });
+      },
       zoomIn: () => void rf.zoomIn({ duration: 150 }),
       zoomOut: () => void rf.zoomOut({ duration: 150 }),
       getZoom: () => rf.getZoom(),
     }),
-    [rf, centerOn],
+    [rf, centerOn, fitPadding],
   );
 
-  // Вписать граф после новой раскладки/смены режима.
+  // Вписать граф после новой раскладки/смены режима — когда размеры узлов уже измерены
+  // (до измерения fitView считает по условным размерам и граф выходит за край холста).
+  useEffect(() => {
+    autoFit.current = true;
+  }, [layout, props.fitKey]);
   useEffect(() => {
     if (!layout) return;
-    const t = setTimeout(() => void rf.fitView({ padding: 0.15, maxZoom: 1.1 }), 30);
+    const t = setTimeout(() => void rf.fitView({ padding: fitPadding, maxZoom: 1.1 }), 30);
     return () => clearTimeout(t);
-  }, [layout, props.fitKey, rf]);
+  }, [layout, props.fitKey, rf, nodesReady, fitPadding]);
+  useEffect(() => {
+    const el = host.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      if (!autoFit.current) return;
+      clearTimeout(t);
+      t = setTimeout(() => void rf.fitView({ padding: fitPadding, maxZoom: 1.1 }), 80);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      clearTimeout(t);
+    };
+  }, [rf, fitPadding]);
 
   const onMove = useCallback(
     (_: unknown, vp: Viewport) => {
@@ -240,6 +278,10 @@ function Inner(props: GraphCanvasProps) {
           onEdgeClick={(_, e) => props.onSelectEdge?.(e.id)}
           onPaneClick={() => props.onSelectNode?.(null)}
           onMove={onMove}
+          onMoveStart={(e) => {
+            // e есть только у действий пользователя (колесо, перетаскивание); программные fitView/setCenter — без события.
+            if (e) autoFit.current = false;
+          }}
           onInit={(inst) => setZoom(inst.getZoom())}
           nodesDraggable={false}
           nodesConnectable={false}
@@ -250,6 +292,7 @@ function Inner(props: GraphCanvasProps) {
           aria-label={props.ariaLabel}
           zoomOnDoubleClick={false}
           fitView
+          fitViewOptions={{ padding: fitPadding }}
         >
           <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="var(--line2)" />
           {minimap && (

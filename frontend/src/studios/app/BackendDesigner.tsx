@@ -134,7 +134,7 @@ function BackendGraphInner() {
       nodesDraggable={false}
       nodesConnectable={false}
       fitView
-      fitViewOptions={{ padding: 0.15 }}
+      fitViewOptions={{ padding: '10%' }}
       onNodeClick={(_, n) => {
         if (n.id.startsWith('f:')) {
           const [svc, fn] = n.id.slice(2).split('.');

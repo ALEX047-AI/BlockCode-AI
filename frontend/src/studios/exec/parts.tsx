@@ -556,9 +556,18 @@ export function OutputView({ upToCursor = true }: { upToCursor?: boolean }) {
 
 type RunRow = RunSummary & { error_type?: string | null; events_count?: number };
 
+/** Сохранённые запуски проекта (общий кэш с историей): пустое состояние отличает «запусков нет» от «запуск не выбран». */
+export function useRunList(pid: string | null | undefined) {
+  return useQuery({
+    queryKey: ['project', pid, 'runs'],
+    queryFn: ({ signal }) => api.listRuns(pid as string, signal) as Promise<RunRow[]>,
+    enabled: !!pid,
+  });
+}
+
 export function RunHistory({ pid }: { pid: string }) {
   const { t: tr } = useTranslation();
-  const runs = useQuery({ queryKey: ['project', pid, 'runs'], queryFn: ({ signal }) => api.listRuns(pid, signal) as Promise<RunRow[]> });
+  const runs = useRunList(pid);
   const current = useExecStore((s) => s.run.runId);
   const [loading, setLoading] = useState<string | null>(null);
   const open = async (id: string) => {

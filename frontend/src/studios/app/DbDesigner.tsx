@@ -142,7 +142,7 @@ function ErInner() {
       nodeTypes={erTypes}
       nodesConnectable={false}
       fitView
-      fitViewOptions={{ padding: 0.2 }}
+      fitViewOptions={{ padding: '12%' }}
       onNodesChange={(changes) => {
         for (const c of changes.toArray()) if (c.type === 'position' && c.position) setPositions((p) => ({ ...p, [c.id]: c.position! }));
       }}

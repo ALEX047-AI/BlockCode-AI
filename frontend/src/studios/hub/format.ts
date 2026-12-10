@@ -1,5 +1,5 @@
 /** Форматирование дат и сортировка для Hub (без зависимостей от React). */
-import type { ProjectSort, ProjectSummary } from '../../api/types';
+import type { ProjectSort, ProjectSummary, Template } from '../../api/types';
 import type { SortDir } from '../../ds';
 
 type T = (key: string, opts: Record<string, unknown>) => string;
@@ -77,4 +77,16 @@ export function recentProjects(rows: ProjectSummary[], limit = 10): ProjectSumma
     'opened',
     'desc',
   ).slice(0, limit);
+}
+
+/**
+ * Локализованные имя и описание шаблона (BC-TC-070): backend отдаёт тексты на русском, интерфейс
+ * берёт их из словаря hub.templates.items.<id>; для неизвестного id — текст backend как есть.
+ */
+export function templateText(tpl: Pick<Template, 'id' | 'name' | 'description'>, t: T): { name: string; description: string } {
+  const base = `hub.templates.items.${tpl.id}`;
+  return {
+    name: t(`${base}.name`, { defaultValue: tpl.name }),
+    description: t(`${base}.desc`, { defaultValue: tpl.description }),
+  };
 }

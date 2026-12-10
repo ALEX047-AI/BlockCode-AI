@@ -4,6 +4,7 @@ import { AppWindow, Bot, Calculator, FileCode, Files, Network, RefreshCw, Sigma,
 import { Banner, Button, Chip, Icon, Skeleton } from '../../ds';
 import { useTemplates } from '../../api/hooks';
 import { errorText } from './actions';
+import { templateText } from './format';
 
 const KIND_ICON: Record<string, LucideIcon> = {
   python: FileCode,
@@ -45,21 +46,24 @@ export function TemplateGrid({ onPick, limit }: TemplateGridProps) {
   const shown = limit ? sorted.slice(0, limit) : sorted;
   return (
     <div className="bc-hub-templates" data-testid="template-grid">
-      {shown.map((tpl) => (
+      {shown.map((tpl) => {
+        const text = templateText(tpl, t);
+        return (
         <button key={tpl.id} type="button" className="bc-hub-template" onClick={() => onPick(tpl.id)} data-template={tpl.id}>
           <span className="bc-hub-template__icon">
             <Icon icon={KIND_ICON[tpl.kind] ?? FileCode} size={16} />
           </span>
           <span className="bc-hub-template__body">
             <span className="bc-hub-template__name">
-              {tpl.name}
+              {text.name}
               {tpl.kind === 'demo' && <Chip dot="acc">{t('hub.demo')}</Chip>}
             </span>
-            <span className="bc-hub-template__desc">{tpl.description}</span>
+            <span className="bc-hub-template__desc">{text.description}</span>
             <span className="bc-faint bc-mono">{t('hub.templates.files', { count: tpl.files })}</span>
           </span>
         </button>
-      ))}
+        );
+      })}
     </div>
   );
 }

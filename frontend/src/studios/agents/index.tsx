@@ -490,7 +490,7 @@ function AgentStudioInner({ pid }: StudioProps) {
   useEffect(() => {
     if (nodesReady && needFit.current && flowNodes.length) {
       needFit.current = false;
-      void flow.fitView({ padding: 0.2, duration: 0 });
+      void flow.fitView({ padding: '12%', duration: 0 });
     }
   }, [nodesReady, flowNodes, flow]);
 
@@ -678,6 +678,7 @@ function AgentStudioInner({ pid }: StudioProps) {
               isValidConnection={isValidConnection}
               deleteKeyCode={['Delete']}
               fitView
+              fitViewOptions={{ padding: '12%' }}
               minZoom={0.2}
               maxZoom={2}
               aria-label={at('canvas.label')}

@@ -84,20 +84,20 @@ try {
   });
 
   await step('вкладки «Модели» и «Назначение»', async () => {
-    await page.getByRole('tab', { name: 'Модели' }).click();
+    await page.getByTestId('aicm').getByRole('tab', { name: 'Модели' }).click();
     await page.getByTestId('model-row-test-echo').waitFor();
     await page.screenshot({ path: shot('aicm-models') });
-    await page.getByRole('tab', { name: 'Назначение' }).click();
+    await page.getByTestId('aicm').getByRole('tab', { name: 'Назначение' }).click();
     await page.getByTestId('aicm-policy').waitFor();
     await page.screenshot({ path: shot('aicm-assign') });
-    await page.getByRole('tab', { name: 'Журнал' }).click();
+    await page.getByTestId('aicm').getByRole('tab', { name: 'Журнал' }).click();
     await page.getByRole('table', { name: 'Журнал подключений' }).waitFor();
   });
 
   await step('профиль Ollama: без ключа, локальное; проверка — честный статус', async () => {
     await page.getByTestId('aicm-new').click();
     await page.getByTestId('aicm-provider-ollama').click();
-    await page.getByRole('tab', { name: 'Подключение' }).click();
+    await page.getByTestId('aicm').getByRole('tab', { name: 'Подключение' }).click();
     await page.getByLabel('Название профиля').fill('Локально · Ollama');
     if (await page.getByTestId('aicm-api-key').count()) throw new Error('у Ollama не должно быть поля ключа');
     await page.getByTestId('aicm-local-note').waitFor();

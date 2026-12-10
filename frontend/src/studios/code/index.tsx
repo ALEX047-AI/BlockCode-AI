@@ -292,7 +292,7 @@ export default function CodeStudio({ pid }: StudioProps) {
         <span title={t('bcCode:status.lspTitle')}>
           {lang === 'python' ? t('bcCode:status.python') : lang ? t('bcCode:status.lang', { lang }) : ''}
         </span>
-        {lang === 'python' && <span className="bc-faint">{t('bcCode:status.formatNote')}</span>}
+        {lang === 'python' && <span className="bc-faint" title={t('bcCode:status.formatNote')}>{t('bcCode:status.formatNote')}</span>}
         {split && <span className="bc-faint">{t('bcCode:status.focus', { group: focused === 'A' ? 1 : 2, file: (focused === 'A' ? activeFile : groupB.active) ?? '—' })}</span>}
         <span style={{ flex: 1 }} />
         {activeFile && getSaved(pid, activeFile) && <span className="bc-faint bc-mono">{getSaved(pid, activeFile)?.version}</span>}

@@ -280,6 +280,17 @@ export const en = {
     templates: {
       all: 'All {{count}}',
       failed: 'Could not load templates.',
+      // Каталог шаблонов (id из GET /templates); для неизвестного id показывается текст backend.
+      items: {
+        empty_python: { name: 'Empty Python project', desc: 'Minimal project with main.py' },
+        python_calculator: { name: 'Python Calculator (simple)', desc: 'Single-file calculator: functions, an operations dictionary, error handling' },
+        algorithm: { name: 'Algorithm Explorer', desc: 'Sorting and searching with step-by-step state recording' },
+        multi_file: { name: 'Multi-file Python App', desc: 'Warehouse inventory: several modules, classes, imports' },
+        ai_agent: { name: 'AI Code Assistant', desc: 'Rule-based code assistant agent + a workflow draft with an LLM node' },
+        web_app: { name: 'Application Builder: Task Board', desc: 'FastAPI web app + a static page (code is analyzed, not executed)' },
+        api_service: { name: 'API Service: Notes', desc: 'REST API on FastAPI with Pydantic schemas (code is analyzed, not executed)' },
+        calc_engine: { name: 'Python Calculator', desc: 'Demo project: expression calculator (tokenizer, parser, evaluator)' },
+      },
       files_one: '{{count}} file',
       files_other: '{{count}} files',
     },
