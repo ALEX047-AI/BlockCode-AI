@@ -1,0 +1,21 @@
+# BlockCode AI 2.0 — production-режим в Docker (необязательный способ запуска).
+#   docker compose up --build   → http://127.0.0.1:8765/
+# Порт публикуется только на loopback хоста: аутентификации пользователей в BlockCode нет (SECURITY.md).
+services:
+  blockcode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blockcode-ai:2.0.0-rc.1
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      BLOCKCODE_ALLOW_LOOPBACK_AI: "1"
+      BLOCKCODE_ALLOW_PRIVATE_AI: "0"
+      BLOCKCODE_ENABLE_TEST_PROVIDER: "0"
+    volumes:
+      - blockcode-data:/data
+    restart: unless-stopped
+
+volumes:
+  blockcode-data:

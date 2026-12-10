@@ -1,0 +1,1776 @@
+{
+  "product": "BlockCode AI 2.0",
+  "version": "2.0.0-rc.1",
+  "generated": "2026-12-10",
+  "source": "docs/DESIGN/handoff/SCREEN_MAP.json",
+  "screen_count": 78,
+  "status_legend": {
+    "implemented": "реализовано, есть доказательство (тест/e2e)",
+    "partial": "реализовано частично, отличия указаны в notes",
+    "implemented_as_design_system": "артборд дизайн-системы, реализован токенами и компонентами ds",
+    "reference_doc": "справочный документ дизайна (handoff, сценарии, карта), отдельного экрана нет",
+    "history_discovery": "исторический Discovery-артборд, не production"
+  },
+  "summary": {
+    "history_discovery": 23,
+    "implemented_as_design_system": 4,
+    "implemented": 41,
+    "partial": 4,
+    "reference_doc": 6
+  },
+  "routing_note": "Маршруты frontend/src/App.tsx: / (Hub), /onboarding, /settings, /p/:pid/settings, /p/:pid/{blocks,code,map,exec,agents,app}. Оболочку выбирает responsive/ResponsiveShell по ширине: ≥1024 — DesktopShell, 768–1023 — TabletShell, <768 — MobileShell; маршруты одинаковы.",
+  "screens": [
+    {
+      "id": "Main",
+      "kind": "discovery",
+      "page": "00 — Brief",
+      "title": "00 — Product Brief & Requirements",
+      "design_file": "project/Main.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-AI",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · AI Connection Manager",
+      "design_file": "project/A-AI.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Arch",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Architecture Map",
+      "design_file": "project/A-Arch.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Block",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Block Studio",
+      "design_file": "project/A-Block.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Board",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Direction Board",
+      "design_file": "project/A-Board.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Code",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Code Studio",
+      "design_file": "project/A-Code.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Hub",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Project Hub",
+      "design_file": "project/A-Hub.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "A-Mobile",
+      "kind": "discovery",
+      "page": "01·A — Professional IDE",
+      "title": "A · Mobile",
+      "design_file": "project/A-Mobile.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-AI",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · AI Connection Manager",
+      "design_file": "project/B-AI.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Arch",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Architecture Map",
+      "design_file": "project/B-Arch.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Block",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Block Studio",
+      "design_file": "project/B-Block.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Board",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Direction Board",
+      "design_file": "project/B-Board.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Code",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Code Studio",
+      "design_file": "project/B-Code.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Hub",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Project Hub",
+      "design_file": "project/B-Hub.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "B-Mobile",
+      "kind": "discovery",
+      "page": "01·B — Visual Workspace",
+      "title": "B · Mobile",
+      "design_file": "project/B-Mobile.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-AI",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · AI Connection Manager",
+      "design_file": "project/C-AI.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Arch",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Architecture Map",
+      "design_file": "project/C-Arch.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Block",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Block Studio",
+      "design_file": "project/C-Block.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Board",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Direction Board",
+      "design_file": "project/C-Board.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Code",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Code Studio",
+      "design_file": "project/C-Code.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Hub",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Project Hub",
+      "design_file": "project/C-Hub.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "C-Mobile",
+      "kind": "discovery",
+      "page": "01·C — AI-Native",
+      "title": "C · Mobile",
+      "design_file": "project/C-Mobile.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "Compare",
+      "kind": "discovery",
+      "page": "02 — Comparison",
+      "title": "02 — Concepts Comparison",
+      "design_file": "project/Compare.dc.html",
+      "status": "history_discovery",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [],
+      "notes": "Исторический Discovery-артборд (поиск направления A/B/C или сравнение концепций). Не является production-экраном (раздел 40 задания). Итоговое направление — гибрид A+B+C, реализован дизайн-системой и экранами страниц 03–14."
+    },
+    {
+      "id": "DS-Color",
+      "kind": "doc",
+      "page": "03 — Design System",
+      "title": "DS · Цвет и темы",
+      "design_file": "project/DS-Color.dc.html",
+      "status": "implemented_as_design_system",
+      "routes": [],
+      "components": [
+        "frontend/src/ds/tokens.json",
+        "frontend/src/ds/tokens.css",
+        "frontend/src/state/ui.ts (тема)"
+      ],
+      "states": [
+        "dark (по умолчанию)",
+        "light",
+        "system"
+      ],
+      "evidence": [
+        "frontend/src/ds/tokens.test.ts",
+        "npm run check:tokens",
+        "e2e visual-qa.mjs (96 экранов, 2 темы)",
+        "docs/QA/QA_REPORT.md: BC-TC-069, 072, 104"
+      ],
+      "notes": "Артборд дизайн-системы: отдельного экрана нет, реализован токенами"
+    },
+    {
+      "id": "DS-Comp",
+      "kind": "doc",
+      "page": "03 — Design System",
+      "title": "DS · Базовые компоненты",
+      "design_file": "project/DS-Comp.dc.html",
+      "status": "implemented_as_design_system",
+      "routes": [],
+      "components": [
+        "frontend/src/ds/{Button,Input,Select,Controls,Badges,Feedback,Overlay,Toast,Tooltip,Structure,OptionCard}.tsx"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled (с причиной)",
+        "loading",
+        "error"
+      ],
+      "evidence": [
+        "frontend/src/ds/ds.test.tsx",
+        "e2e visual-qa.mjs (фокус, контраст)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DS-Graph",
+      "kind": "doc",
+      "page": "03 — Design System",
+      "title": "DS · Узлы, блоки, редакторы, AI",
+      "design_file": "project/DS-Graph.dc.html",
+      "status": "implemented_as_design_system",
+      "routes": [],
+      "components": [
+        "frontend/src/graph/{GraphNode,GraphEdge,Legend,styles}.ts(x)",
+        "frontend/src/studios/blocks/blockly (тема Blockly)",
+        "frontend/src/editor/monaco.ts (тема Monaco)",
+        "frontend/src/ai/* (AI-цвет)"
+      ],
+      "states": [
+        "узлы по видам",
+        "рёбра confirmed/inferred/dynamic/aiInferred",
+        "цикл",
+        "пучок ×N"
+      ],
+      "evidence": [
+        "frontend/src/graph/graph.test.ts (стили рёбер по tokens.json semantic.edge)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DS-Type",
+      "kind": "doc",
+      "page": "03 — Design System",
+      "title": "DS · Типографика и метрики",
+      "design_file": "project/DS-Type.dc.html",
+      "status": "implemented_as_design_system",
+      "routes": [],
+      "components": [
+        "@fontsource/ibm-plex-sans",
+        "@fontsource/jetbrains-mono",
+        "frontend/src/ds/base.css"
+      ],
+      "states": [
+        "метрики: TopBar 40, Rail 44, панель 32, вкладка 30, StatusBar 22, дерево 24"
+      ],
+      "evidence": [
+        "docs/QA/QA_REPORT.md §2: метрики при 1440×900 совпали"
+      ],
+      "notes": "Высота строки таблицы 32 не измерялась"
+    },
+    {
+      "id": "Hub-Main",
+      "kind": "screen",
+      "page": "04 — Hub & Onboarding",
+      "title": "Project Hub · основное",
+      "design_file": "project/Hub-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/"
+      ],
+      "components": [
+        "frontend/src/studios/hub/index.tsx",
+        "TemplateGrid.tsx",
+        "ProjectInspector.tsx",
+        "dialogs.tsx"
+      ],
+      "states": [
+        "список",
+        "поиск",
+        "сортировка",
+        "недавние",
+        "инспектор проекта",
+        "создание из шаблона"
+      ],
+      "evidence": [
+        "e2e foundation-smoke.mjs",
+        "full-scenario.mjs",
+        "studios/hub/hub.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-001…005"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Hub-States",
+      "kind": "states",
+      "page": "04 — Hub & Onboarding",
+      "title": "Project Hub · состояния",
+      "design_file": "project/Hub-States.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/"
+      ],
+      "components": [
+        "studios/hub/RecoveryPanel.tsx",
+        "ds EmptyState/SkeletonRows",
+        "shell/BackendBanner.tsx",
+        "studios/hub/useImportFlow.tsx"
+      ],
+      "states": [
+        "пусто (первый запуск)",
+        "загрузка",
+        "ошибка backend",
+        "повреждённый проект / восстановление ревизии",
+        "ошибка импорта (422 с проблемами)",
+        "удаление с подтверждением"
+      ],
+      "evidence": [
+        "hub.test.tsx",
+        "e2e full-scenario шаг 9 (backend недоступен)",
+        "docs/QA/QA_REPORT.md: BC-TC-057, 059, 106"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Onboarding",
+      "kind": "screen",
+      "page": "04 — Hub & Onboarding",
+      "title": "Onboarding · 7 шагов (интерактивно)",
+      "design_file": "project/Onboarding.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/onboarding"
+      ],
+      "components": [
+        "frontend/src/studios/onboarding/index.tsx",
+        "ThemePreview.tsx"
+      ],
+      "states": [
+        "welcome",
+        "language",
+        "theme",
+        "project (демо/новый/открыть)",
+        "ai (необязательно, открывает AICM)",
+        "tools",
+        "done"
+      ],
+      "evidence": [
+        "onboarding.test.tsx",
+        "e2e full-scenario шаг 1",
+        "foundation-smoke"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Block-Diverge",
+      "kind": "screen",
+      "page": "05 — Block Studio",
+      "title": "Block Studio · разрешение расхождения",
+      "design_file": "project/Block-Diverge.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/blocks"
+      ],
+      "components": [
+        "studios/blocks/Divergence.tsx",
+        "frontend/src/sync/*"
+      ],
+      "states": [
+        "баннер расхождения",
+        "предпросмотр замены",
+        "оставить код / импортировать в блоки",
+        "отмена"
+      ],
+      "evidence": [
+        "e2e studios-code-blocks «баннер и диалог расхождения»",
+        "backend test_blocks_sync",
+        "docs/QA/QA_REPORT.md: BC-TC-010, 011"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Block-Main",
+      "kind": "screen",
+      "page": "05 — Block Studio",
+      "title": "Block Studio · блоки ⇄ Python",
+      "design_file": "project/Block-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/blocks"
+      ],
+      "components": [
+        "studios/blocks/index.tsx",
+        "PythonPane.tsx",
+        "InspectorPanel.tsx",
+        "BlockSearch.tsx",
+        "Minimap.tsx"
+      ],
+      "states": [
+        "блоки ⇄ Python (split)",
+        "инспектор блока",
+        "поиск",
+        "мини-карта",
+        "объяснить блок (AI)"
+      ],
+      "evidence": [
+        "e2e studios-code-blocks.mjs",
+        "blockly.test.ts",
+        "docs/QA/QA_REPORT.md: BC-TC-006…008, 012"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Block-States",
+      "kind": "states",
+      "page": "05 — Block Studio",
+      "title": "Block Studio · состояния",
+      "design_file": "project/Block-States.dc.html",
+      "status": "partial",
+      "routes": [
+        "/p/:pid/blocks"
+      ],
+      "components": [
+        "studios/blocks/*"
+      ],
+      "states": [
+        "пустой файл",
+        "код-блоки для неподдерживаемых конструкций",
+        "синтаксическая ошибка → один raw-блок",
+        "конфликт workspace_version"
+      ],
+      "evidence": [
+        "test_blocks_import::test_syntax_error_keeps_whole_file_in_one_raw_block",
+        "test_storage::test_block_state_optimistic_version"
+      ],
+      "notes": "Часть состояний подтверждена тестами backend, а не визуальным e2e"
+    },
+    {
+      "id": "Code-Diff",
+      "kind": "screen",
+      "page": "06 — Code Studio",
+      "title": "Code Studio · diff, поиск, история",
+      "design_file": "project/Code-Diff.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/code"
+      ],
+      "components": [
+        "frontend/src/editor/DiffView.tsx",
+        "studios/code/dialogs.tsx",
+        "GET /files/history"
+      ],
+      "states": [
+        "diff «моя / их» при 409",
+        "поиск и замена (Monaco)",
+        "история файла"
+      ],
+      "evidence": [
+        "code.test.ts «сохранение и конфликт 409»"
+      ],
+      "notes": "Поиск — встроенный виджет Monaco"
+    },
+    {
+      "id": "Code-Light",
+      "kind": "screen",
+      "page": "06 — Code Studio",
+      "title": "Code Studio · светлая тема",
+      "design_file": "project/Code-Light.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/code"
+      ],
+      "components": [
+        "studios/code",
+        "тема light"
+      ],
+      "states": [
+        "светлая тема редактора и оболочки"
+      ],
+      "evidence": [
+        "e2e visual-qa.mjs (light, 6 размеров)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Code-Main",
+      "kind": "screen",
+      "page": "06 — Code Studio",
+      "title": "Code Studio · split, терминал, AI",
+      "design_file": "project/Code-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/code"
+      ],
+      "components": [
+        "studios/code/index.tsx",
+        "EditorPane.tsx",
+        "shell/foundationPanels.tsx (Консоль, Output, Problems)",
+        "ai/assistant/AssistantPanel.tsx"
+      ],
+      "states": [
+        "разделённый редактор (Ctrl+\\)",
+        "вкладки",
+        "нижняя панель",
+        "AI-панель",
+        "отметки строк ✕ ▶ AI ✎"
+      ],
+      "evidence": [
+        "e2e studios-code-blocks.mjs, full-scenario",
+        "code.test.ts"
+      ],
+      "notes": "«Терминал» артборда реализован как консоль приложения (stdout запуска): системный терминал не имитируется (раздел 14 задания)"
+    },
+    {
+      "id": "Code-States",
+      "kind": "states",
+      "page": "06 — Code Studio",
+      "title": "Code Studio · состояния",
+      "design_file": "project/Code-States.dc.html",
+      "status": "partial",
+      "routes": [
+        "/p/:pid/code"
+      ],
+      "components": [
+        "studios/code/*"
+      ],
+      "states": [
+        "нет открытых файлов",
+        "несохранённые изменения",
+        "конфликт версий 409",
+        "диагностика",
+        "файл слишком большой (422)"
+      ],
+      "evidence": [
+        "code.test.ts",
+        "test_projects_api::test_file_crud_and_version_conflict"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Arch-Canvas",
+      "kind": "screen",
+      "page": "07 — Architecture Map",
+      "title": "Architecture Map · код на холсте (доп. режим)",
+      "design_file": "project/Arch-Canvas.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/map"
+      ],
+      "components": [
+        "studios/arch/CodeFrame.tsx",
+        "MonacoBody.tsx",
+        "model.ts (режим canvas)"
+      ],
+      "states": [
+        "код на холсте, только чтение"
+      ],
+      "evidence": [
+        "arch.test.tsx"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Arch-Main",
+      "kind": "screen",
+      "page": "07 — Architecture Map",
+      "title": "Architecture Map · зависимости модулей",
+      "design_file": "project/Arch-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/map"
+      ],
+      "components": [
+        "studios/arch/index.tsx",
+        "Inspector.tsx",
+        "frontend/src/graph/GraphCanvas.tsx",
+        "graph/Legend.tsx"
+      ],
+      "states": [
+        "режим «Модули»",
+        "поиск",
+        "фильтр",
+        "мини-карта",
+        "легенда",
+        "инспектор",
+        "Показать в коде",
+        "экспорт"
+      ],
+      "evidence": [
+        "e2e full-scenario «Architecture Map», studios-map-exec.mjs",
+        "docs/QA/QA_REPORT.md: BC-TC-016, 019, 020"
+      ],
+      "notes": "«Вписать» оставляет место под мини-карту (QA §7)"
+    },
+    {
+      "id": "Arch-Modes",
+      "kind": "states",
+      "page": "07 — Architecture Map",
+      "title": "Architecture Map · 5 режимов и большие графы",
+      "design_file": "project/Arch-Modes.dc.html",
+      "status": "partial",
+      "routes": [
+        "/p/:pid/map"
+      ],
+      "components": [
+        "studios/arch/model.ts (MAP_MODES: overview, modules, classes, calls, exec, canvas)",
+        "view.ts (markCycles)"
+      ],
+      "states": [
+        "Project Overview",
+        "Module Dependencies",
+        "Class Relationships",
+        "Function Calls",
+        "Execution Relationships",
+        "большие графы (скрытие подписей на мелком масштабе)",
+        "циклы"
+      ],
+      "evidence": [
+        "arch.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-017"
+      ],
+      "notes": "Семантическое масштабирование частичное: подписи скрываются, агрегации уровней нет"
+    },
+    {
+      "id": "Exec-Live",
+      "kind": "screen",
+      "page": "08 — Live Execution",
+      "title": "Live Execution · живой запуск",
+      "design_file": "project/Exec-Live.dc.html",
+      "status": "partial",
+      "routes": [
+        "/p/:pid/exec"
+      ],
+      "components": [
+        "studios/exec/index.tsx",
+        "parts.tsx",
+        "panels.tsx",
+        "runner.ts (SSE)"
+      ],
+      "states": [
+        "живой поток событий",
+        "активная строка",
+        "переменные",
+        "stdout",
+        "остановка",
+        "пауза недоступна (с объяснением)"
+      ],
+      "evidence": [
+        "e2e studios-map-exec «live-запуск (SSE)»",
+        "exec.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-022, 023"
+      ],
+      "notes": "Паузы нет: исполнитель потоковый (EXECUTION_ENGINE.md)"
+    },
+    {
+      "id": "Exec-Replay",
+      "kind": "screen",
+      "page": "08 — Live Execution",
+      "title": "Live Execution · воспроизведение трассы",
+      "design_file": "project/Exec-Replay.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/exec"
+      ],
+      "components": [
+        "studios/exec/*",
+        "versions.ts"
+      ],
+      "states": [
+        "записанная трасса",
+        "таймлайн",
+        "шаги вперёд/назад",
+        "старая ревизия кода"
+      ],
+      "evidence": [
+        "e2e full-scenario «шаги таймлайна»",
+        "exec.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-024, 076"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Exec-States",
+      "kind": "states",
+      "page": "08 — Live Execution",
+      "title": "Live Execution · состояния",
+      "design_file": "project/Exec-States.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/exec"
+      ],
+      "components": [
+        "studios/exec/*"
+      ],
+      "states": [
+        "запусков нет",
+        "запуск не выбран (D-4)",
+        "ошибка (ZeroDivisionError в ops.py:9)",
+        "тайм-аут / лимит",
+        "unsupported",
+        "отменён"
+      ],
+      "evidence": [
+        "test_sandbox",
+        "test_exec_api",
+        "e2e full-scenario",
+        "docs/QA/QA_REPORT.md: BC-TC-025, 026"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "AICM-Entry",
+      "kind": "states",
+      "page": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · входы, переключатель, Ollama",
+      "design_file": "project/AICM-Entry.dc.html",
+      "status": "implemented",
+      "routes": [
+        "все маршруты (модальное окно)"
+      ],
+      "components": [
+        "shell/AiChip.tsx",
+        "shell/StatusBar.tsx",
+        "ai/connection/QuickSwitch.tsx",
+        "shell/ShellRuntime.tsx (Ctrl+Alt+A, палитра)",
+        "ai/notify.ts",
+        "studios/settings",
+        "studios/onboarding"
+      ],
+      "states": [
+        "вход из TopBar, индикатора модели, Quick Switch, Ctrl+Alt+A, AI Panel, Settings, палитры, онбординга, уведомления",
+        "Ollama без ключа, unreachable"
+      ],
+      "evidence": [
+        "e2e ai.mjs",
+        "full-scenario (из онбординга)",
+        "aicm.test.tsx"
+      ],
+      "notes": "Ollama проверяется с машины backend, а не из браузера (ADR-010)"
+    },
+    {
+      "id": "AICM-Policy",
+      "kind": "states",
+      "page": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · типы, резерв, стоимость, ключи",
+      "design_file": "project/AICM-Policy.dc.html",
+      "status": "implemented",
+      "routes": [
+        "модальное окно AICM; /p/:pid/settings (AI-политика)"
+      ],
+      "components": [
+        "ai/connection/ConnectionTab.tsx",
+        "ai/assistant/ConsentDialogs.tsx",
+        "studios/settings/ProjectSections.tsx"
+      ],
+      "states": [
+        "Local / Custom Server / External",
+        "резерв deny/ask/allow",
+        "оценка стоимости",
+        "способ хранения ключа",
+        "предупреждение без TLS"
+      ],
+      "evidence": [
+        "test_fallback_*",
+        "test_external_requires_consent",
+        "test_cost_estimate_example_from_spec",
+        "docs/QA/QA_REPORT.md: BC-TC-081…083, 086"
+      ],
+      "notes": "Режим os_keychain не реализован; «сессия» — память backend (ADR-010)"
+    },
+    {
+      "id": "AICM-Proto",
+      "kind": "screen",
+      "page": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · окно (интерактивно)",
+      "design_file": "project/AICM-Proto.dc.html",
+      "status": "implemented",
+      "routes": [
+        "модальное окно 1220×800"
+      ],
+      "components": [
+        "ai/connection/AiConnectionManager.tsx",
+        "SidePanel.tsx",
+        "ConnectionTab.tsx",
+        "ModelsTab.tsx",
+        "ParamsTab.tsx",
+        "AssignmentTab.tsx",
+        "LogTab.tsx"
+      ],
+      "states": [
+        "5 вкладок",
+        "проверка по этапам",
+        "несохранённые изменения",
+        "сохранить и активировать"
+      ],
+      "evidence": [
+        "e2e ai.mjs (12 шагов)",
+        "aicm.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-027…029, 037"
+      ],
+      "notes": "Демо-переключатель состояний прототипа не перенесён (требование 23.3)"
+    },
+    {
+      "id": "AICM-States",
+      "kind": "states",
+      "page": "09 — AI Connection Manager",
+      "title": "AI Connection Manager · 12 состояний",
+      "design_file": "project/AICM-States.dc.html",
+      "status": "implemented",
+      "routes": [
+        "модальное окно AICM"
+      ],
+      "components": [
+        "ai/connection/*",
+        "ai/models.py (ConnStatus)"
+      ],
+      "states": [
+        "unconfigured",
+        "connecting",
+        "ok",
+        "invalid_key",
+        "unreachable",
+        "model_unavailable",
+        "rate_limited",
+        "timeout",
+        "provider_error",
+        "и др."
+      ],
+      "evidence": [
+        "test_connection_test_invalid_key",
+        "test_connection_test_unreachable",
+        "aicm.test.tsx"
+      ],
+      "notes": "Состояния rate_limited/timeout/provider_error проверены на имитации HTTP"
+    },
+    {
+      "id": "AIA-Main",
+      "kind": "screen",
+      "page": "10 — AI Assistant & Review",
+      "title": "AI Assistant · диалог и контекст",
+      "design_file": "project/AIA-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (AI-панель)"
+      ],
+      "components": [
+        "ai/assistant/AssistantPanel.tsx",
+        "ContextChips.tsx",
+        "Message.tsx",
+        "TokenCostMeter.tsx"
+      ],
+      "states": [
+        "диалог",
+        "контекст-чипы",
+        "потоковый ответ",
+        "стоп (Esc)",
+        "копирование",
+        "очистка истории",
+        "оценка стоимости"
+      ],
+      "evidence": [
+        "e2e ai.mjs",
+        "assistant.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-039, 040, 085"
+      ],
+      "notes": "Ответы реальной модели не проверялись (тестовый провайдер-эхо)"
+    },
+    {
+      "id": "AIA-Review",
+      "kind": "screen",
+      "page": "10 — AI Assistant & Review",
+      "title": "AI Changeset Review · частичное принятие (интерактивно)",
+      "design_file": "project/AIA-Review.dc.html",
+      "status": "implemented",
+      "routes": [
+        "модальное окно ревью; /p/:pid/*"
+      ],
+      "components": [
+        "ai/changeset/ChangesetReview.tsx",
+        "MonacoDiff.tsx",
+        "ChangesetHistory.tsx"
+      ],
+      "states": [
+        "diff по ханкам",
+        "частичное принятие",
+        "отклонение",
+        "конфликт ревизии",
+        "откат"
+      ],
+      "evidence": [
+        "e2e full-scenario «Принять 1 из 2», ai.mjs",
+        "changeset.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-041…043, 077…079"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "AIA-States",
+      "kind": "states",
+      "page": "10 — AI Assistant & Review",
+      "title": "AI Assistant · состояния",
+      "design_file": "project/AIA-States.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (AI-панель)"
+      ],
+      "components": [
+        "ai/assistant/*"
+      ],
+      "states": [
+        "AI не подключён (приглашение)",
+        "согласие на внешнюю передачу",
+        "резервный провайдер (ask)",
+        "ошибка провайдера",
+        "исключённые файлы (neverSend)"
+      ],
+      "evidence": [
+        "e2e full-scenario шаг 2",
+        "assistant.test.tsx",
+        "test_never_send_patterns"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Agent-Main",
+      "kind": "screen",
+      "page": "11 — Agent Studio",
+      "title": "Agent Studio · граф calc_assistant",
+      "design_file": "project/Agent-Main.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/agents"
+      ],
+      "components": [
+        "studios/agents/index.tsx",
+        "Palette.tsx",
+        "AgentNode.tsx",
+        "Inspector.tsx"
+      ],
+      "states": [
+        "граф calc_assistant (14 узлов)",
+        "палитра",
+        "инспектор",
+        "валидация на лету"
+      ],
+      "evidence": [
+        "e2e studios-agents-app.mjs",
+        "agents.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-044, 045"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Agent-Run",
+      "kind": "screen",
+      "page": "11 — Agent Studio",
+      "title": "Agent Studio · тестовый запуск, журнал, I/O",
+      "design_file": "project/Agent-Run.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/agents"
+      ],
+      "components": [
+        "studios/agents/RunPanel.tsx"
+      ],
+      "states": [
+        "тестовый запуск",
+        "состояния узлов",
+        "журнал",
+        "входы/выходы",
+        "отмена",
+        "повтор",
+        "ожидание подтверждения"
+      ],
+      "evidence": [
+        "e2e full-scenario «Structured Text Analysis без AI»",
+        "test_workflows",
+        "docs/QA/QA_REPORT.md: BC-TC-046…048"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Agent-States",
+      "kind": "states",
+      "page": "11 — Agent Studio",
+      "title": "Agent Studio · разрешения и состояния",
+      "design_file": "project/Agent-States.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/agents"
+      ],
+      "components": [
+        "studios/agents/Inspector.tsx (разрешения)",
+        "workflows/validate.py"
+      ],
+      "states": [
+        "разрешения tools/api_hosts/llm/restricted_code",
+        "blocked (нет AI)",
+        "ошибка узла",
+        "лимит"
+      ],
+      "evidence": [
+        "test_workflows (права, лимиты)",
+        "test_llm_blocked_without_ai"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "App-API",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · API Designer",
+      "design_file": "project/App-API.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел api)"
+      ],
+      "components": [
+        "studios/app/ApiDesigner.tsx"
+      ],
+      "states": [
+        "маршруты",
+        "методы",
+        "параметры",
+        "модели",
+        "ошибки",
+        "OpenAPI"
+      ],
+      "evidence": [
+        "test_appbuilder",
+        "e2e studios-agents-app",
+        "docs/QA/QA_REPORT.md: BC-TC-051, 052"
+      ],
+      "notes": "Подразделы App Builder переключаются состоянием студии, а не отдельным URL"
+    },
+    {
+      "id": "App-Backend",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · Backend Designer",
+      "design_file": "project/App-Backend.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел backend)"
+      ],
+      "components": [
+        "studios/app/BackendDesigner.tsx"
+      ],
+      "states": [
+        "сервисы",
+        "функции",
+        "LogicSpec"
+      ],
+      "evidence": [
+        "test_appbuilder"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "App-DB",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · Database Designer",
+      "design_file": "project/App-DB.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел db)"
+      ],
+      "components": [
+        "studios/app/DbDesigner.tsx"
+      ],
+      "states": [
+        "сущности",
+        "поля",
+        "PK/FK",
+        "диаграмма"
+      ],
+      "evidence": [
+        "test_appbuilder",
+        "docs/QA/QA_REPORT.md: BC-TC-053"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "App-Export",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · Export",
+      "design_file": "project/App-Export.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел export)"
+      ],
+      "components": [
+        "studios/app/PreviewExport.tsx",
+        "CodeView.tsx"
+      ],
+      "states": [
+        "проверки перед экспортом",
+        "zip",
+        "запись в проект через changeset"
+      ],
+      "evidence": [
+        "test_export_checks_and_zip",
+        "e2e full-scenario (calc_web.zip)",
+        "docs/QA/QA_REPORT.md: BC-TC-055, 056"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "App-Preview",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · Preview на 3 размерах",
+      "design_file": "project/App-Preview.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел preview)"
+      ],
+      "components": [
+        "studios/app/PreviewExport.tsx (iframe sandbox allow-scripts)"
+      ],
+      "states": [
+        "desktop",
+        "tablet",
+        "mobile",
+        "все три",
+        "журнал запросов"
+      ],
+      "evidence": [
+        "test_preview_is_self_contained_and_offline",
+        "e2e studios-agents-app",
+        "docs/QA/QA_REPORT.md: BC-TC-054"
+      ],
+      "notes": "Backend приложения в preview не запускается: вызовы API журналируются"
+    },
+    {
+      "id": "App-UI",
+      "kind": "screen",
+      "page": "12 — App Builder",
+      "title": "App Builder · UI Designer",
+      "design_file": "project/App-UI.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/app (раздел ui)"
+      ],
+      "components": [
+        "studios/app/UiDesigner.tsx"
+      ],
+      "states": [
+        "палитра 13 компонентов",
+        "дерево",
+        "свойства",
+        "стили",
+        "события",
+        "адаптивность"
+      ],
+      "evidence": [
+        "test_ui_components_and_events",
+        "e2e studios-agents-app",
+        "docs/QA/QA_REPORT.md: BC-TC-049, 050"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Set-Global",
+      "kind": "screen",
+      "page": "13 — Settings",
+      "title": "Global Settings · внешний вид",
+      "design_file": "project/Set-Global.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/settings"
+      ],
+      "components": [
+        "studios/settings/index.tsx",
+        "GlobalSections.tsx"
+      ],
+      "states": [
+        "внешний вид (тема, плотность)"
+      ],
+      "evidence": [
+        "e2e foundation-smoke (светлая тема)",
+        "test_storage_settings"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Set-Project",
+      "kind": "screen",
+      "page": "13 — Settings",
+      "title": "Project Settings · AI в проекте",
+      "design_file": "project/Set-Project.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/settings"
+      ],
+      "components": [
+        "studios/settings/ProjectSections.tsx"
+      ],
+      "states": [
+        "AI-политика проекта",
+        "neverSend",
+        "резерв",
+        "активный профиль"
+      ],
+      "evidence": [
+        "test_projects_api::test_patch_settings_deep_merge_and_validation",
+        "test_ai_api (ai-policy)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Set-Sections",
+      "kind": "states",
+      "page": "13 — Settings",
+      "title": "Global Settings · все разделы",
+      "design_file": "project/Set-Sections.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/settings",
+        "/p/:pid/settings"
+      ],
+      "components": [
+        "GlobalSections.tsx (9 разделов)",
+        "ProjectSections.tsx (7 разделов)"
+      ],
+      "states": [
+        "appearance",
+        "language",
+        "editor",
+        "keys",
+        "layout",
+        "ai (сводка → AICM)",
+        "privacy (телеметрия выключена)",
+        "diagnostics",
+        "general",
+        "generation",
+        "analysis",
+        "execution",
+        "autosave",
+        "ai-policy",
+        "data"
+      ],
+      "evidence": [
+        "state/theme.test.ts",
+        "test_storage_settings"
+      ],
+      "notes": "Переключатель телеметрии неактивен: механизма нет (ADR-006)"
+    },
+    {
+      "id": "Mob-1",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · проекты, проект, входящие",
+      "design_file": "project/Mob-1.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/ , /p/:pid/* при ширине < 768"
+      ],
+      "components": [
+        "mobile/MobileShell.tsx",
+        "mobile/screens/Projects.tsx",
+        "Inbox.tsx"
+      ],
+      "states": [
+        "проекты",
+        "проект",
+        "входящие (changesets, неудачные запуски, ожидающие подтверждения)"
+      ],
+      "evidence": [
+        "e2e mobile-tablet.mjs «Mob-1/3»",
+        "docs/QA/QA_REPORT.md: BC-TC-097"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Mob-2",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · код, правка, карта",
+      "design_file": "project/Mob-2.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Code.tsx",
+        "MapScreen.tsx",
+        "mobile/lib/lineEdit.ts"
+      ],
+      "states": [
+        "код",
+        "лист строки",
+        "правка строки",
+        "конфликт версий",
+        "карта"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-2»",
+        "docs/QA/QA_REPORT.md: BC-TC-092, 094"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Mob-3",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · AI-диалог, ревью, подключение",
+      "design_file": "project/Mob-3.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Ai.tsx",
+        "Inbox.tsx"
+      ],
+      "states": [
+        "AI-диалог",
+        "ревью changeset (принять N из M)",
+        "подключение"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-3/7»",
+        "mobile/ai.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-096…098"
+      ],
+      "notes": "Подключения — собственный лист «Подключения», а не окно AICM (RESPONSIVE_SPEC)"
+    },
+    {
+      "id": "Mob-4",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · исполнение, уведомления, preview",
+      "design_file": "project/Mob-4.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Exec.tsx",
+        "Preview.tsx",
+        "Inbox.tsx"
+      ],
+      "states": [
+        "исполнение с записью",
+        "уведомления",
+        "preview приложения"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-4»",
+        "docs/QA/QA_REPORT.md: BC-TC-095, 100"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Mob-5",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · новый проект, файлы, редактор",
+      "design_file": "project/Mob-5.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/ (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Projects.tsx",
+        "Code.tsx"
+      ],
+      "states": [
+        "новый проект из шаблона",
+        "файлы",
+        "редактор"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-5»",
+        "docs/QA/QA_REPORT.md: BC-TC-091"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Mob-6",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · блоки, исполнение, архитектура",
+      "design_file": "project/Mob-6.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Blocks.tsx (BlockListEditor)",
+        "Exec.tsx",
+        "MapScreen.tsx (DrillDownList)"
+      ],
+      "states": [
+        "блоки списком",
+        "исполнение",
+        "архитектура drill-down"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-6»",
+        "docs/QA/QA_REPORT.md: BC-TC-093…095"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Mob-7",
+      "kind": "mobile",
+      "page": "14 — Mobile & Tablet",
+      "title": "Mobile · AI-workflow, подключения, резерв",
+      "design_file": "project/Mob-7.dc.html",
+      "status": "implemented",
+      "routes": [
+        "/p/:pid/* (< 768)"
+      ],
+      "components": [
+        "mobile/screens/Workflows.tsx",
+        "Ai.tsx"
+      ],
+      "states": [
+        "workflow списком шагов",
+        "подключения",
+        "согласие на резервного провайдера"
+      ],
+      "evidence": [
+        "e2e mobile-tablet «Mob-7», «согласие и диалог»",
+        "docs/QA/QA_REPORT.md: BC-TC-099, 082"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Tab-Land",
+      "kind": "tablet",
+      "page": "14 — Mobile & Tablet",
+      "title": "Tablet · ландшафт, 3 панели",
+      "design_file": "project/Tab-Land.dc.html",
+      "status": "implemented",
+      "routes": [
+        "все маршруты при ширине 768–1023, ландшафт"
+      ],
+      "components": [
+        "tablet/TabletShell.tsx"
+      ],
+      "states": [
+        "дерево 220",
+        "рабочая область",
+        "AI/инспектор 320",
+        "сворачиваемые панели",
+        "вкладки студий"
+      ],
+      "evidence": [
+        "e2e mobile-tablet (1023×768, 1024×768)",
+        "visual-qa 1023×768",
+        "tablet.test.tsx",
+        "docs/QA/QA_REPORT.md: BC-TC-101"
+      ],
+      "notes": "Нет вкладки Hub в шапке (роль у логотипа), Run подписан «Запуск» — иначе 6 вкладок не помещаются (QA §7)"
+    },
+    {
+      "id": "Tab-Port",
+      "kind": "tablet",
+      "page": "14 — Mobile & Tablet",
+      "title": "Tablet · портрет: блоки и карта",
+      "design_file": "project/Tab-Port.dc.html",
+      "status": "implemented",
+      "routes": [
+        "все маршруты при ширине 768–1023, портрет"
+      ],
+      "components": [
+        "tablet/TabletShell.tsx"
+      ],
+      "states": [
+        "рабочая область",
+        "нижний лист-инспектор",
+        "навигация по студиям внизу"
+      ],
+      "evidence": [
+        "e2e mobile-tablet (820×1180, 768×1024)",
+        "visual-qa 820×1180",
+        "docs/QA/QA_REPORT.md: BC-TC-102"
+      ],
+      "notes": "Сенсорные жесты на реальных устройствах не проверялись"
+    },
+    {
+      "id": "Flows",
+      "kind": "doc",
+      "page": "15 — Flows, UPG & Screen Map",
+      "title": "Пользовательские сценарии",
+      "design_file": "project/Flows.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [
+        "frontend/e2e/full-scenario.mjs (сквозной сценарий)"
+      ],
+      "states": [],
+      "evidence": [
+        "e2e full-scenario.mjs (23 шага)",
+        "docs/QA/QA_REPORT.md: BC-TC-064, 110"
+      ],
+      "notes": "Документ дизайна со сценариями; отдельного экрана нет — сценарии воспроизводятся e2e"
+    },
+    {
+      "id": "ScreenMap",
+      "kind": "doc",
+      "page": "15 — Flows, UPG & Screen Map",
+      "title": "Карта экранов и навигации · старт прототипа",
+      "design_file": "project/ScreenMap.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [
+        "frontend/src/App.tsx (маршруты)",
+        "shell/TopBar.tsx (вкладки студий)",
+        "shell/studios.ts"
+      ],
+      "states": [],
+      "evidence": [
+        "этот файл (SCREEN_MAP_IMPLEMENTATION.json)"
+      ],
+      "notes": "Карта экранов и навигации: реализована маршрутизацией; стартовый экран прототипа в продукте не нужен"
+    },
+    {
+      "id": "UPG-Nav",
+      "kind": "doc",
+      "page": "15 — Flows, UPG & Screen Map",
+      "title": "UPG · переходы блок ↔ код ↔ карта ↔ трасса",
+      "design_file": "project/UPG-Nav.dc.html",
+      "status": "implemented",
+      "routes": [],
+      "components": [
+        "frontend/src/upg/commands.ts",
+        "upg/reveal.ts",
+        "upg/RevealMenu.tsx"
+      ],
+      "states": [
+        "F4 → код",
+        "Alt+F7 → карта",
+        "Alt+B → блоки",
+        "Alt+T → трасса",
+        "Ctrl+Alt+U → все проекции",
+        "Alt+←/→ → история"
+      ],
+      "evidence": [
+        "upg/upg.test.ts",
+        "docs/QA/QA_REPORT.md: BC-TC-074, 075"
+      ],
+      "notes": "Сочетания совпадают с navigation.upgReveal из SCREEN_MAP.json"
+    },
+    {
+      "id": "HO-AI",
+      "kind": "doc",
+      "page": "16 — Developer Handoff",
+      "title": "Handoff 2 · AICM, интеграции, состояния",
+      "design_file": "project/HO-AI.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [
+        "docs/DESIGN/handoff/AI_CONNECTION_SPEC.md → backend/blockcode/ai, frontend/src/ai"
+      ],
+      "states": [],
+      "evidence": [
+        "docs/OPE/AI_GATEWAY.md"
+      ],
+      "notes": "Справочный артборд handoff; отличия: snake_case (ADR-007), хранение ключей и маршрут запросов через backend (ADR-010)"
+    },
+    {
+      "id": "HO-Rules",
+      "kind": "doc",
+      "page": "16 — Developer Handoff",
+      "title": "Handoff 3 · адаптив, взаимодействия, данные, решения",
+      "design_file": "project/HO-Rules.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [
+        "docs/DESIGN/handoff/{RESPONSIVE_SPEC,INTERACTION_SPEC,DESIGN_DECISIONS}.md → frontend/src/responsive, shell, mobile, tablet"
+      ],
+      "states": [],
+      "evidence": [
+        "e2e visual-qa.mjs",
+        "responsive/breakpoints.test.ts"
+      ],
+      "notes": "Справочный артборд handoff"
+    },
+    {
+      "id": "HO-Stack",
+      "kind": "doc",
+      "page": "16 — Developer Handoff",
+      "title": "Handoff 1 · стек, структура, компоненты",
+      "design_file": "project/HO-Stack.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [
+        "docs/DESIGN/handoff/{HANDOFF,COMPONENTS}.md → frontend/package.json, frontend/src/*"
+      ],
+      "states": [],
+      "evidence": [
+        "frontend/package.json",
+        "docs/DECISIONS/ADR-011, ADR-012"
+      ],
+      "notes": "Справочный артборд handoff: стек выбран по нему (dockview из двух вариантов)"
+    },
+    {
+      "id": "QA-Audit",
+      "kind": "doc",
+      "page": "16 — Developer Handoff",
+      "title": "Финальная проверка согласованности",
+      "design_file": "project/QA-Audit.dc.html",
+      "status": "reference_doc",
+      "routes": [],
+      "components": [],
+      "states": [],
+      "evidence": [
+        "docs/QA/QA_REPORT.md §7 (отличия от дизайна)"
+      ],
+      "notes": "Финальная проверка согласованности дизайна — справочный документ дизайнера; в продукте экрана нет"
+    }
+  ]
+}
