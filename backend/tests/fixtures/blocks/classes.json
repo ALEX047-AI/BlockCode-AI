@@ -1,0 +1,431 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_class",
+        "id": "b-1-0-0",
+        "extraState": {
+          "bases": 0
+        },
+        "fields": {
+          "NAME": "Shape",
+          "DECORATORS": ""
+        },
+        "inputs": {
+          "BODY": {
+            "block": {
+              "type": "bc_docstring",
+              "id": "b-2-4-0",
+              "fields": {
+                "TEXT": "Фигура."
+              },
+              "next": {
+                "block": {
+                  "type": "bc_annassign",
+                  "id": "b-3-4-1",
+                  "fields": {
+                    "ANNOTATION": "int"
+                  },
+                  "inputs": {
+                    "TARGET": {
+                      "block": {
+                        "type": "variables_get",
+                        "id": "b-3-4-0",
+                        "fields": {
+                          "VAR": {
+                            "id": "v-sides"
+                          }
+                        }
+                      }
+                    },
+                    "VALUE": {
+                      "block": {
+                        "type": "math_number",
+                        "id": "b-3-17-0",
+                        "fields": {
+                          "NUM": 0
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "variables_set",
+                      "id": "b-4-4-0",
+                      "fields": {
+                        "VAR": {
+                          "id": "v-name"
+                        }
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "text",
+                            "id": "b-4-11-0",
+                            "fields": {
+                              "TEXT": "shape"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "bc_method",
+                          "id": "b-6-4-0",
+                          "fields": {
+                            "NAME": "__init__",
+                            "PARAMS": "self, w, h=1",
+                            "RETURNS": "",
+                            "DECORATORS": ""
+                          },
+                          "inputs": {
+                            "STACK": {
+                              "block": {
+                                "type": "bc_assign",
+                                "id": "b-7-8-2",
+                                "inputs": {
+                                  "TARGET": {
+                                    "block": {
+                                      "type": "bc_attribute",
+                                      "id": "b-7-8-1",
+                                      "fields": {
+                                        "ATTR": "w"
+                                      },
+                                      "inputs": {
+                                        "OBJ": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "id": "b-7-8-0",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v-self"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "variables_get",
+                                      "id": "b-7-17-0",
+                                      "fields": {
+                                        "VAR": {
+                                          "id": "v-w"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "bc_assign",
+                                    "id": "b-8-8-2",
+                                    "inputs": {
+                                      "TARGET": {
+                                        "block": {
+                                          "type": "bc_attribute",
+                                          "id": "b-8-8-1",
+                                          "fields": {
+                                            "ATTR": "h"
+                                          },
+                                          "inputs": {
+                                            "OBJ": {
+                                              "block": {
+                                                "type": "variables_get",
+                                                "id": "b-8-8-0",
+                                                "fields": {
+                                                  "VAR": {
+                                                    "id": "v-self"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "variables_get",
+                                          "id": "b-8-17-0",
+                                          "fields": {
+                                            "VAR": {
+                                              "id": "v-h"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "icons": {
+                                      "comment": {
+                                        "text": "высота",
+                                        "pinned": false,
+                                        "height": 80,
+                                        "width": 160
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "bc_method",
+                              "id": "b-10-4-0",
+                              "fields": {
+                                "NAME": "area",
+                                "PARAMS": "self",
+                                "RETURNS": "float",
+                                "DECORATORS": ""
+                              },
+                              "inputs": {
+                                "STACK": {
+                                  "block": {
+                                    "type": "bc_return",
+                                    "id": "b-11-8-0",
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "math_arithmetic",
+                                          "id": "b-11-15-2",
+                                          "fields": {
+                                            "OP": "MULTIPLY"
+                                          },
+                                          "inputs": {
+                                            "A": {
+                                              "block": {
+                                                "type": "bc_attribute",
+                                                "id": "b-11-15-1",
+                                                "fields": {
+                                                  "ATTR": "w"
+                                                },
+                                                "inputs": {
+                                                  "OBJ": {
+                                                    "block": {
+                                                      "type": "variables_get",
+                                                      "id": "b-11-15-0",
+                                                      "fields": {
+                                                        "VAR": {
+                                                          "id": "v-self"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "B": {
+                                              "block": {
+                                                "type": "bc_attribute",
+                                                "id": "b-11-24-1",
+                                                "fields": {
+                                                  "ATTR": "h"
+                                                },
+                                                "inputs": {
+                                                  "OBJ": {
+                                                    "block": {
+                                                      "type": "variables_get",
+                                                      "id": "b-11-24-0",
+                                                      "fields": {
+                                                        "VAR": {
+                                                          "id": "v-self"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "next": {
+          "block": {
+            "type": "bc_class",
+            "id": "b-14-0-0",
+            "extraState": {
+              "bases": 1
+            },
+            "fields": {
+              "NAME": "Square",
+              "DECORATORS": ""
+            },
+            "inputs": {
+              "BASE0": {
+                "block": {
+                  "type": "bc_name",
+                  "id": "b-14-13-0",
+                  "fields": {
+                    "NAME": "Shape"
+                  }
+                }
+              },
+              "BODY": {
+                "block": {
+                  "type": "bc_method",
+                  "id": "b-15-4-0",
+                  "fields": {
+                    "NAME": "__init__",
+                    "PARAMS": "self, side",
+                    "RETURNS": "",
+                    "DECORATORS": ""
+                  },
+                  "inputs": {
+                    "STACK": {
+                      "block": {
+                        "type": "bc_expr_statement",
+                        "id": "b-16-8-2",
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "bc_call",
+                              "id": "b-16-8-1",
+                              "extraState": {
+                                "mode": "method",
+                                "args": 2,
+                                "keywords": []
+                              },
+                              "fields": {
+                                "NAME": "__init__"
+                              },
+                              "inputs": {
+                                "OBJ": {
+                                  "block": {
+                                    "type": "bc_call",
+                                    "id": "b-16-8-0",
+                                    "extraState": {
+                                      "mode": "name",
+                                      "args": 0,
+                                      "keywords": []
+                                    },
+                                    "fields": {
+                                      "NAME": "super"
+                                    }
+                                  }
+                                },
+                                "ARG0": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "b-16-25-0",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-side"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ARG1": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "b-16-31-0",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-side"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "bc_annassign",
+                            "id": "b-17-8-2",
+                            "fields": {
+                              "ANNOTATION": "str"
+                            },
+                            "inputs": {
+                              "TARGET": {
+                                "block": {
+                                  "type": "bc_attribute",
+                                  "id": "b-17-8-1",
+                                  "fields": {
+                                    "ATTR": "label"
+                                  },
+                                  "inputs": {
+                                    "OBJ": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "b-17-8-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-self"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "VALUE": {
+                                "block": {
+                                  "type": "text",
+                                  "id": "b-17-26-0",
+                                  "fields": {
+                                    "TEXT": "квадрат"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "sides",
+      "id": "v-sides"
+    },
+    {
+      "name": "name",
+      "id": "v-name"
+    },
+    {
+      "name": "self",
+      "id": "v-self"
+    },
+    {
+      "name": "w",
+      "id": "v-w"
+    },
+    {
+      "name": "h",
+      "id": "v-h"
+    },
+    {
+      "name": "side",
+      "id": "v-side"
+    }
+  ]
+}

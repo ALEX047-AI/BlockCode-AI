@@ -1,0 +1,2276 @@
+{
+  "version": "bc-blocks/1",
+  "categories": [
+    "Variables",
+    "Logic",
+    "Mathematics",
+    "Text",
+    "Lists",
+    "Collections",
+    "Loops",
+    "Conditions",
+    "Functions",
+    "Input/Output",
+    "Exceptions",
+    "Classes",
+    "Modules",
+    "AI",
+    "API"
+  ],
+  "blocks": [
+    {
+      "type": "variables_get",
+      "category": "Variables",
+      "standard": true,
+      "shape": "value",
+      "title": "значение переменной",
+      "fields": [
+        {
+          "name": "VAR",
+          "kind": "field_variable"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "{VAR}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Name (переменная, связанная в файле)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "variables_set",
+      "category": "Variables",
+      "standard": true,
+      "shape": "statement",
+      "title": "присвоить",
+      "fields": [
+        {
+          "name": "VAR",
+          "kind": "field_variable"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{VAR} = {VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Assign (одна цель-имя)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_name",
+      "category": "Variables",
+      "standard": false,
+      "shape": "value",
+      "title": "имя (встроенная функция, импорт, функция, класс)",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "{NAME}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Name (не связанное присваиванием в файле)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_assign",
+      "category": "Variables",
+      "standard": false,
+      "shape": "statement",
+      "title": "присвоить цели",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TARGET",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{TARGET} = {VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Assign (цель — атрибут, индекс, кортеж/список имён)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_augassign",
+      "category": "Variables",
+      "standard": false,
+      "shape": "statement",
+      "title": "изменить на",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "+=",
+              "ADD"
+            ],
+            [
+              "-=",
+              "MINUS"
+            ],
+            [
+              "*=",
+              "MULTIPLY"
+            ],
+            [
+              "/=",
+              "DIVIDE"
+            ],
+            [
+              "**=",
+              "POWER"
+            ],
+            [
+              "//=",
+              "FLOORDIV"
+            ],
+            [
+              "%=",
+              "MODULO"
+            ],
+            [
+              "<<=",
+              "LSHIFT"
+            ],
+            [
+              ">>=",
+              "RSHIFT"
+            ],
+            [
+              "|=",
+              "BITOR"
+            ],
+            [
+              "^=",
+              "BITXOR"
+            ],
+            [
+              "&=",
+              "BITAND"
+            ],
+            [
+              "@=",
+              "MATMUL"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "TARGET",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{TARGET} {OP}= {VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "AugAssign (кроме «имя += …»)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_annassign",
+      "category": "Variables",
+      "standard": false,
+      "shape": "statement",
+      "title": "объявить с аннотацией типа",
+      "fields": [
+        {
+          "name": "ANNOTATION",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "TARGET",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "{TARGET}: {ANNOTATION} = {VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "AnnAssign"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_boolean",
+      "category": "Logic",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "BOOL",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "истина",
+              "TRUE"
+            ],
+            [
+              "ложь",
+              "FALSE"
+            ]
+          ]
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "True | False",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant(True/False)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_null",
+      "category": "Logic",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [],
+      "extra_state": null,
+      "python": "None",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant(None)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_negate",
+      "category": "Logic",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "BOOL",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "not {BOOL}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "UnaryOp(Not)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_operation",
+      "category": "Logic",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "и",
+              "AND"
+            ],
+            [
+              "или",
+              "OR"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "A",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{A} and|or {B}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "BoolOp (n значений → левая цепочка)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_compare",
+      "category": "Logic",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "=",
+              "EQ"
+            ],
+            [
+              "≠",
+              "NEQ"
+            ],
+            [
+              "<",
+              "LT"
+            ],
+            [
+              "≤",
+              "LTE"
+            ],
+            [
+              ">",
+              "GT"
+            ],
+            [
+              "≥",
+              "GTE"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "A",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{A} == != < <= > >= {B}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Compare (одна операция ==, !=, <, <=, >, >=)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_compare",
+      "category": "Logic",
+      "standard": false,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "in",
+              "IN"
+            ],
+            [
+              "not in",
+              "NOT_IN"
+            ],
+            [
+              "is",
+              "IS"
+            ],
+            [
+              "is not",
+              "IS_NOT"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "A",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{A} in|not in|is|is not {B}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Compare (одна операция in, not in, is, is not)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_compare_chain",
+      "category": "Logic",
+      "standard": false,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "A0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "A1",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "A…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "ops": "список кодов операций (EQ, NEQ, LT, LTE, GT, GTE, IN, NOT_IN, IS, IS_NOT); входы A0…An, n = len(ops)"
+      },
+      "python": "{A0} op0 {A1} op1 {A2} …",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Compare (цепочка: a < b < c)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "math_number",
+      "category": "Mathematics",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "NUM",
+          "kind": "field_number"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "{NUM}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant(int |x| < 2^53, float без экспоненты)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_literal",
+      "category": "Mathematics",
+      "standard": false,
+      "shape": "value",
+      "title": "литерал как в исходнике (0.0, 1e9, 0xFF, 1_000)",
+      "fields": [
+        {
+          "name": "CODE",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "{CODE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant (число в особой записи, bytes, complex, ...)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "math_arithmetic",
+      "category": "Mathematics",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "+",
+              "ADD"
+            ],
+            [
+              "-",
+              "MINUS"
+            ],
+            [
+              "×",
+              "MULTIPLY"
+            ],
+            [
+              "÷",
+              "DIVIDE"
+            ],
+            [
+              "^",
+              "POWER"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "A",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{A} + - * / ** {B}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "BinOp(+, -, *, /, **)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "math_modulo",
+      "category": "Mathematics",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "DIVIDEND",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DIVISOR",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{DIVIDEND} % {DIVISOR}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "BinOp(%)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_binop",
+      "category": "Mathematics",
+      "standard": false,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "//",
+              "FLOORDIV"
+            ],
+            [
+              "<<",
+              "LSHIFT"
+            ],
+            [
+              ">>",
+              "RSHIFT"
+            ],
+            [
+              "|",
+              "BITOR"
+            ],
+            [
+              "^",
+              "BITXOR"
+            ],
+            [
+              "&",
+              "BITAND"
+            ],
+            [
+              "@",
+              "MATMUL"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "A",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{A} // << >> | ^ & @ {B}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "BinOp(//, <<, >>, |, ^, &, @)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "math_single",
+      "category": "Mathematics",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "OP",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "NEG",
+              "NEG"
+            ],
+            [
+              "ABS",
+              "ABS"
+            ],
+            [
+              "ROOT",
+              "ROOT"
+            ],
+            [
+              "LN",
+              "LN"
+            ],
+            [
+              "LOG10",
+              "LOG10"
+            ],
+            [
+              "EXP",
+              "EXP"
+            ],
+            [
+              "POW10",
+              "POW10"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "NUM",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "-{NUM} | abs({NUM}) | math.sqrt/log/log10/exp({NUM}) | 10 ** {NUM}",
+      "executable": true,
+      "executable_reason": "Исполняется; ROOT/LN/LOG10/EXP добавляют «import math» (math разрешён интерпретатором).",
+      "from_python": true,
+      "python_ast": [
+        "UnaryOp(USub) → OP=NEG"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "math_change",
+      "category": "Mathematics",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "VAR",
+          "kind": "field_variable"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "DELTA",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{VAR} += {DELTA}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "AugAssign(имя += …)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "text",
+      "category": "Text",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "TEXT",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "\"{TEXT}\"",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant(str)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_text_multiline",
+      "category": "Text",
+      "standard": false,
+      "shape": "value",
+      "title": "многострочный текст",
+      "fields": [
+        {
+          "name": "TEXT",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "\"\"\"{TEXT}\"\"\"",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Constant(str), записанная в тройных кавычках на нескольких строках"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "text_join",
+      "category": "Text",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADD0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "ADD…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "itemCount": "число входов ADD0…"
+      },
+      "python": "str({ADD0}) + str({ADD1}) + …",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": false,
+      "python_ast": [],
+      "read_only": false
+    },
+    {
+      "type": "bc_fstring",
+      "category": "Text",
+      "standard": false,
+      "shape": "value",
+      "title": "f-строка",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "EXPR…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "parts": "[{text: str} | {expr: true, conversion: 'r'|'s'|'a'|null, format_spec: str|null}]; вход EXPRi для части-выражения с индексом i"
+      },
+      "python": "f\"…{EXPRi!conv:spec}…\"",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "JoinedStr",
+        "FormattedValue"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_docstring",
+      "category": "Text",
+      "standard": false,
+      "shape": "statement",
+      "title": "строка документации",
+      "fields": [
+        {
+          "name": "TEXT",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "\"\"\"{TEXT}\"\"\"",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Expr(Constant(str)) первой инструкцией модуля/функции/класса"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_comment",
+      "category": "Text",
+      "standard": false,
+      "shape": "statement",
+      "title": "комментарий",
+      "fields": [
+        {
+          "name": "TEXT",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "# {TEXT}",
+      "executable": true,
+      "executable_reason": "Комментарий не исполняется и ни на что не влияет.",
+      "from_python": true,
+      "python_ast": [
+        "комментарий на отдельной строке (tokenize)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "lists_create_with",
+      "category": "Lists",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADD0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "ADD…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "itemCount": "число входов ADD0…"
+      },
+      "python": "[{ADD0}, {ADD1}, …]",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "List"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_subscript",
+      "category": "Lists",
+      "standard": false,
+      "shape": "value",
+      "title": "элемент по индексу/ключу",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "OBJ",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "INDEX",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{OBJ}[{INDEX}]",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Subscript"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_slice",
+      "category": "Lists",
+      "standard": false,
+      "shape": "value",
+      "title": "срез (внутри bc_subscript)",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "LOWER",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "UPPER",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "STEP",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "step": "true — записан второй «:» (a[::2])"
+      },
+      "python": "{LOWER}:{UPPER}:{STEP}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Slice"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_dict",
+      "category": "Collections",
+      "standard": false,
+      "shape": "value",
+      "title": "словарь",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "KEY0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "VALUE0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "KEY…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "itemCount": "число пар KEYi/VALUEi"
+      },
+      "python": "{{KEY0}: {VALUE0}, …}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Dict (без **распаковки)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_tuple",
+      "category": "Collections",
+      "standard": false,
+      "shape": "value",
+      "title": "кортеж",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADD0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "ADD…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "itemCount": "число элементов",
+        "bare": "true — без скобок (return a, b; a, b = …)"
+      },
+      "python": "({ADD0}, {ADD1}, …)",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Tuple"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "controls_whileUntil",
+      "category": "Loops",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "MODE",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "пока",
+              "WHILE"
+            ],
+            [
+              "до",
+              "UNTIL"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "BOOL",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DO",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "while {BOOL}: | while not {BOOL}:",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "While (без else)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "controls_for",
+      "category": "Loops",
+      "standard": true,
+      "shape": "statement",
+      "title": "считать (TO не включается — семантика range Python)",
+      "fields": [
+        {
+          "name": "VAR",
+          "kind": "field_variable"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "FROM",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "TO",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "BY",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "DO",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "for {VAR} in range({FROM}, {TO}[, {BY}]):",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "For(имя in range(a, b[, c])) без else"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "controls_forEach",
+      "category": "Loops",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "VAR",
+          "kind": "field_variable"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "LIST",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DO",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "for {VAR} in {LIST}:",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "For(имя in …) без else"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_for",
+      "category": "Loops",
+      "standard": false,
+      "shape": "statement",
+      "title": "для каждого (распаковка)",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TARGET",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "ITER",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DO",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "for {TARGET} in {ITER}:",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "For(кортеж/атрибут in …) без else"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "controls_flow_statements",
+      "category": "Loops",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "FLOW",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "прервать",
+              "BREAK"
+            ],
+            [
+              "продолжить",
+              "CONTINUE"
+            ]
+          ]
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "break | continue",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Break",
+        "Continue"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "controls_if",
+      "category": "Conditions",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "IF0",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DO0",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "IF…",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "DO…",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "ELSE",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "elseIfCount": "число веток elif (IF1…/DO1…)",
+        "hasElse": "есть ветка ELSE"
+      },
+      "python": "if {IF0}: … elif {IFn}: … else: …",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "If / elif / else"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "logic_ternary",
+      "category": "Conditions",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "IF",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "THEN",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "ELSE",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{THEN} if {IF} else {ELSE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "IfExp"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "procedures_defnoreturn",
+      "category": "Functions",
+      "standard": true,
+      "shape": "top",
+      "title": "",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "STACK",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "params": "[{name, id (id переменной)}]"
+      },
+      "python": "def {NAME}(p1, p2):\n    {STACK}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "FunctionDef верхнего уровня: только позиционные параметры, без декораторов/аннотаций, без return значения"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "procedures_defreturn",
+      "category": "Functions",
+      "standard": true,
+      "shape": "top",
+      "title": "",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "STACK",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "RETURN",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "params": "[{name, id}]"
+      },
+      "python": "def {NAME}(p1, p2):\n    {STACK}\n    return {RETURN}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "FunctionDef верхнего уровня с return значения (return остаются в STACK как bc_return)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "category": "Functions",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ARG…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "name": "имя процедуры",
+        "params": "[имена параметров]"
+      },
+      "python": "{name}({ARG0}, …)",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Expr(Call) процедуры этого файла"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "procedures_callreturn",
+      "category": "Functions",
+      "standard": true,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ARG…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "name": "имя процедуры",
+        "params": "[имена параметров]"
+      },
+      "python": "{name}({ARG0}, …)",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Call процедуры этого файла (совпадает число позиционных аргументов)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_function",
+      "category": "Functions",
+      "standard": false,
+      "shape": "statement",
+      "title": "функция (полная сигнатура)",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        },
+        {
+          "name": "PARAMS",
+          "kind": "field_input"
+        },
+        {
+          "name": "RETURNS",
+          "kind": "field_input"
+        },
+        {
+          "name": "DECORATORS",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "STACK",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "@{DECORATORS}\ndef {NAME}({PARAMS}) -> {RETURNS}:\n    {STACK}",
+      "executable": true,
+      "executable_reason": "Исполняется, если DECORATORS пусто: декораторы интерпретатор не поддерживает.",
+      "from_python": true,
+      "python_ast": [
+        "FunctionDef (вложенная, со значениями по умолчанию, *args, аннотациями, декораторами)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_return",
+      "category": "Functions",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "return {VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Return"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_call",
+      "category": "Functions",
+      "standard": false,
+      "shape": "value",
+      "title": "вызов функции или метода",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "OBJ",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "FUNC",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "ARG…",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "KW…",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": {
+        "mode": "name | method | expr",
+        "args": "число позиционных ARGi",
+        "keywords": "[имена именованных аргументов KWj]"
+      },
+      "python": "{NAME}(…) | {OBJ}.{NAME}(…) | {FUNC}(…)",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Call (без *args/**kwargs)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_expr_statement",
+      "category": "Functions",
+      "standard": false,
+      "shape": "statement",
+      "title": "выражение как инструкция",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "VALUE",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{VALUE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Expr"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_pass",
+      "category": "Functions",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [],
+      "extra_state": null,
+      "python": "pass",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Pass"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "text_print",
+      "category": "Input/Output",
+      "standard": true,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TEXT",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "print({TEXT})",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Expr(Call print с одним аргументом)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_input",
+      "category": "Input/Output",
+      "standard": false,
+      "shape": "value",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "PROMPT",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "input({PROMPT})",
+      "executable": true,
+      "executable_reason": "Исполняется: input читает строки stdin запуска (RunRequest.stdin).",
+      "from_python": true,
+      "python_ast": [
+        "Call input(…) с ≤ 1 аргументом"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_try_except",
+      "category": "Exceptions",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "NAME…",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "BODY",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "TYPE…",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "HANDLER…",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "ELSE",
+          "kind": "statement",
+          "optional": true
+        },
+        {
+          "name": "FINALLY",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "handlers": "число веток except",
+        "hasElse": "bool",
+        "hasFinally": "bool"
+      },
+      "python": "try: {BODY} except {TYPEi} as {NAMEi}: {HANDLERi} else: {ELSE} finally: {FINALLY}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Try"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_raise",
+      "category": "Exceptions",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "EXC",
+          "kind": "value",
+          "optional": true
+        },
+        {
+          "name": "CAUSE",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "raise {EXC} from {CAUSE}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Raise"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_assert",
+      "category": "Exceptions",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TEST",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "MSG",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "assert {TEST}, {MSG}",
+      "executable": true,
+      "executable_reason": "Конструкция входит в подмножество ограниченного интерпретатора.",
+      "from_python": true,
+      "python_ast": [
+        "Assert"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_class",
+      "category": "Classes",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        },
+        {
+          "name": "DECORATORS",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "BASE…",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "BODY",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": {
+        "bases": "число входов BASEi"
+      },
+      "python": "@{DECORATORS}\nclass {NAME}({BASE0}, …):\n    {BODY}",
+      "executable": true,
+      "executable_reason": "Исполняется, если DECORATORS пусто и базовые классы доступны интерпретатору.",
+      "from_python": true,
+      "python_ast": [
+        "ClassDef (без keywords/metaclass)"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_method",
+      "category": "Classes",
+      "standard": false,
+      "shape": "statement",
+      "title": "метод класса",
+      "fields": [
+        {
+          "name": "NAME",
+          "kind": "field_input"
+        },
+        {
+          "name": "PARAMS",
+          "kind": "field_input"
+        },
+        {
+          "name": "RETURNS",
+          "kind": "field_input"
+        },
+        {
+          "name": "DECORATORS",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "STACK",
+          "kind": "statement",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "@{DECORATORS}\ndef {NAME}({PARAMS}) -> {RETURNS}:\n    {STACK}",
+      "executable": true,
+      "executable_reason": "Исполняется, если DECORATORS пусто: декораторы интерпретатор не поддерживает.",
+      "from_python": true,
+      "python_ast": [
+        "FunctionDef в теле класса"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_attribute",
+      "category": "Classes",
+      "standard": false,
+      "shape": "value",
+      "title": "",
+      "fields": [
+        {
+          "name": "ATTR",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "OBJ",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "{OBJ}.{ATTR}",
+      "executable": true,
+      "executable_reason": "Исполняется; служебные атрибуты «__x__» запрещены песочницей.",
+      "from_python": true,
+      "python_ast": [
+        "Attribute"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_import",
+      "category": "Modules",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "NAMES",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "import {NAMES}",
+      "executable": true,
+      "executable_reason": "Исполняется для math, random, statistics, string и модулей проекта.",
+      "from_python": true,
+      "python_ast": [
+        "Import"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_from_import",
+      "category": "Modules",
+      "standard": false,
+      "shape": "statement",
+      "title": "",
+      "fields": [
+        {
+          "name": "MODULE",
+          "kind": "field_input"
+        },
+        {
+          "name": "NAMES",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [],
+      "extra_state": null,
+      "python": "from {MODULE} import {NAMES}",
+      "executable": true,
+      "executable_reason": "Исполняется для math, random, statistics, string и модулей проекта.",
+      "from_python": true,
+      "python_ast": [
+        "ImportFrom"
+      ],
+      "read_only": false
+    },
+    {
+      "type": "bc_raw_python",
+      "category": "Modules",
+      "standard": false,
+      "shape": "statement",
+      "title": "код-блок (только чтение)",
+      "fields": [
+        {
+          "name": "CODE",
+          "kind": "field_multilinetext"
+        }
+      ],
+      "inputs": [],
+      "extra_state": {
+        "construct": "имя неподдерживаемой конструкции",
+        "message": "пояснение",
+        "verbatim_lines": "индексы строк CODE внутри многострочных строковых литералов (не переотступаются)"
+      },
+      "python": "{CODE}",
+      "executable": true,
+      "executable_reason": "Текст сохраняется как есть; исполняется, если входит в подмножество интерпретатора (например, list comprehension — да, with/async/match — нет).",
+      "from_python": true,
+      "python_ast": [
+        "любая неподдерживаемая инструкция"
+      ],
+      "read_only": true
+    },
+    {
+      "type": "bc_ai_prompt",
+      "category": "AI",
+      "standard": false,
+      "shape": "value",
+      "title": "запрос к языковой модели (OpenAI-совместимый API)",
+      "fields": [
+        {
+          "name": "MODEL",
+          "kind": "field_input"
+        },
+        {
+          "name": "BASE_URL",
+          "kind": "field_input"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "PROMPT",
+          "kind": "value",
+          "optional": false
+        }
+      ],
+      "extra_state": null,
+      "python": "httpx.post({BASE_URL} + \"/chat/completions\", json={\"model\": {MODEL}, \"messages\": [{\"role\": \"user\", \"content\": {PROMPT}}]}, headers={...BLOCKCODE_AI_KEY...}, timeout=60).json()[\"choices\"][0][\"message\"][\"content\"]",
+      "executable": false,
+      "executable_reason": "Не исполняется ограниченным интерпретатором: нужен сетевой доступ и модуль httpx, а песочница работает без сети. Код предназначен для экспорта проекта или узла Restricted Code агентов с разрешением allow_llm; в Block Studio используйте Agent Studio (узел LLM).",
+      "from_python": false,
+      "python_ast": [],
+      "read_only": false
+    },
+    {
+      "type": "bc_api_request",
+      "category": "API",
+      "standard": false,
+      "shape": "value",
+      "title": "HTTP-запрос к API",
+      "fields": [
+        {
+          "name": "METHOD",
+          "kind": "field_dropdown",
+          "options": [
+            [
+              "GET",
+              "GET"
+            ],
+            [
+              "POST",
+              "POST"
+            ],
+            [
+              "PUT",
+              "PUT"
+            ],
+            [
+              "PATCH",
+              "PATCH"
+            ],
+            [
+              "DELETE",
+              "DELETE"
+            ]
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "URL",
+          "kind": "value",
+          "optional": false
+        },
+        {
+          "name": "BODY",
+          "kind": "value",
+          "optional": true
+        }
+      ],
+      "extra_state": null,
+      "python": "httpx.request({METHOD}, {URL}, json={BODY}, timeout=30).json()",
+      "executable": false,
+      "executable_reason": "Не исполняется ограниченным интерпретатором: песочница без сети, httpx недоступен. Код работает после экспорта проекта; в агентах используйте узел API Request с разрешёнными api_hosts.",
+      "from_python": false,
+      "python_ast": [],
+      "read_only": false
+    }
+  ],
+  "supported_constructs": [
+    {
+      "construct": "присваивание имени",
+      "example": "x = 1",
+      "block": "variables_set",
+      "status": "supported"
+    },
+    {
+      "construct": "присваивание атрибуту/элементу/распаковка",
+      "example": "self.x = 1; a, b = b, a",
+      "block": "bc_assign",
+      "status": "supported"
+    },
+    {
+      "construct": "составное присваивание",
+      "example": "x += 1; d[k] -= 2",
+      "block": "math_change / bc_augassign",
+      "status": "supported"
+    },
+    {
+      "construct": "аннотированное присваивание",
+      "example": "name: str = ''",
+      "block": "bc_annassign",
+      "status": "supported"
+    },
+    {
+      "construct": "цепочка присваиваний",
+      "example": "a = b = 0",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "if / elif / else",
+      "example": "if a: … elif b: … else: …",
+      "block": "controls_if",
+      "status": "supported"
+    },
+    {
+      "construct": "while",
+      "example": "while i < n: …",
+      "block": "controls_whileUntil",
+      "status": "supported"
+    },
+    {
+      "construct": "for по range(a, b[, c])",
+      "example": "for i in range(1, n):",
+      "block": "controls_for",
+      "status": "supported"
+    },
+    {
+      "construct": "for по коллекции",
+      "example": "for x in items:",
+      "block": "controls_forEach / bc_for",
+      "status": "supported"
+    },
+    {
+      "construct": "while/for … else",
+      "example": "for x in y: … else: …",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "break / continue / pass",
+      "example": "break",
+      "block": "controls_flow_statements / bc_pass",
+      "status": "supported"
+    },
+    {
+      "construct": "функция верхнего уровня (простая сигнатура)",
+      "example": "def add(a, b): …",
+      "block": "procedures_defnoreturn / procedures_defreturn",
+      "status": "supported"
+    },
+    {
+      "construct": "функция с полной сигнатурой / вложенная / с декораторами",
+      "example": "def f(a, b=2, *args) -> int:",
+      "block": "bc_function",
+      "status": "supported"
+    },
+    {
+      "construct": "return",
+      "example": "return x",
+      "block": "bc_return",
+      "status": "supported"
+    },
+    {
+      "construct": "вызов функции/метода (позиционные и именованные аргументы)",
+      "example": "obj.m(1, k=2)",
+      "block": "bc_call / procedures_call*",
+      "status": "supported"
+    },
+    {
+      "construct": "print(x) / input(p)",
+      "example": "print(x)",
+      "block": "text_print / bc_input",
+      "status": "supported"
+    },
+    {
+      "construct": "класс (базовые классы, методы, атрибуты класса)",
+      "example": "class A(B): …",
+      "block": "bc_class / bc_method",
+      "status": "supported"
+    },
+    {
+      "construct": "класс с metaclass/keywords",
+      "example": "class A(metaclass=M):",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "try / except / else / finally",
+      "example": "try: … except E as e: …",
+      "block": "bc_try_except",
+      "status": "supported"
+    },
+    {
+      "construct": "raise / assert",
+      "example": "raise E('x') from err",
+      "block": "bc_raise / bc_assert",
+      "status": "supported"
+    },
+    {
+      "construct": "import / from … import",
+      "example": "from a.b import c as d",
+      "block": "bc_import / bc_from_import",
+      "status": "supported"
+    },
+    {
+      "construct": "литералы: числа, строки, True/False/None",
+      "example": "1, 2.5, 'a', None",
+      "block": "math_number / bc_literal / text / logic_*",
+      "status": "supported"
+    },
+    {
+      "construct": "f-строки",
+      "example": "f'{x!r:>8}'",
+      "block": "bc_fstring",
+      "status": "supported"
+    },
+    {
+      "construct": "f-строка с вложенным выражением в формате",
+      "example": "f'{x:{w}}'",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "арифметика, сравнения, and/or/not, тернарный оператор",
+      "example": "a + b * c if p else -d",
+      "block": "math_* / bc_binop / logic_* / bc_compare*",
+      "status": "supported"
+    },
+    {
+      "construct": "список, кортеж, словарь, индекс, срез, атрибут",
+      "example": "[1, 2], (a, b), {k: v}, a[1:2]",
+      "block": "lists_create_with / bc_tuple / bc_dict / bc_subscript / bc_slice / bc_attribute",
+      "status": "supported"
+    },
+    {
+      "construct": "множество, comprehension, lambda, генераторы, :=, *распаковка",
+      "example": "[x for x in y], lambda x: x",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "with, async/await, yield, match, global/nonlocal, del, type",
+      "example": "with open(p) as f:",
+      "block": "bc_raw_python",
+      "status": "raw"
+    },
+    {
+      "construct": "комментарии на отдельной строке",
+      "example": "# заметка",
+      "block": "bc_comment",
+      "status": "supported"
+    },
+    {
+      "construct": "комментарий в конце строки инструкции/заголовка",
+      "example": "x = 1  # note",
+      "block": "комментарий блока (icons.comment)",
+      "status": "supported"
+    },
+    {
+      "construct": "комментарий внутри многострочного выражения",
+      "example": "f(\n  a,  # c\n)",
+      "block": "bc_raw_python",
+      "status": "raw"
+    }
+  ]
+}

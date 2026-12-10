@@ -1,0 +1,564 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_comment",
+        "id": "b-1-0-0",
+        "fields": {
+          "TEXT": "mypy: ignore-errors"
+        },
+        "x": 20,
+        "y": 0
+      },
+      {
+        "type": "procedures_defreturn",
+        "id": "b-2-0-0",
+        "extraState": {
+          "params": [
+            {
+              "name": "a",
+              "id": "v-a"
+            },
+            {
+              "name": "b",
+              "id": "v-b"
+            }
+          ]
+        },
+        "fields": {
+          "NAME": "add"
+        },
+        "inputs": {
+          "STACK": {
+            "block": {
+              "type": "bc_return",
+              "id": "b-3-4-0",
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "math_arithmetic",
+                    "id": "b-3-11-1",
+                    "fields": {
+                      "OP": "ADD"
+                    },
+                    "inputs": {
+                      "A": {
+                        "block": {
+                          "type": "variables_get",
+                          "id": "b-3-11-0",
+                          "fields": {
+                            "VAR": {
+                              "id": "v-a"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "block": {
+                          "type": "variables_get",
+                          "id": "b-3-15-0",
+                          "fields": {
+                            "VAR": {
+                              "id": "v-b"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 24
+      },
+      {
+        "type": "procedures_defnoreturn",
+        "id": "b-6-0-0",
+        "extraState": {
+          "params": [
+            {
+              "name": "text",
+              "id": "v-text"
+            }
+          ]
+        },
+        "fields": {
+          "NAME": "show"
+        },
+        "inputs": {
+          "STACK": {
+            "block": {
+              "type": "text_print",
+              "id": "b-7-4-0",
+              "inputs": {
+                "TEXT": {
+                  "block": {
+                    "type": "variables_get",
+                    "id": "b-7-10-0",
+                    "fields": {
+                      "VAR": {
+                        "id": "v-text"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 120
+      },
+      {
+        "type": "bc_function",
+        "id": "b-10-0-0",
+        "fields": {
+          "NAME": "greet",
+          "PARAMS": "name=\"мир\", *args, excited=False, **kw",
+          "RETURNS": "str",
+          "DECORATORS": ""
+        },
+        "inputs": {
+          "STACK": {
+            "block": {
+              "type": "bc_docstring",
+              "id": "b-11-4-0",
+              "fields": {
+                "TEXT": "Приветствие."
+              },
+              "next": {
+                "block": {
+                  "type": "bc_function",
+                  "id": "b-12-4-0",
+                  "fields": {
+                    "NAME": "inner",
+                    "PARAMS": "x",
+                    "RETURNS": "",
+                    "DECORATORS": ""
+                  },
+                  "inputs": {
+                    "STACK": {
+                      "block": {
+                        "type": "bc_return",
+                        "id": "b-13-8-0",
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "math_arithmetic",
+                              "id": "b-13-15-1",
+                              "fields": {
+                                "OP": "MULTIPLY"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "b-13-15-0",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-x"
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "b-13-19-0",
+                                    "fields": {
+                                      "NUM": 2
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "bc_return",
+                      "id": "b-14-4-0",
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "math_arithmetic",
+                            "id": "b-14-11-2",
+                            "fields": {
+                              "OP": "ADD"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "math_arithmetic",
+                                  "id": "b-14-11-1",
+                                  "fields": {
+                                    "OP": "ADD"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "text",
+                                        "id": "b-14-11-0",
+                                        "fields": {
+                                          "TEXT": "Привет, "
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "b-14-30-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-name"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "bc_call",
+                                  "id": "b-14-37-0",
+                                  "extraState": {
+                                    "mode": "name",
+                                    "args": 1,
+                                    "keywords": []
+                                  },
+                                  "fields": {
+                                    "NAME": "str"
+                                  },
+                                  "inputs": {
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "bc_call",
+                                        "id": "b-14-41-0",
+                                        "extraState": {
+                                          "mode": "name",
+                                          "args": 1,
+                                          "keywords": []
+                                        },
+                                        "fields": {
+                                          "NAME": "inner"
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "block": {
+                                              "type": "bc_call",
+                                              "id": "b-14-47-0",
+                                              "extraState": {
+                                                "mode": "name",
+                                                "args": 1,
+                                                "keywords": []
+                                              },
+                                              "fields": {
+                                                "NAME": "len"
+                                              },
+                                              "inputs": {
+                                                "ARG0": {
+                                                  "block": {
+                                                    "type": "variables_get",
+                                                    "id": "b-14-51-0",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "v-args"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "next": {
+          "block": {
+            "type": "bc_function",
+            "id": "b-18-0-0",
+            "fields": {
+              "NAME": "cached",
+              "PARAMS": "n",
+              "RETURNS": "",
+              "DECORATORS": "cache"
+            },
+            "inputs": {
+              "STACK": {
+                "block": {
+                  "type": "bc_return",
+                  "id": "b-19-4-0",
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "variables_get",
+                        "id": "b-19-11-0",
+                        "fields": {
+                          "VAR": {
+                            "id": "v-n"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "next": {
+              "block": {
+                "type": "variables_set",
+                "id": "b-22-0-0",
+                "fields": {
+                  "VAR": {
+                    "id": "v-result"
+                  }
+                },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "procedures_callreturn",
+                      "id": "b-22-9-0",
+                      "extraState": {
+                        "name": "add",
+                        "params": [
+                          "a",
+                          "b"
+                        ]
+                      },
+                      "inputs": {
+                        "ARG0": {
+                          "block": {
+                            "type": "math_number",
+                            "id": "b-22-13-0",
+                            "fields": {
+                              "NUM": 1
+                            }
+                          }
+                        },
+                        "ARG1": {
+                          "block": {
+                            "type": "math_number",
+                            "id": "b-22-16-0",
+                            "fields": {
+                              "NUM": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "procedures_callnoreturn",
+                    "id": "b-23-0-0",
+                    "extraState": {
+                      "name": "show",
+                      "params": [
+                        "text"
+                      ]
+                    },
+                    "inputs": {
+                      "ARG0": {
+                        "block": {
+                          "type": "variables_get",
+                          "id": "b-23-5-0",
+                          "fields": {
+                            "VAR": {
+                              "id": "v-result"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "bc_expr_statement",
+                        "id": "b-24-0-1",
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "bc_call",
+                              "id": "b-24-0-0",
+                              "extraState": {
+                                "mode": "name",
+                                "args": 1,
+                                "keywords": [
+                                  "excited"
+                                ]
+                              },
+                              "fields": {
+                                "NAME": "greet"
+                              },
+                              "inputs": {
+                                "ARG0": {
+                                  "block": {
+                                    "type": "text",
+                                    "id": "b-24-6-0",
+                                    "fields": {
+                                      "TEXT": "Анна"
+                                    }
+                                  }
+                                },
+                                "KW0": {
+                                  "block": {
+                                    "type": "logic_boolean",
+                                    "id": "b-24-26-0",
+                                    "fields": {
+                                      "BOOL": "TRUE"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "variables_set",
+                            "id": "b-25-0-0",
+                            "fields": {
+                              "VAR": {
+                                "id": "v-value"
+                              }
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "bc_call",
+                                  "id": "b-25-8-0",
+                                  "extraState": {
+                                    "mode": "name",
+                                    "args": 2,
+                                    "keywords": []
+                                  },
+                                  "fields": {
+                                    "NAME": "max"
+                                  },
+                                  "inputs": {
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "procedures_callreturn",
+                                        "id": "b-25-12-0",
+                                        "extraState": {
+                                          "name": "add",
+                                          "params": [
+                                            "a",
+                                            "b"
+                                          ]
+                                        },
+                                        "inputs": {
+                                          "ARG0": {
+                                            "block": {
+                                              "type": "math_number",
+                                              "id": "b-25-16-0",
+                                              "fields": {
+                                                "NUM": 1
+                                              }
+                                            }
+                                          },
+                                          "ARG1": {
+                                            "block": {
+                                              "type": "math_number",
+                                              "id": "b-25-19-0",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": "b-25-23-0",
+                                        "fields": {
+                                          "NUM": 3
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 216
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "a",
+      "id": "v-a"
+    },
+    {
+      "name": "b",
+      "id": "v-b"
+    },
+    {
+      "name": "text",
+      "id": "v-text"
+    },
+    {
+      "name": "name",
+      "id": "v-name"
+    },
+    {
+      "name": "excited",
+      "id": "v-excited"
+    },
+    {
+      "name": "x",
+      "id": "v-x"
+    },
+    {
+      "name": "args",
+      "id": "v-args"
+    },
+    {
+      "name": "n",
+      "id": "v-n"
+    },
+    {
+      "name": "result",
+      "id": "v-result"
+    },
+    {
+      "name": "value",
+      "id": "v-value"
+    }
+  ]
+}

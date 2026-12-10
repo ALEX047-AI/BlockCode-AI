@@ -22,6 +22,7 @@ from . import (
     routes_ai,
     routes_analysis,
     routes_app,
+    routes_blocks,
     routes_exec,
     routes_projects,
     routes_settings,
@@ -104,7 +105,7 @@ def create_app() -> FastAPI:
 
     for module, tag in ((routes_projects, "Projects"), (routes_analysis, "Analysis"), (routes_exec, "Execution"),
                         (routes_ai, "AI"), (routes_workflows, "Workflows"), (routes_app, "App Builder"),
-                        (routes_settings, "Settings")):
+                        (routes_settings, "Settings"), (routes_blocks, "Blocks")):
         app.include_router(module.router, prefix=V2, tags=[tag])
     return app
 

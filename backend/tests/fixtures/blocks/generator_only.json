@@ -1,0 +1,286 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_docstring",
+        "id": "doc",
+        "x": 0,
+        "y": 0,
+        "fields": {
+          "TEXT": "Блоки, которые создаются только в Block Studio."
+        },
+        "next": {
+          "block": {
+            "type": "variables_set",
+            "id": "set_n",
+            "fields": {
+              "VAR": {
+                "id": "v-n"
+              }
+            },
+            "inputs": {
+              "VALUE": {
+                "block": {
+                  "type": "math_number",
+                  "id": "num_16",
+                  "fields": {
+                    "NUM": 16
+                  }
+                }
+              }
+            },
+            "next": {
+              "block": {
+                "type": "variables_set",
+                "id": "set_root",
+                "fields": {
+                  "VAR": {
+                    "id": "v-root"
+                  }
+                },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "math_single",
+                      "id": "sqrt",
+                      "fields": {
+                        "OP": "ROOT"
+                      },
+                      "inputs": {
+                        "NUM": {
+                          "block": {
+                            "type": "variables_get",
+                            "id": "get_n1",
+                            "fields": {
+                              "VAR": {
+                                "id": "v-n"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "text_print",
+                    "id": "print_join",
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text_join",
+                          "id": "join",
+                          "extraState": {
+                            "itemCount": 2
+                          },
+                          "inputs": {
+                            "ADD0": {
+                              "block": {
+                                "type": "text",
+                                "id": "t1",
+                                "fields": {
+                                  "TEXT": "корень: "
+                                }
+                              }
+                            },
+                            "ADD1": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "get_root",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-root"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "controls_whileUntil",
+                        "id": "until",
+                        "fields": {
+                          "MODE": "UNTIL"
+                        },
+                        "inputs": {
+                          "BOOL": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "cmp",
+                              "fields": {
+                                "OP": "LTE"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "get_n2",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-n"
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "num_1",
+                                    "fields": {
+                                      "NUM": 1
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "DO": {
+                            "block": {
+                              "type": "bc_augassign",
+                              "id": "half",
+                              "fields": {
+                                "OP": "FLOORDIV"
+                              },
+                              "inputs": {
+                                "TARGET": {
+                                  "block": {
+                                    "type": "variables_get",
+                                    "id": "get_n3",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-n"
+                                      }
+                                    }
+                                  }
+                                },
+                                "VALUE": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "num_2",
+                                    "fields": {
+                                      "NUM": 2
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "procedures_defreturn",
+        "id": "def_answer",
+        "x": 0,
+        "y": 300,
+        "fields": {
+          "NAME": "ask"
+        },
+        "extraState": {
+          "params": [
+            {
+              "name": "question",
+              "id": "v-question"
+            }
+          ]
+        },
+        "icons": {
+          "comment": {
+            "text": "Вопрос к локальной модели.\nНе исполняется в песочнице.",
+            "pinned": false,
+            "height": 80,
+            "width": 160
+          }
+        },
+        "inputs": {
+          "RETURN": {
+            "block": {
+              "type": "bc_ai_prompt",
+              "id": "ai",
+              "fields": {
+                "MODEL": "llama3.1",
+                "BASE_URL": "http://127.0.0.1:11434/v1"
+              },
+              "inputs": {
+                "PROMPT": {
+                  "block": {
+                    "type": "variables_get",
+                    "id": "get_q",
+                    "fields": {
+                      "VAR": {
+                        "id": "v-question"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "variables_set",
+        "id": "set_todos",
+        "x": 0,
+        "y": 500,
+        "fields": {
+          "VAR": {
+            "id": "v-todos"
+          }
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "bc_api_request",
+              "id": "api",
+              "fields": {
+                "METHOD": "GET"
+              },
+              "inputs": {
+                "URL": {
+                  "block": {
+                    "type": "text",
+                    "id": "url",
+                    "fields": {
+                      "TEXT": "https://example.org/api/todos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "n",
+      "id": "v-n"
+    },
+    {
+      "name": "root",
+      "id": "v-root"
+    },
+    {
+      "name": "question",
+      "id": "v-question"
+    },
+    {
+      "name": "todos",
+      "id": "v-todos"
+    }
+  ]
+}

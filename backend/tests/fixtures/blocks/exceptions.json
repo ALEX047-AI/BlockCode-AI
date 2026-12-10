@@ -1,0 +1,280 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "procedures_defreturn",
+        "id": "b-1-0-0",
+        "extraState": {
+          "params": [
+            {
+              "name": "a",
+              "id": "v-a"
+            },
+            {
+              "name": "b",
+              "id": "v-b"
+            }
+          ]
+        },
+        "fields": {
+          "NAME": "safe_div"
+        },
+        "inputs": {
+          "STACK": {
+            "block": {
+              "type": "bc_try_except",
+              "id": "b-2-4-0",
+              "extraState": {
+                "handlers": 2,
+                "hasElse": true,
+                "hasFinally": true
+              },
+              "fields": {
+                "NAME0": "err",
+                "NAME1": ""
+              },
+              "inputs": {
+                "BODY": {
+                  "block": {
+                    "type": "variables_set",
+                    "id": "b-3-8-0",
+                    "fields": {
+                      "VAR": {
+                        "id": "v-result"
+                      }
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "math_arithmetic",
+                          "id": "b-3-17-1",
+                          "fields": {
+                            "OP": "DIVIDE"
+                          },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "b-3-17-0",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-a"
+                                  }
+                                }
+                              }
+                            },
+                            "B": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "b-3-21-0",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-b"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "TYPE0": {
+                  "block": {
+                    "type": "bc_name",
+                    "id": "b-4-11-0",
+                    "fields": {
+                      "NAME": "ZeroDivisionError"
+                    }
+                  }
+                },
+                "HANDLER0": {
+                  "block": {
+                    "type": "bc_raise",
+                    "id": "b-5-8-0",
+                    "inputs": {
+                      "EXC": {
+                        "block": {
+                          "type": "bc_call",
+                          "id": "b-5-14-0",
+                          "extraState": {
+                            "mode": "name",
+                            "args": 1,
+                            "keywords": []
+                          },
+                          "fields": {
+                            "NAME": "ValueError"
+                          },
+                          "inputs": {
+                            "ARG0": {
+                              "block": {
+                                "type": "text",
+                                "id": "b-5-25-0",
+                                "fields": {
+                                  "TEXT": "Деление на ноль"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "CAUSE": {
+                        "block": {
+                          "type": "variables_get",
+                          "id": "b-5-62-0",
+                          "fields": {
+                            "VAR": {
+                              "id": "v-err"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "TYPE1": {
+                  "block": {
+                    "type": "bc_tuple",
+                    "id": "b-6-11-0",
+                    "extraState": {
+                      "itemCount": 2
+                    },
+                    "inputs": {
+                      "ADD0": {
+                        "block": {
+                          "type": "bc_name",
+                          "id": "b-6-12-0",
+                          "fields": {
+                            "NAME": "TypeError"
+                          }
+                        }
+                      },
+                      "ADD1": {
+                        "block": {
+                          "type": "bc_name",
+                          "id": "b-6-23-0",
+                          "fields": {
+                            "NAME": "KeyError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "HANDLER1": {
+                  "block": {
+                    "type": "bc_raise",
+                    "id": "b-7-8-0"
+                  }
+                },
+                "ELSE": {
+                  "block": {
+                    "type": "bc_assert",
+                    "id": "b-9-8-0",
+                    "inputs": {
+                      "TEST": {
+                        "block": {
+                          "type": "bc_compare",
+                          "id": "b-9-15-1",
+                          "fields": {
+                            "OP": "IS_NOT"
+                          },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "b-9-15-0",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-result"
+                                  }
+                                }
+                              }
+                            },
+                            "B": {
+                              "block": {
+                                "type": "logic_null",
+                                "id": "b-9-29-0"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "MSG": {
+                        "block": {
+                          "type": "text",
+                          "id": "b-9-35-0",
+                          "fields": {
+                            "TEXT": "нет результата"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "FINALLY": {
+                  "block": {
+                    "type": "text_print",
+                    "id": "b-11-8-0",
+                    "inputs": {
+                      "TEXT": {
+                        "block": {
+                          "type": "text",
+                          "id": "b-11-14-0",
+                          "fields": {
+                            "TEXT": "готово"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "bc_return",
+                  "id": "b-12-4-0",
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "variables_get",
+                        "id": "b-12-11-0",
+                        "fields": {
+                          "VAR": {
+                            "id": "v-result"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "a",
+      "id": "v-a"
+    },
+    {
+      "name": "b",
+      "id": "v-b"
+    },
+    {
+      "name": "result",
+      "id": "v-result"
+    },
+    {
+      "name": "err",
+      "id": "v-err"
+    }
+  ]
+}

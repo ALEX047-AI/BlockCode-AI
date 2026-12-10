@@ -1,0 +1,515 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_docstring",
+        "id": "b-1-0-0",
+        "fields": {
+          "TEXT": "Вычисление дерева выражения."
+        },
+        "next": {
+          "block": {
+            "type": "bc_from_import",
+            "id": "b-3-0-0",
+            "fields": {
+              "MODULE": "calculator.errors",
+              "NAMES": "CalcError"
+            },
+            "next": {
+              "block": {
+                "type": "bc_from_import",
+                "id": "b-4-0-0",
+                "fields": {
+                  "MODULE": "calculator.ops",
+                  "NAMES": "OPERATORS, apply_op"
+                },
+                "next": {
+                  "block": {
+                    "type": "bc_class",
+                    "id": "b-7-0-0",
+                    "extraState": {
+                      "bases": 0
+                    },
+                    "fields": {
+                      "NAME": "Evaluator",
+                      "DECORATORS": ""
+                    },
+                    "inputs": {
+                      "BODY": {
+                        "block": {
+                          "type": "bc_method",
+                          "id": "b-8-4-0",
+                          "fields": {
+                            "NAME": "evaluate",
+                            "PARAMS": "self, node",
+                            "RETURNS": "",
+                            "DECORATORS": ""
+                          },
+                          "inputs": {
+                            "STACK": {
+                              "block": {
+                                "type": "controls_if",
+                                "id": "b-9-8-0",
+                                "inputs": {
+                                  "IF0": {
+                                    "block": {
+                                      "type": "logic_compare",
+                                      "id": "b-9-11-2",
+                                      "fields": {
+                                        "OP": "EQ"
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "bc_attribute",
+                                            "id": "b-9-11-1",
+                                            "fields": {
+                                              "ATTR": "kind"
+                                            },
+                                            "inputs": {
+                                              "OBJ": {
+                                                "block": {
+                                                  "type": "variables_get",
+                                                  "id": "b-9-11-0",
+                                                  "fields": {
+                                                    "VAR": {
+                                                      "id": "v-node"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "text",
+                                            "id": "b-9-24-0",
+                                            "fields": {
+                                              "TEXT": "num"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DO0": {
+                                    "block": {
+                                      "type": "bc_return",
+                                      "id": "b-10-12-0",
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "bc_attribute",
+                                            "id": "b-10-19-1",
+                                            "fields": {
+                                              "ATTR": "value"
+                                            },
+                                            "inputs": {
+                                              "OBJ": {
+                                                "block": {
+                                                  "type": "variables_get",
+                                                  "id": "b-10-19-0",
+                                                  "fields": {
+                                                    "VAR": {
+                                                      "id": "v-node"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "variables_set",
+                                    "id": "b-11-8-0",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-left"
+                                      }
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "bc_call",
+                                          "id": "b-11-15-1",
+                                          "extraState": {
+                                            "mode": "method",
+                                            "args": 1,
+                                            "keywords": []
+                                          },
+                                          "fields": {
+                                            "NAME": "evaluate"
+                                          },
+                                          "inputs": {
+                                            "OBJ": {
+                                              "block": {
+                                                "type": "variables_get",
+                                                "id": "b-11-15-0",
+                                                "fields": {
+                                                  "VAR": {
+                                                    "id": "v-self"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ARG0": {
+                                              "block": {
+                                                "type": "bc_attribute",
+                                                "id": "b-11-29-1",
+                                                "fields": {
+                                                  "ATTR": "left"
+                                                },
+                                                "inputs": {
+                                                  "OBJ": {
+                                                    "block": {
+                                                      "type": "variables_get",
+                                                      "id": "b-11-29-0",
+                                                      "fields": {
+                                                        "VAR": {
+                                                          "id": "v-node"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "variables_set",
+                                        "id": "b-12-8-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-right"
+                                          }
+                                        },
+                                        "inputs": {
+                                          "VALUE": {
+                                            "block": {
+                                              "type": "bc_call",
+                                              "id": "b-12-16-1",
+                                              "extraState": {
+                                                "mode": "method",
+                                                "args": 1,
+                                                "keywords": []
+                                              },
+                                              "fields": {
+                                                "NAME": "evaluate"
+                                              },
+                                              "inputs": {
+                                                "OBJ": {
+                                                  "block": {
+                                                    "type": "variables_get",
+                                                    "id": "b-12-16-0",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "v-self"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "ARG0": {
+                                                  "block": {
+                                                    "type": "bc_attribute",
+                                                    "id": "b-12-30-1",
+                                                    "fields": {
+                                                      "ATTR": "right"
+                                                    },
+                                                    "inputs": {
+                                                      "OBJ": {
+                                                        "block": {
+                                                          "type": "variables_get",
+                                                          "id": "b-12-30-0",
+                                                          "fields": {
+                                                            "VAR": {
+                                                              "id": "v-node"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "controls_if",
+                                            "id": "b-13-8-0",
+                                            "inputs": {
+                                              "IF0": {
+                                                "block": {
+                                                  "type": "bc_compare",
+                                                  "id": "b-13-11-2",
+                                                  "fields": {
+                                                    "OP": "NOT_IN"
+                                                  },
+                                                  "inputs": {
+                                                    "A": {
+                                                      "block": {
+                                                        "type": "bc_attribute",
+                                                        "id": "b-13-11-1",
+                                                        "fields": {
+                                                          "ATTR": "op"
+                                                        },
+                                                        "inputs": {
+                                                          "OBJ": {
+                                                            "block": {
+                                                              "type": "variables_get",
+                                                              "id": "b-13-11-0",
+                                                              "fields": {
+                                                                "VAR": {
+                                                                  "id": "v-node"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "B": {
+                                                      "block": {
+                                                        "type": "bc_name",
+                                                        "id": "b-13-26-0",
+                                                        "fields": {
+                                                          "NAME": "OPERATORS"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "DO0": {
+                                                "block": {
+                                                  "type": "bc_raise",
+                                                  "id": "b-14-12-0",
+                                                  "inputs": {
+                                                    "EXC": {
+                                                      "block": {
+                                                        "type": "bc_call",
+                                                        "id": "b-14-18-0",
+                                                        "extraState": {
+                                                          "mode": "name",
+                                                          "args": 1,
+                                                          "keywords": []
+                                                        },
+                                                        "fields": {
+                                                          "NAME": "CalcError"
+                                                        },
+                                                        "inputs": {
+                                                          "ARG0": {
+                                                            "block": {
+                                                              "type": "math_arithmetic",
+                                                              "id": "b-14-28-1",
+                                                              "fields": {
+                                                                "OP": "ADD"
+                                                              },
+                                                              "inputs": {
+                                                                "A": {
+                                                                  "block": {
+                                                                    "type": "text",
+                                                                    "id": "b-14-28-0",
+                                                                    "fields": {
+                                                                      "TEXT": "Неизвестная операция: "
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "B": {
+                                                                  "block": {
+                                                                    "type": "bc_call",
+                                                                    "id": "b-14-74-0",
+                                                                    "extraState": {
+                                                                      "mode": "name",
+                                                                      "args": 1,
+                                                                      "keywords": []
+                                                                    },
+                                                                    "fields": {
+                                                                      "NAME": "str"
+                                                                    },
+                                                                    "inputs": {
+                                                                      "ARG0": {
+                                                                        "block": {
+                                                                          "type": "bc_attribute",
+                                                                          "id": "b-14-78-1",
+                                                                          "fields": {
+                                                                            "ATTR": "op"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "OBJ": {
+                                                                              "block": {
+                                                                                "type": "variables_get",
+                                                                                "id": "b-14-78-0",
+                                                                                "fields": {
+                                                                                  "VAR": {
+                                                                                    "id": "v-node"
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "variables_set",
+                                                "id": "b-15-8-0",
+                                                "fields": {
+                                                  "VAR": {
+                                                    "id": "v-result"
+                                                  }
+                                                },
+                                                "inputs": {
+                                                  "VALUE": {
+                                                    "block": {
+                                                      "type": "bc_call",
+                                                      "id": "b-15-17-0",
+                                                      "extraState": {
+                                                        "mode": "name",
+                                                        "args": 3,
+                                                        "keywords": []
+                                                      },
+                                                      "fields": {
+                                                        "NAME": "apply_op"
+                                                      },
+                                                      "inputs": {
+                                                        "ARG0": {
+                                                          "block": {
+                                                            "type": "bc_attribute",
+                                                            "id": "b-15-26-1",
+                                                            "fields": {
+                                                              "ATTR": "op"
+                                                            },
+                                                            "inputs": {
+                                                              "OBJ": {
+                                                                "block": {
+                                                                  "type": "variables_get",
+                                                                  "id": "b-15-26-0",
+                                                                  "fields": {
+                                                                    "VAR": {
+                                                                      "id": "v-node"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "variables_get",
+                                                            "id": "b-15-35-0",
+                                                            "fields": {
+                                                              "VAR": {
+                                                                "id": "v-left"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG2": {
+                                                          "block": {
+                                                            "type": "variables_get",
+                                                            "id": "b-15-41-0",
+                                                            "fields": {
+                                                              "VAR": {
+                                                                "id": "v-right"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "bc_return",
+                                                    "id": "b-16-8-0",
+                                                    "inputs": {
+                                                      "VALUE": {
+                                                        "block": {
+                                                          "type": "variables_get",
+                                                          "id": "b-16-15-0",
+                                                          "fields": {
+                                                            "VAR": {
+                                                              "id": "v-result"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "self",
+      "id": "v-self"
+    },
+    {
+      "name": "node",
+      "id": "v-node"
+    },
+    {
+      "name": "left",
+      "id": "v-left"
+    },
+    {
+      "name": "right",
+      "id": "v-right"
+    },
+    {
+      "name": "result",
+      "id": "v-result"
+    }
+  ]
+}

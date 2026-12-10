@@ -1,0 +1,359 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_comment",
+        "id": "b-1-0-0",
+        "fields": {
+          "TEXT": "!/usr/bin/env python3"
+        },
+        "next": {
+          "block": {
+            "type": "bc_docstring",
+            "id": "b-2-0-0",
+            "fields": {
+              "TEXT": "Текст, ввод и вывод."
+            },
+            "next": {
+              "block": {
+                "type": "bc_comment",
+                "id": "b-4-0-0",
+                "fields": {
+                  "TEXT": "Запрос имени"
+                },
+                "next": {
+                  "block": {
+                    "type": "variables_set",
+                    "id": "b-5-0-0",
+                    "fields": {
+                      "VAR": {
+                        "id": "v-name"
+                      }
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "bc_input",
+                          "id": "b-5-7-0",
+                          "inputs": {
+                            "PROMPT": {
+                              "block": {
+                                "type": "text",
+                                "id": "b-5-13-0",
+                                "fields": {
+                                  "TEXT": "Имя: "
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "variables_set",
+                        "id": "b-6-0-0",
+                        "fields": {
+                          "VAR": {
+                            "id": "v-age"
+                          }
+                        },
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "bc_call",
+                              "id": "b-6-6-0",
+                              "extraState": {
+                                "mode": "name",
+                                "args": 1,
+                                "keywords": []
+                              },
+                              "fields": {
+                                "NAME": "int"
+                              },
+                              "inputs": {
+                                "ARG0": {
+                                  "block": {
+                                    "type": "bc_input",
+                                    "id": "b-6-10-0"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "text_print",
+                            "id": "b-7-0-0",
+                            "inputs": {
+                              "TEXT": {
+                                "block": {
+                                  "type": "bc_fstring",
+                                  "id": "b-7-6-0",
+                                  "extraState": {
+                                    "parts": [
+                                      {
+                                        "text": "Привет, "
+                                      },
+                                      {
+                                        "expr": true,
+                                        "conversion": null,
+                                        "format_spec": null
+                                      },
+                                      {
+                                        "text": "! Тебе "
+                                      },
+                                      {
+                                        "expr": true,
+                                        "conversion": null,
+                                        "format_spec": null
+                                      },
+                                      {
+                                        "text": " лет."
+                                      }
+                                    ]
+                                  },
+                                  "inputs": {
+                                    "EXPR1": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "b-7-23-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-name"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "EXPR3": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "id": "b-7-40-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-age"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "icons": {
+                              "comment": {
+                                "text": "приветствие",
+                                "pinned": false,
+                                "height": 80,
+                                "width": 160
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "text_print",
+                                "id": "b-8-0-0",
+                                "inputs": {
+                                  "TEXT": {
+                                    "block": {
+                                      "type": "bc_fstring",
+                                      "id": "b-8-6-0",
+                                      "extraState": {
+                                        "parts": [
+                                          {
+                                            "expr": true,
+                                            "conversion": "r",
+                                            "format_spec": ">5"
+                                          },
+                                          {
+                                            "text": " | {буквально}"
+                                          }
+                                        ]
+                                      },
+                                      "inputs": {
+                                        "EXPR0": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "id": "b-8-9-0",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v-age"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "variables_set",
+                                    "id": "b-9-0-0",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "v-note"
+                                      }
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "bc_text_multiline",
+                                          "id": "b-9-7-0",
+                                          "fields": {
+                                            "TEXT": "первая строка\nвторая строка"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "variables_set",
+                                        "id": "b-11-0-0",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v-quote"
+                                          }
+                                        },
+                                        "inputs": {
+                                          "VALUE": {
+                                            "block": {
+                                              "type": "text",
+                                              "id": "b-11-8-0",
+                                              "fields": {
+                                                "TEXT": "Он сказал: \"да\""
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "variables_set",
+                                            "id": "b-12-0-0",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v-escaped"
+                                              }
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "text",
+                                                  "id": "b-12-10-0",
+                                                  "fields": {
+                                                    "TEXT": "табуляция\tи перевод\nстроки"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "bc_expr_statement",
+                                                "id": "b-13-0-1",
+                                                "inputs": {
+                                                  "VALUE": {
+                                                    "block": {
+                                                      "type": "bc_call",
+                                                      "id": "b-13-0-0",
+                                                      "extraState": {
+                                                        "mode": "name",
+                                                        "args": 2,
+                                                        "keywords": [
+                                                          "sep"
+                                                        ]
+                                                      },
+                                                      "fields": {
+                                                        "NAME": "print"
+                                                      },
+                                                      "inputs": {
+                                                        "ARG0": {
+                                                          "block": {
+                                                            "type": "text",
+                                                            "id": "b-13-6-0",
+                                                            "fields": {
+                                                              "TEXT": "итог:"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "variables_get",
+                                                            "id": "b-13-19-0",
+                                                            "fields": {
+                                                              "VAR": {
+                                                                "id": "v-name"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "KW0": {
+                                                          "block": {
+                                                            "type": "text",
+                                                            "id": "b-13-29-0",
+                                                            "fields": {
+                                                              "TEXT": " "
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "bc_comment",
+                                                    "id": "b-14-0-0",
+                                                    "fields": {
+                                                      "TEXT": "конец"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "name",
+      "id": "v-name"
+    },
+    {
+      "name": "age",
+      "id": "v-age"
+    },
+    {
+      "name": "note",
+      "id": "v-note"
+    },
+    {
+      "name": "quote",
+      "id": "v-quote"
+    },
+    {
+      "name": "escaped",
+      "id": "v-escaped"
+    }
+  ]
+}

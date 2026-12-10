@@ -1,0 +1,188 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_import",
+        "id": "b-1-0-0",
+        "fields": {
+          "NAMES": "math"
+        },
+        "next": {
+          "block": {
+            "type": "bc_import",
+            "id": "b-2-0-0",
+            "fields": {
+              "NAMES": "random as rnd, statistics"
+            },
+            "next": {
+              "block": {
+                "type": "bc_from_import",
+                "id": "b-3-0-0",
+                "fields": {
+                  "MODULE": "string",
+                  "NAMES": "ascii_letters"
+                },
+                "next": {
+                  "block": {
+                    "type": "bc_from_import",
+                    "id": "b-4-0-0",
+                    "fields": {
+                      "MODULE": ".helpers",
+                      "NAMES": "load as load_data, save"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "bc_from_import",
+                        "id": "b-5-0-0",
+                        "fields": {
+                          "MODULE": "os.path",
+                          "NAMES": "*"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "variables_set",
+                            "id": "b-7-0-0",
+                            "fields": {
+                              "VAR": {
+                                "id": "v-root"
+                              }
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "bc_call",
+                                  "id": "b-7-7-1",
+                                  "extraState": {
+                                    "mode": "method",
+                                    "args": 1,
+                                    "keywords": []
+                                  },
+                                  "fields": {
+                                    "NAME": "sqrt"
+                                  },
+                                  "inputs": {
+                                    "OBJ": {
+                                      "block": {
+                                        "type": "bc_name",
+                                        "id": "b-7-7-0",
+                                        "fields": {
+                                          "NAME": "math"
+                                        }
+                                      }
+                                    },
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": "b-7-17-0",
+                                        "fields": {
+                                          "NUM": 16
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "variables_set",
+                                "id": "b-8-0-0",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-pick"
+                                  }
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "bc_call",
+                                      "id": "b-8-7-1",
+                                      "extraState": {
+                                        "mode": "method",
+                                        "args": 1,
+                                        "keywords": []
+                                      },
+                                      "fields": {
+                                        "NAME": "choice"
+                                      },
+                                      "inputs": {
+                                        "OBJ": {
+                                          "block": {
+                                            "type": "bc_name",
+                                            "id": "b-8-7-0",
+                                            "fields": {
+                                              "NAME": "rnd"
+                                            }
+                                          }
+                                        },
+                                        "ARG0": {
+                                          "block": {
+                                            "type": "lists_create_with",
+                                            "id": "b-8-18-0",
+                                            "extraState": {
+                                              "itemCount": 3
+                                            },
+                                            "inputs": {
+                                              "ADD0": {
+                                                "block": {
+                                                  "type": "math_number",
+                                                  "id": "b-8-19-0",
+                                                  "fields": {
+                                                    "NUM": 1
+                                                  }
+                                                }
+                                              },
+                                              "ADD1": {
+                                                "block": {
+                                                  "type": "math_number",
+                                                  "id": "b-8-22-0",
+                                                  "fields": {
+                                                    "NUM": 2
+                                                  }
+                                                }
+                                              },
+                                              "ADD2": {
+                                                "block": {
+                                                  "type": "math_number",
+                                                  "id": "b-8-25-0",
+                                                  "fields": {
+                                                    "NUM": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "root",
+      "id": "v-root"
+    },
+    {
+      "name": "pick",
+      "id": "v-pick"
+    }
+  ]
+}

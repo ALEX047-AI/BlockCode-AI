@@ -1,0 +1,159 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "bc_raw_python",
+        "id": "b-1-0-0",
+        "extraState": {
+          "construct": "listcomp",
+          "message": "List comprehension пока не имеет блочного представления"
+        },
+        "fields": {
+          "CODE": "squares = [x * x for x in range(10)]"
+        },
+        "next": {
+          "block": {
+            "type": "bc_raw_python",
+            "id": "b-2-0-0",
+            "extraState": {
+              "construct": "setcomp",
+              "message": "Set comprehension пока не имеет блочного представления"
+            },
+            "fields": {
+              "CODE": "evens = {n for n in squares if n % 2 == 0}"
+            },
+            "next": {
+              "block": {
+                "type": "bc_raw_python",
+                "id": "b-3-0-0",
+                "extraState": {
+                  "construct": "lambda",
+                  "message": "lambda-выражения не представлены блоками"
+                },
+                "fields": {
+                  "CODE": "key = lambda item: item[1]"
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 0
+      },
+      {
+        "type": "procedures_defreturn",
+        "id": "b-6-0-0",
+        "extraState": {
+          "params": [
+            {
+              "name": "path",
+              "id": "v-path"
+            }
+          ]
+        },
+        "fields": {
+          "NAME": "read"
+        },
+        "inputs": {
+          "STACK": {
+            "block": {
+              "type": "bc_raw_python",
+              "id": "b-7-4-0",
+              "extraState": {
+                "construct": "with",
+                "message": "Оператор with не поддерживается блоками и интерпретатором"
+              },
+              "fields": {
+                "CODE": "with open(path) as fh:\n    text = fh.read()"
+              },
+              "next": {
+                "block": {
+                  "type": "bc_raw_python",
+                  "id": "b-9-4-0",
+                  "extraState": {
+                    "construct": "comment_inside_statement",
+                    "message": "Комментарий внутри многострочной инструкции сохраняется только в код-блоке"
+                  },
+                  "fields": {
+                    "CODE": "data = {\n    \"a\": 1,  # пояснение\n    \"b\": 2,\n}"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "bc_raw_python",
+                      "id": "b-13-4-0",
+                      "extraState": {
+                        "construct": "starred",
+                        "message": "*/** распаковка не представлена блоками"
+                      },
+                      "fields": {
+                        "CODE": "first, *rest = data"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "bc_return",
+                          "id": "b-14-4-0",
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "variables_get",
+                                "id": "b-14-11-0",
+                                "fields": {
+                                  "VAR": {
+                                    "id": "v-text"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 20,
+        "y": 120
+      },
+      {
+        "type": "bc_raw_python",
+        "id": "b-17-0-0",
+        "extraState": {
+          "construct": "asyncfunctiondef",
+          "message": "async def не поддерживается блоками и интерпретатором"
+        },
+        "fields": {
+          "CODE": "async def fetch():\n    await read(\"x\")"
+        },
+        "next": {
+          "block": {
+            "type": "bc_raw_python",
+            "id": "b-21-0-0",
+            "extraState": {
+              "construct": "chained_assignment",
+              "message": "Цепочка присваиваний (a = b = …) не представлена блоками"
+            },
+            "fields": {
+              "CODE": "total = count = 0"
+            }
+          }
+        },
+        "x": 20,
+        "y": 384
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "path",
+      "id": "v-path"
+    },
+    {
+      "name": "text",
+      "id": "v-text"
+    }
+  ]
+}
