@@ -42,8 +42,8 @@ def test_fixture_pairs_exist() -> None:
 @pytest.mark.parametrize("stem", PAIRS)
 def test_fixture_pair_generates_expected_python(stem: str) -> None:
     """Эталонные пары для frontend (vitest): генератор Blockly обязан дать тот же текст."""
-    workspace = json.loads((FIXTURES / f"{stem}.json").read_text())
-    expected = (FIXTURES / f"{stem}.py").read_text()
+    workspace = json.loads((FIXTURES / f"{stem}.json").read_text(encoding="utf-8"))
+    expected = (FIXTURES / f"{stem}.py").read_text(encoding="utf-8")
     result = blocks_to_python(workspace)
     assert result.code == expected
     assert result.warnings == []
@@ -53,8 +53,8 @@ def test_fixture_pair_generates_expected_python(stem: str) -> None:
 @pytest.mark.parametrize("stem", [s for s in PAIRS if s != "generator_only"])
 def test_fixture_pair_import_is_stable(stem: str) -> None:
     """Импорт эталонного .py даёт ровно сохранённый JSON (детерминизм)."""
-    expected = json.loads((FIXTURES / f"{stem}.json").read_text())
-    assert python_to_blocks((FIXTURES / f"{stem}.py").read_text(), f"{stem}.py").workspace == expected
+    expected = json.loads((FIXTURES / f"{stem}.json").read_text(encoding="utf-8"))
+    assert python_to_blocks((FIXTURES / f"{stem}.py").read_text(encoding="utf-8"), f"{stem}.py").workspace == expected
 
 
 def test_precedence_parentheses() -> None:
@@ -145,14 +145,14 @@ def test_vocabulary_covers_categories_and_flags() -> None:
 def test_every_imported_block_type_is_in_vocabulary_and_generator() -> None:
     seen: set[str] = set()
     for p in FIXTURES.rglob("*.py"):
-        seen.update(b["type"] for b, _, _ in iter_blocks(python_to_blocks(p.read_text()).workspace))
+        seen.update(b["type"] for b, _, _ in iter_blocks(python_to_blocks(p.read_text(encoding="utf-8")).workspace))
     assert seen <= set(vocabulary.BLOCK_TYPES)
     produced = {b["type"] for b in vocabulary.BLOCKS if b["from_python"]}
     assert len(seen & produced) >= 40
 
 
 def test_ai_and_api_blocks_generate_calls_but_are_not_executable() -> None:
-    code = (FIXTURES / "generator_only.py").read_text()
+    code = (FIXTURES / "generator_only.py").read_text(encoding="utf-8")
     assert "import httpx" in code and "/chat/completions" in code and "httpx.request(" in code
     from blockcode.core.sandbox import run_isolated
 

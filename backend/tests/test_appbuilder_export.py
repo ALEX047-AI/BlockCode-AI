@@ -54,7 +54,7 @@ def test_exported_openapi_matches_model(tmp_path: Path) -> None:
     expected = {p: sorted((m, op["operationId"]) for m, op in ops.items()) for p, ops in model_spec["paths"].items()}
     assert generated == expected
     # openapi.json в архиве совпадает с моделью
-    assert json.loads((root / "openapi.json").read_text())["paths"].keys() == model_spec["paths"].keys()
+    assert json.loads((root / "openapi.json").read_text(encoding="utf-8"))["paths"].keys() == model_spec["paths"].keys()
 
 
 def test_bc_tc_056_exported_backend_runs_in_separate_process(tmp_path: Path) -> None:

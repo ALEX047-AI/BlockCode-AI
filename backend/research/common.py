@@ -182,14 +182,14 @@ def environment() -> dict[str, Any]:
             cpu[key.strip()] = value.strip()
     mem_total_kb = None
     try:
-        for line in Path("/proc/meminfo").read_text().splitlines():
+        for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
             if line.startswith("MemTotal:"):
                 mem_total_kb = int(line.split()[1])
     except OSError:
         pass
     os_release = {}
     try:
-        for line in Path("/etc/os-release").read_text().splitlines():
+        for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
             k, _, v = line.partition("=")
             if k in ("PRETTY_NAME", "VERSION_ID"):
                 os_release[k] = v.strip('"')

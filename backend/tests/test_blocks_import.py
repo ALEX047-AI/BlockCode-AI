@@ -327,8 +327,8 @@ def test_upg_id_for_module_variables_and_functions() -> None:
 
 
 def control_programs() -> dict[str, str]:
-    progs = {p.name: p.read_text() for p in sorted(FIXTURES.glob("*.py"))}
-    progs.update({f"control/{p.name}": p.read_text() for p in sorted((FIXTURES / "control").glob("*.py"))})
+    progs = {p.name: p.read_text(encoding="utf-8") for p in sorted(FIXTURES.glob("*.py"))}
+    progs.update({f"control/{p.name}": p.read_text(encoding="utf-8") for p in sorted((FIXTURES / "control").glob("*.py"))})
     for name in ("CALC_EVALUATOR", "CALC_PARSER", "CALC_TOKENIZER", "CALC_MAIN", "CALC_OPS", "SIMPLE_CALC",
                  "ALGO_SORTING", "ALGO_SEARCH", "ALGO_MAIN", "INV_MODELS", "INV_MAIN", "API_REPO", "HELPER_AGENT",
                  "WEB_STORE"):
