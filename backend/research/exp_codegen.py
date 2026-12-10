@@ -259,8 +259,12 @@ def run_cpython(files: dict[str, str], entry: str, timeout: float = 60) -> dict[
             dest.write_text(c, encoding="utf-8")
         env = {"PYTHONHASHSEED": "0", "PATH": os.environ.get("PATH", ""), "PYTHONIOENCODING": "utf-8",
                "PYTHONDONTWRITEBYTECODE": "1"}
-        cp = subprocess.run([sys.executable, "-E", "-s", entry], cwd=tmp, capture_output=True, text=True,
-                            env=env, timeout=timeout)
+        if os.name == "nt" and "SYSTEMROOT" in os.environ:  # без него CPython на Windows не стартует штатно
+            env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+        # -E игнорирует PYTHONIOENCODING, поэтому UTF-8 задаётся флагом -X utf8 и явной кодировкой чтения
+        # (иначе на Windows вывод кириллицы обрывается на cp1252).
+        cp = subprocess.run([sys.executable, "-E", "-s", "-X", "utf8", entry], cwd=tmp, capture_output=True,
+                            text=True, encoding="utf-8", errors="replace", env=env, timeout=timeout)
         return {"returncode": cp.returncode, "stdout": cp.stdout, "stderr_tail": cp.stderr[-300:]}
 
 

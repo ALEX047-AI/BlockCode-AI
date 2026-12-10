@@ -494,8 +494,9 @@ def test_server_secret_encrypted_on_disk(env: Any) -> None:
     data_dir = env["settings"].data_dir
     raw = (data_dir / "ai_secrets.enc").read_bytes()
     assert FAKE_KEY.encode() not in raw and ref.encode() not in raw
-    mode = stat.S_IMODE((data_dir / "ai_secrets.key").stat().st_mode)
-    assert mode == 0o600
+    if os.name != "nt":  # права POSIX; на Windows доступ ограничивается ACL профиля пользователя
+        mode = stat.S_IMODE((data_dir / "ai_secrets.key").stat().st_mode)
+        assert mode == 0o600
     secrets.reset_process_state()
     assert secrets.get_store().get(ref) == FAKE_KEY  # переживает перезапуск
     secrets.get_store().delete(ref)
