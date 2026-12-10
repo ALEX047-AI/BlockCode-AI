@@ -156,3 +156,45 @@ toast.err('Запуск не удался', { message: e.message, action: { labe
 
 `studios/hub` экспортирует `RecoveryPanel` (ревизии + восстановление), `useImportFlow` (импорт с
 прогрессом и `problems[]`), `useExportProject`, `useOpenAndGo(pid, studio)`, `useOpenDemo`.
+
+## 10. События студий
+
+Слабая связь между студиями — DOM `CustomEvent` на `window` (как события оболочки, п. 5).
+
+| Событие | Кто шлёт | detail | Кто слушает |
+|---|---|---|---|
+| `exec:line` | Live Execution при выборе события трассы / по ходу живого исполнения | `{ pid, file, line, run_id, current_line?, mode: 'live' \| 'replay' }` | Code Studio (▶ активная строка), Block Studio (активный блок) |
+| `bc:exec-line` | то же (канал `src/editor/execLine.ts`, дублируется автоматически) | `{ projectId, file, line, runId, mode }` | редакторы через `onExecLine` / `getExecLine()` |
+
+```ts
+import { onExecLine, EXEC_LINE_EVENT } from '../exec/runner';           // 'exec:line'
+useEffect(() => onExecLine((d) => d && d.pid === pid && showActiveLine(d.file, d.current_line ?? d.line)), [pid]);
+```
+
+`line` — строка в версии файла, на которой записана трасса; `current_line` — та же строка в текущей версии,
+если файл изменён после запуска и строку удалось сопоставить через UPG (функция по qualname → смещение внутри
+функции). Переход «событие → код» дополнительно открывает файл (`useProjectStore.openFile` + `setCursor`) и
+вызывает `reveal(entityId, 'code')`. Карта (`studios/arch`) так же открывает код из «Кода на холсте».
+Кнопка Run (TopBar, `bc:run-request`) обрабатывается студией «Исполнение»: запуск стартует при её монтировании;
+если модуль студии ещё не был загружен, запрос подхватывается из тоста «студия подключается» (≤ 5 с).
+
+### Code Studio и Block Studio (src/studios/code, src/studios/blocks, src/editor, src/sync)
+
+- Активная строка: `src/editor/execLine.ts` — `emitExecLine({ projectId, file, line, runId, mode })` /
+  `emitExecLine(null)`, `onExecLine(handler)` (возвращает отписку), `getExecLine()` (последнее значение для
+  студии, смонтированной позже). Событие `bc:exec-line`; `studios/exec/runner.emitExecLine` публикует его вместе
+  с `exec:line`. Code Studio рисует ▶ и прокручивает к строке, если файл открыт.
+- Отметки строк редактора (`src/editor/lineMarks.ts`): ✕ ошибка анализатора > ▶ исполнение > AI (`ai_lines`
+  файла, цвет `--ai`) > ✎ ручная правка после генерации из блоков (из `/blocks/check`).
+- Подсказки reveal без узла UPG: `setRevealHint(entityId, { path, line, endLine?, blockId? })` из `src/sync`
+  (живут 30 с). Block Studio кладёт их для только что созданных блоков (`block:<pid>:<path>::<block_id>`),
+  Code Studio берёт, если в графе узла нет.
+- Синхронизация блоков и кода: `useSyncStore` (`src/sync/store.ts`) — состояние `/blocks/check` по файлу
+  (`in_sync | code_edited | blocks_edited | conflict | unsupported`, строки ✎). Генерация приостановлена
+  при `code_edited | conflict | unsupported` до выбора в DivergenceDialog.
+- Панели: Code Studio заменяет панель `project` (дерево файлов с папками) и вкладку `problems`
+  (диагностика `/analyze`), добавляет `code.outline` и `code.history`; Block Studio добавляет `blocks.inspector`.
+  Общая диагностика — `useDiagnosticsStore` (`src/editor/diagnostics.ts`).
+- Модели Monaco на файл — `src/editor/models.ts` (`ensureModel/getModel/getSaved`): одна модель на файл
+  проекта, сохранённая версия — источник `base_version`. `DiffView` (`src/editor/DiffView.tsx`) — общий
+  DiffEditor для конфликтов, истории и предпросмотра записи из блоков.
