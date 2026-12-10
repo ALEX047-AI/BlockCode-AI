@@ -1,0 +1,24 @@
+/** Дизайн-система BlockCode: публичный API примитивов. */
+export { Icon } from './Icon';
+export type { LucideIcon, IconProps } from './Icon';
+export { Button, IconButton } from './Button';
+export type { ButtonProps, ButtonVariant, ButtonSize, IconButtonProps } from './Button';
+export { Field, Input, TextArea, NumberInput, SecretInput } from './Input';
+export type { InputProps, NumberInputProps, SecretInputProps } from './Input';
+export { Select } from './Select';
+export type { SelectOption, SelectProps } from './Select';
+export { Checkbox, Radio, RadioGroup, Switch, Slider, SegmentedControl } from './Controls';
+export type { SegmentOption } from './Controls';
+export { Chip, StatusDot, AiBadge, ConnKindBadge, Kbd } from './Badges';
+export type { StatusTone } from './Badges';
+export { Panel, PanelHeader, Tabs, Tree, Table } from './Structure';
+export type { TabItem, TreeNode, Column, SortDir } from './Structure';
+export { Menu, ContextMenu, useContextMenu, useMenuAnchor, Dialog, Sheet } from './Overlay';
+export type { MenuItem, MenuEntry, DialogProps } from './Overlay';
+export { ToastViewport } from './Toast';
+export { Banner, Note, EmptyState, Skeleton, SkeletonRows, Progress, Spinner } from './Feedback';
+export type { BannerKind } from './Feedback';
+export { Tooltip } from './Tooltip';
+export { useLayer, useFocusTrap, pushLayer, closeTopLayer, layerCount } from './layers';
+export { OptionCard, OptionCardGroup } from './OptionCard';
+export type { OptionCardProps } from './OptionCard';

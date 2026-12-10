@@ -1,0 +1,61 @@
+/* Миниатюра темы: переменные переопределяются атрибутом data-theme на .bc-theme-mini. */
+.bc-theme-preview {
+  display: flex;
+  width: 100%;
+  height: 88px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-top: var(--space-3);
+}
+.bc-theme-mini {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  min-width: 0;
+}
+.bc-theme-mini__top {
+  height: 14px;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  padding: 0 6px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bc-theme-mini__tab {
+  width: 22px;
+  height: 8px;
+  border-radius: 2px 2px 0 0;
+  background: var(--raised);
+}
+.bc-theme-mini__tab--on {
+  box-shadow: inset 0 -2px 0 var(--acc);
+}
+.bc-theme-mini__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.bc-theme-mini__rail {
+  width: 10px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.bc-theme-mini__code {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+.bc-theme-mini__line {
+  display: flex;
+  gap: 4px;
+}
+.bc-theme-mini__line i {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+}

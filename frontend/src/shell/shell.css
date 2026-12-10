@@ -1,0 +1,347 @@
+/* IDE Shell: TopBar 40 · Rail 44 · StatusBar 22. Без горизонтального переполнения. */
+.bc-shell {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+  min-width: 0;
+}
+.bc-shell__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  min-width: 0;
+}
+.bc-shell__content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- TopBar */
+.bc-topbar {
+  height: var(--size-topbar);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 8px 0 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.bc-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: var(--size-rail);
+  justify-content: center;
+  flex: none;
+  color: var(--acc);
+}
+.bc-topbar__project {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 220px;
+  font-weight: 600;
+  font-size: var(--type-ui-size);
+  color: var(--fg);
+  flex: none;
+}
+.bc-topbar__project .bc-faint {
+  font-weight: 400;
+}
+.bc-topbar__spacer {
+  flex: 1;
+  min-width: 8px;
+}
+.bc-studio-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 0 1 auto;
+}
+.bc-studio-tab {
+  min-width: 72px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--fg3);
+  font-size: var(--type-ui-size);
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bc-studio-tab:hover {
+  color: var(--fg);
+}
+.bc-studio-tab[aria-current='page'] {
+  color: var(--fg);
+  box-shadow: inset 0 -2px var(--acc);
+}
+.bc-studio-tab[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bc-studio-tab:focus-visible {
+  outline-offset: -2px;
+}
+.bc-cmdk {
+  height: var(--size-controlMd);
+  min-width: 120px;
+  width: 280px;
+  flex: 0 1 280px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 6px 0 9px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--fg3);
+  cursor: pointer;
+  font-size: var(--type-ui-size);
+}
+.bc-cmdk:hover {
+  border-color: var(--fg3);
+}
+.bc-cmdk__text {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bc-aichip {
+  height: var(--size-controlMd);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--raised);
+  color: var(--fg2);
+  font-family: var(--font-mono);
+  font-size: var(--type-small-size);
+  cursor: pointer;
+  max-width: 240px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.bc-aichip:hover {
+  color: var(--fg);
+  border-color: var(--fg3);
+}
+.bc-aichip--off {
+  font-family: var(--font-sans);
+}
+
+/* ----------------------------------------------------------------- Rail */
+.bc-rail {
+  width: var(--size-rail);
+  flex: none;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+}
+.bc-rail__sep {
+  flex: 1;
+}
+.bc-rail .bc-btn {
+  --btn-h: 34px;
+  position: relative;
+}
+.bc-rail__badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: var(--radius-pill);
+  background: var(--acc);
+  color: var(--accfg);
+  font: 600 9px/14px var(--font-mono);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ StatusBar */
+.bc-statusbar {
+  height: var(--size-statusbar);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 8px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  font-size: var(--type-small-size);
+  color: var(--fg2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bc-statusbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0 4px;
+  height: 18px;
+  border-radius: 3px;
+  min-width: 0;
+}
+button.bc-statusbar__item {
+  cursor: pointer;
+}
+button.bc-statusbar__item:hover {
+  background: var(--raised);
+  color: var(--fg);
+}
+.bc-statusbar__spacer {
+  flex: 1;
+}
+.bc-statusbar__from {
+  color: var(--acc);
+}
+.bc-statusbar .bc-status {
+  font-size: var(--type-small-size);
+}
+
+/* ------------------------------------------------------- CommandPalette */
+.bc-scrim--palette {
+  align-items: flex-start;
+  padding-top: 10vh;
+}
+.bc-palette {
+  width: min(620px, calc(100vw - 32px));
+  background: var(--raised);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  overflow: hidden;
+}
+.bc-palette__input {
+  height: 40px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 0 14px;
+  font-size: var(--type-body-size);
+  color: var(--fg);
+  width: 100%;
+}
+.bc-palette__input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px var(--acc);
+}
+.bc-palette__list {
+  overflow: auto;
+  padding: 4px;
+  margin: 0;
+  list-style: none;
+}
+.bc-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--fg);
+  font-size: var(--type-ui-size);
+}
+.bc-palette__item[aria-selected='true'] {
+  background: var(--sel);
+}
+.bc-palette__item[aria-disabled='true'] {
+  color: var(--fg3);
+  cursor: not-allowed;
+}
+.bc-palette__meta {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--fg3);
+  font-size: var(--type-small-size);
+  white-space: nowrap;
+}
+.bc-palette__hint {
+  border-top: 1px solid var(--line);
+  padding: 6px 12px;
+  display: flex;
+  gap: var(--space-4);
+  color: var(--fg3);
+  font-size: var(--type-small-size);
+  flex-wrap: wrap;
+}
+.bc-palette__group {
+  padding: 8px 10px 2px;
+}
+
+/* ----------------------------------------------------- Inbox popover */
+.bc-inbox {
+  position: fixed;
+  z-index: 75;
+  width: 340px;
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--raised);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 6px;
+}
+.bc-inbox__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--type-ui-size);
+}
+.bc-inbox__item + .bc-inbox__item {
+  border-top: 1px solid var(--line);
+}
+
+/* --------------------------------------------------- Studio placeholder */
+.bc-studio-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.bc-page {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}

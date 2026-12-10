@@ -1,0 +1,404 @@
+/* Project Hub (Hub-Main): боковая навигация 220 · таблица · инспектор 300. Только токены. */
+.bc-hub {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  background: var(--bg);
+  position: relative;
+}
+.bc-hub[data-drag] {
+  outline: 2px dashed var(--acc);
+  outline-offset: -4px;
+}
+
+/* ---------------------------------------------------------- навигация */
+.bc-hub-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  min-width: 0;
+}
+.bc-hub-side__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.bc-hub-side__caption {
+  margin-top: var(--space-4);
+  padding: 0 var(--space-3);
+}
+.bc-hub-side__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--size-rowTable);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg2);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+.bc-hub-side__item:hover {
+  background: var(--raised);
+  color: var(--fg);
+}
+.bc-hub-side__item[aria-current='page'] {
+  background: var(--sel);
+  color: var(--fg);
+}
+.bc-hub-side__item[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bc-hub-side__count {
+  margin-left: auto;
+  color: var(--fg3);
+  font-size: var(--type-small-size);
+}
+
+/* ------------------------------------------------------------- центр */
+.bc-hub-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  overflow: auto;
+  min-width: 0;
+}
+.bc-hub-main__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.bc-hub-main__title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  font-weight: var(--type-title-weight);
+}
+.bc-hub-main__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  min-width: 0;
+  flex: 0 1 520px;
+}
+.bc-hub-main__tools > :first-child {
+  flex: 1;
+  min-width: 160px;
+}
+.bc-hub-main__sort {
+  width: 200px;
+  flex: none;
+}
+.bc-hub-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+.bc-hub-cell-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-1) 0;
+}
+.bc-hub-cell-name__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 500;
+  min-width: 0;
+}
+.bc-hub-cell-name .bc-faint {
+  font-size: var(--type-small-size);
+}
+.bc-hub-import {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+/* --------------------------------------------------------- шаблоны */
+.bc-hub-tpl-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.bc-hub-tpl-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bc-hub-tpl-section__head h2 {
+  margin: 0;
+}
+.bc-hub-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.bc-hub-template {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--fg);
+  cursor: pointer;
+  min-width: 0;
+}
+.bc-hub-template:hover {
+  border-color: var(--line2);
+  background: var(--raised);
+}
+.bc-hub-template__icon {
+  color: var(--acc);
+  display: flex;
+  margin-top: 2px;
+}
+.bc-hub-template__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bc-hub-template__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+.bc-hub-template__desc {
+  color: var(--fg2);
+  font-size: var(--type-small-size);
+}
+.bc-hub-template .bc-faint {
+  font-size: var(--type-small-size);
+}
+
+/* ------------------------------------------------------ первый запуск */
+.bc-hub-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7);
+  max-width: 760px;
+}
+.bc-hub-welcome__title {
+  margin: 0;
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-lh);
+  font-weight: var(--type-heading-weight);
+}
+.bc-hub-welcome p {
+  margin: 0;
+}
+.bc-hub-welcome__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------- инспектор */
+.bc-hub-inspector {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow: auto;
+  min-width: 0;
+}
+.bc-hub-inspector__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bc-hub-inspector__name {
+  margin: 0;
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  font-weight: var(--type-title-weight);
+  overflow-wrap: anywhere;
+}
+.bc-hub-inspector__desc {
+  margin: 0;
+}
+.bc-hub-inspector__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.bc-hub-inspector__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+.bc-hub-inspector__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.bc-hub-danger.bc-btn {
+  color: var(--err);
+}
+.bc-hub-upg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--type-small-size);
+}
+.bc-hub-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.bc-hub-meta__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.bc-hub-meta dt {
+  color: var(--fg3);
+}
+.bc-hub-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ диалоги */
+.bc-hub-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.bc-hub-problems {
+  margin: 0;
+  padding-left: var(--space-6);
+  max-height: 240px;
+  overflow: auto;
+  font-size: var(--type-small-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.bc-hub-revs {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.bc-hub-rev {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.bc-hub-rev:last-child {
+  border-bottom: 0;
+}
+.bc-hub-rev:hover {
+  background: var(--raised);
+}
+.bc-hub-rev[data-selected] {
+  background: var(--sel);
+}
+.bc-hub-rev input {
+  accent-color: var(--acc);
+  margin-top: 3px;
+}
+.bc-hub-rev__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bc-hub-rev__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.bc-hub-rev .bc-faint {
+  font-size: var(--type-small-size);
+}
+.bc-hub-rev-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Компактная ширина: инспектор под таблицей не помещается — прячем навигацию в строку. */
+@media (max-width: 1279px) {
+  .bc-hub {
+    grid-template-columns: 180px minmax(0, 1fr) auto;
+  }
+  .bc-hub-inspector {
+    width: 260px;
+  }
+}
+@media (max-width: 1023px) {
+  .bc-hub {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+  .bc-hub-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+  .bc-hub-side__caption {
+    display: none;
+  }
+  .bc-hub-side__group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .bc-hub-inspector {
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+  }
+  .bc-hub-welcome__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bc-hub-main {
+    overflow: visible;
+  }
+}

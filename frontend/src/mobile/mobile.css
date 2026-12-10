@@ -1,0 +1,55 @@
+/* Mobile Workspace: AppBar сверху, 5 вкладок снизу, цели касания ≥ 44. Только токены. */
+.bc-mobile__appbar {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-5);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  min-width: 0;
+}
+.bc-mobile__content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.bc-mobile__tabs {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.bc-mobile__tab {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--fg3);
+  font-size: var(--type-small-size);
+  cursor: pointer;
+}
+.bc-mobile__tab[aria-current='page'] {
+  color: var(--acc);
+}
+.bc-mobile__tab[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bc-mobile__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}

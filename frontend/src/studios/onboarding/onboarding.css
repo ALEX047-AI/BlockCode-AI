@@ -1,0 +1,205 @@
+/* Onboarding: шапка · список шагов 240 · содержимое · подвал с навигацией. Только токены. */
+.bc-onb {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+}
+.bc-onb__head {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.bc-onb__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+  color: var(--fg);
+}
+.bc-onb__brand svg {
+  color: var(--acc);
+}
+.bc-onb__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+.bc-onb__steps {
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  padding: var(--space-6) var(--space-4);
+  overflow: auto;
+}
+.bc-onb__steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bc-onb__step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg2);
+  text-align: left;
+  cursor: pointer;
+}
+.bc-onb__step:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--fg);
+}
+.bc-onb__step:disabled {
+  color: var(--fg3);
+  cursor: default;
+}
+.bc-onb__step[data-state='current'] {
+  background: var(--sel);
+  color: var(--fg);
+  font-weight: 600;
+}
+.bc-onb__step-num {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line2);
+  font-size: var(--type-small-size);
+}
+.bc-onb__step[data-state='current'] .bc-onb__step-num {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+.bc-onb__step[data-state='done'] .bc-onb__step-num {
+  background: var(--accbg);
+  border-color: var(--accbg);
+  color: var(--acc);
+}
+.bc-onb__content {
+  overflow: auto;
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 920px;
+}
+.bc-onb__title {
+  margin: 0;
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-lh);
+  font-weight: var(--type-display-weight);
+  outline: none;
+}
+.bc-onb__title:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.bc-onb__lead {
+  margin: 0;
+  font-size: var(--type-body-size);
+  max-width: 640px;
+}
+.bc-onb__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.bc-onb__features li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+.bc-onb__tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.bc-onb__tools li {
+  display: grid;
+  grid-template-columns: 72px 20px 140px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+.bc-onb__tools li svg {
+  color: var(--fg2);
+}
+.bc-onb__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.bc-onb__foot {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-6);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.bc-onb__spacer {
+  flex: 1;
+}
+@media (max-width: 1023px) {
+  .bc-onb__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .bc-onb__steps {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: var(--space-3);
+  }
+  .bc-onb__steps ol {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .bc-onb__step {
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .bc-onb__content {
+    padding: var(--space-6) var(--space-5);
+  }
+  .bc-onb__features,
+  .bc-onb__tools li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bc-option-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

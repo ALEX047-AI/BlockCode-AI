@@ -1,0 +1,37 @@
+/* Tablet Workspace: шапка 48, цели касания 40–44. Только токены. */
+.bc-tablet-bar {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) 0 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.bc-tablet-bar__brand,
+.bc-tablet-bar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--acc);
+  border-radius: var(--radius-sm);
+}
+.bc-tablet-bar__link {
+  color: var(--fg2);
+}
+.bc-tablet-bar__link:hover {
+  color: var(--fg);
+  background: var(--raised);
+}
+.bc-tablet-bar .bc-studio-tab {
+  min-height: 44px;
+}
+.bc-tablet-bar__btn.bc-btn {
+  width: 40px;
+  height: 40px;
+}

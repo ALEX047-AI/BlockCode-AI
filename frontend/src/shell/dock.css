@@ -1,0 +1,158 @@
+/* Док: тема dockview на токенах BlockCode. */
+.bc-dock {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+.bc-dock__host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.bc-dock-panel {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--fg);
+}
+.bc-dock-panel__inner {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-dockview-theme {
+  --dv-paneview-active-outline-color: var(--acc);
+  --dv-tabs-and-actions-container-font-size: var(--type-ui-size);
+  --dv-tabs-and-actions-container-height: var(--size-tabs);
+  --dv-drag-over-background-color: color-mix(in srgb, var(--acc) 22%, transparent);
+  --dv-drag-over-border-color: var(--acc);
+  --dv-edge-dock-indicator-color: var(--acc);
+  --dv-edge-drop-strip-size: 8px;
+  --dv-tabs-container-scrollbar-color: var(--line2);
+  --dv-icon-hover-background-color: var(--raised);
+  --dv-floating-box-shadow: var(--shadow);
+  --dv-floating-border: 1px solid var(--line2);
+  --dv-overlay-z-index: 50;
+  --dv-tab-font-size: inherit;
+  --dv-border-radius: 0px;
+  --dv-tab-margin: 0;
+  --dv-sash-color: transparent;
+  --dv-active-sash-color: var(--acc);
+  --dv-active-sash-transition-duration: var(--motion-fast);
+  --dv-active-sash-transition-delay: 0.3s;
+  --dv-spacing-padding: 0px;
+  --dv-tab-border-radius: 0px;
+  --dv-sash-border-radius: 0px;
+  --dv-dropdown-border-radius: var(--radius-md);
+  --dv-tab-close-icon-size: inherit;
+  --dv-floating-group-border: none;
+  --dv-drag-over-border: none;
+  --dv-floating-group-dragging-opacity: 0.5;
+  --dv-floating-titlebar-height: 22px;
+  --dv-floating-titlebar-background-color: var(--panel);
+  --dv-floating-titlebar-border-bottom: 1px solid var(--line);
+  --dv-group-view-background-color: var(--panel);
+  --dv-tabs-and-actions-container-background-color: var(--panel);
+  --dv-activegroup-visiblepanel-tab-background-color: var(--panel);
+  --dv-activegroup-hiddenpanel-tab-background-color: var(--panel);
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--panel);
+  --dv-inactivegroup-hiddenpanel-tab-background-color: var(--panel);
+  --dv-tab-divider-color: var(--line);
+  --dv-activegroup-visiblepanel-tab-color: var(--fg);
+  --dv-activegroup-hiddenpanel-tab-color: var(--fg3);
+  --dv-inactivegroup-visiblepanel-tab-color: var(--fg2);
+  --dv-inactivegroup-hiddenpanel-tab-color: var(--fg3);
+  --dv-separator-border: var(--line);
+  --dv-paneview-header-border-color: var(--line);
+  --dv-scrollbar-background-color: var(--line2);
+  --dv-tab-group-color-grey: var(--fg3);
+  --dv-tab-group-color-blue: var(--acc);
+  --dv-tab-group-color-red: var(--err);
+  --dv-tab-group-color-yellow: var(--warn);
+  --dv-tab-group-color-green: var(--ok);
+  --dv-tab-group-color-pink: var(--n-ui);
+  --dv-tab-group-color-purple: var(--n-cls);
+  --dv-tab-group-color-cyan: var(--nu);
+  --dv-tab-group-color-orange: var(--b-var);
+  --dv-tab-group-chip-padding: 4px 8px;
+  --dv-tab-group-chip-border-radius: var(--radius-md);
+  --dv-tab-group-chip-font-size: var(--type-small-size);
+  --dv-tab-group-line-height: 2px;
+  --dv-tab-group-line-opacity: 0.6;
+  background: var(--line);
+}
+
+/* Заголовки групп: 32, нижняя граница, акцентная линия у активной вкладки. */
+.bc-dockview-theme .dv-tabs-and-actions-container {
+  border-bottom: 1px solid var(--line);
+}
+.bc-dockview-theme .dv-tab {
+  padding: 0 12px;
+  font-size: var(--type-ui-size);
+}
+.bc-dockview-theme .dv-tab.dv-active-tab {
+  box-shadow: inset 0 -2px var(--acc);
+}
+.bc-dockview-theme .dv-groupview:not(.dv-active-group) .dv-tab.dv-active-tab {
+  box-shadow: inset 0 -2px var(--line2);
+}
+.bc-dockview-theme .dv-tab:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.bc-dockview-theme .dv-sash {
+  background: transparent;
+}
+.bc-dockview-theme .dv-split-view-container > .dv-view-container > .dv-view:not(:first-child)::before {
+  background-color: var(--line);
+}
+
+.bc-dock__restore {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 2px;
+  background: var(--raised);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+
+.bc-dock__overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 90%);
+  background: var(--panel);
+  border-left: 1px solid var(--line2);
+  box-shadow: var(--shadow);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.bc-dock__overlay-head {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-right: 4px;
+}
+.bc-dock__overlay-head .bc-tabs {
+  flex: 1;
+  border-bottom: 0;
+}
+.bc-dock__overlay-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
