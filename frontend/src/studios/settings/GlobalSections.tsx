@@ -19,7 +19,8 @@ import { statusTone } from '../../shell/AiChip';
 import { ThemePreview } from '../onboarding/ThemePreview';
 import { errorText } from '../hub/actions';
 import { SettingRow, SettingSection } from './SettingRow';
-import pkg from '../../../package.json';
+// Только поле version: импорт всего package.json включал бы список зависимостей в production-сборку.
+import { version as frontendVersion } from '../../../package.json';
 
 export function AppearanceSection() {
   const { t } = useTranslation();
@@ -257,7 +258,7 @@ export function DiagnosticsSection() {
   const retry = useRetryHealth();
   const p = backend.payload;
   const rows: [string, string][] = [
-    [t('settings.diag.frontend'), pkg.version],
+    [t('settings.diag.frontend'), frontendVersion],
     [t('settings.diag.backend'), p ? `${p.service} ${p.version}` : '—'],
     [t('settings.diag.api'), p?.api_version ?? '—'],
     [t('settings.diag.python'), p?.python ?? '—'],
