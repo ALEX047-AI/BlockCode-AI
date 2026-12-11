@@ -36,6 +36,11 @@ case "$MODE" in
       (cd "$ROOT/frontend" && npm run build)
     fi
     export BLOCKCODE_STATIC_DIR="${BLOCKCODE_STATIC_DIR:-$ROOT/frontend/dist}"
+    # Сайт и Developer Center (/site/), если собран: (cd website && npm ci && npm run build)
+    if [ -z "${BLOCKCODE_SITE_DIR:-}" ] && [ -f "$ROOT/website/dist/index.html" ]; then
+      export BLOCKCODE_SITE_DIR="$ROOT/website/dist"
+      echo "==> Сайт и документация: http://$HOST:$PORT/site/"
+    fi
     echo "==> BlockCode AI: http://$HOST:$PORT/  (данные: ${BLOCKCODE_DATA_DIR:-~/.blockcode}; Ctrl+C — остановить)"
     backend
     ;;

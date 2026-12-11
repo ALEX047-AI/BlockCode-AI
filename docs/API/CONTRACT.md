@@ -11,6 +11,7 @@
 - Ни один ответ API не содержит API-ключей. Логи не содержат ключей, промптов и исходного кода.
 - Backend по умолчанию слушает только `127.0.0.1:8765`.
 - Защита входа (`GuardMiddleware`, `app.py`): заголовок `Host` только из `BLOCKCODE_ALLOWED_HOSTS` (DNS rebinding) → иначе 403 `forbidden_host`; лимит тела (8 МиБ, импорт — 50 МиБ, в том числе chunked) → 413 `limit_exceeded`; изменяющие запросы (POST/PUT/PATCH/DELETE) с заголовком `Origin` принимаются только с того же хоста, из `BLOCKCODE_CORS_ORIGINS` или с локального адреса из `BLOCKCODE_ALLOWED_HOSTS` (любой порт) → иначе 403 `forbidden_origin` (CSRF: «простые» запросы с чужих страниц). Запросы без `Origin` (CLI, тесты) не затрагиваются.
+- Статика (не часть API, `api/app.py::_mount_static`): сборка IDE (`BLOCKCODE_STATIC_DIR`) — по префиксу `BLOCKCODE_APP_BASE` (по умолчанию `/`, SPA-фолбэк на `index.html`); публичный сайт (`BLOCKCODE_SITE_DIR`) — по `BLOCKCODE_SITE_BASE` (по умолчанию `/site/`, без SPA-фолбэка, каталог без «/» → 308 на путь со «/»). Префиксы сопоставляются от длинного к короткому; `/api/*` статикой не обслуживается (404 в формате ошибок API).
 - Каждый маршрутный модуль `blockcode/api/routes_<area>.py` экспортирует `router = APIRouter()` (префикс `/api/v2` добавляет `app.py`).
 
 ## 1. Проекты и файлы (`routes_projects.py`, пакет `blockcode/storage`)

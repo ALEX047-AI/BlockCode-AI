@@ -34,6 +34,12 @@ switch ($Mode) {
       Push-Location (Join-Path $Root 'frontend'); try { npm run build; if ($LASTEXITCODE -ne 0) { throw 'Сборка frontend не удалась' } } finally { Pop-Location }
     }
     if (-not $env:BLOCKCODE_STATIC_DIR) { $env:BLOCKCODE_STATIC_DIR = $Dist }
+    # Сайт и Developer Center (/site/), если собран: cd website; npm ci; npm run build
+    $SiteDist = Join-Path $Root 'website\dist'
+    if (-not $env:BLOCKCODE_SITE_DIR -and (Test-Path (Join-Path $SiteDist 'index.html'))) {
+      $env:BLOCKCODE_SITE_DIR = $SiteDist
+      Write-Host "==> Сайт и документация: http://${HostAddr}:${Port}/site/"
+    }
     Write-Host "==> BlockCode AI: http://${HostAddr}:${Port}/  (Ctrl+C — остановить)"
     & $VenvPy @UvArgs
   }
