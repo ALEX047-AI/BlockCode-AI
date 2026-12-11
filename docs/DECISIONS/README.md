@@ -21,5 +21,6 @@ ADR-001…ADR-006 утверждены заданием SEL-ES-2026 (разде�
 | [ADR-014](ADR-014-exe-build-all-projects.md) | Сборка exe во всех проектах (PyInstaller + Inno Setup) | Принято (решение владельца проекта, 10.12.2026) |
 | [ADR-015](ADR-015-csrf-origin-guard.md) | Защита от CSRF проверкой Origin | Принято (QA, дефект D-2) |
 | [ADR-016](ADR-016-cloud-storage-sqlite-vs-postgresql.md) | Облачный режим 2.0 на SQLite с владельцем данных; PostgreSQL — после 2.0 через слой репозиториев | Принято (OPE-005) |
+| [ADR-017](ADR-017-execution-in-backend-container.md) | Исполнение кода в облаке: песочница в ограниченном контейнере backend, без отдельного worker в 2.0 | Принято (OPE-005) |
 
 Новое решение оформляется следующим номером в том же формате и добавляется в эту таблицу (CONTRIBUTING.md).
