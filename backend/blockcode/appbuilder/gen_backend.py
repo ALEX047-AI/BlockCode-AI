@@ -305,6 +305,18 @@ def service_body_params(route: Route, model: AppModel) -> list[tuple[str, str]]:
     return [(p.name, p.type) for p in fn.params if p.name not in in_route]
 
 
+def patched_entities(model: AppModel) -> set[str]:
+    """Сущности, у которых есть маршрут PATCH с операцией update (для них генерируется модель {Name}Update)."""
+    return {r.handler.entity for r in model.api.routes
+            if r.handler.kind == "crud" and r.handler.op == "update" and r.method == "PATCH" and r.handler.entity}
+
+
+def required_update_fields(ent: Entity) -> list[str]:
+    """Поля, которым PATCH не может присвоить null (не nullable и не автоматические)."""
+    auto = set(auto_fields(ent))
+    return [f.name for f in ent.fields if not f.nullable and f.name not in auto]
+
+
 def gen_models_py(model: AppModel) -> str:
     out = [HEADER + '"""Pydantic-модели приложения (из модели данных и маршрутов API)."""', "",
            "from __future__ import annotations", "", "from typing import Any", "",
@@ -327,6 +339,17 @@ def gen_models_py(model: AppModel) -> str:
                 continue
             out.append(f"    {f.name}: {_field_annotation(f, optional=f.nullable)}")
         out += ["", ""]
+        if ent.id in patched_entities(model):
+            out.append(f"class {ent.name}Update(BaseModel):")
+            out.append(f'    """Частичное изменение {ent.name} (PATCH): передаются только изменяемые поля."""')
+            out.append("")
+            out.append('    model_config = ConfigDict(extra="forbid")')
+            out.append("")
+            for f in ent.fields:
+                if f.name in auto:
+                    continue
+                out.append(f"    {f.name}: {PY_TYPES[f.type]} | None = None")
+            out += ["", ""]
     for r in model.api.routes:
         if r.handler.kind != "service":
             continue
@@ -409,7 +432,7 @@ def safe_arith(expression: str) -> float:
 
 def gen_services_py(model: AppModel) -> str:
     out = [HEADER + '"""Сервисы бизнес-логики (Backend Designer, LogicSpec)."""', "",
-           "from __future__ import annotations", "", "import ast", "import math", "import operator",
+           "from __future__ import annotations", "", "import ast", "import math", "import operator", "import re",
            "from typing import Any", "", "import database as db",
            "from database import new_uuid as _uuid", "from database import now as _now",
            SAFE_ARITH.rstrip("\n"), ""]
@@ -426,7 +449,7 @@ def gen_services_py(model: AppModel) -> str:
             out.append("")
     # не трогаем объявленные, но неиспользуемые импорты
     out += ["", "__all__ = [" + ", ".join(repr(s.name) for s in model.backend.services)
-            + (", " if model.backend.services else "") + "'ServiceError', 'safe_arith', '_now', '_uuid']"]
+            + (", " if model.backend.services else "") + "'ServiceError', 'safe_arith', '_now', '_uuid', 're']"]
     return "\n".join(out) + "\n"
 
 
@@ -495,6 +518,14 @@ def gen_route(route: Route, model: AppModel) -> list[str]:
         elif h.op == "create":
             decls.append(f"body: models.{ent.name}Create")
             body = [f"return db.insert({ent.table!r}, body.model_dump())"]
+        elif h.op == "update" and route.method == "PATCH":
+            decls.append(f"body: models.{ent.name}Update")
+            body = ["data = body.model_dump(exclude_unset=True)",
+                    f"null_fields = [k for k in {required_update_fields(ent)!r} if k in data and data[k] is None]",
+                    "if null_fields:",
+                    '    raise HTTPException(status_code=422, detail="Поля не могут быть null: " + ", ".join(null_fields))',
+                    f"row = db.update_row({ent.table!r}, {key}, data)", "if row is None:",
+                    f"    raise HTTPException(status_code=404, detail={ent.name + ' не найден(а)'!r})", "return row"]
         elif h.op == "update":
             decls.append(f"body: models.{ent.name}Create")
             body = [f"row = db.update_row({ent.table!r}, {key}, body.model_dump())", "if row is None:",

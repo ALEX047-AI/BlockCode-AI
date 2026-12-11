@@ -24,7 +24,10 @@ include = ["blockcode*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-markers = ["live: реальные запросы к внешним AI-провайдерам (по умолчанию пропускаются)"]
+markers = [
+    "live: реальные запросы к внешним AI-провайдерам (по умолчанию пропускаются)",
+    "slow: медленные сквозные тесты (venv, запуск процессов); выполняются по умолчанию и в CI",
+]
 
 [tool.ruff]
 line-length = 110

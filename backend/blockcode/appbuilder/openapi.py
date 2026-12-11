@@ -8,6 +8,7 @@ from .gen_backend import (
     auto_fields,
     effective_routes,
     is_builtin_health,
+    patched_entities,
     request_model_name,
     service_body_params,
 )
@@ -39,6 +40,13 @@ def _entity_schema(ent: Entity, *, create: bool) -> dict[str, Any]:
             "required": required}
 
 
+def _update_schema(ent: Entity) -> dict[str, Any]:
+    auto = set(auto_fields(ent))
+    props = {f.name: {"anyOf": [dict(JSON_TYPES.get(f.type, {})), {"type": "null"}]}
+             for f in ent.fields if f.name not in auto}
+    return {"type": "object", "title": ent.name + "Update", "properties": props, "required": []}
+
+
 def _ref(name: str) -> dict[str, Any]:
     return {"$ref": f"#/components/schemas/{name}"}
 
@@ -66,6 +74,8 @@ def build_openapi(model: AppModel) -> dict[str, Any]:
     for ent in model.db.entities:
         schemas[ent.name] = _entity_schema(ent, create=False)
         schemas[ent.name + "Create"] = _entity_schema(ent, create=True)
+        if ent.id in patched_entities(model):
+            schemas[ent.name + "Update"] = _update_schema(ent)
     paths: dict[str, Any] = {}
     for r in effective_routes(model):
         op: dict[str, Any] = {"operationId": r.id, "summary": r.summary or f"{r.method} {r.path}"}
@@ -85,7 +95,8 @@ def build_openapi(model: AppModel) -> dict[str, Any]:
         body_ref: str | None = None
         if h.kind == "crud" and h.op in ("create", "update"):
             body_ent = model.entity(h.entity or "")
-            body_ref = body_ent.name + "Create" if body_ent else None
+            suffix = "Update" if h.op == "update" and r.method == "PATCH" else "Create"
+            body_ref = body_ent.name + suffix if body_ent else None
         elif h.kind == "service" and not is_builtin_health(r) and r.method != "GET":
             bparams = service_body_params(r, model)
             if bparams:
