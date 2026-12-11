@@ -73,3 +73,28 @@ def test_ambiguous_receivers_are_not_resolved() -> None:
     targets = {t for (src, t) in calls if src.startswith("main.")}
     assert "models.Base.describe" not in targets
     assert "models.Repo.get" not in targets  # параметр, цикл, затенение, global — тип не выводится
+
+
+def test_monkey_patched_method_is_not_resolved() -> None:
+    """``Класс.метод = замена``: вызов через экземпляр не разрешается (реализация неизвестна статически)."""
+    code = (
+        "class Target:\n    def method(self):\n        return 1\n\n    def other(self):\n        return 2\n\n\n"
+        "def replacement(self):\n    return 3\n\n\n"
+        "def main():\n    Target.method = replacement\n    t = Target()\n    t.other()\n    return Target().method()\n"
+    )
+    calls = _calls({"main.py": code})
+    assert ("main.main", "main.Target.method") not in calls
+    assert ("main.main", "main.Target.other") in calls
+
+
+def test_monkey_patched_module_function_via_module_attribute() -> None:
+    files = {"service.py": "def fetch():\n    return 1\n",
+             "main.py": ("import service\nfrom service import fetch\n\n\ndef fake():\n    return 2\n\n\n"
+                         "def main():\n    service.fetch = fake\n    fetch()\n    return service.fetch()\n")}
+    calls = _calls(files)
+    # from-импорт держит исходную функцию: ребро остаётся; service.fetch() после подмены — нет
+    res = analyze_project(files, "t")
+    nodes = {n.id: n for n in res.graph.nodes}
+    lines = sorted(e.range.line for e in res.graph.edges if e.kind.value == "CALLS"
+                   and nodes[e.target].qualname == "service.fetch" and e.range is not None)
+    assert ("main.main", "service.fetch") in calls and lines == [11]

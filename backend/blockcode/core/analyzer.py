@@ -130,6 +130,8 @@ class ProjectAnalyzer:
         self._edge_ids: set[str] = set()
         self._bases: dict[str, list[str]] = {}  # id класса → id базовых классов (INHERITS)
         self._class_index: dict[str, tuple[_Module, str]] = {}  # id класса проекта → (модуль, имя)
+        self._patched: set[tuple[str, str]] = set()  # (id класса, метод), подменяемые присваиванием
+        self._patched_funcs: set[str] = set()  # id функций модулей, подменяемых «модуль.f = ...»
 
     # -------------------------------------------------------------- public API
     def analyze(self, files: dict[str, str]) -> AnalysisResult:
@@ -303,8 +305,13 @@ class ProjectAnalyzer:
 
     # -------------------------------------------------------------- phase 3
     def _collect_imports(self, mod: _Module) -> None:
+        patched: list[tuple[str, str]] = []  # (имя класса в модуле, атрибут) для «Класс.атрибут = ...»
         for stmt in ast.walk(mod.tree):
-            if isinstance(stmt, ast.Import):
+            if isinstance(stmt, ast.Attribute) and isinstance(stmt.ctx, ast.Store | ast.Del):
+                dotted = _dotted(stmt.value)
+                if dotted:
+                    patched.append((dotted, stmt.attr))
+            elif isinstance(stmt, ast.Import):
                 for alias in stmt.names:
                     target = self._resolve_module(alias.name)
                     local = alias.asname or alias.name.split(".")[0]
@@ -321,6 +328,18 @@ class ProjectAnalyzer:
                     else:
                         mod.aliases[local] = ("symbol", base, alias.name)
                         self._import_edge(mod, stmt, base, self._resolve_module(base), alias.name)
+        # Подмена метода класса во время исполнения (monkey patching): вызовы этого метода через экземпляр
+        # не разрешаются — статически неизвестно, какая реализация будет вызвана.
+        for dotted, attr in patched:
+            cid = self._resolve_symbol(mod, dotted, kinds=("class",))
+            if cid in self._class_index:
+                self._patched.add((cid, attr))
+                continue
+            # «модуль.функция = ...»: вызовы модуль.функция() не разрешаются (имя, импортированное через
+            # from … import, подмена не затрагивает)
+            target = self._resolve_symbol(mod, f"{dotted}.{attr}", kinds=("function",))
+            if target and dotted.split(".")[0] in mod.aliases and mod.aliases[dotted.split(".")[0]][0] == "module":
+                self._patched_funcs.add(target)
 
     def _absolute_from(self, mod: _Module, stmt: ast.ImportFrom) -> str:
         if not stmt.level:
@@ -422,10 +441,12 @@ class ProjectAnalyzer:
     def _method_of(self, cid: str, name: str) -> str | None:
         """Метод ``name`` класса ``cid`` проекта: собственный или унаследованный (обход баз в глубину)."""
         owner = self._class_index.get(cid)
-        if owner is None:
+        if owner is None or (cid, name) in self._patched:
             return None
-        hit = owner[0].class_methods.get(owner[1], {}).get(name)
-        return hit or self._inherited_method(owner[0], owner[1], name)
+        hit = owner[0].class_methods.get(owner[1], {}).get(name) or self._inherited_method(owner[0], owner[1], name)
+        if hit and any((base, name) in self._patched for base in self._bases.get(cid, [])):
+            return None
+        return hit
 
     def _super_method(self, mod: _Module, cls: str, name: str) -> str | None:
         """``super().name()`` внутри класса ``cls``: поиск только в базовых классах проекта."""
@@ -513,6 +534,8 @@ class ProjectAnalyzer:
                         target, inferred = self._method_of(cid, func.attr), "instance"
             elif dotted and dotted.split(".")[0] not in local_names:
                 target = self._resolve_symbol(mod, dotted, kinds=("function", "class"))
+                if target in self._patched_funcs and "." in dotted:
+                    target = None
             if target:
                 kind_attr = "instantiation" if target.startswith("class:") else "call"
                 attrs: dict[str, Any] = {"call_kind": kind_attr}
