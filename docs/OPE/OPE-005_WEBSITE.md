@@ -96,7 +96,7 @@ GitHub не выполнялись.
 | Frontend тесты | `npx vitest run` | 37 файлов, 401 тест passed (база 34/379) |
 | Токены IDE | `npm run check:tokens` | OK, 288 файлов |
 | Сборка IDE | `npx vite build` | OK |
-| Сайт типы | `npx tsc --noEmit` (website) | OK |
+| Сайт типы | `tsc -p tsconfig.json` (часть `npm run build`, website) | OK |
 | Сайт тесты | `npx vitest run` (website) | 2 файла, 16 тестов passed |
 | Сайт сборка | `npm run build` | 74 страницы (37 × 2 языка) |
 | Ссылки | `npm run check:links` | 3346 внутренних ссылок OK, 15 внешних (не запрашивались); 2 предупреждения — ожидаемые файлы других исполнителей (п. 4) |
