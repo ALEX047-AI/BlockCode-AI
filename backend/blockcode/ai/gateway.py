@@ -416,11 +416,6 @@ def cancel_request(request_id: str) -> bool:
     return True
 
 
-def active_requests() -> list[str]:
-    with _req_lock:
-        return list(_requests)
-
-
 # ---------------------------------------------------------------------- utils
 
 def _ms(t0: float) -> int:

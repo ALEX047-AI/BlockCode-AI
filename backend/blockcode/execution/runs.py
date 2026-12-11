@@ -12,7 +12,6 @@
 from __future__ import annotations
 
 import importlib
-import json
 import logging
 import threading
 from collections.abc import Callable
@@ -394,7 +393,3 @@ def contribute_dynamic_edges(project_id: str, result: RunResult) -> int:
         return 0
     merge(project_id, contribution, Origin.EXECUTION)
     return len(contribution.edges)
-
-
-def result_to_json(result: RunResult) -> str:
-    return json.dumps(result.model_dump(mode="json"), ensure_ascii=False)

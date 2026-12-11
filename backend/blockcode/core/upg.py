@@ -123,9 +123,6 @@ class UPGGraph(BaseModel):
     edges: list[UPGEdge] = Field(default_factory=list)
 
     # ------------------------------------------------------------------ helpers
-    def node_map(self) -> dict[str, UPGNode]:
-        return {n.id: n for n in self.nodes}
-
     def add_node(self, node: UPGNode) -> UPGNode:
         existing = {n.id for n in self.nodes}
         if node.id not in existing:

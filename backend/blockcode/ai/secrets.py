@@ -170,16 +170,6 @@ def reset_process_state() -> None:
         _store = None
 
 
-def redact_known(text: str) -> str:
-    """Заменяет только значения сохранённых ключей (не трогает код в ответах модели)."""
-    if _store is None or not text:
-        return text
-    for value in sorted(set(_store.known_values()), key=len, reverse=True):
-        if len(value) >= 8:
-            text = text.replace(value, "***")
-    return text
-
-
 def redact(text: str | None, extra: list[str] | None = None) -> str:
     """Убирает ключи из текста сообщений об ошибках и журналов."""
     if not text:
