@@ -1,7 +1,9 @@
 """Сборка настольного пакета BlockCode AI 2.0 через PyInstaller (Windows .exe и Linux).
 
 Перед запуском: собран frontend (`npm run build` → frontend/dist) и установлен backend
-(`pip install -e backend pyinstaller`). Результат: dist/BlockCode-AI/ (onedir) и архив.
+(`pip install -e backend pyinstaller`). Если собран публичный сайт (`website/dist`, `npm run build` в website/),
+он включается в пакет каталогом `site/` и раздаётся лаунчером по `/site/`.
+Результат: dist/BlockCode-AI/ (onedir) и архив.
 Использование: python packaging/build.py [--version 2.0.0-rc.1]
 """
 
@@ -25,6 +27,13 @@ def main() -> None:
     if not (web / "index.html").is_file():
         sys.exit("frontend/dist не найден: сначала выполните npm run build")
     sep = ";" if platform.system() == "Windows" else ":"
+    site = ROOT / "website" / "dist"
+    site_data: list[str] = []
+    if (site / "index.html").is_file():
+        site_data = ["--add-data", f"{site}{sep}site"]
+        print("Сайт включён в сборку:", site)
+    else:
+        print("Сайт не собран (website/dist) — пакет без /site/")
     cmd = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir",
         "--name", "BlockCode-AI",
@@ -37,6 +46,7 @@ def main() -> None:
         "--collect-submodules", "argon2", "--collect-submodules", "_argon2_cffi_bindings",
         "--hidden-import", "_cffi_backend",
         "--add-data", f"{web}{sep}web",
+        *site_data,
         str(ROOT / "packaging" / "launcher.py"),
     ]
     print(" ".join(cmd))

@@ -48,6 +48,7 @@ import { BlockInspectorPanel } from './InspectorPanel';
 import { registerCodePanels } from '../code/panels';
 import { Blocks } from 'lucide-react';
 import './blocks.css';
+import { publicUrl } from '../../basePath';
 
 registerBlocksI18n();
 registerCodePanels();
@@ -173,7 +174,7 @@ function BlocksStudioInner({ pid }: StudioProps) {
     const workspace = Blockly.inject(host.current, {
       toolbox: buildToolbox(),
       theme: theme0 ?? undefined,
-      media: '/blockly-media/',
+      media: publicUrl('blockly-media/'),
       sounds: false,
       trashcan: true,
       renderer: 'thrasos',

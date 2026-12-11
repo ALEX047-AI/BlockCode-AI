@@ -37,6 +37,8 @@ import { ErrorBoundary } from './shell/ErrorBoundary';
 import { SkeletonRows, ToastViewport } from './ds';
 import { AiHost } from './ai';
 import { AuthPagesGate, CloudOnly, RequireSession, SystemGate } from './account/AuthGate';
+import { routerBasename } from './basePath';
+import { usePwaUpdates } from './pwa/usePwaUpdates';
 
 const HubPage = lazy(() => import('./studios/hub'));
 const OnboardingPage = lazy(() => import('./studios/onboarding'));
@@ -84,6 +86,7 @@ function RootLayout() {
   useBackendMonitor();
   useSettingsSync();
   useFirstRunRedirect();
+  usePwaUpdates();
   const location = useLocation();
   return (
     <>
@@ -181,7 +184,7 @@ export function App({ queryClient, initialPath }: AppProps) {
   const [router] = useState(() =>
     initialPath
       ? createMemoryRouter(routes, { initialEntries: [initialPath], future: ROUTER_FUTURE })
-      : createBrowserRouter(routes, { future: ROUTER_FUTURE }),
+      : createBrowserRouter(routes, { future: ROUTER_FUTURE, basename: routerBasename() }),
   );
   return (
     <QueryClientProvider client={client}>

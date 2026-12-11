@@ -1,0 +1,136 @@
+{
+  "captured_at": "2026-12-11",
+  "source": "Production-сборка IDE (frontend/dist) + backend, демо-проект calc_engine, scripts/capture-screens.mjs",
+  "screens": {
+    "agents-dark-desktop": {
+      "file": "agents-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "agents-light-desktop": {
+      "file": "agents-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "aicm-dark-desktop": {
+      "file": "aicm-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "aicm-light-desktop": {
+      "file": "aicm-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "app-dark-desktop": {
+      "file": "app-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "app-light-desktop": {
+      "file": "app-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "blocks-dark-desktop": {
+      "file": "blocks-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "blocks-light-desktop": {
+      "file": "blocks-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "code-dark-desktop": {
+      "file": "code-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "code-dark-mobile": {
+      "file": "code-dark-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "code-light-desktop": {
+      "file": "code-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "code-light-mobile": {
+      "file": "code-light-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "exec-dark-desktop": {
+      "file": "exec-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "exec-dark-mobile": {
+      "file": "exec-dark-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "exec-light-desktop": {
+      "file": "exec-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "exec-light-mobile": {
+      "file": "exec-light-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "hub-dark-desktop": {
+      "file": "hub-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "hub-dark-mobile": {
+      "file": "hub-dark-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "hub-light-desktop": {
+      "file": "hub-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "hub-light-mobile": {
+      "file": "hub-light-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "map-dark-desktop": {
+      "file": "map-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "map-dark-mobile": {
+      "file": "map-dark-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "map-light-desktop": {
+      "file": "map-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "map-light-mobile": {
+      "file": "map-light-mobile.webp",
+      "width": 780,
+      "height": 1688
+    },
+    "settings-dark-desktop": {
+      "file": "settings-dark-desktop.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "settings-light-desktop": {
+      "file": "settings-light-desktop.webp",
+      "width": 1440,
+      "height": 900
+    }
+  }
+}

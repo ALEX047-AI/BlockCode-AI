@@ -34,6 +34,7 @@ import { mapi, mk, useAiModels, useAiProviders, useChangeset, useChangesets } fr
 import { useMt } from '../i18n';
 import { chatReducer, initialChat, lastUserText, type ConsentInfo } from '../lib/chat';
 import { AppBar, BottomActions, ListRow, MSheet, SectionTitle, errText } from '../ui';
+import { appPathname } from '../../basePath';
 
 /** embedded — внутри панели планшета (без кнопки «назад» у диалога). */
 export default function AiScreen({ pid, embedded }: { pid: string | null; embedded?: boolean }) {
@@ -49,7 +50,7 @@ function closeAiTab(navigate: ReturnType<typeof useNavigate>, params: URLSearchP
   next.delete('cs');
   next.delete('ctx');
   const qs = next.toString();
-  navigate(`${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  navigate(`${appPathname()}${qs ? `?${qs}` : ''}`);
 }
 
 export function statusTone(s: ConnStatus | undefined): 'ok' | 'warn' | 'err' | 'fg3' {
@@ -158,7 +159,7 @@ function ChatScreen({ pid, embedded }: { pid: string | null; embedded?: boolean 
       void qc.invalidateQueries({ queryKey: qk.inbox });
       const next = new URLSearchParams(params);
       next.set('cs', c.id);
-      navigate(`${window.location.pathname}?${next.toString()}`);
+      navigate(`${appPathname()}?${next.toString()}`);
     },
   });
 
@@ -177,7 +178,7 @@ function ChatScreen({ pid, embedded }: { pid: string | null; embedded?: boolean 
             title={mt('ai.pendingReview', { count: pending.length })}
             subtitle={pending[0].title}
             chevron
-            onTap={() => navigate(`${window.location.pathname}?tab=ai&cs=${encodeURIComponent(pending[0].id)}`)}
+            onTap={() => navigate(`${appPathname()}?tab=ai&cs=${encodeURIComponent(pending[0].id)}`)}
           />
         )}
         {unavailable && (
@@ -436,7 +437,7 @@ export function ChangesetReview({ pid, cid }: { pid: string; cid: string }) {
   const back = () => {
     const next = new URLSearchParams(params);
     next.delete('cs');
-    navigate(`${window.location.pathname}?${next.toString()}`);
+    navigate(`${appPathname()}?${next.toString()}`);
   };
   return (
     <div className="bc-m-screen" data-testid="m-review">

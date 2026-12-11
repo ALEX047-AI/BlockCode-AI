@@ -261,34 +261,90 @@ def create_app() -> FastAPI:
     return app
 
 
-def _mount_static(app: FastAPI) -> None:
-    """Раздача собранного frontend (production-режим и настольная сборка).
+def normalize_mount_base(raw: str | None, default: str) -> str:
+    """Префикс раздачи статики: «/», «/app/», «/site/». Пусто — значение по умолчанию.
 
-    Каталог задаётся BLOCKCODE_STATIC_DIR; неизвестные пути вне /api отдают index.html (SPA).
+    Префикс под ``/api`` запрещён: API не должен перекрываться статикой.
     """
-    import os
+    value = (raw or "").strip() or default
+    value = "/" + value.strip("/") + "/" if value.strip("/") else "/"
+    if value.startswith("/api/"):
+        raise ValueError(f"Префикс статики не может быть под /api/: {value}")
+    if ".." in value.split("/"):
+        raise ValueError(f"Недопустимый префикс статики: {value}")
+    return value
+
+
+def _mount_static(app: FastAPI) -> None:
+    """Раздача собранного frontend (IDE) и публичного сайта (production-режим и настольная сборка).
+
+    * ``BLOCKCODE_STATIC_DIR`` — сборка IDE (``frontend/dist``) по префиксу ``BLOCKCODE_APP_BASE``
+      (по умолчанию ``/``). Неизвестные пути внутри префикса отдают ``index.html`` (SPA-фолбэк).
+    * ``BLOCKCODE_SITE_DIR`` — сборка сайта (``website/dist``) по префиксу ``BLOCKCODE_SITE_BASE``
+      (по умолчанию ``/site/``). Каталог отдаёт свой ``index.html``; путь каталога без «/» перенаправляется
+      на путь со «/» (относительные ссылки сайта); неизвестный путь — 404, без SPA-фолбэка.
+    * Пути ``/api/*`` статикой не обслуживаются никогда (404 в формате ошибок API).
+    Префиксы сопоставляются от самого длинного, поэтому IDE в ``/`` и сайт в ``/site/`` не мешают друг другу
+    (как и сайт в ``/`` и IDE в ``/app/``).
+    """
     from pathlib import Path
 
-    from fastapi.responses import FileResponse
+    from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 
-    raw = os.environ.get("BLOCKCODE_STATIC_DIR")
-    if not raw:
+    mounts: list[tuple[str, Path, bool]] = []
+    for dir_var, base_var, default_base, spa in (
+        ("BLOCKCODE_STATIC_DIR", "BLOCKCODE_APP_BASE", "/", True),
+        ("BLOCKCODE_SITE_DIR", "BLOCKCODE_SITE_BASE", "/site/", False),
+    ):
+        raw = os.environ.get(dir_var)
+        if not raw:
+            continue
+        root = Path(raw).resolve()
+        if not (root / "index.html").is_file():
+            continue
+        mounts.append((normalize_mount_base(os.environ.get(base_var), default_base), root, spa))
+    if not mounts:
         return
-    root = Path(raw).resolve()
-    index = root / "index.html"
-    if not index.is_file():
-        return
+    if len({m[0] for m in mounts}) != len(mounts):
+        raise ValueError("BLOCKCODE_APP_BASE и BLOCKCODE_SITE_BASE совпадают")
+    mounts.sort(key=lambda m: len(m[0]), reverse=True)
+
+    def not_found_page(prefix: str) -> HTMLResponse:
+        body = ("<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><title>404</title>"
+                f"<p>Страница не найдена. <a href=\"{prefix}\">На главную</a></p>"
+                "<p lang=\"en\">Page not found.</p></html>")
+        return HTMLResponse(body, status_code=404)
 
     @app.get("/{full_path:path}", include_in_schema=False)
-    def spa(full_path: str) -> FileResponse:
-        if full_path.startswith("api/"):
+    def static_files(full_path: str, request: Request) -> Response:
+        if full_path == "api" or full_path.startswith("api/"):
             from ..errors import NotFound
 
             raise NotFound("Маршрут API не найден")
-        candidate = (root / full_path).resolve()
-        if full_path and candidate.is_file() and candidate.is_relative_to(root):
-            return FileResponse(candidate)
-        return FileResponse(index)
+        url_path = "/" + full_path
+        query = f"?{request.url.query}" if request.url.query else ""
+        for prefix, root, spa in mounts:
+            if prefix != "/" and url_path == prefix.rstrip("/"):
+                return RedirectResponse(prefix + query, status_code=308)
+            if not url_path.startswith(prefix):
+                continue
+            rel = url_path[len(prefix):]
+            candidate = (root / rel).resolve()
+            inside = candidate == root or candidate.is_relative_to(root)
+            if inside and rel and candidate.is_file():
+                return FileResponse(candidate)
+            if inside and candidate.is_dir() and (candidate / "index.html").is_file():
+                if rel and not url_path.endswith("/"):
+                    return RedirectResponse(url_path + "/" + query, status_code=308)
+                if spa and candidate != root:
+                    return FileResponse(root / "index.html")
+                return FileResponse(candidate / "index.html")
+            if spa:
+                return FileResponse(root / "index.html")
+            return not_found_page(prefix)
+        from ..errors import NotFound
+
+        raise NotFound("Страница не найдена")
 
 
 app = create_app()

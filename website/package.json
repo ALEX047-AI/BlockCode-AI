@@ -1,0 +1,30 @@
+{
+  "name": "blockcode-website",
+  "private": true,
+  "version": "2.0.0-rc.1",
+  "type": "module",
+  "description": "Публичный сайт и Developer Center BlockCode AI 2.0 (статический)",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build:assets": "vite build",
+    "build:pages": "node scripts/generate.ts",
+    "build": "tsc -p tsconfig.json && vite build && node scripts/generate.ts",
+    "serve": "node scripts/serve.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "test": "vitest run",
+    "e2e": "node e2e/site.mjs",
+    "screens": "node scripts/capture-screens.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright-core": "1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
