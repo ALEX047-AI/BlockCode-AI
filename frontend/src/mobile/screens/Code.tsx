@@ -506,6 +506,7 @@ export function LineEditorScreen({ pid, path, line, onDone }: LineEditorProps) {
   const original = base ? getLine(base.content, line) : '';
   const changed = value !== null && value !== original;
 
+  const selFrame = useRef<number | null>(null);
   const applyKey = (k: (typeof PY_SYMBOLS)[number]) => {
     const el = inputRef.current;
     if (value === null) return;
@@ -521,7 +522,11 @@ export function LineEditorScreen({ pid, path, line, onDone }: LineEditorProps) {
     const next = applySymbol(st, k, tabSize);
     setHistory((h) => [...h, value]);
     setValue(next.text);
-    requestAnimationFrame(() => {
+    // Курсор ставится в следующем кадре; если пользователь успел изменить текст раньше, кадр отменяется,
+    // иначе устаревшее выделение перенесло бы следующий ввод в середину строки.
+    if (selFrame.current !== null) cancelAnimationFrame(selFrame.current);
+    selFrame.current = requestAnimationFrame(() => {
+      selFrame.current = null;
       el?.focus();
       el?.setSelectionRange(next.selStart, next.selEnd);
     });
@@ -591,6 +596,10 @@ export function LineEditorScreen({ pid, path, line, onDone }: LineEditorProps) {
               autoCorrect="off"
               autoFocus
               onChange={(e) => {
+                if (selFrame.current !== null) {
+                  cancelAnimationFrame(selFrame.current);
+                  selFrame.current = null;
+                }
                 const v = e.target.value.replace(/\r?\n/g, '');
                 setHistory((h) => [...h, value]);
                 setValue(v);

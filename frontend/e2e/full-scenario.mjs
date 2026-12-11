@@ -61,7 +61,7 @@ for n in z.namelist():
     except UnicodeDecodeError:
         res[n] = None
 print(json.dumps(res))
-`, file]);
+`, file], { maxBuffer: 256 * 1024 * 1024 });
   return JSON.parse(out.toString());
 }
 

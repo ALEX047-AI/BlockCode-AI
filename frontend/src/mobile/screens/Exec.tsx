@@ -153,7 +153,12 @@ function TraceView({ pid, run, onRerun, rerunning }: { pid: string; run: RunResu
   const navigate = useNavigate();
   const events = useMemo(() => traceEvents(run), [run]);
   const errorIdx = events.findIndex((e) => e.kind === 'exception');
-  const [idx, setIdx] = useState(() => (errorIdx >= 0 ? errorIdx : Math.max(0, events.length - 1)));
+  // Пока пользователь не листал трассу, текущий шаг — ошибка или последний шаг; он пересчитывается,
+  // когда события запуска догружаются после монтирования (иначе шаг «застревал» на 0).
+  const defaultIdx = errorIdx >= 0 ? errorIdx : Math.max(0, events.length - 1);
+  const [picked, setPicked] = useState<number | null>(null);
+  const idx = picked === null ? defaultIdx : Math.min(picked, Math.max(0, events.length - 1));
+  const setIdx = (fn: (i: number) => number) => setPicked(fn(idx));
   const listRef = useRef<HTMLDivElement>(null);
   const cur = events[idx];
   useEffect(() => {
@@ -183,8 +188,8 @@ function TraceView({ pid, run, onRerun, rerunning }: { pid: string; run: RunResu
           total: events.length,
           onPrev: () => setIdx((i) => Math.max(0, i - 1)),
           onNext: () => setIdx((i) => Math.min(events.length - 1, i + 1)),
-          onFirst: () => setIdx(0),
-          onError: errorIdx >= 0 ? () => setIdx(errorIdx) : undefined,
+          onFirst: () => setIdx(() => 0),
+          onError: errorIdx >= 0 ? () => setIdx(() => errorIdx) : undefined,
         }}
       />
       {cur && (
@@ -213,7 +218,7 @@ function TraceView({ pid, run, onRerun, rerunning }: { pid: string; run: RunResu
             role="listitem"
             data-ev={i}
             className={`bc-m-ev${i === idx ? ' bc-m-ev--cur' : ''}${e.kind === 'exception' ? ' bc-m-ev--err' : ''}`}
-            onClick={() => setIdx(i)}
+            onClick={() => setIdx(() => i)}
             aria-current={i === idx || undefined}
           >
             <span className="bc-m-ev__seq bc-mono">#{e.seq}</span>

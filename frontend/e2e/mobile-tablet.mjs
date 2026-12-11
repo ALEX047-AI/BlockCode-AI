@@ -143,6 +143,7 @@ try {
     await page.getByTestId('m-codeview').waitFor();
     const file = await api('GET', '/projects/calc_engine/files/content?path=calculator/evaluator.py');
     if (!file.content.includes('правка с десктопа') || !file.content.includes('return float(node.value)')) problems.push('[conflict] правки не объединены');
+    if (process.env.E2E_DEBUG) console.log('\n[evaluator] ' + JSON.stringify(file.content.split('\n').slice(6, 18)));
   });
 
   await step('Mob-6: карта — DrillDownList и упрощённая карта', async () => {
@@ -164,6 +165,8 @@ try {
     await page.getByTestId('m-run-grid').waitFor();
     await page.getByTestId('m-run-start').click();
     await page.getByTestId('m-trace').waitFor({ timeout: 30_000 });
+    if (process.env.E2E_DEBUG) console.log('\n[trace] ' + (await page.getByTestId('m-trace').innerText()).slice(0, 400).replace(/\n/g, ' | '));
+    // Текущий шаг по умолчанию — ошибка ZeroDivisionError (не первый шаг): назад, затем вперёд
     await page.getByTestId('m-step-prev').click();
     await page.getByTestId('m-step-next').click();
     await snap(page, 'mob-exec');
