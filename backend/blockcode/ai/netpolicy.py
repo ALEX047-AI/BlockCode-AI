@@ -13,8 +13,11 @@
 * gateway обращается только к фиксированным путям провайдера (``build_url``), поэтому
   не может использоваться как общий прокси.
 
-Ограничение: между проверкой DNS и соединением возможна подмена записи (DNS rebinding);
-это смягчается тем, что redirect запрещены, а запросы идут только на фиксированные пути.
+DNS rebinding (SECURITY_REPORT SEC-02): транспорты :class:`PinnedAsyncTransport` (AI Gateway) и
+:class:`PinnedTransport` (узел API Request) разрешают имя один раз, проверяют адреса и соединяются
+именно с проверенным IP (заголовок ``Host`` и SNI/проверка сертификата — по исходному имени).
+Если для адреса задан исходящий прокси окружения (``HTTPS_PROXY`` и т. п.), соединение идёт через
+прокси: имя разрешает прокси, поэтому защиту от rebinding в такой конфигурации обеспечивает он.
 """
 
 from __future__ import annotations
@@ -22,9 +25,13 @@ from __future__ import annotations
 import asyncio
 import ipaddress
 import socket
+import urllib.request
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from typing import Any
 from urllib.parse import urlsplit
+
+import httpx
 
 from ..config import get_settings
 from .models import is_loopback_host as is_loopback_host
@@ -53,6 +60,8 @@ class UrlCheck:
     host: str
     scheme: str
     warnings: list[str] = field(default_factory=list)
+    # Проверенный адрес для соединения (IP-литерал или первый адрес из DNS); пусто — не разрешался
+    address: str = ""
 
 
 def set_resolver_override(resolver: Resolver | None) -> None:
@@ -146,6 +155,7 @@ async def check_url(url: str, kind: str) -> UrlCheck:
     check = check_url_syntax(url, kind)
     try:
         ipaddress.ip_address(check.host)
+        check.address = check.host
         return check  # IP-литерал уже проверен
     except ValueError:
         pass
@@ -157,6 +167,7 @@ async def check_url(url: str, kind: str) -> UrlCheck:
         raise NetPolicyError(f"Не удалось разрешить имя хоста {check.host}")
     for addr in addresses:
         check_ip(ipaddress.ip_address(addr.split("%", 1)[0]), kind)
+    check.address = addresses[0].split("%", 1)[0]
     return check
 
 
@@ -165,3 +176,104 @@ def build_url(base_url: str, path: str) -> str:
     if not path.startswith("/") or ".." in path or "?" in path or "#" in path:
         raise NetPolicyError("Недопустимый путь запроса")
     return normalize_base_url(base_url) + path
+
+
+# ---------------------------------------------------------------------------- транспорты с привязкой IP
+
+def _origin_of(url: httpx.URL) -> str:
+    """``scheme://host[:port]`` запроса (без пути и параметров) — для проверки политикой."""
+    return normalize_base_url(str(url.copy_with(raw_path=b"/", fragment=None)))
+
+
+def _env_proxy(url: httpx.URL) -> str | None:
+    """Исходящий прокси окружения для адреса (как у httpx с trust_env) или None."""
+    proxies = urllib.request.getproxies()
+    proxy = proxies.get(url.scheme) or proxies.get("all")
+    if not proxy or urllib.request.proxy_bypass(url.host):
+        return None
+    return proxy
+
+
+def _pin(request: httpx.Request, check: UrlCheck) -> None:
+    host = request.url.host
+    if not check.address or check.address == host:
+        return
+    # Host уже выставлен httpx по исходному имени; SNI и проверка сертификата — тоже по нему.
+    request.url = request.url.copy_with(host=check.address)
+    request.extensions = {**request.extensions, "sni_hostname": host}
+
+
+class PinnedAsyncTransport(httpx.AsyncBaseTransport):
+    """Async-транспорт: проверка netpolicy и соединение с проверенным IP в одном шаге (SEC-02)."""
+
+    def __init__(self, kind: str, **transport_kwargs: Any) -> None:
+        self._kind = kind
+        self._kwargs = transport_kwargs
+        self._direct = httpx.AsyncHTTPTransport(**transport_kwargs)
+        self._proxied: dict[str, httpx.AsyncHTTPTransport] = {}
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        check = await check_url(_origin_of(request.url), self._kind)
+        proxy = _env_proxy(request.url)
+        if proxy:
+            inner = self._proxied.get(proxy)
+            if inner is None:
+                inner = self._proxied[proxy] = httpx.AsyncHTTPTransport(proxy=proxy, **self._kwargs)
+            return await inner.handle_async_request(request)
+        _pin(request, check)
+        return await self._direct.handle_async_request(request)
+
+    async def aclose(self) -> None:
+        await self._direct.aclose()
+        for t in self._proxied.values():
+            await t.aclose()
+
+
+def _check_sync(url: str, kind: str) -> UrlCheck:
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(check_url(url, kind))
+    box: dict[str, Any] = {}
+
+    def target() -> None:
+        try:
+            box["v"] = asyncio.run(check_url(url, kind))
+        except BaseException as exc:  # noqa: BLE001 — передаётся вызывающему
+            box["e"] = exc
+
+    import threading
+
+    t = threading.Thread(target=target)
+    t.start()
+    t.join()
+    if "e" in box:
+        raise box["e"]
+    result: UrlCheck = box["v"]
+    return result
+
+
+class PinnedTransport(httpx.BaseTransport):
+    """Синхронный вариант :class:`PinnedAsyncTransport` (узел API Request Agent Studio)."""
+
+    def __init__(self, kind: str, **transport_kwargs: Any) -> None:
+        self._kind = kind
+        self._kwargs = transport_kwargs
+        self._direct = httpx.HTTPTransport(**transport_kwargs)
+        self._proxied: dict[str, httpx.HTTPTransport] = {}
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        check = _check_sync(_origin_of(request.url), self._kind)
+        proxy = _env_proxy(request.url)
+        if proxy:
+            inner = self._proxied.get(proxy)
+            if inner is None:
+                inner = self._proxied[proxy] = httpx.HTTPTransport(proxy=proxy, **self._kwargs)
+            return inner.handle_request(request)
+        _pin(request, check)
+        return self._direct.handle_request(request)
+
+    def close(self) -> None:
+        self._direct.close()
+        for t in self._proxied.values():
+            t.close()

@@ -98,6 +98,13 @@ def _preview(value: Any) -> Any:
     return {"truncated": True, "preview": data[:2000]}
 
 
+def _default_http_transport(kind: str) -> Any:
+    """Транспорт API Request: соединение только с IP, прошедшим netpolicy (DNS rebinding, SEC-02)."""
+    from ..ai import netpolicy
+
+    return netpolicy.PinnedTransport(kind)
+
+
 def _run_coro(coro: Coroutine[Any, Any, Any]) -> Any:
     """Выполнить корутину из синхронного кода (в т.ч. если в потоке уже есть цикл событий)."""
     try:
@@ -511,7 +518,8 @@ class _Executor:
         if method != "GET" and cfg.get("send_input", True):
             kwargs["json"] = value
         try:
-            with httpx.Client(follow_redirects=False, timeout=timeout, transport=_http_transport) as client:
+            transport = _http_transport or _default_http_transport(kind)
+            with httpx.Client(follow_redirects=False, timeout=timeout, transport=transport) as client:
                 with client.stream(method, url, **kwargs) as resp:
                     chunks: list[bytes] = []
                     size = 0
@@ -551,8 +559,15 @@ class _Executor:
         literal = repr(json.loads(payload))
         code = f"INPUT = {literal}\n" + str(node.config["code"])
         timeout = min(float(node.config.get("timeout_s", 5)), max(0.1, self.remaining_s()))
-        result = run_isolated({"main.py": code}, "main.py", stdin=[payload],
-                              limits=SandboxLimits(timeout_s=timeout), cancel=self.cancel)
+        from ..accounts.quotas import QuotaExceeded, RateLimited, run_slot
+
+        try:
+            # Квоты запусков облачного режима действуют и для кода из workflow (SEC-06)
+            with run_slot():
+                result = run_isolated({"main.py": code}, "main.py", stdin=[payload],
+                                      limits=SandboxLimits(timeout_s=timeout), cancel=self.cancel)
+        except (RateLimited, QuotaExceeded) as exc:
+            raise NodeError(f"Квота запусков кода: {exc.message}") from exc
         data = result.model_dump(mode="json") if hasattr(result, "model_dump") else dict(result)
         status = data.get("status")
         if status != "ok":

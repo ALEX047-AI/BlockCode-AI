@@ -33,6 +33,7 @@ from . import (
     routes_settings,
     routes_workflows,
 )
+from .security_headers import SecurityHeadersMiddleware
 
 V2 = "/api/v2"
 
@@ -258,6 +259,8 @@ def create_app() -> FastAPI:
     app.add_middleware(AuthMiddleware)
     # Внешний слой (добавляется последним): Host и лимит тела проверяются до CORS и маршрутов.
     app.add_middleware(GuardMiddleware)
+    # Самый внешний слой: заголовки безопасности получают все ответы, включая отказы Guard (SEC-03).
+    app.add_middleware(SecurityHeadersMiddleware)
     return app
 
 

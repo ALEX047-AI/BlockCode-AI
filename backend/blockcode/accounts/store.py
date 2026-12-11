@@ -216,11 +216,28 @@ def oldest_attempt(scope: str, key: str, window_s: float) -> float | None:
     return None if row[0] is None else float(row[0])
 
 
-def add_attempt(scope: str, key: str, window_s: float) -> None:
+def reserve_attempt(scope: str, key: str, window_s: float, limit: int) -> int | None:
+    """Атомарно: проверка лимита и запись попытки в одной транзакции (SEC-01, без TOCTOU).
+
+    Возвращает id записанной попытки или None, если лимит окна уже исчерпан (ничего не записано).
+    """
     now = time.time()
     with transaction() as conn:
-        conn.execute("INSERT INTO auth_attempts(scope, key, at) VALUES(?,?,?)", (scope, key, now))
+        row = conn.execute("SELECT COUNT(*) FROM auth_attempts WHERE scope=? AND key=? AND at>?",
+                           (scope, key, now - window_s)).fetchone()
+        if int(row[0]) >= limit:
+            return None
+        cur = conn.execute("INSERT INTO auth_attempts(scope, key, at) VALUES(?,?,?)", (scope, key, now))
         conn.execute("DELETE FROM auth_attempts WHERE at<?", (now - 2 * window_s,))
+        return int(cur.lastrowid or 0)
+
+
+def release_attempts(ids: list[int]) -> None:
+    """Снимает резерв попыток (вход удался — попытка не считается неудачной)."""
+    if not ids:
+        return
+    with transaction() as conn:
+        conn.executemany("DELETE FROM auth_attempts WHERE id=?", [(i,) for i in ids])
 
 
 def clear_attempts(scope: str, key: str) -> None:

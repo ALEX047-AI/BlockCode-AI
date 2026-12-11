@@ -108,7 +108,7 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 | POST `/ai/estimate` | `{profile_id?, model?, input_tokens, max_tokens}` | `{input_tokens, max_tokens, cost_usd?: float, note}` |
 | GET/PUT `/projects/{pid}/ai-policy` | `ProjectAiPolicy {profile_id?, fallback_chain: str[], fallback: "deny"|"ask"|"allow", never_send: str[], external_consent_given: bool, require_review: true}` | то же |
 | POST `/projects/{pid}/ai/context-preview` | `ChatRequest` | `{profile, model, kind, destination, items: [{type, ref, tokens}], excluded: [{ref, reason}], input_tokens, cost}` |
-| POST `/projects/{pid}/ai/chat` | `ChatRequest {feature, messages: [{role, content}], context: {files?: str[], selection?: {path, start_line, end_line}, entity_id?, include_graph?, include_diagnostics?, run_id?}, fallback_consent?: profile_id}` | SSE: `meta {request_id, profile, model, kind}`, `delta {text}`, `fallback_required {...}`, `consent_required {...}`, `done {text, usage?, proposals: [{path, content}]}`, `error {status, message}` |
+| POST `/projects/{pid}/ai/chat` | `ChatRequest {feature, messages: [{role, content}], context: {files?: str[], selection?: {path, start_line, end_line}, entity_id?, include_graph?, include_diagnostics?, run_id?}, fallback_consent?: profile_id}` | SSE: `meta {request_id, profile, model, kind}`, `delta {text}`, `fallback_required {...}`, `consent_required {...}`, `done {text, usage?, proposals: [{path, content}]}`, `error {status, message}`. `request_id`, занятый активным запросом, → 409 `request_id_in_use` |
 | POST `/ai/requests/{request_id}/cancel` | — | `{cancelled}` |
 
 `ModelInfo {id, name?, context_length?, capabilities: str[], pricing?: {in_per_1m, out_per_1m}, installed?, description?}`.
@@ -192,15 +192,15 @@ LogicSpec — `{steps: [{op, ...}]}`, операции: `validate_non_empty`, `v
 | POST `/auth/register` | `{email, password, name}` | 201 `{user}` + cookie `bc_session`, `bc_csrf`. Ошибки: 403 `cloud_only` / `registration_closed`, 409 `email_taken`, 422 `invalid_email` / `weak_password` / `invalid_name`, 429 `rate_limited` |
 | POST `/auth/login` | `{email, password}` | `{user}` + новые cookie (всегда новая сессия; сессия из прежней cookie отзывается). 401 `invalid_credentials` (одинаково для неизвестного email и неверного пароля), 429 `rate_limited` (`details.retry_after`) |
 | POST `/auth/logout` | — (с сессией нужен `X-CSRF-Token`) | `{logged_out: true}`, сессия отозвана, cookie очищены |
-| POST `/auth/password-reset/request` | `{email}` | `{requested: true}` (одинаково для любого email) — только при настроенном SMTP; без него 503 `email_unavailable` |
+| POST `/auth/password-reset/request` | `{email}` | `{requested: true}` (одинаково для любого email; письмо отправляется в фоне, ошибка доставки только журналируется) — только при настроенном SMTP; без него 503 `email_unavailable`; 429 `rate_limited` |
 | POST `/auth/password-reset/confirm` | `{token, new_password}` | `{reset: true}`; все сессии пользователя отзываются. 422 `invalid_reset_token` / `weak_password` |
 | GET `/account` | — | `AccountUser` |
 | PATCH `/account` | `{name}` | `AccountUser` |
-| POST `/account/password` | `{current_password, new_password}` | `{changed: true, revoked_sessions: int}` (прочие сессии отзываются). 403 `invalid_password` |
+| POST `/account/password` | `{current_password, new_password}` | `{changed: true, revoked_sessions: int}` (прочие сессии отзываются). 403 `invalid_password`, 429 `rate_limited` (неверный текущий пароль — не более `BLOCKCODE_LOGIN_MAX_PER_ACCOUNT` за окно) |
 | GET `/account/sessions` | — | `AccountSession[] {id, created_at, last_seen_at, expires_at, user_agent, ip, current}` |
 | DELETE `/account/sessions/{session_id}` | — | `{revoked: true, current: bool}`; чужая/неизвестная — 404 `session_not_found` |
 | GET `/account/export` | — | `application/zip`: `account.json`, `settings.json`, `ai_profiles.json` (без ключей и `key_ref`), `projects/<pid>.bcproj.zip` |
-| POST `/account/delete` | `{password}` | `{deleted: true}` — пользователь и все его данные удаляются в одной транзакции; 403 `invalid_password` |
+| POST `/account/delete` | `{password}` | `{deleted: true}` — пользователь и все его данные удаляются в одной транзакции; 403 `invalid_password`, 429 `rate_limited` (тот же лимит проверок пароля) |
 
 `AccountUser = {id, email, name, created_at, password_changed_at}`. Маршруты `/account*`, `/auth/register|login|password-reset/*` в режиме local → 403 `cloud_only`.
 Сессия: срок бездействия `BLOCKCODE_SESSION_IDLE_HOURS` (168) со скользящим продлением, абсолютный срок `BLOCKCODE_SESSION_ABSOLUTE_DAYS` (30). Cookie: `HttpOnly` (`bc_session`), `SameSite=Lax`, `Path=/`, `Secure` — по `BLOCKCODE_COOKIE_SECURE` (`auto` — при https).
