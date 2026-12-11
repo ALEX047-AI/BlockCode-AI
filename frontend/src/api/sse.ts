@@ -4,6 +4,7 @@
  */
 import { ApiError } from './errors';
 import { API_BASE, buildUrl, toApiError } from './http';
+import { csrfHeaders, noteAuthFailure } from './session';
 
 export interface RawSseEvent {
   event: string;
@@ -123,7 +124,7 @@ export async function streamSse<T extends ParsedSseEvent>(path: string, opts: St
   try {
     res = await fetch(buildUrl(API_BASE + path), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', ...csrfHeaders('POST') },
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
       signal: ctrl.signal,
     });
@@ -136,7 +137,11 @@ export async function streamSse<T extends ParsedSseEvent>(path: string, opts: St
   }
   clearTimeout(timer);
   try {
-    if (!res.ok) throw await toApiError(res);
+    if (!res.ok) {
+      const err = await toApiError(res);
+      noteAuthFailure(err.status, err.code);
+      throw err;
+    }
     if (!res.body) throw new ApiError(res.status, 'empty_stream', 'Пустой поток ответа');
     const reader = res.body.getReader();
     const decoder = new TextDecoder();

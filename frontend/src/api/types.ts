@@ -812,3 +812,50 @@ export interface InboxItem {
   at: string;
   ref: string;
 }
+
+/* -------------------------------------------------------- режим и учётные записи (CONTRACT §9) */
+
+export type AppMode = 'local' | 'cloud';
+
+export interface AccountUser {
+  id: string;
+  email: string;
+  name: string;
+  created_at: string;
+  password_changed_at: string;
+}
+
+export interface SystemInfo {
+  mode: AppMode;
+  version: string;
+  auth_required: boolean;
+  user: AccountUser | null;
+  features: {
+    accounts: boolean;
+    registration: boolean;
+    password_reset_email: boolean;
+    password_reset_admin: boolean;
+    email_verification: boolean;
+    test_provider: boolean;
+    ai_loopback: boolean;
+    ai_private_networks: boolean;
+  };
+  quotas: {
+    projects: number;
+    project_bytes: number;
+    file_bytes: number;
+    runs_per_minute: number;
+    concurrent_runs: number;
+  } | null;
+  ignored_settings: string[];
+}
+
+export interface AccountSession {
+  id: string;
+  created_at: string;
+  last_seen_at: string;
+  expires_at: string;
+  user_agent: string;
+  ip: string;
+  current: boolean;
+}

@@ -7,6 +7,7 @@ import { useProject } from '../api/hooks';
 import { useBackendStore } from '../api/health';
 import { STUDIOS, studioPath } from './studios';
 import { AiChip } from './AiChip';
+import { UserMenu } from '../account/UserMenu';
 import { useShellLocation } from './useShellLocation';
 import { BC_EVENTS, emitBcEvent, openCommandPalette } from './events';
 import type { Projection } from '../state/types';
@@ -120,6 +121,7 @@ export function TopBar() {
         label={t('shell.settings')}
         onClick={() => navigate(routePid ? `/p/${encodeURIComponent(routePid)}/settings` : '/settings')}
       />
+      <UserMenu />
       <RunButton />
     </header>
   );

@@ -8,6 +8,7 @@
 #
 # E2E: скрипты frontend/e2e/*.mjs запускают Chrome по пути из CHROME (по умолчанию /usr/bin/google-chrome).
 # Для каждого скрипта поднимается свой backend с чистым каталогом данных и тестовым AI-провайдером (эхо, без сети).
+# cloud-accounts запускается с BLOCKCODE_MODE=cloud. Порт backend — E2E_PORT (по умолчанию 8781).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -38,10 +39,12 @@ run_frontend() {
 
 run_e2e() {
   [ -f "$ROOT/frontend/dist/index.html" ] || (cd "$ROOT/frontend" && npx vite build)
-  local port=8781 failed=0
-  for script in foundation-smoke studios-code-blocks studios-map-exec studios-agents-app ai mobile-tablet full-scenario visual-qa; do
+  local port="${E2E_PORT:-8781}" failed=0
+  for script in foundation-smoke studios-code-blocks studios-map-exec studios-agents-app ai mobile-tablet full-scenario visual-qa cloud-accounts; do
     local data; data="$(mktemp -d)"
-    BLOCKCODE_DATA_DIR="$data" BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATIC_DIR="$ROOT/frontend/dist" \
+    # cloud-accounts — облачный режим (вход обязателен, тестовый провайдер в облаке недоступен)
+    local mode=local; [ "$script" = cloud-accounts ] && mode=cloud
+    BLOCKCODE_MODE="$mode" BLOCKCODE_DATA_DIR="$data" BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATIC_DIR="$ROOT/frontend/dist" \
       "$PY" -m uvicorn blockcode.api.app:app --host 127.0.0.1 --port "$port" --log-level warning &
     local pid=$!
     for _ in $(seq 1 50); do curl -fs "http://127.0.0.1:$port/api/health" >/dev/null 2>&1 && break; sleep 0.2; done

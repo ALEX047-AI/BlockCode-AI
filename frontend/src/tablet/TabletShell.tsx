@@ -14,6 +14,7 @@ import { useInbox, useProject } from '../api/hooks';
 import { isApiError } from '../api/errors';
 import { StudioTabs, RunButton } from '../shell/TopBar';
 import { AiChip } from '../shell/AiChip';
+import { UserMenu } from '../account/UserMenu';
 import { BackendBanner } from '../shell/BackendBanner';
 import { CommandPalette } from '../shell/CommandPalette';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
@@ -90,6 +91,7 @@ export default function TabletShell() {
         <Link to={routePid ? `/p/${encodeURIComponent(routePid)}/settings` : '/settings'} className="bc-tablet-bar__link" aria-label={tt('settings')}>
           <Icon icon={Settings} size={20} />
         </Link>
+        <UserMenu compact />
       </header>
       <BackendBanner />
       <main className="bc-shell__content bc-tablet__content" id="bc-main">
