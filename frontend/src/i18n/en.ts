@@ -79,8 +79,6 @@ export const en = {
     exec: 'Execution',
     agents: 'Agents',
     app: 'App',
-    pending: '“{{name}}” studio arrives in the next increment',
-    pendingDesc: 'The IDE foundation is ready: project, UPG, dock panels and navigation work. The studio itself comes later — no fakes.',
   },
   workspace: {
     notFound: 'Project not found',
@@ -231,8 +229,6 @@ export const en = {
   mobile: {
     tabsLabel: 'Sections',
     tabs: { projects: 'Projects', inbox: 'Inbox', code: 'Code', map: 'Map', ai: 'AI' },
-    pendingTitle: 'Mobile studio is in development',
-    pendingDesc: 'On a phone you can use projects, inbox and settings for now. Open the project on a computer or tablet.',
   },
   hub: {
     demo: 'demo',

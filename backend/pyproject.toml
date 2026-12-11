@@ -37,7 +37,7 @@ target-version = "py312"
 extend-exclude = ["research/datasets", "tests/fixtures"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "C4"]
 ignore = ["E501", "B008"]
 
 [tool.mypy]

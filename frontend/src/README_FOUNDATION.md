@@ -25,7 +25,7 @@
 Файл `src/studios/<папка>/index.tsx`, **default-экспорт** компонента с props `StudioProps { pid }`
 (`import type { StudioProps } from '../../shell/StudioWorkspace'`). Соответствие: `blocks`, `code`,
 `map → studios/arch`, `exec`, `agents`, `app`. Модуль грузится лениво; сбой студии ловит `ErrorBoundary`.
-Сейчас в каждой — честная заглушка `StudioPlaceholder`; замените её своей реализацией.
+Все шесть студий реализованы; новая студия подключается так же (см. docs/DEVELOPER_GUIDE, §4.4).
 
 ## 2. Проекция reveal (UPG)
 
