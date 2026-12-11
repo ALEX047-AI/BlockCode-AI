@@ -59,13 +59,16 @@ def analyze_stored(pid: str) -> dict[str, Any]:
     return out
 
 
-@router.get("/projects/{pid}/graph", summary="UPG проекта и устаревшие файлы")
-def get_graph(pid: str) -> dict[str, Any]:
-    graph, analyzed = store.get_graph_state(pid)
-    if graph is None:
-        graph = UPGGraph(project_id=pid)
-    return {"graph": graph.model_dump(mode="json"), "stale": store.graph_stale(pid, graph),
-            "analyzed_revision": analyzed}
+@router.get("/projects/{pid}/graph", summary="UPG проекта и устаревшие файлы",
+            responses={200: {"description": "{graph: UPGGraph, stale: {путь: причина}, analyzed_revision}"}})
+def get_graph(pid: str) -> Response:
+    # Тело собирается из сохранённого JSON графа без моделей Pydantic и jsonable_encoder: на проекте
+    # ≈ 50 тыс. строк это сокращает ответ в разы (docs/QA/PERFORMANCE.md, «Узкие места»). Формат не меняется.
+    raw, versions, analyzed = store.get_graph_json(pid)
+    stale = store.stale_by_versions(pid, versions)
+    body = ('{"graph":' + raw + ',"stale":' + json.dumps(stale, ensure_ascii=False)
+            + ',"analyzed_revision":' + json.dumps(analyzed) + "}")
+    return Response(content=body.encode("utf-8"), media_type="application/json")
 
 
 @router.get("/projects/{pid}/graph/outline", summary="Символы файла")

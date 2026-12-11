@@ -25,6 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..config import get_settings
 from ..core.upg import (
+    UPG_SCHEMA_VERSION,
     Confidence,
     Origin,
     UPGEdge,
@@ -532,6 +533,34 @@ def get_graph_state(pid: str) -> tuple[UPGGraph | None, int | None]:
     with reading() as conn:
         _project_row(conn, pid)
         return _load_graph(conn, pid)
+
+
+def get_graph_json(pid: str) -> tuple[str, dict[str, str], int | None]:
+    """UPG проекта как JSON-текст для ``GET graph`` без построения моделей Pydantic.
+
+    Граф текущей схемы хранится в виде ``UPGGraph.model_dump_json()`` и отдаётся как есть: разбор в модели и
+    повторная сериализация занимали основную часть времени ответа на больших проектах (OPE-005,
+    docs/QA/PERFORMANCE.md). Граф прежней схемы проходит ``migrate_graph``. Возвращает (JSON графа,
+    file_versions, analyzed_revision); для проекта без графа — пустой граф.
+    """
+    with reading() as conn:
+        _project_row(conn, pid)
+        row = conn.execute("SELECT graph, analyzed_revision FROM project_graphs WHERE project_id=?",
+                           (pid,)).fetchone()
+    if row is None:
+        empty = UPGGraph(project_id=pid)
+        return empty.model_dump_json(), {}, None
+    raw: str = row["graph"]
+    data = json.loads(raw)
+    if data.get("schema_version") != UPG_SCHEMA_VERSION:
+        graph = migrate_graph(data)
+        return graph.model_dump_json(), dict(graph.file_versions), row["analyzed_revision"]
+    return raw, dict(data.get("file_versions") or {}), row["analyzed_revision"]
+
+
+def stale_by_versions(pid: str, file_versions: dict[str, str]) -> dict[str, str]:
+    """Как :func:`graph_stale`, но по одним ``file_versions`` графа."""
+    return graph_stale(pid, UPGGraph(project_id=pid, file_versions=file_versions))
 
 
 def save_graph(pid: str, graph: UPGGraph) -> None:

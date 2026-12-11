@@ -370,9 +370,11 @@ class ProjectAnalyzer:
     def _collect_bodies(self, mod: _Module) -> None:
         module_level = [s for s in mod.tree.body
                         if not isinstance(s, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)]
-        rebound_globally = {n for node in ast.walk(mod.tree) if isinstance(node, ast.Global) for n in node.names}
-        mod.instances = {k: v for k, v in self._instance_types(mod, module_level, set()).items()
-                         if k not in rebound_globally}
+        module_nodes = [n for stmt in module_level for n in ast.walk(stmt)]
+        mod.instances = self._instance_types(mod, module_nodes, set())
+        if mod.instances:  # полный обход модуля — только когда есть кандидаты
+            rebound = {n for node in ast.walk(mod.tree) if isinstance(node, ast.Global) for n in node.names}
+            mod.instances = {k: v for k, v in mod.instances.items() if k not in rebound}
         for stmt in mod.tree.body:
             if isinstance(stmt, ast.FunctionDef | ast.AsyncFunctionDef):
                 self._scan_function(mod, stmt, mod.defs[stmt.name], None)
@@ -384,30 +386,29 @@ class ProjectAnalyzer:
                 # module-level statements: calls from module scope
                 self._scan_calls(mod, stmt, mod.node_id, None, set(), mod.instances)
 
-    def _instance_types(self, mod: _Module, stmts: list[ast.stmt], shadowed: set[str],
+    def _instance_types(self, mod: _Module, nodes: list[ast.AST], shadowed: set[str],
                         excluded: frozenset[str] = frozenset()) -> dict[str, str]:
-        """Имена, все связывания которых в ``stmts`` — ``имя = Класс(...)`` одного класса проекта.
+        """Имена, все связывания которых среди ``nodes`` — ``имя = Класс(...)`` одного класса проекта.
 
         Любое другое связывание имени (параметр, цикл, ``with``, распаковка, ``+=``, другой класс)
         исключает его: тип выводится только там, где он однозначен без исполнения кода.
         """
         stores: dict[str, int] = {}
         typed: dict[str, list[str]] = {}
-        for stmt in stmts:
-            for node in ast.walk(stmt):
-                if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-                    stores[node.id] = stores.get(node.id, 0) + 1
-                elif isinstance(node, ast.arg | ast.alias):
-                    name = node.arg if isinstance(node, ast.arg) else (node.asname or node.name.split(".")[0])
-                    stores[name] = stores.get(name, 0) + 2  # параметр/импорт — никогда не тип экземпляра
-                elif isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
-                    stores[node.name] = stores.get(node.name, 0) + 2
-                if isinstance(node, ast.Assign | ast.AnnAssign) and node.value is not None:
-                    targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-                    if len(targets) == 1 and isinstance(targets[0], ast.Name) and isinstance(node.value, ast.Call):
-                        cid = self._class_of_call(mod, node.value, shadowed)
-                        if cid:
-                            typed.setdefault(targets[0].id, []).append(cid)
+        for node in nodes:
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                stores[node.id] = stores.get(node.id, 0) + 1
+            elif isinstance(node, ast.arg | ast.alias):
+                name = node.arg if isinstance(node, ast.arg) else (node.asname or node.name.split(".")[0])
+                stores[name] = stores.get(name, 0) + 2  # параметр/импорт — никогда не тип экземпляра
+            elif isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+                stores[node.name] = stores.get(node.name, 0) + 2
+            if isinstance(node, ast.Assign | ast.AnnAssign) and node.value is not None:
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                if len(targets) == 1 and isinstance(targets[0], ast.Name) and isinstance(node.value, ast.Call):
+                    cid = self._class_of_call(mod, node.value, shadowed)
+                    if cid:
+                        typed.setdefault(targets[0].id, []).append(cid)
         return {name: cids[0] for name, cids in typed.items()
                 if len(set(cids)) == 1 and stores.get(name, 0) == len(cids) and name not in excluded}
 
@@ -458,9 +459,13 @@ class ProjectAnalyzer:
 
     def _scan_function(self, mod: _Module, fn: ast.FunctionDef | ast.AsyncFunctionDef, fid: str,
                        cls: str | None) -> None:
+        # Один обход тела функции на все проходы: ast.walk — основная доля времени анализа (OPE-005).
+        body_nodes = [n for stmt in fn.body for n in ast.walk(stmt)]
+        header: list[ast.AST] = [fn.args, *fn.decorator_list, *([fn.returns] if fn.returns else [])]
+        fn_nodes = [n for h in header for n in ast.walk(h)] + body_nodes
         local_names = {a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs}
         globals_declared: set[str] = set()
-        for node in ast.walk(fn):
+        for node in fn_nodes:
             if isinstance(node, ast.Global):
                 globals_declared.update(node.names)
             elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
@@ -468,21 +473,21 @@ class ProjectAnalyzer:
         local_names -= globals_declared
         params = frozenset(a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs)
         params |= {a.arg for a in (fn.args.vararg, fn.args.kwarg) if a is not None}
-        own = self._instance_types(mod, list(fn.body), local_names, params | globals_declared)
+        own = self._instance_types(mod, body_nodes, local_names, params | globals_declared)
         instances = {**{k: v for k, v in mod.instances.items() if k not in local_names}, **own}
-        for node in ast.walk(fn):
+        for node in fn_nodes:
             if isinstance(node, ast.Name) and node.id in mod.variables:
                 if isinstance(node.ctx, ast.Store) and node.id in globals_declared:
                     self._edge(EdgeKind.WRITES, fid, mod.variables[node.id], node, mod.path)
                 elif isinstance(node.ctx, ast.Load) and node.id not in local_names:
                     self._edge(EdgeKind.READS, fid, mod.variables[node.id], node, mod.path)
-        for stmt in fn.body:
-            self._scan_calls(mod, stmt, fid, cls, local_names, instances)
+        self._scan_calls(mod, fn, fid, cls, local_names, instances, nodes=body_nodes)
 
     def _scan_calls(self, mod: _Module, root: ast.AST, caller: str, cls: str | None,
-                    local_names: set[str], instances: dict[str, str] | None = None) -> None:
+                    local_names: set[str], instances: dict[str, str] | None = None,
+                    nodes: list[ast.AST] | None = None) -> None:
         instances = instances or {}
-        for node in ast.walk(root):
+        for node in (nodes if nodes is not None else ast.walk(root)):
             if not isinstance(node, ast.Call):
                 continue
             func = node.func

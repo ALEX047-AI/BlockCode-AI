@@ -92,3 +92,28 @@ def test_graph_isolation(client):
     edge = client.get(f"{V2}/projects/{a}/graph").json()["graph"]["edges"][0]
     r = client.post(f"{V2}/projects/{b}/graph/edges/{edge['id']}/review", json={"decision": "reject"})
     assert r.status_code == 404
+
+
+def test_get_graph_raw_json_matches_model_and_migrates_legacy(client):
+    """GET graph отдаёт сохранённый JSON без моделей (OPE-005): тело совпадает с сериализацией модели."""
+    import json as _json
+
+    from blockcode.storage import projects as store
+    from blockcode.storage.db import transaction
+
+    pid = _project(client)
+    empty = client.get(f"{V2}/projects/{pid}/graph")
+    assert empty.headers["content-type"].startswith("application/json")
+    client.post(f"{V2}/projects/{pid}/analyze")
+    body = client.get(f"{V2}/projects/{pid}/graph").json()
+    graph, analyzed = store.get_graph_state(pid)
+    assert body["graph"] == graph.model_dump(mode="json")
+    assert body["stale"] == store.graph_stale(pid, graph) and body["analyzed_revision"] == analyzed
+    # граф прежней схемы (upg/0.1) проходит migrate_graph
+    legacy = {"project_id": pid, "nodes": [{"id": "n1", "type": "module", "label": "m"}], "edges": []}
+    with transaction() as conn:
+        conn.execute("UPDATE project_graphs SET graph=? WHERE project_id=?", (_json.dumps(legacy), pid))
+    migrated = client.get(f"{V2}/projects/{pid}/graph").json()
+    assert migrated["graph"]["schema_version"] == "upg/1.1"
+    assert [n["id"] for n in migrated["graph"]["nodes"]] == ["n1"]
+    assert set(migrated["stale"].values()) == {"not_analyzed"}
