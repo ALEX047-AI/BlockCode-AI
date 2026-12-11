@@ -11,6 +11,8 @@
   системной инструкции, состав элементов;
 * самопроверка критериев оценки: эталонное объяснение должно получать оценку 1.0, пустой и посторонний
   ответ — низкую;
+* качество отбора контекста по эталонной разметке ``relevant_lines`` (OPE-005): полнота по релевантным файлам
+  и строкам, доля релевантных строк среди переданных, лишние файлы, место ошибки в результате запуска;
 * приватность на подготовленном проекте с поддельными секретами: исключение по ``never_send``, детектор
   секретов в файлах и маскирование секретов в сообщениях пользователя (TP/FP/FN).
 """
@@ -33,6 +35,58 @@ from .ai_common import (
 from .common import prf, save_csv, save_json, summarize, time_repeated
 
 VARIANTS = ("minimal", "case", "maximal")
+
+
+def relevance(case: dict[str, Any], bundle: Any, run: dict[str, Any] | None) -> dict[str, Any]:
+    """Качество отбора контекста по эталонной разметке ``relevant_lines`` (без вызова модели).
+
+    Строка считается переданной, если она входит в файл или выделение, попавшие в контекст. Метрики:
+    полнота по файлам и строкам, доля релевантных строк среди переданных строк кода (точность на уровне
+    строк), лишние файлы, наличие сведений о месте ошибки в результате запуска.
+    """
+    truth: dict[str, list[int]] = case["relevant_lines"]
+    covered: dict[str, set[int]] = {}
+    for item in bundle.items:
+        if item.type == "file":
+            n = len(case["files"].get(item.ref, "").splitlines())
+            covered.setdefault(item.ref, set()).update(range(1, n + 1))
+        elif item.type == "selection":
+            path, _, rng = item.ref.rpartition(":")
+            a, _, b = rng.partition("-")
+            covered.setdefault(path, set()).update(range(int(a), int(b) + 1))
+    rel_total = sum(len(v) for v in truth.values())
+    rel_hit = sum(1 for path, lines in truth.items() for ln in lines if ln in covered.get(path, set()))
+    sent = sum(len(v) for v in covered.values())
+    run_item = any(i.type == "run" for i in bundle.items)
+    err = (run or {}).get("error") or {}
+    return {
+        "relevant_files": len(truth), "relevant_files_sent": sum(1 for p in truth if covered.get(p)),
+        "extra_files_sent": sum(1 for p in covered if p not in truth),
+        "relevant_lines": rel_total, "relevant_lines_sent": rel_hit, "code_lines_sent": sent,
+        "line_recall": round(rel_hit / rel_total, 4) if rel_total else None,
+        "line_precision": round(rel_hit / sent, 4) if sent else None,
+        "run_sent": run_item,
+        "error_line_in_run": bool(run_item and err.get("line") == case["error_line"]),
+    }
+
+
+def relevance_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for v in VARIANTS:
+        rs = [r["relevance"] for r in rows if r["variant"] == v]
+        rl = sum(r["relevant_lines"] for r in rs)
+        out[v] = {
+            "cases": len(rs),
+            "file_recall": f"{sum(r['relevant_files_sent'] for r in rs)}/{sum(r['relevant_files'] for r in rs)}",
+            "line_recall_micro": round(sum(r["relevant_lines_sent"] for r in rs) / rl, 4) if rl else None,
+            "line_precision_micro": round(sum(r["relevant_lines_sent"] for r in rs)
+                                          / max(1, sum(r["code_lines_sent"] for r in rs)), 4),
+            "cases_all_relevant_lines_sent": sum(r["relevant_lines_sent"] == r["relevant_lines"] for r in rs),
+            "extra_files_sent": sum(r["extra_files_sent"] for r in rs),
+            "run_sent": sum(r["run_sent"] for r in rs),
+            "error_line_in_run": sum(r["error_line_in_run"] for r in rs),
+        }
+    return out
 BUILD_REPEATS = 5  # повторения замера времени build_context (прогрев + 5, медиана и IQR)
 IRRELEVANT_ANSWER = "Попробуйте перезапустить компьютер и обновить браузер. Если не поможет, обратитесь в поддержку."
 
@@ -78,6 +132,7 @@ def context_sizes() -> dict[str, Any]:
                         "excluded": [e["reason"] for e in bundle.excluded],
                         "system_chars": len(system),
                         "build_ms_median": build_ms["median"], "build_ms_iqr": build_ms["iqr"],
+                        "relevance": relevance(case, bundle, run if req.context.run_id else None),
                     })
                 ref = score_answer(case["reference"], case["criteria"])
                 empty = score_answer("", case["criteria"])
@@ -90,6 +145,7 @@ def context_sizes() -> dict[str, Any]:
     by_variant = {v: summarize([r["input_tokens"] for r in rows if r["variant"] == v]) for v in VARIANTS}
     build_time = {v: summarize([r["build_ms_median"] for r in rows if r["variant"] == v]) for v in VARIANTS}
     return {"rows": rows, "by_variant_input_tokens": by_variant, "by_variant_build_ms": build_time,
+            "relevance_by_variant": relevance_summary(rows),
             "build_repeats": BUILD_REPEATS, "dataset_checks": dataset_checks,
             "scorer_checks": scorer_checks, "context_limit": resolved.params.context_limit,
             "max_tokens": resolved.params.max_tokens}
@@ -175,9 +231,12 @@ def run() -> dict[str, Any]:
         "context": sizes, "secrets": secrets,
     }
     save_json("exp8_ai_context.json", data)
-    save_csv("exp8_context_sizes.csv", sizes["rows"])
+    save_csv("exp8_context_sizes.csv", [{**{k: v for k, v in r.items() if k != "relevance"},
+                                         **{f"rel_{k}": v for k, v in r["relevance"].items()}}
+                                        for r in sizes["rows"]])
     save_csv("exp8_secrets_files.csv", secrets["files"])
     return {"by_variant_input_tokens": sizes["by_variant_input_tokens"],
+            "relevance_by_variant": sizes["relevance_by_variant"],
             "by_variant_build_ms": sizes["by_variant_build_ms"],
             "dataset_ok": f"{sum(c['ok'] for c in sizes['dataset_checks'])}/{len(sizes['dataset_checks'])}",
             "scorer_reference_full": sum(c["reference"] == 1.0 for c in sizes["scorer_checks"]),

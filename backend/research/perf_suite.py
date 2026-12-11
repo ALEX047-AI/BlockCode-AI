@@ -483,6 +483,8 @@ def part_ui(ctx: dict[str, Any]) -> dict[str, Any]:
             settings = api.call("GET", "/settings")
             api.call("PUT", "/settings", json={**settings, "onboarding_done": True})
             pids = {name: load_project(api, name, files) for name, files in ctx["projects"].items()}
+            for pid in pids.values():  # карта показывает сохранённый UPG
+                api.call("POST", f"/projects/{pid}/analyze")
         finally:
             api.close()
         env = {**os.environ, "BC_URL": f"http://127.0.0.1:{port + 3}", "BC_PERF_PIDS": json.dumps(pids),
@@ -569,8 +571,8 @@ def save(name: str, data: Any) -> Path:
     return path
 
 
-def save_metrics(rows: list[dict[str, Any]], parts: tuple[str, ...]) -> Path:
-    path = PERF_RESULTS / "perf_metrics.csv"
+def save_metrics(rows: list[dict[str, Any]], parts: tuple[str, ...], tag: str = "") -> Path:
+    path = PERF_RESULTS / f"perf_metrics{tag}.csv"
     old: list[dict[str, Any]] = []
     if path.is_file():  # части, которые в этом прогоне не запускались, сохраняются из прошлого прогона
         with path.open(encoding="utf-8", newline="") as fh:
@@ -591,7 +593,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--port", type=int, default=DEFAULT_PORT, help="используются порты port … port+4")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    ap.add_argument("--tag", default="", help="суффикс имён файлов результатов (например, before для замера «до»)")
     args = ap.parse_args(argv)
+    tag = f"_{args.tag}" if args.tag else ""
     parts = tuple(p for p in args.parts.split(",") if p)
     unknown = set(parts) - set(PARTS)
     if unknown:
@@ -602,7 +606,7 @@ def main(argv: list[str] | None = None) -> int:
                            "projects": projects}
     run_at = time.strftime("%Y-%m-%dT%H:%M:%S")
     env = perf_environment()
-    save("perf_environment.json", {**env, "run_at": run_at, "repeats": args.repeats, "warmup": args.warmup,
+    save(f"perf_environment{tag}.json", {**env, "run_at": run_at, "repeats": args.repeats, "warmup": args.warmup,
                                    "seed": args.seed, "projects": {k: describe(v) for k, v in projects.items()}})
     try:
         for part in parts:
@@ -610,7 +614,7 @@ def main(argv: list[str] | None = None) -> int:
             t0 = time.perf_counter()
             data = PART_FUNCS[part](ctx)
             wall = round(time.perf_counter() - t0, 1)
-            save(f"perf_{part}.json", {"part": part, "run_at": run_at, "repeats": args.repeats,
+            save(f"perf_{part}{tag}.json", {"part": part, "run_at": run_at, "repeats": args.repeats,
                                        "warmup": args.warmup, "seed": args.seed, "wall_s": wall, **data})
             print(f"   готово за {wall} с", flush=True)
     finally:
@@ -618,7 +622,7 @@ def main(argv: list[str] | None = None) -> int:
             shutil.rmtree(ctx["seeded_dir"], ignore_errors=True)
         for r in metrics.rows:
             r["run_at"] = run_at
-        save_metrics(metrics.rows, parts)
+        save_metrics(metrics.rows, parts, tag)
     print(f"Результаты: {PERF_RESULTS}")
     return 0
 
