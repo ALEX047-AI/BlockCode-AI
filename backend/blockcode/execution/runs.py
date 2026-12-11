@@ -380,7 +380,18 @@ def build_dynamic_contribution(project_id: str, result: RunResult, graph: UPGGra
         if gv is not None and gv != ver:
             return None
     ids = {n.id for n in graph.nodes}
+    node_file = {n.id: n.file for n in graph.nodes if n.file}
     from ..core.analyzer import module_name_for
+
+    def versions_of(*nids: str) -> dict[str, str]:
+        """Версии файлов концов связи: связь устаревает, когда любой из них меняется (merge_static)."""
+        out: dict[str, str] = {}
+        for nid in nids:
+            f = node_file.get(nid)
+            if f and f in result.file_versions:
+                out[f] = result.file_versions[f]
+        return out
+
 
     entry_module = node_id(NodeKind.MODULE, project_id, module_name_for(result.entry))
     attrs_base = {"run_id": result.run_id, "revision": result.revision}
@@ -399,12 +410,14 @@ def build_dynamic_contribution(project_id: str, result: RunResult, graph: UPGGra
             edges[eid].attrs["count"] += count
         else:
             edges[eid] = UPGEdge(id=eid, kind=EdgeKind.CALLS, source=src, target=dst, origin=Origin.EXECUTION,
-                                 dynamic=True, attrs={"count": count, **attrs_base})
+                                 dynamic=True, attrs={"count": count, **attrs_base,
+                                                      "file_versions": versions_of(src, dst)})
     if entry_module in ids:
         for dst, count in executed.items():
             eid = edge_id(EdgeKind.EXECUTES, entry_module, dst, "dynamic")
             edges[eid] = UPGEdge(id=eid, kind=EdgeKind.EXECUTES, source=entry_module, target=dst,
-                                 origin=Origin.EXECUTION, dynamic=True, attrs={"count": count, **attrs_base})
+                                 origin=Origin.EXECUTION, dynamic=True,
+                                 attrs={"count": count, **attrs_base, "file_versions": versions_of(entry_module, dst)})
     if not edges:
         return None
     return UPGGraph(project_id=project_id, file_versions=dict(result.file_versions), nodes=[],

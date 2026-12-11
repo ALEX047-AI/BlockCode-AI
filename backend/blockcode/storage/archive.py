@@ -881,7 +881,7 @@ def _build_graph(pid: str, files: dict[str, str], settings: dict[str, Any],
         if e.origin != Origin.STATIC_ANALYSIS and e.id not in eids and e.source in ids and e.target in ids:
             graph.edges.append(e)
             eids.add(e.id)
-    return graph
+    return store.drop_orphans(graph, set(files))
 
 
 def _free_id(conn: sqlite3.Connection, table: str, column: str, wanted: str, prefix: str) -> str:

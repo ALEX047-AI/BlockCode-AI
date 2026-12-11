@@ -258,7 +258,11 @@ def replace_file_contributions(graph: UPGGraph, partial: UPGGraph, files: Iterab
 
 
 def merge_contribution(graph: UPGGraph, contribution: UPGGraph, origin: Origin) -> UPGGraph:
-    """Replace all nodes/edges of a given non-static origin (blocks, execution, app builder...)."""
+    """Replace all nodes/edges of a given non-static origin (blocks, execution, app builder...).
+
+    Edges of other origins whose endpoints disappeared with the replaced nodes are dropped as well,
+    so the merged graph never contains dangling edges.
+    """
     nodes = [n for n in graph.nodes if n.origin != origin]
     ids = {n.id for n in nodes}
     for n in contribution.nodes:
@@ -271,6 +275,7 @@ def merge_contribution(graph: UPGGraph, contribution: UPGGraph, origin: Origin) 
         if e.id not in eids and e.source in ids and e.target in ids:
             edges.append(e)
             eids.add(e.id)
+    edges = [e for e in edges if e.source in ids and e.target in ids]
     return UPGGraph(project_id=graph.project_id, file_versions=dict(graph.file_versions), nodes=nodes, edges=edges)
 
 

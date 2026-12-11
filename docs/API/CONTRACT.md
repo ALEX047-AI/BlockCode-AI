@@ -60,6 +60,11 @@
 | GET `/projects/{pid}/graph/export` | — | JSON (attachment) |
 
 UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_analysis` (анализатор), `blocks` (Block → MAPS_TO код), `execution` (EXECUTES/CALLS dynamic), `workflow` (Agent/Tool/Workflow), `app_builder` (UIComponent/APIEndpoint/DataModel + GENERATED_FROM). Поле `attrs.ai_inferred=true` + `confidence=inferred` — вывод AI; `attrs.review="rejected"` — отклонённая связь.
+Виды связей на карте: `confirmed` (статический анализ или подтверждено ревью), `inferred` (эвристика анализатора),
+`dynamic` (`dynamic=true`, origin `execution`), `ai` (`attrs.ai_inferred`; после ревью `confirm` — confidence
+`confirmed`, источник AI сохраняется). Динамические связи хранят `attrs.file_versions` файлов своих концов и
+удаляются при повторном анализе, если любой из этих файлов изменился (OPE-005). Нестатические узлы, привязанные
+к удалённым файлам (например, блоки), удаляются при анализе.
 
 ## 3. Исполнение (`routes_exec.py`, `core/interpreter.py`, `core/sandbox.py`)
 | POST `/execute` | `{files: {path: content}, entry, stdin?: str[], limits?}` | `RunResult` (stateless) |
