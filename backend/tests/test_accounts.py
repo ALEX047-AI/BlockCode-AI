@@ -448,3 +448,46 @@ def test_admin_create_user_and_assign_local_data(data_dir, monkeypatch, capsys):
         assert [p["id"] for p in projects.list_projects()] == [local_pid]
     assert admin.main(["list-users"]) == 0
     assert "owner@example.org" in capsys.readouterr().out
+
+
+def test_smtp_sender_uses_starttls_and_reports_failures(cloud_settings, monkeypatch):
+    from blockcode.accounts import mail
+
+    with pytest.raises(mail.MailUnavailable):
+        mail.send_password_reset("a@example.org", "token", 60)  # SMTP не настроен
+    cloud_settings.smtp_host, cloud_settings.smtp_from = "smtp.example.org", "noreply@example.org"
+    cloud_settings.smtp_user, cloud_settings.smtp_password = "user", "pw"
+    sent: list[object] = []
+
+    class FakeSMTP:
+        def __init__(self, host, port, timeout):
+            assert (host, port) == ("smtp.example.org", 587)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def starttls(self, context):
+            sent.append("starttls")
+
+        def login(self, user, password):
+            sent.append(("login", user))
+
+        def send_message(self, msg):
+            sent.append(msg)
+
+    monkeypatch.setattr(mail.smtplib, "SMTP", FakeSMTP)
+    mail.send_password_reset("a@example.org", "https://ide.example.org/reset?token=t", 60)
+    assert sent[0] == "starttls" and sent[1] == ("login", "user")
+    msg = sent[2]
+    assert msg["To"] == "a@example.org" and "reset?token=t" in msg.get_content()
+
+    class BrokenSMTP(FakeSMTP):
+        def send_message(self, msg):
+            raise OSError("connection refused")
+
+    monkeypatch.setattr(mail.smtplib, "SMTP", BrokenSMTP)
+    with pytest.raises(mail.MailUnavailable):
+        mail.send_password_reset("a@example.org", "t", 60)

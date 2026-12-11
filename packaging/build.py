@@ -33,6 +33,9 @@ def main() -> None:
         "--paths", str(ROOT / "backend"),
         "--collect-submodules", "blockcode", "--collect-data", "blockcode",
         "--collect-submodules", "uvicorn",
+        # Argon2id для облачного режима (accounts/passwords.py): привязки на cffi
+        "--collect-submodules", "argon2", "--collect-submodules", "_argon2_cffi_bindings",
+        "--hidden-import", "_cffi_backend",
         "--add-data", f"{web}{sep}web",
         str(ROOT / "packaging" / "launcher.py"),
     ]

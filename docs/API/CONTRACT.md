@@ -11,7 +11,10 @@
 - Ни один ответ API не содержит API-ключей. Логи не содержат ключей, промптов и исходного кода.
 - Backend по умолчанию слушает только `127.0.0.1:8765`.
 - Защита входа (`GuardMiddleware`, `app.py`): заголовок `Host` только из `BLOCKCODE_ALLOWED_HOSTS` (DNS rebinding) → иначе 403 `forbidden_host`; лимит тела (8 МиБ, импорт — 50 МиБ, в том числе chunked) → 413 `limit_exceeded`; изменяющие запросы (POST/PUT/PATCH/DELETE) с заголовком `Origin` принимаются только с того же хоста, из `BLOCKCODE_CORS_ORIGINS` или с локального адреса из `BLOCKCODE_ALLOWED_HOSTS` (любой порт) → иначе 403 `forbidden_origin` (CSRF: «простые» запросы с чужих страниц). Запросы без `Origin` (CLI, тесты) не затрагиваются.
-- Каждый маршрутный модуль `blockcode/api/routes_<area>.py` экспортирует `router = APIRouter()` (префикс `/api/v2` добавляет `app.py`).
+- Каждый маршрутный модуль `blockcode/api/routes_<area>.py` экспортирует `router = APIRouter()` (префикс `/api/v2` добавляет `app.py`, он же подключает зависимость проверки владельца `accounts.access.enforce_ownership`).
+- **Режимы (OPE-005, §9):** `BLOCKCODE_MODE=local` (по умолчанию) — один неявный пользователь `local`, вход не нужен, поведение rc.1. `BLOCKCODE_MODE=cloud` — все `/api/*`, кроме `GET /api/health`, `GET /api/v2/health`, `/api/ready`, `/api/v2/ready`, `GET /api/v2/system` и `/api/v2/auth/*`, требуют сессию: без неё 401 `auth_required` (в том числе legacy `POST /api/analyze`, `POST /api/execute`). Сессия — HttpOnly cookie `bc_session`; изменяющие запросы с сессией несут заголовок `X-CSRF-Token` со значением cookie `bc_csrf` → иначе 403 `csrf_failed`.
+- **Изоляция (cloud и local):** проекты, AI-профили, журнал AI, состояние и назначения AI, настройки интерфейса принадлежат пользователю; всё, что принадлежит проекту, доступно только владельцу проекта. Чужой или несуществующий ресурс → 404 (`project_not_found`, `run_not_found`, `profile_not_found`, …), в облаке — до выполнения маршрута. Списки (`/projects`, `/ai/profiles`, `/ai/logs`, `/inbox`, `/settings`) содержат только данные текущего пользователя. Идентификаторы проектов глобально уникальны (slug), поэтому импорт или создание проекта с занятым чужим slug получает другой slug.
+- **Квоты (только cloud):** число проектов, суммарный размер файлов проекта (403 `quota_exceeded`, `details.quota`: `projects` | `project_bytes`), размер файла (`BLOCKCODE_QUOTA_FILE_BYTES`, 422 как прежде), частота и одновременность запусков кода (429 `rate_limited`, `details.quota`: `runs_per_minute` | `concurrent_runs`, `details.retry_after`).
 
 ## 1. Проекты и файлы (`routes_projects.py`, пакет `blockcode/storage`)
 | Метод и путь | Тело / параметры | Ответ |
@@ -100,7 +103,7 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 `ModelInfo {id, name?, context_length?, capabilities: str[], pricing?: {in_per_1m, out_per_1m}, installed?, description?}`.
 `FeatureId = assistant_chat|changeset_review|blocks_explain|map_questions|agents_llm|app_generation|project_summaries`; `FeatureAssignment {feature, profile_id, model?, params_override?}`.
 Стоимость: `(input_tokens·in_per_1m + max_tokens·out_per_1m)/1e6`; без цены — `cost_usd=null`, `note="оценка недоступна"`; локальное — `note="без оплаты провайдеру"`.
-Сетевая политика (SSRF): только http/https, без перенаправлений; loopback разрешён лишь для kind=`local`; частные сети — только при `BLOCKCODE_ALLOW_PRIVATE_AI=1`; link-local/metadata (169.254.0.0/16, fd00:ec2::254) запрещены всегда.
+Сетевая политика (SSRF): только http/https, без перенаправлений; loopback разрешён лишь для kind=`local`; частные сети — только при `BLOCKCODE_ALLOW_PRIVATE_AI=1`; link-local/metadata (169.254.0.0/16, fd00:ec2::254) запрещены всегда. В режиме cloud loopback и частные сети запрещены для любых профилей (это сеть облачного сервера, а не компьютер пользователя); `BLOCKCODE_ALLOW_LOOPBACK_AI`, `BLOCKCODE_ALLOW_PRIVATE_AI`, `BLOCKCODE_ENABLE_TEST_PROVIDER` игнорируются (перечислены в `GET /system` → `ignored_settings`).
 
 ### Changesets (все AI-изменения)
 | POST `/projects/{pid}/changesets` | `{title, explanation?, origin: {kind: "ai"|"user"|"app_builder", model?, profile_id?}, files: [{path, base_version?: str|null, new_content: str|null}]}` | `Changeset` |
@@ -136,6 +139,7 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 `UiNode {id, type: Container|Text|Heading|Button|Input|Textarea|Select|Checkbox|Image|Card|Table|Form|Navigation, props: {}, style: {}, events: {on_click?: {action: "call_api"|"navigate"|"set_text", route_id?, target?}}, responsive?: {}, children: UiNode[]}`.
 
 ## 7. Настройки и прочее (`routes_settings.py`)
+Настройки — пользовательские (таблица `user_settings`; данные rc.1 из `global_settings` перенесены пользователю `local`). «Входящие» — только по проектам текущего пользователя.
 | GET/PUT `/settings` | `GlobalSettings {theme: "dark"|"light"|"system", language: "ru"|"en", density: "compact"|"standard"|"comfortable", editor: {font_size, tab_size, word_wrap, minimap}, keymap: {}, layout: {}, privacy: {telemetry: false}, onboarding_done: bool}` |
 | GET `/inbox` | — | `InboxItem[] {id, kind: "approval"|"run_failed"|"changeset", project_id, title, at, ref}` |
 
@@ -160,3 +164,31 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 - `def ai_available(feature: str) -> bool`.
 
 `blockcode.core.analyzer` и `blockcode.core.upg` — уже реализованы (см. модули).
+
+`blockcode.accounts` (пользователи, OPE-005):
+- `current_user_id() -> str` — пользователь текущей операции (local — `"local"`; cloud без контекста — `NoUserContext`). Хранилища фильтруют по нему пользовательские данные.
+- `acting_as(user_id)` — контекстный менеджер (CLI, тесты); `context.spawn_context(fn)` — обёртка для `threading.Thread`, чтобы поток работал от имени пользователя запроса.
+- `access.check_access(path_params)` / `access.RESOLVERS` — проверка владельца по параметрам пути; новый параметр пути маршрута должен быть добавлен в таблицу (иначе падает `test_every_route_param_is_covered`).
+- `quotas.run_slot()` — слот запуска кода (частота и одновременность; в local не ограничивает).
+
+## 9. Режим, вход и учётные записи (`routes_auth.py`, пакет `blockcode/accounts`)
+| Метод и путь | Тело / параметры | Ответ |
+|---|---|---|
+| GET `/system` | — (публичный) | `SystemInfo {mode: "local"|"cloud", version, auth_required, user: AccountUser|null, features: {accounts, registration, password_reset_email, password_reset_admin, email_verification: false, test_provider, ai_loopback, ai_private_networks}, quotas: {projects, project_bytes, file_bytes, runs_per_minute, concurrent_runs}|null, ignored_settings: str[]}` |
+| GET `/auth/session` | — (публичный) | `{mode, authenticated, user: AccountUser|null, session_id|null}` (local: `authenticated=true`, `user=null`) |
+| POST `/auth/register` | `{email, password, name}` | 201 `{user}` + cookie `bc_session`, `bc_csrf`. Ошибки: 403 `cloud_only` / `registration_closed`, 409 `email_taken`, 422 `invalid_email` / `weak_password` / `invalid_name`, 429 `rate_limited` |
+| POST `/auth/login` | `{email, password}` | `{user}` + новые cookie (всегда новая сессия; сессия из прежней cookie отзывается). 401 `invalid_credentials` (одинаково для неизвестного email и неверного пароля), 429 `rate_limited` (`details.retry_after`) |
+| POST `/auth/logout` | — (с сессией нужен `X-CSRF-Token`) | `{logged_out: true}`, сессия отозвана, cookie очищены |
+| POST `/auth/password-reset/request` | `{email}` | `{requested: true}` (одинаково для любого email) — только при настроенном SMTP; без него 503 `email_unavailable` |
+| POST `/auth/password-reset/confirm` | `{token, new_password}` | `{reset: true}`; все сессии пользователя отзываются. 422 `invalid_reset_token` / `weak_password` |
+| GET `/account` | — | `AccountUser` |
+| PATCH `/account` | `{name}` | `AccountUser` |
+| POST `/account/password` | `{current_password, new_password}` | `{changed: true, revoked_sessions: int}` (прочие сессии отзываются). 403 `invalid_password` |
+| GET `/account/sessions` | — | `AccountSession[] {id, created_at, last_seen_at, expires_at, user_agent, ip, current}` |
+| DELETE `/account/sessions/{session_id}` | — | `{revoked: true, current: bool}`; чужая/неизвестная — 404 `session_not_found` |
+| GET `/account/export` | — | `application/zip`: `account.json`, `settings.json`, `ai_profiles.json` (без ключей и `key_ref`), `projects/<pid>.bcproj.zip` |
+| POST `/account/delete` | `{password}` | `{deleted: true}` — пользователь и все его данные удаляются в одной транзакции; 403 `invalid_password` |
+
+`AccountUser = {id, email, name, created_at, password_changed_at}`. Маршруты `/account*`, `/auth/register|login|password-reset/*` в режиме local → 403 `cloud_only`.
+Сессия: срок бездействия `BLOCKCODE_SESSION_IDLE_HOURS` (168) со скользящим продлением, абсолютный срок `BLOCKCODE_SESSION_ABSOLUTE_DAYS` (30). Cookie: `HttpOnly` (`bc_session`), `SameSite=Lax`, `Path=/`, `Secure` — по `BLOCKCODE_COOKIE_SECURE` (`auto` — при https).
+Администрирование без HTTP: `python -m blockcode.admin create-user | reset-password | list-users | assign-local-data | backup | verify-backup | restore` (см. SECURITY.md).

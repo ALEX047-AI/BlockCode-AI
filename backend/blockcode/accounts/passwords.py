@@ -7,32 +7,51 @@ PHC-строки (``$argon2id$v=19$m=...,t=...,p=...$соль$хеш``), поэ�
 
 from __future__ import annotations
 
-from argon2 import PasswordHasher
-from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
+import threading
+from typing import Any
 
-_hasher = PasswordHasher()  # type по умолчанию — Argon2id
-# Хеш для выравнивания времени ответа, когда пользователя с таким email нет
-_DUMMY_HASH = _hasher.hash("blockcode-dummy-password-for-timing")
+# argon2 загружается при первом использовании: локальный режим (и настольная сборка) его не требует,
+# а вычисление фиктивного хеша не задерживает запуск backend.
+_lock = threading.Lock()
+_state: dict[str, Any] = {}
 
 MIN_PASSWORD_LEN = 10
 MAX_PASSWORD_LEN = 256
 
 
+def _hasher() -> Any:
+    with _lock:
+        if "hasher" not in _state:
+            from argon2 import PasswordHasher
+
+            hasher = PasswordHasher()  # type по умолчанию — Argon2id
+            _state["hasher"] = hasher
+            # Хеш для выравнивания времени ответа, когда пользователя с таким email нет
+            _state["dummy"] = hasher.hash("blockcode-dummy-password-for-timing")
+        return _state["hasher"]
+
+
 def hash_password(password: str) -> str:
-    return _hasher.hash(password)
+    return str(_hasher().hash(password))
 
 
 def verify_password(password_hash: str | None, password: str) -> bool:
     """Проверка пароля. Без хеша (нет пользователя) всё равно тратит время на проверку."""
+    from argon2.exceptions import InvalidHashError, VerificationError
+
+    hasher = _hasher()
     try:
-        return _hasher.verify(password_hash or _DUMMY_HASH, password) and password_hash is not None
-    except (VerifyMismatchError, VerificationError, InvalidHashError):
+        ok = bool(hasher.verify(password_hash or _state["dummy"], password))
+    except (VerificationError, InvalidHashError):  # VerifyMismatchError — подкласс VerificationError
         return False
+    return ok and password_hash is not None
 
 
 def needs_rehash(password_hash: str) -> bool:
+    from argon2.exceptions import InvalidHashError
+
     try:
-        return _hasher.check_needs_rehash(password_hash)
+        return bool(_hasher().check_needs_rehash(password_hash))
     except InvalidHashError:
         return True
 
