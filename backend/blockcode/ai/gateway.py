@@ -86,6 +86,11 @@ def _usable(profile: AiProfile) -> str | None:
     return None
 
 
+def unusable_status(profile: AiProfile) -> ConnStatus:
+    """ConnStatus для профиля, который нельзя использовать: отклонённый ключ — invalid_key, иначе unconfigured."""
+    return "invalid_key" if profile.status == "invalid_key" else "unconfigured"
+
+
 def resolve(feature: str, *, profile_id: str | None = None, model: str | None = None,
             project_id: str | None = None) -> Resolved:
     """Профиль, модель и параметры для функции.
@@ -280,7 +285,8 @@ async def generate(messages: list[dict[str, str]], *, feature: str, profile_id: 
     resolved = resolve(feature, profile_id=profile_id, model=model, project_id=project_id)
     reason = _usable(resolved.profile)
     if reason:
-        raise AiUnavailable("unconfigured" if "ключ" in reason else "disabled", f"AI недоступен: {reason}")
+        status: ConnStatus = unusable_status(resolved.profile) if "ключ" in reason else "disabled"
+        raise AiUnavailable(status, f"AI недоступен: {reason}")
     if project_id is not None:
         policy = profiles.get_policy(project_id)
         if resolved.profile.kind == "external" and not policy.external_consent_given:

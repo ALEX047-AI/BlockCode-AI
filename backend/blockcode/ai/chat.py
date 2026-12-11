@@ -24,6 +24,7 @@ from .gateway import (
     owner,
     resolve,
     stream_chat,
+    unusable_status,
 )
 from .models import FALLBACK_STATUSES, AiProfile, ChatRequest, ProjectAiPolicy
 from .providers import ProviderError
@@ -102,7 +103,8 @@ async def chat_events(project_id: str, req: ChatRequest, request_id: str) -> Asy
         return
     reason = _usable(resolved.profile)
     if reason:
-        yield "error", {"status": "unconfigured", "message": f"AI недоступен: {reason}", "request_id": request_id}
+        yield "error", {"status": unusable_status(resolved.profile), "message": f"AI недоступен: {reason}",
+                        "request_id": request_id}
         return
     try:
         bundle = build_context(project_id, req, resolved, policy)

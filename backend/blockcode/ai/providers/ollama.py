@@ -16,6 +16,7 @@ from .base import (
     GenOutput,
     ModelsListing,
     ProviderError,
+    StreamLimiter,
     StreamState,
     _usage,
     heuristic_capabilities,
@@ -94,8 +95,10 @@ class OllamaAdapter(BaseAdapter):
         async with self._client(params.timeout_sec) as client:
             resp = await self._send(client, "POST", self.chat_path, body=self.chat_body(messages, model, params, True),
                                     stream=True, model_context=True, retries=params.retries)
+            limiter = StreamLimiter()
             try:
                 async for line in resp.aiter_lines():
+                    limiter.add(line)
                     line = line.strip()
                     if not line:
                         continue
