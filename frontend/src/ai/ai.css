@@ -157,6 +157,8 @@
   .ai-aicm__left { border-right: 0; border-bottom: 1px solid var(--line); max-height: none; }
   .ai-aicm__right { flex-direction: column; max-height: none; }
   .ai-aicm__panel { overflow: visible; }
+  /* В одну колонку секции не сжимаются: иначе содержимое центра наезжало на «Проверку подключения». */
+  .ai-aicm__left, .ai-aicm__center, .ai-aicm__right { flex: none; }
   .ai-grid2 { grid-template-columns: minmax(0, 1fr); }
   .ai-review__body { display: flex; flex-direction: column; overflow: auto; }
   .ai-qs { right: var(--space-2); left: var(--space-2); width: auto; }

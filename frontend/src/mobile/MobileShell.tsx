@@ -19,6 +19,7 @@ import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { useShellLocation } from '../shell/useShellLocation';
 import { isProjection, type Projection } from '../state/types';
 import { useMt } from './i18n';
+import { applyTouchMode } from '../responsive/touchMode';
 import '../shell/shell.css';
 import './mobile.css';
 
@@ -62,8 +63,9 @@ export function useTouchMode(mode: 'mobile' | 'tablet') {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.touch = mode;
+    // При уходе из оболочки (например, на онбординг) режим возвращается к значению по ширине окна.
     return () => {
-      if (root.dataset.touch === mode) delete root.dataset.touch;
+      if (root.dataset.touch === mode) applyTouchMode();
     };
   }, [mode]);
 }

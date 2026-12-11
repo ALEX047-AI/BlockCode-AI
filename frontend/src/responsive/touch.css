@@ -1,0 +1,72 @@
+/*
+ * Сенсорный режим (html[data-touch], ширина < 1024): цели касания не меньше 40 px
+ * (RESPONSIVE_SPEC: планшет 40–44, телефон ≥ 44 для основных действий). Только токены и размеры.
+ * Оболочки уточняют отдельные элементы в tablet.css и mobile.css.
+ */
+html[data-touch] .bc-btn {
+  --btn-h: 40px;
+}
+html[data-touch] .bc-btn--lg {
+  --btn-h: var(--size-touch);
+}
+html[data-touch] .bc-input:not(textarea),
+html[data-touch] .bc-select__trigger,
+html[data-touch] .bc-aichip,
+html[data-touch] .bc-set-nav__item,
+html[data-touch] .bc-hub-side__item,
+html[data-touch] .bc-arch__mode,
+html[data-touch] .bc-filetree__row,
+html[data-touch] .bc-code-tab {
+  min-height: 40px;
+}
+html[data-touch] .bc-input:not(textarea) {
+  height: 40px;
+}
+html[data-touch] .bc-seg__item {
+  min-width: 40px;
+}
+html[data-touch] .bc-code-tab__close {
+  width: 40px;
+  height: 40px;
+}
+html[data-touch] .bc-table th button {
+  min-height: 40px;
+}
+html[data-touch] .react-flow__controls-button {
+  width: 40px;
+  height: 40px;
+}
+html[data-touch] .blocklyToolboxCategoryContainer .blocklyTreeRow {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+html[data-touch] .bc-auth__footer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+/* Компактные вкладки студий планшета: не уже цели касания. */
+html[data-touch] .bc-tablet-bar .bc-studio-tabs--compact .bc-studio-tab {
+  min-width: 44px;
+}
+html[data-touch] .bc-tab,
+html[data-touch] .bc-exec-seg__opt,
+html[data-touch] .ai-list__item,
+html[data-touch] .bc-switch,
+html[data-touch] .ag-header__name,
+html[data-touch] .ab-header__name {
+  min-height: 40px;
+}
+html[data-touch] .blocklyToolboxCategory {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+html[data-touch] .bc-check {
+  min-height: 40px;
+}
+html[data-touch] .bc-tab {
+  min-width: 44px;
+  justify-content: center;
+}

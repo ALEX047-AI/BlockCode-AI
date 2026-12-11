@@ -17,8 +17,8 @@ import { useProjectStore } from '../../state/project';
 import { useUiStore } from '../../state/ui';
 import { toast } from '../../state/notifications';
 import { askAi, emitBcEvent, BC_EVENTS } from '../../shell/events';
-import { selectEntity } from '../../upg';
-import { ensureMonaco } from '../../editor/monaco';
+import { getSelection, selectEntity } from '../../upg';
+import { CODE_LINE_HEIGHT, ensureMonaco } from '../../editor/monaco';
 import { getModel } from '../../editor/models';
 import { computeLineMarks, glyphClass, lineClass } from '../../editor/lineMarks';
 import { getExecLine, onExecLine, type ExecLine } from '../../editor/execLine';
@@ -56,6 +56,7 @@ export function EditorPane({ pid, group, onRequestClose }: EditorPaneProps) {
   const flashDeco = useRef<Monaco.editor.IEditorDecorationsCollection | null>(null);
   const viewStates = useRef(new Map<string, Monaco.editor.ICodeEditorViewState | null>());
   const currentPath = useRef<string | null>(null);
+  const selTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [loadingPath, setLoadingPath] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [exec, setExec] = useState<ExecLine | null>(getExecLine());
@@ -90,6 +91,7 @@ export function EditorPane({ pid, group, onRequestClose }: EditorPaneProps) {
       showFoldingControls: 'mouseover',
       minimap: { enabled: useUiStore.getState().editor.minimap },
       fontSize: useUiStore.getState().editor.font_size,
+      lineHeight: CODE_LINE_HEIGHT,
       tabSize: useUiStore.getState().editor.tab_size,
       wordWrap: useUiStore.getState().editor.word_wrap ? 'on' : 'off',
       fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim() || undefined,
@@ -107,6 +109,17 @@ export function EditorPane({ pid, group, onRequestClose }: EditorPaneProps) {
       if (!path) return;
       useProjectStore.getState().setCursor({ line: e.position.lineNumber, col: e.position.column });
       useCodeStudio.getState().setCursorLine(path, e.position.lineNumber);
+      // INTERACTION_SPEC §2: выделенная сущность UPG в Code Studio — та, в которой стоит курсор
+      // (для Alt F7 / Alt B / Alt T). Только для действий пользователя, не для программных переходов.
+      if (e.source !== 'mouse' && e.source !== 'keyboard') return;
+      if (selTimer.current) clearTimeout(selTimer.current);
+      const line = e.position.lineNumber;
+      selTimer.current = setTimeout(() => {
+        void graphOf(pid, qc).then((graph) => {
+          const ent = enclosingNode(graph, path, line) ?? graph?.nodes.find((n) => n.kind === 'Module' && n.file === path) ?? null;
+          if (ent && getSelection()?.entityId !== ent.id) selectEntity(ent.id, 'code');
+        });
+      }, 250);
     });
 
     // F12 — переход к определению через UPG (peek-карточка).
@@ -160,6 +173,7 @@ export function EditorPane({ pid, group, onRequestClose }: EditorPaneProps) {
     return () => {
       focusSub.dispose();
       cursorSub.dispose();
+      if (selTimer.current) clearTimeout(selTimer.current);
       if (currentPath.current) viewStates.current.set(currentPath.current, ed.saveViewState());
       ed.dispose();
       editorRef.current = null;

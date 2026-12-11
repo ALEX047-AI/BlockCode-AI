@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef } from 'react';
 import type * as Monaco from 'monaco-editor';
-import { ensureMonaco } from '../../editor/monaco';
+import { CODE_LINE_HEIGHT, ensureMonaco } from '../../editor/monaco';
 import { useUiStore } from '../../state/ui';
 import '../../editor/editor.css';
 
@@ -41,6 +41,7 @@ export function PythonPane({ code, highlight, errorLines = [], onLine }: PythonP
       minimap: { enabled: false },
       glyphMargin: true,
       fontSize: useUiStore.getState().editor.font_size,
+      lineHeight: CODE_LINE_HEIGHT,
       scrollBeyondLastLine: false,
       renderLineHighlight: 'none',
     });

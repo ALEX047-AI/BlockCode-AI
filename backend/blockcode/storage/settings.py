@@ -38,7 +38,8 @@ class _Strict(BaseModel):
 
 
 class EditorSettings(_Strict):
-    font_size: int = Field(default=14, ge=8, le=40)
+    # 13 — ближайшее целое к tokens.json › type.code (12.5 px); межстрочный 1.68 задаёт frontend.
+    font_size: int = Field(default=13, ge=8, le=40)
     tab_size: int = Field(default=4, ge=1, le=8)
     word_wrap: bool = False
     minimap: bool = True
