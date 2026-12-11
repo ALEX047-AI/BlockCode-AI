@@ -158,7 +158,25 @@ lock-файлов), Node.js 22.23.5. Все числа ниже — фактич
 
 ## 3. Регрессия (финальный прогон на ветке)
 
-См. раздел 7 — заполняется после последнего коммита.
+Прогон 2026-12-11 на коммите `841781b`:
+
+| Проверка | Команда | Результат |
+|---|---|---|
+| ruff | `.venv/bin/python -m ruff check backend` | All checks passed |
+| mypy linux | `cd backend && ../.venv/bin/python -m mypy blockcode` | 66 файлов, 0 ошибок (strict) |
+| mypy win32 | `… mypy blockcode --platform win32` | 66 файлов, 0 ошибок |
+| pytest | `cd backend && ../.venv/bin/python -m pytest -p no:cacheprovider -o addopts= -q` | 489 passed, 2 skipped (живые AI-тесты), 1 warning (TD-16) |
+| pytest + ResourceWarning | то же с `-W error::ResourceWarning -W error::pytest.PytestUnraisableExceptionWarning` | 489 passed, 2 skipped |
+| tsc | `cd frontend && npx tsc -b` | без ошибок |
+| vitest | `npx vitest run` | 34 файла, 379 тестов — passed |
+| check:tokens | `npm run check:tokens` | ок (278 файлов) |
+| ESLint | `npm run lint` | 0 ошибок, 4 предупреждения |
+| vite build | `npx vite build` | собран |
+| npm audit | `npm audit` | 0 |
+| e2e на production-сборке | 8 скриптов `frontend/e2e/*.mjs`, свой backend на :8841, чистый каталог данных, тестовый AI-провайдер, Chromium 1243 | 8/8 OK в первом полном прогоне; во втором — 7/8: `mobile-tablet` упал по тайм-ауту клика `m-step-prev` (кнопка ещё недоступна); три повторных запуска `mobile-tablet` — OK. Нестабильность ожидания в сценарии, связь с изменениями ветки не установлена |
+| desktop (Linux) | `packaging/build.py --version 2.0.0-rc.1`, `BlockCode-AI --self-test --port 8842` | SELF-TEST OK; THIRD_PARTY_NOTICES.md в каталоге и zip |
+| ссылки | `python scripts/check_md_links.py` | 59 файлов, 0 битых |
+| лицензии | `python scripts/third_party_notices.py --check` | актуальны |
 
 ## 4. Что не проверено
 
