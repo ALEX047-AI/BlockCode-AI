@@ -904,7 +904,7 @@ if (want('keys')) {
 await browser.close();
 
 /* ---------------------------------------------------------------- отчёт */
-fs.writeFileSync(path.join(outDir, 'dc-report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(outDir, ONLY.length ? `dc-report-${ONLY.join('_')}.json` : 'dc-report.json'), JSON.stringify(report, null, 2));
 const over = report.shots.filter((s) => s.overflow);
 console.log(`\n== Снимки продукта: ${report.shots.length}, не воспроизведено: ${report.failed.length} ==`);
 for (const f of report.failed) console.log(`  НЕТ ${f.artboard} · ${f.state}: ${f.error}`);

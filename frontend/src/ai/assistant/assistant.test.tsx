@@ -54,6 +54,15 @@ beforeEach(() => {
 });
 
 describe('правая панель AI', () => {
+  it('черновик сообщения переживает перестроение панели (смена ширины окна)', async () => {
+    setup(() => sseResponse([]));
+    const first = renderAi(<AssistantPanel pid="p1" studio="code" />);
+    fireEvent.change(await screen.findByTestId('chat-input'), { target: { value: 'недописанный вопрос' } });
+    first.unmount();
+    renderAi(<AssistantPanel pid="p1" studio="code" />);
+    expect(await screen.findByTestId('chat-input')).toHaveValue('недописанный вопрос');
+  });
+
   it('без профиля AI-элементы скрыты, есть CTA «Подключить»', async () => {
     mockAi({}, { profiles: [], active: null });
     renderAi(<AssistantPanel pid="p1" studio="code" />);

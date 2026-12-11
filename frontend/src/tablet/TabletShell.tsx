@@ -26,6 +26,7 @@ import type { StudioProps } from '../shell/StudioWorkspace';
 import { isProjection, type Projection } from '../state/types';
 import { useProjectStore } from '../state/project';
 import { useTouchMode } from '../mobile/MobileShell';
+import { isKeyboardResize } from '../responsive/breakpoints';
 import { useTt } from './i18n';
 import '../shell/shell.css';
 import '../mobile/mobile.css';
@@ -55,7 +56,13 @@ export function useOrientation(): Orientation {
   const read = () => orientationFor(window.innerWidth, window.innerHeight);
   const [o, setO] = useState<Orientation>(read);
   useEffect(() => {
-    const on = () => setO(read());
+    let lastWidth = window.innerWidth;
+    const on = () => {
+      // Виртуальная клавиатура меняет только высоту — это не поворот (иначе поле ввода теряет фокус).
+      const keyboard = isKeyboardResize(lastWidth, window.innerWidth);
+      lastWidth = window.innerWidth;
+      if (!keyboard) setO(read());
+    };
     window.addEventListener('resize', on);
     window.addEventListener('orientationchange', on);
     return () => {

@@ -19,6 +19,12 @@ let configured = false;
  * токенов (и editor.foreground/background, из которых он строит правило по умолчанию) принимает
  * только 6/8-значный hex — иначе «Illegal value for token color: #fff» и падение редактора в светлой теме.
  */
+/**
+ * Межстрочный интервал кода — множитель из tokens.json › type.code [12.5, 400, 1.68].
+ * Monaco трактует значения lineHeight меньше 8 как множитель размера шрифта.
+ */
+export const CODE_LINE_HEIGHT = 1.68;
+
 export function toMonacoHex(value: string): string {
   const v = value.trim();
   const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i.exec(v);

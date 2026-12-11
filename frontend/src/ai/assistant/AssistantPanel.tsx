@@ -2,7 +2,7 @@
  * Правая панель AI (registerDockPanel): диалог, контекст, оценка токенов/стоимости, стоп, согласие и резерв,
  * история changesets. Без профиля AI-элементы скрыты — только CTA «Подключить».
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Eraser, Plug, Send, Sparkles, Square } from 'lucide-react';
 import { Button, EmptyState, IconButton, SegmentedControl, TextArea, useLayer } from '../../ds';
@@ -82,7 +82,9 @@ function ChatView({ pid }: { pid: string }) {
   const activeFile = useProjectStore((s) => s.activeFile);
   const projectName = useProjectStore((s) => s.projectName) ?? pid;
   const [view, setView] = useState<'chat' | 'changesets'>('chat');
-  const [draft, setDraft] = useState('');
+  // Черновик хранится в сторе проекта, а не в состоянии компонента: при сужении окна панель перестраивается.
+  const draft = useChatStore((s) => s.chats[pid]?.draft ?? '');
+  const setDraft = useCallback((v: string) => useChatStore.getState().patch(pid, { draft: v }), [pid]);
   const [preview, setPreview] = useState<ContextPreviewX | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState<string | null>(null);

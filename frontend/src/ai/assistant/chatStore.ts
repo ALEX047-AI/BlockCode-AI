@@ -77,6 +77,8 @@ export interface ProjectChat {
   /** Пользователь убрал автоматический чип текущего файла. */
   autoFileDismissed: string | null;
   pending: PendingDialog | null;
+  /** Черновик сообщения: переживает перестроение панелей (смену ширины окна, режима дока, оболочки). */
+  draft?: string;
 }
 
 const EMPTY: ProjectChat = { messages: [], context: [], autoFileDismissed: null, pending: null };

@@ -12,7 +12,7 @@ def test_settings_defaults(client):
     s = client.get(f"{V2}/settings").json()
     assert s["privacy"] == {"telemetry": False}
     assert s["theme"] == "dark" and s["language"] == "ru" and s["density"] == "standard"
-    assert s["editor"] == {"font_size": 14, "tab_size": 4, "word_wrap": False, "minimap": True}
+    assert s["editor"] == {"font_size": 13, "tab_size": 4, "word_wrap": False, "minimap": True}
     assert s["onboarding_done"] is False
 
 

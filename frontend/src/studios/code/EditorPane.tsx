@@ -18,7 +18,7 @@ import { useUiStore } from '../../state/ui';
 import { toast } from '../../state/notifications';
 import { askAi, emitBcEvent, BC_EVENTS } from '../../shell/events';
 import { getSelection, selectEntity } from '../../upg';
-import { ensureMonaco } from '../../editor/monaco';
+import { CODE_LINE_HEIGHT, ensureMonaco } from '../../editor/monaco';
 import { getModel } from '../../editor/models';
 import { computeLineMarks, glyphClass, lineClass } from '../../editor/lineMarks';
 import { getExecLine, onExecLine, type ExecLine } from '../../editor/execLine';
@@ -91,6 +91,7 @@ export function EditorPane({ pid, group, onRequestClose }: EditorPaneProps) {
       showFoldingControls: 'mouseover',
       minimap: { enabled: useUiStore.getState().editor.minimap },
       fontSize: useUiStore.getState().editor.font_size,
+      lineHeight: CODE_LINE_HEIGHT,
       tabSize: useUiStore.getState().editor.tab_size,
       wordWrap: useUiStore.getState().editor.word_wrap ? 'on' : 'off',
       fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim() || undefined,
