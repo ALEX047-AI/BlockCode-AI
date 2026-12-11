@@ -18,15 +18,16 @@ import { RevealMenu } from '../upg/RevealMenu';
 import { useProjectGraph } from '../upg/graph';
 import type { Projection } from '../state/types';
 import { closeTopLayer } from '../ds/layers';
+import { appPathname, openDocs } from '../basePath';
 
 export function ShellRuntime() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Навигатор для reveal (вызывается и вне React).
   useEffect(() => {
-    setRevealNavigator({ navigate, currentPath: () => window.location.pathname });
+    setRevealNavigator({ navigate, currentPath: () => appPathname() });
     return () => setRevealNavigator(null);
   }, [navigate]);
 
@@ -42,7 +43,7 @@ export function ShellRuntime() {
 
   // Глобальные команды оболочки.
   useEffect(() => {
-    const pid = () => parseLocation(window.location.pathname).pid ?? useProjectStore.getState().activeProjectId;
+    const pid = () => parseLocation(appPathname()).pid ?? useProjectStore.getState().activeProjectId;
     const goStudio = (s: Projection) => {
       const p = pid();
       if (!p) {
@@ -79,6 +80,7 @@ export function ShellRuntime() {
         },
       },
       { id: 'shell.resetLayout', title: 'commands.resetLayout', titleKey: true, category: 'commands.cat.view', run: () => useUiStore.getState().resetLayouts() },
+      { id: 'shell.docs', title: 'commands.docs', titleKey: true, category: 'commands.cat.general', run: () => openDocs(i18n.language) },
       { id: 'ai.openManager', title: 'commands.openAicm', titleKey: true, category: 'AI', run: () => openAiConnectionManager() },
       { id: 'shell.closeLayer', title: 'commands.closeLayer', titleKey: true, category: 'commands.cat.general', run: () => void closeTopLayer() },
     ]);

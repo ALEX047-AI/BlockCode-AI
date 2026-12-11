@@ -58,10 +58,16 @@ export const en = {
       disabled: 'disabled',
     },
   },
+  pwa: {
+    updateTitle: 'A new version of BlockCode AI is available',
+    updateMessage: 'Reload when you are ready: save any unsaved editor changes first.',
+    updateAction: 'Update',
+  },
   shell: {
     home: 'BlockCode — home',
     studios: 'Studios',
     settings: 'Settings',
+    docs: 'Documentation (Developer Center, opens in a new tab)',
     openProjectFirst: 'Open a project first',
     cmdk: { placeholder: 'Command, search or AI question' },
     run: {
@@ -200,6 +206,7 @@ export const en = {
     toggleTheme: 'Toggle theme (dark/light)',
     resetLayout: 'Reset panel layouts',
     openAicm: 'Open AI Connection Manager',
+    docs: 'Open documentation (Developer Center)',
     closeLayer: 'Close top window',
   },
   reveal: {

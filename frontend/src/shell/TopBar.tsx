@@ -1,7 +1,8 @@
 /** TopBar 40: логотип и проект, StudioTabs (Alt 1…6), Ctrl K, AI-чип, настройки, Run. */
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { Blocks, Play, Search, Settings } from 'lucide-react';
+import { BookOpen, Blocks, Play, Search, Settings } from 'lucide-react';
+import { openDocs } from '../basePath';
 import { Button, Icon, IconButton, Kbd, Tooltip } from '../ds';
 import { useProject } from '../api/hooks';
 import { useBackendStore } from '../api/health';
@@ -84,7 +85,7 @@ export function RunButton({ short = false }: { short?: boolean } = {}) {
 }
 
 export function TopBar() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { pid, routePid } = useShellLocation();
   const project = useProject(pid);
@@ -115,6 +116,7 @@ export function TopBar() {
         <Kbd>Ctrl K</Kbd>
       </button>
       <AiChip />
+      <IconButton icon={BookOpen} label={t('shell.docs')} data-testid="topbar-docs" onClick={() => openDocs(i18n.language)} />
       <IconButton
         icon={Settings}
         label={t('shell.settings')}

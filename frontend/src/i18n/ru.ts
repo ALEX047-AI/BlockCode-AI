@@ -61,10 +61,16 @@ export const ru = {
       disabled: 'выключено',
     },
   },
+  pwa: {
+    updateTitle: 'Доступна новая версия BlockCode AI',
+    updateMessage: 'Обновите страницу, когда будете готовы: несохранённые изменения в редакторе нужно сохранить заранее.',
+    updateAction: 'Обновить',
+  },
   shell: {
     home: 'BlockCode — на главную',
     studios: 'Студии',
     settings: 'Настройки',
+    docs: 'Документация (Developer Center, откроется в новой вкладке)',
     openProjectFirst: 'Сначала откройте проект',
     cmdk: { placeholder: 'Команда, поиск или вопрос AI' },
     run: {
@@ -203,6 +209,7 @@ export const ru = {
     toggleTheme: 'Переключить тему (тёмная/светлая)',
     resetLayout: 'Сбросить раскладки панелей',
     openAicm: 'Открыть AI Connection Manager',
+    docs: 'Открыть документацию (Developer Center)',
     closeLayer: 'Закрыть верхнее окно',
   },
   reveal: {
