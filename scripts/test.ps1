@@ -1,6 +1,6 @@
 ﻿# BlockCode AI 2.0 — проверки (те же, что в CI, .github/workflows/ci.yml).
 #
-#   .\scripts\test.ps1            backend (ruff, mypy, pytest) + frontend (tsc, vitest, токены, vite build)
+#   .\scripts\test.ps1            backend (ruff, mypy, pytest, ссылки в документации) + frontend (tsc, ESLint, vitest, токены, vite build)
 #   .\scripts\test.ps1 backend    только backend
 #   .\scripts\test.ps1 frontend   только frontend
 #
@@ -23,6 +23,7 @@ function Test-Backend {
     Set-Location (Join-Path $Root 'backend')
     Say 'Backend: mypy'; Invoke-Checked { & $VenvPy -m mypy blockcode }
     Say 'Backend: pytest'; Invoke-Checked { & $VenvPy -m pytest -p no:cacheprovider -o addopts= -q }
+    Say 'Документация: ссылки'; Invoke-Checked { & $VenvPy (Join-Path $Root 'scripts/check_md_links.py') }
   } finally { Pop-Location }
 }
 
@@ -30,6 +31,7 @@ function Test-Frontend {
   Push-Location (Join-Path $Root 'frontend')
   try {
     Say 'Frontend: tsc -b'; Invoke-Checked { npx tsc -b }
+    Say 'Frontend: ESLint'; Invoke-Checked { npm run lint }
     Say 'Frontend: vitest'; Invoke-Checked { npx vitest run }
     Say 'Frontend: токены'; Invoke-Checked { npm run check:tokens }
     Say 'Frontend: vite build'; Invoke-Checked { npx vite build }
