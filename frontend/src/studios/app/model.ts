@@ -640,7 +640,7 @@ export const PREVIEW_MSG = 'bc-app-preview-log';
  * event.source и тип сообщения, а не origin.
  */
 export function injectPreviewBridge(html: string): string {
-  const script = `<script>(function(){var l=document.getElementById("bc-preview-log");if(!l||!window.parent)return;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)window.parent.postMessage({type:"${PREVIEW_MSG}",text:String(n.textContent||"")},"*");});});}).observe(l,{childList:true});})();<\/script>`;
+  const script = `<script>(function(){var l=document.getElementById("bc-preview-log");if(!l||!window.parent)return;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)window.parent.postMessage({type:"${PREVIEW_MSG}",text:String(n.textContent||"")},"*");});});}).observe(l,{childList:true});})();</script>`;
   const i = html.lastIndexOf('</body>');
   return i >= 0 ? html.slice(0, i) + script + html.slice(i) : html + script;
 }

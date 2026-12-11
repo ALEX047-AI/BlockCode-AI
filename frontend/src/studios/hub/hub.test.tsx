@@ -51,7 +51,7 @@ function renderHub() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter initialEntries={['/']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={['/']}>
         <Routes>
           <Route path="/" element={<HubPage />} />
           <Route path="/p/:pid/:studio" element={<Workspace />} />

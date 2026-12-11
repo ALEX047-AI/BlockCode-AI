@@ -106,3 +106,6 @@ def test_bc_tc_056_exported_backend_runs_in_separate_process(tmp_path: Path) -> 
             proc.wait(10)
         except subprocess.TimeoutExpired:
             proc.kill()
+            proc.wait(10)
+        if proc.stdout:
+            proc.stdout.close()

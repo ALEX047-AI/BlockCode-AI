@@ -51,7 +51,7 @@ function AgentNodeImpl({ data, selected }: NodeProps<AgentFlowNode>) {
             {glyph}
           </span>
         )}
-        {status === 'blocked' && <span className="ag-node__badge ag-tone--warn">blocked</span>}
+        {status === 'blocked' && <span className="ag-node__badge ag-tone--warn">{at('status.blocked')}</span>}
       </div>
       <div className="ag-node__title">{node.title || spec?.title || node.id}</div>
       <div className="ag-node__summary">{nodeSummary(node) || ' '}</div>

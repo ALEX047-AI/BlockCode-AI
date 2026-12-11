@@ -28,7 +28,8 @@ function QuickSwitchPopover() {
   const profiles = useProfilesX().data ?? [];
   const providers = useProviders().data ?? [];
   const active = profiles.find((p) => p.id === status?.active_profile_id) ?? null;
-  const models = useModels(active?.id ?? null).data?.models ?? [];
+  const modelsData = useModels(active?.id ?? null).data;
+  const models = useMemo(() => modelsData?.models ?? [], [modelsData]);
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

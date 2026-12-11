@@ -41,7 +41,11 @@ export function applyPayload(cs: Changeset, selected: Set<string>): string[] | u
 
 export function toggleFile(cs: Changeset, selected: Set<string>, path: string, on: boolean): Set<string> {
   const next = new Set(selected);
-  for (const h of cs.hunks) if (h.path === path) (on ? next.add(h.id) : next.delete(h.id));
+  for (const h of cs.hunks) {
+    if (h.path !== path) continue;
+    if (on) next.add(h.id);
+    else next.delete(h.id);
+  }
   return next;
 }
 

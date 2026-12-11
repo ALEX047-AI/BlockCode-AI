@@ -37,7 +37,7 @@ export function ModelsTab({ profileId, provider, selected, onSelect }: ModelsTab
   const [manual, setManual] = useState('');
   const [justRefreshed, setJustRefreshed] = useState(false);
 
-  const models = q.data?.models ?? [];
+  const models = useMemo(() => q.data?.models ?? [], [q.data]);
   const rows = useMemo(() => filterModels(models, filter), [models, filter]);
 
   const refresh = async () => {

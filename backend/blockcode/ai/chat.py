@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import re
 import secrets as pysecrets
 import threading
@@ -107,7 +108,8 @@ async def chat_events(project_id: str, req: ChatRequest, request_id: str) -> Asy
                         "request_id": request_id}
         return
     try:
-        bundle = build_context(project_id, req, resolved, policy)
+        # Сборка контекста читает файлы и граф из SQLite — вне цикла событий.
+        bundle = await asyncio.to_thread(build_context, project_id, req, resolved, policy)
     except BCError as err:
         yield "error", {"status": "provider_error", "message": err.message, "request_id": request_id}
         return
@@ -146,7 +148,7 @@ async def chat_events(project_id: str, req: ChatRequest, request_id: str) -> Asy
                 return
             action, candidate = decision
             fb = resolve(req.feature, profile_id=candidate.id, project_id=project_id)
-            fb_bundle = build_context(project_id, req, fb, policy)
+            fb_bundle = await asyncio.to_thread(build_context, project_id, req, fb, policy)
             if action != "use":
                 payload = preview_payload(fb, fb_bundle)
                 payload.update({"reason": err.status, "message": err.message, "retry_after": err.retry_after,

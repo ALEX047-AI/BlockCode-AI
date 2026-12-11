@@ -8,6 +8,12 @@ AppId={{6B1C9C61-6C4E-4E7B-9C1B-B10C0DE20000}
 AppName=BlockCode AI
 AppVersion={#AppVersion}
 AppPublisher=Sukharev Engineering Lab
+AppCopyright=© Александр Сухарев, Sukharev Engineering Lab
+VersionInfoCompany=Sukharev Engineering Lab
+VersionInfoProductName=BlockCode AI
+VersionInfoDescription=Установщик BlockCode AI
+VersionInfoTextVersion={#AppVersion}
+VersionInfoProductTextVersion={#AppVersion}
 DefaultDirName={localappdata}\Programs\BlockCode AI
 DefaultGroupName=BlockCode AI
 PrivilegesRequired=lowest
@@ -23,10 +29,13 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
+; Весь каталог PyInstaller, включая THIRD_PARTY_NOTICES.md
 Source: "..\..\dist\BlockCode-AI\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
 Name: "{group}\BlockCode AI"; Filename: "{app}\BlockCode-AI.exe"
+; THIRD_PARTY_NOTICES.md кладёт в dist/BlockCode-AI/ скрипт packaging/build.py
+Name: "{group}\Сведения о стороннем ПО"; Filename: "{app}\THIRD_PARTY_NOTICES.md"
 Name: "{userdesktop}\BlockCode AI"; Filename: "{app}\BlockCode-AI.exe"; Tasks: desktopicon
 
 [Tasks]

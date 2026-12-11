@@ -182,7 +182,9 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
       apiRef.current = null;
       setTargets([]);
     };
-    // t — только для заголовков по умолчанию; пересоздавать док при смене языка не нужно
+    // t — только для заголовков по умолчанию; пересоздавать док при смене языка не нужно.
+    // setCollapsed — сеттер хранилища, ссылка стабильна.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studio, compact]);
 
   // Сворачивание/восстановление областей.

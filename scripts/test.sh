@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # BlockCode AI 2.0 — проверки (те же, что в CI, .github/workflows/ci.yml).
 #
-#   scripts/test.sh            backend (ruff, mypy, pytest) + frontend (tsc, vitest, токены, vite build)
+#   scripts/test.sh            backend (ruff, mypy, pytest, ссылки в документации) + frontend (tsc, ESLint, vitest, токены, vite build)
 #   scripts/test.sh backend    только backend
 #   scripts/test.sh frontend   только frontend
 #   scripts/test.sh e2e        e2e-сценарии Playwright на production-сборке (нужен Chrome, см. ниже)
@@ -26,11 +26,14 @@ run_backend() {
   (cd "$ROOT/backend" && "$PY" -m mypy blockcode)
   say "Backend: pytest"
   (cd "$ROOT/backend" && "$PY" -m pytest -p no:cacheprovider -o addopts= -q)
+  say "Документация: ссылки"
+  "$PY" "$ROOT/scripts/check_md_links.py"
 }
 
 run_frontend() {
   cd "$ROOT/frontend"
   say "Frontend: tsc -b";        npx tsc -b
+  say "Frontend: ESLint";        npm run lint
   say "Frontend: vitest";        npx vitest run
   say "Frontend: токены";        npm run check:tokens
   say "Frontend: vite build";    npx vite build

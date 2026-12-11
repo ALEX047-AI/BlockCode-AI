@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import queue
 import threading
 from collections.abc import AsyncIterator
@@ -17,6 +18,8 @@ from ..accounts.context import spawn_context
 from ..core.interpreter import RunResult, new_run_id
 from ..errors import BCError
 from ..execution import runs
+
+log = logging.getLogger("blockcode.execution")
 
 router = APIRouter()
 
@@ -67,6 +70,8 @@ def run_project_stream(pid: str, req: ProjectRunRequest) -> StreamingResponse:
         except BCError as e:
             q.put(("error", {"code": e.code, "message": e.message}))
         except Exception:
+            # Клиент получает обобщённое сообщение, подробности — только в журнал сервера.
+            log.exception("Внутренняя ошибка потокового запуска %s", run_id)
             q.put(("error", {"code": "internal_error", "message": "Внутренняя ошибка исполнения"}))
 
     async def stream() -> AsyncIterator[str]:

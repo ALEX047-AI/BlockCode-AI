@@ -164,14 +164,6 @@ export const routes: RouteObject[] = [
   },
 ];
 
-/** Поведение react-router v7 включено заранее (без предупреждений в консоли). */
-const ROUTER_FUTURE = {
-  v7_relativeSplatPath: true,
-  v7_fetcherPersist: true,
-  v7_normalizeFormMethod: true,
-  v7_partialHydration: true,
-  v7_skipActionErrorRevalidation: true,
-} as const;
 
 export interface AppProps {
   queryClient?: QueryClient;
@@ -183,12 +175,12 @@ export function App({ queryClient, initialPath }: AppProps) {
   const [client] = useState(() => queryClient ?? createQueryClient());
   const [router] = useState(() =>
     initialPath
-      ? createMemoryRouter(routes, { initialEntries: [initialPath], future: ROUTER_FUTURE })
-      : createBrowserRouter(routes, { future: ROUTER_FUTURE, basename: routerBasename() }),
+      ? createMemoryRouter(routes, { initialEntries: [initialPath] })
+      : createBrowserRouter(routes, { basename: routerBasename() }),
   );
   return (
     <QueryClientProvider client={client}>
-      <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      <RouterProvider router={router} />
     </QueryClientProvider>
   );
 }

@@ -11,12 +11,63 @@ from __future__ import annotations
 
 import argparse
 import platform
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Сведения о стороннем ПО кладутся рядом с исполняемым файлом (и попадают в установщик Windows).
+NOTICES = ROOT / "THIRD_PARTY_NOTICES.md"
+
+PRODUCT = "BlockCode AI"
+COMPANY = "Sukharev Engineering Lab"
+DESCRIPTION = "BlockCode AI — веб-IDE (локальный сервер и интерфейс)"
+
+
+def _numeric_version(version: str) -> tuple[int, int, int, int]:
+    """2.0.0-rc.1 → (2, 0, 0, 1); 2.0.0 → (2, 0, 0, 0). Четвёртое число — номер предварительной версии."""
+    m = re.match(r"^(\d+)\.(\d+)\.(\d+)(?:[-.]?[a-z]+\.?(\d+))?", version)
+    if not m:
+        sys.exit(f"Неверная версия: {version}")
+    major, minor, patch, pre = m.groups()
+    return int(major), int(minor), int(patch), int(pre or 0)
+
+
+def write_version_file(version: str, path: Path) -> Path:
+    """Файл сведений о версии Windows (VERSIONINFO) для PyInstaller --version-file."""
+    nums = _numeric_version(version)
+    exe = "BlockCode-AI.exe"
+    fields = {
+        "CompanyName": COMPANY, "FileDescription": DESCRIPTION, "FileVersion": version,
+        "InternalName": "BlockCode-AI", "OriginalFilename": exe, "ProductName": PRODUCT,
+        "ProductVersion": version, "LegalCopyright": f"© Александр Сухарев, {COMPANY}",
+    }
+    strings = ",\n".join(f"          StringStruct({k!r}, {v!r})" for k, v in fields.items())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "# Создано packaging/build.py\n"
+        "VSVersionInfo(\n"
+        f"  ffi=FixedFileInfo(filevers={nums}, prodvers={nums}, mask=0x3f, flags=0x0, OS=0x40004,\n"
+        "                    fileType=0x1, subtype=0x0, date=(0, 0)),\n"
+        "  kids=[\n"
+        "    StringFileInfo([StringTable('041904B0', [\n"
+        f"{strings}\n"
+        "    ])]),\n"
+        "    VarFileInfo([VarStruct('Translation', [0x0419, 1200])])\n"
+        "  ]\n"
+        ")\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def identity_args(version: str) -> list[str]:
+    """Сведения о продукте в исполняемом файле Windows (на других ОС PyInstaller их не использует)."""
+    if platform.system() != "Windows":
+        return []
+    return ["--version-file", str(write_version_file(version, ROOT / "build" / "version_info.txt"))]
 
 
 def main() -> None:
@@ -49,8 +100,12 @@ def main() -> None:
         *site_data,
         str(ROOT / "packaging" / "launcher.py"),
     ]
+    cmd[-1:-1] = identity_args(args.version)
     print(" ".join(cmd))
     subprocess.run(cmd, check=True)
+    if not NOTICES.is_file():
+        sys.exit("THIRD_PARTY_NOTICES.md не найден: создайте его scripts/third_party_notices.py")
+    shutil.copy2(NOTICES, ROOT / "dist" / "BlockCode-AI" / NOTICES.name)
     system = {"Windows": "windows", "Linux": "linux", "Darwin": "macos"}.get(platform.system(), "other")
     archive = ROOT / "dist" / f"BlockCode-AI-{args.version}-{system}-x64"
     shutil.make_archive(str(archive), "zip", ROOT / "dist", "BlockCode-AI")

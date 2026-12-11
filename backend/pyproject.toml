@@ -5,8 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "blockcode-backend"
 version = "2.0.0rc1"
-description = "BlockCode AI 2.0 backend: analysis, UPG, restricted execution, AI gateway, workflows, app builder"
+description = "BlockCode AI (Sukharev Engineering Lab) — backend: анализ, UPG, изолированное исполнение, AI Gateway, workflows, App Builder"
 requires-python = ">=3.12"
+authors = [{ name = "Александр Сухарев" }]
+maintainers = [{ name = "Sukharev Engineering Lab" }]
 dependencies = [
   "fastapi>=0.115",
   "uvicorn>=0.30",
@@ -15,6 +17,9 @@ dependencies = [
   "cryptography>=42",
   "argon2-cffi>=23.1",
 ]
+
+[project.urls]
+Repository = "https://github.com/ALEX047-AI/BlockCode-AI"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
@@ -36,11 +41,13 @@ target-version = "py312"
 extend-exclude = ["research/datasets", "tests/fixtures"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "C4"]
 ignore = ["E501", "B008"]
 
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
-warn_unused_ignores = true
-check_untyped_defs = true
+# strict: все флаги строгого режима, кроме warn_return_any (9 мест динамической диспетчеризации
+# getattr(self, "_e_" + …) и sqlite3.Row из fetchone — см. docs/OPE/OPE-005_QUALITY.md).
+strict = true
+warn_return_any = false

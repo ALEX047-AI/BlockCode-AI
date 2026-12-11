@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from .. import __version__
-from ..accounts import service
+from ..accounts import service, store
 from ..accounts.context import current_session_id, current_user_or_none
 from ..accounts.middleware import CSRF_COOKIE, SESSION_COOKIE, read_cookie
 from ..config import get_settings
@@ -111,7 +111,7 @@ def system_info() -> dict[str, Any]:
     user = None
     uid = current_user_or_none() if cloud else None
     if uid:
-        u = service.store.get_user(uid)
+        u = store.get_user(uid)
         user = u.public() if u else None
     return {
         "mode": s.mode,
@@ -142,7 +142,7 @@ def system_info() -> dict[str, Any]:
 def auth_session() -> JSONResponse:
     s = get_settings()
     uid = current_user_or_none() if s.is_cloud else None
-    user = service.store.get_user(uid) if uid else None
+    user = store.get_user(uid) if uid else None
     return _no_store({"mode": s.mode, "authenticated": user is not None or not s.is_cloud,
                       "user": user.public() if user else None, "session_id": current_session_id()})
 

@@ -34,7 +34,6 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 const step = async (name, fn) => { process.stdout.write(`• ${name} … `); await fn(); console.log('ok'); };
-const status = () => page.getByTestId('exec-studio').locator('.bc-exec-controls, [role="status"]').first();
 try {
   await step('живой запуск и пауза', async () => {
     await page.goto(`${BASE}/p/${enc(pid)}/exec`);

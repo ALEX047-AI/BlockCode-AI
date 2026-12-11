@@ -129,6 +129,7 @@ def test_schema_sql_constraints() -> None:
         conn.execute("INSERT INTO history(id, session_id, expression, created_at) VALUES('a', 'nope', '1', 'x')")
     with pytest.raises(sqlite3.IntegrityError):
         conn.execute("INSERT INTO history(id, created_at) VALUES('b', 'x')")
+    conn.close()
 
 
 def test_unique_and_int_pk_and_bool() -> None:

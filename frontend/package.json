@@ -2,12 +2,21 @@
   "name": "blockcode-frontend",
   "private": true,
   "version": "2.0.0-rc.1",
+  "description": "BlockCode AI — веб-интерфейс IDE (Sukharev Engineering Lab)",
+  "author": "Александр Сухарев (Sukharev Engineering Lab)",
+  "homepage": "https://github.com/ALEX047-AI/BlockCode-AI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ALEX047-AI/BlockCode-AI.git",
+    "directory": "frontend"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b --noEmit",
+    "lint": "node scripts/lint.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
     "check:tokens": "node scripts/check-tokens.mjs"
@@ -27,7 +36,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^18.0.3",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -42,5 +51,10 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "^3.5.1"
+    }
   }
 }

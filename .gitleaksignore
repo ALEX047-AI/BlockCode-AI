@@ -1,0 +1,11 @@
+# gitleaks: заведомо поддельные значения в тестах и датасете исследования (не секреты).
+# backend/tests/test_ai_adapters.py — проверка детектора секретов (D5, эксперимент 8);
+# backend/tests/test_import_export.py — экспорт должен исключать файлы и строки с секретами;
+# backend/research/datasets/ai_cases/secrets_project — датасет эксперимента «секреты в контексте».
+# Формат: отпечаток из отчёта gitleaks (коммит:файл:правило:строка для истории, файл:правило:строка для каталога).
+4ad672ca297096e796e7741c8329751bfbfaa9c4:backend/research/datasets/ai_cases/secrets_project/deploy/session.py:generic-api-key:4
+8933b828933dfda17baf8caa162716685cc507f1:backend/tests/test_ai_adapters.py:generic-api-key:538
+cf0b38b9edf16771b607fb0d0edd6923e8042942:backend/tests/test_import_export.py:generic-api-key:76
+backend/research/datasets/ai_cases/secrets_project/deploy/session.py:generic-api-key:4
+backend/tests/test_import_export.py:generic-api-key:76
+backend/tests/test_ai_adapters.py:generic-api-key:539
