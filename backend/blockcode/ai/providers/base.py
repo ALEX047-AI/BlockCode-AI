@@ -224,7 +224,8 @@ class BaseAdapter:
 
     def _client(self, timeout: float | None = None) -> httpx.AsyncClient:
         t = timeout if timeout is not None else self.params.timeout_sec
-        transport = self._transport or _transport_override
+        # Без подмены (тесты) — транспорт с привязкой к проверенному IP (защита от DNS rebinding, SEC-02)
+        transport = self._transport or _transport_override or netpolicy.PinnedAsyncTransport(self.kind)
         return httpx.AsyncClient(transport=transport, follow_redirects=False,
                                  timeout=httpx.Timeout(t, connect=min(t, 10.0)))
 
