@@ -49,3 +49,78 @@ def make_project(data_dir: Path) -> Callable[..., dict[str, Any]]:
         return projects.create_project(name, template_id, **kw)
 
     return factory
+
+
+# ------------------------------------------------------------------ облачный режим (OPE-005)
+
+class CloudUser:
+    """Клиент одного пользователя облачного режима: свой cookie-jar и CSRF-заголовок."""
+
+    def __init__(self, client: TestClient, email: str, user: dict[str, Any]) -> None:
+        self.client = client
+        self.email = email
+        self.user = user
+
+    def csrf(self) -> dict[str, str]:
+        token = self.client.cookies.get("bc_csrf")
+        return {"X-CSRF-Token": token} if token else {}
+
+    def request(self, method: str, url: str, **kw: Any) -> Any:
+        headers = {**self.csrf(), **kw.pop("headers", {})}
+        return self.client.request(method, url, headers=headers, **kw)
+
+    def get(self, url: str, **kw: Any) -> Any:
+        return self.request("GET", url, **kw)
+
+    def post(self, url: str, **kw: Any) -> Any:
+        return self.request("POST", url, **kw)
+
+    def put(self, url: str, **kw: Any) -> Any:
+        return self.request("PUT", url, **kw)
+
+    def patch(self, url: str, **kw: Any) -> Any:
+        return self.request("PATCH", url, **kw)
+
+    def delete(self, url: str, **kw: Any) -> Any:
+        return self.request("DELETE", url, **kw)
+
+
+CLOUD_PASSWORD = "correct-horse-battery"
+
+
+@pytest.fixture
+def cloud_settings(data_dir: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
+    """Облачный режим поверх изолированного каталога (лимиты регистрации подняты для тестов)."""
+    from blockcode.accounts import quotas
+
+    monkeypatch.setenv("BLOCKCODE_MODE", "cloud")
+    reset_connections()
+    s = Settings(data_dir=data_dir, register_max_per_ip=1000, login_max_per_ip=1000)
+    set_settings(s)
+    quotas.reset()
+    return s
+
+
+@pytest.fixture
+def cloud_app(cloud_settings: Settings) -> Any:
+    from blockcode.api.app import create_app
+
+    return create_app()
+
+
+@pytest.fixture
+def cloud_user(cloud_app: Any) -> Iterator[Callable[..., CloudUser]]:
+    """Фабрика зарегистрированных пользователей: ``alice = cloud_user("alice@example.org")``."""
+    clients: list[TestClient] = []
+
+    def factory(email: str, name: str = "Тест", password: str = CLOUD_PASSWORD) -> CloudUser:
+        c = TestClient(cloud_app)
+        c.__enter__()
+        clients.append(c)
+        r = c.post("/api/v2/auth/register", json={"email": email, "password": password, "name": name})
+        assert r.status_code == 201, r.text
+        return CloudUser(c, email, r.json()["user"])
+
+    yield factory
+    for c in clients:
+        c.__exit__(None, None, None)

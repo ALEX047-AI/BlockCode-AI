@@ -104,6 +104,12 @@ CREATE TABLE IF NOT EXISTS project_graphs (
 );
 """
 register_schema("projects", SCHEMA)
+# OPE-005 (облачный режим): владелец проекта. Существующие проекты получают локального пользователя
+# ('local' = accounts.LOCAL_USER_ID), данные не удаляются (ADR-016).
+register_schema("projects_owner", """
+ALTER TABLE projects ADD COLUMN owner_id TEXT NOT NULL DEFAULT 'local';
+CREATE INDEX IF NOT EXISTS idx_projects_owner ON projects(owner_id);
+""")
 
 PROJECT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 MAX_PATH_LEN = 240
@@ -477,6 +483,12 @@ def apply_changes(conn: sqlite3.Connection, pid: str, changes: list[tuple[str, s
         conn.execute("INSERT INTO file_snapshots(project_id, path, revision, content, version, size, source, at)"
                      " VALUES(?,?,?,?,?,?,?,?)", (pid, path, new_rev, content, ver, size, source, at))
         log.append({"path": path, "action": "added" if row is None else "modified", "version": ver})
+    if get_settings().is_cloud:
+        from ..accounts.quotas import check_project_size
+
+        total = conn.execute("SELECT COALESCE(SUM(size), 0) FROM project_files WHERE project_id=?",
+                             (pid,)).fetchone()[0]
+        check_project_size(int(total))
     _record_revision(conn, pid, new_rev, at, source, message, changeset_id, log)
     return new_rev
 
@@ -666,7 +678,14 @@ def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str]
                    demo: bool = False, project_id: str | None = None, base_id: str | None = None,
                    source: str = "template", message: str = "Проект создан") -> str:
     """Создаёт проект с первой ревизией (в открытой транзакции)."""
+    from ..accounts.context import current_user_id
+
     name = _validate_name(name)
+    owner = current_user_id()
+    if get_settings().is_cloud:
+        from ..accounts.quotas import check_project_count
+
+        check_project_count(conn.execute("SELECT COUNT(*) FROM projects WHERE owner_id=?", (owner,)).fetchone()[0])
     if project_id is not None:
         if not PROJECT_ID_RE.match(project_id):
             raise ValidationFailed("Недопустимый идентификатор проекта", code="invalid_project_id")
@@ -678,9 +697,9 @@ def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str]
         pid = _unique_id(conn, base_id or slugify(name))
     at = now_iso()
     conn.execute("INSERT INTO projects(id, name, description, version, template, created_at, updated_at, opened_at,"
-                 " revision, demo, settings) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                 " revision, demo, settings, owner_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                  (pid, name, (description or "")[:2000], (version or "0.1.0")[:40], template, at, at, None, 0,
-                  int(demo), json.dumps(normalize_settings(settings))))
+                  int(demo), json.dumps(normalize_settings(settings)), owner))
     apply_changes(conn, pid, sorted(files.items()), source=source, message=message, allow_empty=True)
     return pid
 
@@ -710,9 +729,12 @@ def _try_analyze(pid: str) -> None:
 def list_projects(query: str | None = None, sort: str = "updated") -> list[dict[str, Any]]:
     if sort not in ("updated", "name", "created", "opened"):
         raise ValidationFailed("Недопустимый порядок сортировки", code="invalid_sort", details={"sort": sort})
+    from ..accounts.context import current_user_id
+
+    owner = current_user_id()
     with reading() as conn:
         rows = conn.execute("SELECT p.*, (SELECT COUNT(*) FROM project_files f WHERE f.project_id=p.id) AS fc"
-                            " FROM projects p").fetchall()
+                            " FROM projects p WHERE p.owner_id=?", (owner,)).fetchall()
     items = [_summary(r, r["fc"]) for r in rows]
     if query:
         q = query.strip().casefold()

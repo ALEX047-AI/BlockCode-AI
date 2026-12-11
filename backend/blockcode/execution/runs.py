@@ -146,19 +146,32 @@ def validate_files(files: dict[str, str], entry: str) -> None:
 # ============================================================================ активные запуски (отмена)
 
 _active: dict[str, threading.Event] = {}
+_active_owner: dict[str, str] = {}
 _active_lock = threading.Lock()
 
 
 def register_active(run_id: str) -> threading.Event:
+    from ..accounts.context import current_user_or_none
+
     ev = threading.Event()
     with _active_lock:
         _active[run_id] = ev
+        owner = current_user_or_none()
+        if owner is not None:
+            _active_owner[run_id] = owner
     return ev
 
 
 def unregister_active(run_id: str) -> None:
     with _active_lock:
         _active.pop(run_id, None)
+        _active_owner.pop(run_id, None)
+
+
+def active_owner(run_id: str) -> str | None:
+    """Владелец активного запуска (для проверки доступа к отмене); None — запуск не активен."""
+    with _active_lock:
+        return _active_owner.get(run_id)
 
 
 def is_active(run_id: str) -> bool:
@@ -278,14 +291,17 @@ def execute_prepared(prep: PreparedRun, *, run_id: str | None = None, mode: Lite
                      on_event: Callable[[dict[str, Any]], None] | None = None,
                      runner: Runner | None = None) -> RunResult:
     """Запускает подготовленный проект в песочнице, сохраняет результат и вклад в UPG."""
+    from ..accounts.quotas import run_slot
+
     run_id = run_id or new_run_id()
-    cancel = register_active(run_id)
-    try:
-        result = (runner or _default_runner())(
-            prep.files, prep.entry, stdin=prep.stdin, limits=prep.limits, on_event=on_event, cancel=cancel,
-            run_id=run_id, project_id=prep.project_id, mode=mode)
-    finally:
-        unregister_active(run_id)
+    with run_slot():
+        cancel = register_active(run_id)
+        try:
+            result = (runner or _default_runner())(
+                prep.files, prep.entry, stdin=prep.stdin, limits=prep.limits, on_event=on_event, cancel=cancel,
+                run_id=run_id, project_id=prep.project_id, mode=mode)
+        finally:
+            unregister_active(run_id)
     result.project_id = prep.project_id
     result.revision = prep.revision
     result.file_versions = dict(prep.file_versions)
@@ -302,14 +318,18 @@ def execute_stateless(files: dict[str, str], entry: str, *, stdin: list[str] | N
                       limits: LimitsPatch | dict[str, Any] | None = None, run_id: str | None = None,
                       runner: Runner | None = None) -> RunResult:
     """Stateless-исполнение (POST /execute): без проекта и без сохранения."""
+    from ..accounts.quotas import run_slot
+
     validate_files(files, entry)
     run_id = run_id or new_run_id()
-    cancel = register_active(run_id)
-    try:
-        return (runner or _default_runner())(files, entry, stdin=list(stdin or []), limits=merge_limits(limits),
-                                             cancel=cancel, run_id=run_id, mode="recorded")
-    finally:
-        unregister_active(run_id)
+    with run_slot():
+        cancel = register_active(run_id)
+        try:
+            return (runner or _default_runner())(files, entry, stdin=list(stdin or []),
+                                                 limits=merge_limits(limits), cancel=cancel, run_id=run_id,
+                                                 mode="recorded")
+        finally:
+            unregister_active(run_id)
 
 
 # ============================================================================ динамические рёбра UPG

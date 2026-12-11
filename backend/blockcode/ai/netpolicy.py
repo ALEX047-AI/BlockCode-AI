@@ -5,6 +5,8 @@
 * имя хоста разрешается через DNS, проверяется каждый полученный IP;
 * loopback — только для подключения типа ``local`` и при ``settings.allow_loopback_ai``;
 * частные сети (RFC 1918, ULA, CGNAT) — только при ``settings.allow_private_ai``;
+* в облачном режиме (``BLOCKCODE_MODE=cloud``) loopback и частные сети запрещены всегда:
+  это сеть облачного сервера, а не компьютер пользователя (флаги ALLOW_* игнорируются);
 * link-local и адреса метаданных облаков (169.254.0.0/16, fe80::/10, fd00:ec2::254),
   0.0.0.0/::, multicast и зарезервированные адреса — запрещены всегда;
 * перенаправления не выполняются (``follow_redirects=False`` в адаптерах);
@@ -107,6 +109,11 @@ def check_url_syntax(url: str, kind: str) -> UrlCheck:
 
 
 def _check_loopback(kind: str) -> None:
+    if get_settings().is_cloud:
+        # В облаке «localhost» — это сам сервер BlockCode, а не компьютер пользователя (SSRF во внутренние
+        # службы). Локальный сервер пользователя облачный backend достичь не может.
+        raise NetPolicyError("В облачном режиме адреса loopback запрещены: это сервер BlockCode, "
+                             "а не ваш компьютер. Используйте внешний адрес провайдера")
     if kind != "local":
         raise NetPolicyError("Адреса loopback разрешены только для локального подключения")
     if not get_settings().allow_loopback_ai:
@@ -124,6 +131,8 @@ def check_ip(ip: IPAddress, kind: str) -> None:
         return
     for net in _PRIVATE:
         if ip.version == net.version and ip in net:
+            if get_settings().is_cloud:
+                raise NetPolicyError("В облачном режиме адреса частных сетей запрещены (сеть сервера BlockCode)")
             if not get_settings().allow_private_ai:
                 raise NetPolicyError("Адреса частных сетей запрещены (включите BLOCKCODE_ALLOW_PRIVATE_AI=1)")
             return
