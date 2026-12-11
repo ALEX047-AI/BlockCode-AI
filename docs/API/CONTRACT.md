@@ -108,7 +108,7 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 | POST `/ai/estimate` | `{profile_id?, model?, input_tokens, max_tokens}` | `{input_tokens, max_tokens, cost_usd?: float, note}` |
 | GET/PUT `/projects/{pid}/ai-policy` | `ProjectAiPolicy {profile_id?, fallback_chain: str[], fallback: "deny"|"ask"|"allow", never_send: str[], external_consent_given: bool, require_review: true}` | то же |
 | POST `/projects/{pid}/ai/context-preview` | `ChatRequest` | `{profile, model, kind, destination, items: [{type, ref, tokens}], excluded: [{ref, reason}], input_tokens, cost}` |
-| POST `/projects/{pid}/ai/chat` | `ChatRequest {feature, messages: [{role, content}], context: {files?: str[], selection?: {path, start_line, end_line}, entity_id?, include_graph?, include_diagnostics?, run_id?}, fallback_consent?: profile_id}` | SSE: `meta {request_id, profile, model, kind}`, `delta {text}`, `fallback_required {...}`, `consent_required {...}`, `done {text, usage?, proposals: [{path, content}]}`, `error {status, message}` |
+| POST `/projects/{pid}/ai/chat` | `ChatRequest {feature, messages: [{role, content}], context: {files?: str[], selection?: {path, start_line, end_line}, entity_id?, include_graph?, include_diagnostics?, run_id?}, fallback_consent?: profile_id}` | SSE: `meta {request_id, profile, model, kind}`, `delta {text}`, `fallback_required {...}`, `consent_required {...}`, `done {text, usage?, proposals: [{path, content}]}`, `error {status, message}`. `request_id`, занятый активным запросом, → 409 `request_id_in_use` |
 | POST `/ai/requests/{request_id}/cancel` | — | `{cancelled}` |
 
 `ModelInfo {id, name?, context_length?, capabilities: str[], pricing?: {in_per_1m, out_per_1m}, installed?, description?}`.

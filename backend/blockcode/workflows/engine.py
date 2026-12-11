@@ -559,8 +559,15 @@ class _Executor:
         literal = repr(json.loads(payload))
         code = f"INPUT = {literal}\n" + str(node.config["code"])
         timeout = min(float(node.config.get("timeout_s", 5)), max(0.1, self.remaining_s()))
-        result = run_isolated({"main.py": code}, "main.py", stdin=[payload],
-                              limits=SandboxLimits(timeout_s=timeout), cancel=self.cancel)
+        from ..accounts.quotas import QuotaExceeded, RateLimited, run_slot
+
+        try:
+            # Квоты запусков облачного режима действуют и для кода из workflow (SEC-06)
+            with run_slot():
+                result = run_isolated({"main.py": code}, "main.py", stdin=[payload],
+                                      limits=SandboxLimits(timeout_s=timeout), cancel=self.cancel)
+        except (RateLimited, QuotaExceeded) as exc:
+            raise NodeError(f"Квота запусков кода: {exc.message}") from exc
         data = result.model_dump(mode="json") if hasattr(result, "model_dump") else dict(result)
         status = data.get("status")
         if status != "ok":

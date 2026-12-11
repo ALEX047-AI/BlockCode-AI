@@ -162,7 +162,13 @@ def calc_evaluate(value: Any, args: dict[str, Any]) -> dict[str, Any]:
     except ImportError as exc:
         raise ToolBlocked("Песочница исполнения (core.sandbox) недоступна") from exc
     code = f"print(repr({normalized}))\n"
-    result = run_isolated({"main.py": code}, "main.py", limits=Limits(timeout_s=3))
+    from ..accounts.quotas import QuotaExceeded, RateLimited, run_slot
+
+    try:
+        with run_slot():  # квоты запусков облачного режима (SEC-06)
+            result = run_isolated({"main.py": code}, "main.py", limits=Limits(timeout_s=3))
+    except (RateLimited, QuotaExceeded) as exc:
+        raise ToolError(f"Квота запусков кода: {exc.message}") from exc
     data = result.model_dump(mode="json") if hasattr(result, "model_dump") else dict(result)
     if data.get("status") != "ok":
         err = data.get("error") or {}

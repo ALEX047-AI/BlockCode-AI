@@ -33,7 +33,7 @@ from ..ai.models import (
 )
 from ..ai.providers import provider_infos
 from ..ai.secrets import get_store
-from ..errors import NotFound
+from ..errors import Conflict, NotFound
 
 router = APIRouter()
 
@@ -199,6 +199,9 @@ def _sse(event: str, data: dict[str, Any], secrets: list[str]) -> str:
 @router.post("/projects/{pid}/ai/chat", summary="AI-чат проекта (SSE)")
 async def chat(pid: str, body: ChatRequest) -> StreamingResponse:
     _require_project(pid)
+    if body.request_id and gateway.is_active(body.request_id):
+        # SEC-07: занятый идентификатор не перехватывается (иначе владелец теряет отмену своего запроса)
+        raise Conflict("Идентификатор запроса уже используется", code="request_id_in_use")
     request_id = body.request_id or new_request_id()
     secrets = sorted({v for v in get_store().known_values() if len(v) >= 8}, key=len, reverse=True)
 

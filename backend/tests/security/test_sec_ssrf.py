@@ -127,3 +127,26 @@ def test_api_request_node_uses_pinned_transport() -> None:
 
     assert engine._http_transport is None
     assert isinstance(engine._default_http_transport("external"), netpolicy.PinnedTransport)
+
+
+@pytest.mark.parametrize("addr", ["64:ff9b::a9fe:a9fe", "2002:a9fe:a9fe::1", "::a9fe:a9fe", "::ffff:169.254.169.254",
+                                  "::127.0.0.1", "2001:0:4136:e378:8000:63bf:3fff:fdd2", "100.100.100.200",
+                                  "fd00:ec2::254", "10.0.0.1", "127.0.0.1", "::1"])
+def test_cloud_blocks_server_networks_and_ipv6_translations(cloud_settings: object, addr: str) -> None:
+    import ipaddress
+
+    from blockcode.ai import netpolicy
+
+    with pytest.raises(netpolicy.NetPolicyError):
+        netpolicy.check_ip(ipaddress.ip_address(addr), "external")
+
+
+@pytest.mark.parametrize("url", ["http://2130706433/", "http://0x7f000001/", "http://0177.0.0.1/",
+                                 "http://127.1/", "http://[::ffff:7f00:1]/", "http://169.254.169.254/"])
+def test_cloud_blocks_numeric_ip_spellings(cloud_settings: object, url: str) -> None:
+    """Десятичные, шестнадцатеричные, восьмеричные и сокращённые записи IP проверяются после
+    разрешения (getaddrinfo приводит их к обычному адресу)."""
+    from blockcode.ai import netpolicy
+
+    with pytest.raises(netpolicy.NetPolicyError):
+        asyncio.run(netpolicy.check_url(url, "external"))

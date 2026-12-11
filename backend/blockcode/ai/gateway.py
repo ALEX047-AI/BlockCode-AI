@@ -414,6 +414,13 @@ def request_owner(request_id: str) -> str | None:
         return _request_owner.get(request_id) if request_id in _requests else None
 
 
+def is_active(request_id: str) -> bool:
+    """Идентификатор занят активным запросом (любого пользователя)."""
+    with _req_lock:
+        entry = _requests.get(request_id)
+    return entry is not None and not entry[1].done()
+
+
 def _unregister(request_id: str, task: asyncio.Task[Any]) -> None:
     with _req_lock:
         current = _requests.get(request_id)
