@@ -664,8 +664,12 @@ def _validate_name(name: Any) -> str:
 def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str], template: str | None,
                    description: str = "", version: str = "0.1.0", settings: dict[str, Any] | None = None,
                    demo: bool = False, project_id: str | None = None, base_id: str | None = None,
-                   source: str = "template", message: str = "Проект создан") -> str:
-    """Создаёт проект с первой ревизией (в открытой транзакции)."""
+                   source: str = "template", message: str = "Проект создан",
+                   initial_revision: bool = True) -> str:
+    """Создаёт проект с первой ревизией (в открытой транзакции).
+
+    ``initial_revision=False`` — только запись проекта (ревизия 0, без файлов): используется импортом
+    архива, который переносит собственный журнал ревизий и снимки (storage/archive.py)."""
     name = _validate_name(name)
     if project_id is not None:
         if not PROJECT_ID_RE.match(project_id):
@@ -681,7 +685,8 @@ def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str]
                  " revision, demo, settings) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                  (pid, name, (description or "")[:2000], (version or "0.1.0")[:40], template, at, at, None, 0,
                   int(demo), json.dumps(normalize_settings(settings))))
-    apply_changes(conn, pid, sorted(files.items()), source=source, message=message, allow_empty=True)
+    if initial_revision:
+        apply_changes(conn, pid, sorted(files.items()), source=source, message=message, allow_empty=True)
     return pid
 
 

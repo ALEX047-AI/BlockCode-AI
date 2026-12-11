@@ -24,8 +24,8 @@
 | POST `/projects/{pid}/duplicate` | `{name}` | `Project` |
 | DELETE `/projects/{pid}` | `?confirm=<pid>` (обязателен) | `{deleted: true}` |
 | POST `/projects/{pid}/open` | — | `Project` (отметка «недавние») |
-| GET `/projects/{pid}/export` | — | `application/zip` (`<pid>.bcproj.zip`, без секретов) |
-| POST `/projects/import` | multipart `file` (`.bcproj.zip` или legacy `.json`) | `Project` или 422 с `details.problems[]` |
+| GET `/projects/{pid}/export` | — | `application/zip` (`<pid>.bcproj.zip`, format_version 2, без секретов; схема — [PROJECT_FORMAT.md](PROJECT_FORMAT.md)) |
+| POST `/projects/import` | multipart `file` (`.bcproj.zip` v2/rc.1 или legacy `.json` v1) | `Project` или 422 `invalid_archive` с `details.problems[{code, message, path?}]` (проект не создаётся) |
 | GET `/projects/{pid}/integrity` | — | `{ok, problems[], checked_files}` |
 | GET `/projects/{pid}/revisions` | — | `Revision[] {revision, at, source, message, changeset_id?, files[]}` |
 | POST `/projects/{pid}/restore` | `{revision}` | `Project` (восстановление = новая ревизия) |

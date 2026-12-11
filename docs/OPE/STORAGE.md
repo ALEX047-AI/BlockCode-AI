@@ -47,38 +47,11 @@ SQLite: `$BLOCKCODE_DATA_DIR/blockcode.db` (по умолчанию `~/.blockcod
 `project_id`; снимки и changesets ищутся по паре (`project_id`, id).
 
 ## 4. Формат проекта `.bcproj.zip` (format_version 2)
-```
-manifest.json
-files/<path>
-```
-`manifest.json`: `format: "blockcode.project"`, `format_version: 2`, `exported_at`, `app_version`,
-`project{id,name,description,version,template,created_at,updated_at,revision,demo}`,
-`files[{path, sha256 (полный hex байтов), size, version, ai_lines}]`, `blocks[BlockState]`,
-`graph` (UPG или null), `settings`, `excluded[{path, reason}]`.
-
-### Секреты
-Не экспортируются: `.env*`, `*.key|*.pem|*.p12|*.pfx`, `id_rsa*`, каталоги `secret/`/`secrets/`, а также
-файлы, содержимое которых похоже на ключ (`sk-…`, `api_key|secret_key|access_token = "…"`,
-`BEGIN … PRIVATE KEY`). Они перечисляются в `excluded` (без содержимого); манифест дополнительно
-проходит редактирование `[REDACTED]`. AI-ключи в проекте не хранятся вообще.
-
-### Безопасность импорта
-Всё проверяется до записи в БД; любая проблема → 422 `invalid_archive`, `details.problems[{code,message,path?}]`:
-`bad_zip`, `too_many_files`, `symlink`, `invalid_path` (zip-slip), `encrypted`, `file_too_large`
-(по заголовку и по фактически прочитанным байтам), `compression_ratio` (> 100 для файлов > 1 МБ),
-`unpacked_too_large` (> 4 × `max_import_bytes`), `manifest_missing|manifest_invalid|manifest_format|
-format_version`, `file_missing`, `checksum_mismatch`, `not_text`, `unexpected_file`. Размер загрузки
-≤ `max_import_bytes` (413). Архив никогда не распаковывается на диск.
-
-После импорта статический граф пересчитывается анализатором; вклады других origin из архива переносятся,
-если идентификатор проекта сохранён (иначе их id не совпадают).
-
-### Миграции форматов
-* v1 (legacy JSON `{name, files: {path: content}}`, также как `manifest.json` в zip) → v2,
-  `template="legacy_v1"`, сообщение ревизии «Миграция формата v1 → v2».
-* Прототип Base44 (`{files:[{id,name,path,content}], programs}`) — импортируются исходники;
-  `programs` сохраняются как `.blockcode/legacy/base44_programs.json`; `template="legacy_base44"`,
-  пометка в описании. Блоки и граф пересоздаются.
+Полная схема, правило истории, секреты, коды ошибок импорта и миграции — [docs/API/PROJECT_FORMAT.md](../API/PROJECT_FORMAT.md).
+Кратко: `manifest.json` (хеши всех записей) + `files/<path>` + 12 разделов `data/*.json` (настройки, блоки и
+их история, UPG, AI-политика, workflows, память и запуски workflow, модель App Builder, ревизии, снимки,
+запуски Live Execution). Импорт — все проверки до записи, затем одна транзакция; архивы rc.1 и legacy v1
+мигрируются.
 
 ## 5. Changesets
 Ханки — не совпадающие участки `SequenceMatcher` (независимы, id `h1..hN`), с 3 строками контекста.
