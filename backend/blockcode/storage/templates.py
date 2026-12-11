@@ -12,10 +12,36 @@ apply_op — строки 3–10 calculator/ops.py, деление на ноль
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from ..errors import ValidationFailed
+from .templates_demo import (
+    API_MAIN,
+    API_REPO,
+    API_SCENARIO,
+    API_VALIDATION,
+    ARCH_HANDLERS,
+    ARCH_INIT,
+    ARCH_MAIN,
+    ARCH_MODELS,
+    ARCH_ORDERS,
+    ARCH_PRICING,
+    ARCH_REPOS,
+    HELPER_WORKFLOW,
+    LIB_DB,
+    LIB_INIT,
+    LIB_MAIN,
+    TRIAGE_AI_WORKFLOW,
+    TRIAGE_INIT,
+    TRIAGE_MAIN,
+    TRIAGE_RULES,
+    TRIAGE_WORKFLOW,
+    WEB_MAIN,
+    WEB_SCENARIO,
+    WEB_STORE,
+)
+
+WORKFLOWS_DIR = ".blockcode/workflows/"
 
 
 def _src(text: str) -> str:
@@ -400,7 +426,9 @@ from algorithms.sorting import bubble_sort, insertion_sort, merge_sort
 
 def main():
     random.seed(42)
-    numbers = [random.randint(1, 99) for _ in range(8)]
+    numbers = []
+    for _ in range(8):
+        numbers.append(random.randint(1, 99))
     print("Исходные данные:", numbers)
     sorted_numbers, steps = bubble_sort(numbers)
     print("Пузырёк:", sorted_numbers, "обменов:", len(steps))
@@ -619,61 +647,7 @@ def main():
 main()
 ''')
 
-HELPER_WORKFLOW = json.dumps({
-    "id": "code_helper", "name": "Code Helper", "description": "Заготовка агента: запрос → инструменты → ответ",
-    "version": 1,
-    "nodes": [
-        {"id": "n1", "type": "trigger", "title": "Запрос", "config": {}, "position": {"x": 0, "y": 0}},
-        {"id": "n2", "type": "restricted_code", "title": "Правила", "config": {"entry": "helper/agent.py"},
-         "position": {"x": 220, "y": 0}},
-        {"id": "n3", "type": "llm", "title": "Пояснение (AI)", "config": {"prompt": "Объясни замечания"},
-         "position": {"x": 440, "y": 0}},
-        {"id": "n4", "type": "output", "title": "Ответ", "config": {}, "position": {"x": 660, "y": 0}},
-    ],
-    "edges": [
-        {"id": "e1", "source": "n1", "source_port": "out", "target": "n2", "target_port": "in"},
-        {"id": "e2", "source": "n2", "source_port": "out", "target": "n3", "target_port": "in"},
-        {"id": "e3", "source": "n3", "source_port": "out", "target": "n4", "target_port": "in"},
-    ],
-    "permissions": {"tools": [], "api_hosts": [], "allow_llm": True, "allow_restricted_code": True},
-    "limits": {"max_steps": 100, "timeout_s": 30, "max_llm_calls": 3},
-}, ensure_ascii=False, indent=2) + "\n"
-
 # ============================================================================ web_app (task_board_app)
-
-WEB_MAIN = _src('''
-"""Task Board: веб-приложение FastAPI (исходник для анализа, не исполняется интерпретатором)."""
-
-from fastapi import FastAPI, HTTPException
-from fastapi.staticfiles import StaticFiles
-
-from app.models import Task, TaskCreate
-from app.store import TaskStore
-
-app = FastAPI(title="Task Board")
-store = TaskStore()
-
-
-@app.get("/api/tasks")
-def list_tasks() -> list[Task]:
-    return store.list()
-
-
-@app.post("/api/tasks")
-def create_task(data: TaskCreate) -> Task:
-    return store.create(data)
-
-
-@app.patch("/api/tasks/{task_id}/done")
-def complete_task(task_id: int) -> Task:
-    task = store.complete(task_id)
-    if task is None:
-        raise HTTPException(status_code=404, detail="Задача не найдена")
-    return task
-
-
-app.mount("/", StaticFiles(directory="static", html=True), name="static")
-''')
 
 WEB_MODELS = _src('''
 """Модели данных Task Board."""
@@ -691,34 +665,6 @@ class Task(BaseModel):
     title: str
     column: str
     done: bool = False
-''')
-
-WEB_STORE = _src('''
-"""Хранилище задач в памяти."""
-
-from app.models import Task, TaskCreate
-
-
-class TaskStore:
-    def __init__(self) -> None:
-        self.tasks: dict[int, Task] = {}
-        self.next_id = 1
-
-    def list(self) -> list[Task]:
-        return list(self.tasks.values())
-
-    def create(self, data: TaskCreate) -> Task:
-        task = Task(id=self.next_id, title=data.title, column=data.column)
-        self.tasks[task.id] = task
-        self.next_id += 1
-        return task
-
-    def complete(self, task_id: int) -> Task | None:
-        task = self.tasks.get(task_id)
-        if task is not None:
-            task.done = True
-            task.column = "done"
-        return task
 ''')
 
 WEB_INDEX = _src('''
@@ -756,47 +702,6 @@ WEB_INDEX = _src('''
 
 # ============================================================================ api_service
 
-API_MAIN = _src('''
-"""Notes API: REST-сервис на FastAPI (исходник для анализа, не исполняется интерпретатором)."""
-
-from fastapi import FastAPI, HTTPException
-
-from service.repository import NoteRepository
-from service.schemas import Note, NoteIn
-
-app = FastAPI(title="Notes API", version="1.0.0")
-repo = NoteRepository()
-
-
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
-
-
-@app.get("/notes")
-def list_notes(tag: str | None = None) -> list[Note]:
-    return repo.list(tag)
-
-
-@app.get("/notes/{note_id}")
-def get_note(note_id: int) -> Note:
-    note = repo.get(note_id)
-    if note is None:
-        raise HTTPException(status_code=404, detail="Заметка не найдена")
-    return note
-
-
-@app.post("/notes", status_code=201)
-def create_note(data: NoteIn) -> Note:
-    return repo.create(data)
-
-
-@app.delete("/notes/{note_id}", status_code=204)
-def delete_note(note_id: int) -> None:
-    if not repo.delete(note_id):
-        raise HTTPException(status_code=404, detail="Заметка не найдена")
-''')
-
 API_SCHEMAS = _src('''
 """Схемы запросов и ответов."""
 
@@ -813,97 +718,297 @@ class Note(NoteIn):
     id: int
 ''')
 
-API_REPO = _src('''
-"""Репозиторий заметок (в памяти; замените на БД при развёртывании)."""
-
-from service.schemas import Note, NoteIn
-
-
-class NoteRepository:
-    def __init__(self) -> None:
-        self._notes: dict[int, Note] = {}
-        self._next = 1
-
-    def list(self, tag: str | None = None) -> list[Note]:
-        notes = list(self._notes.values())
-        return [n for n in notes if tag in n.tags] if tag else notes
-
-    def get(self, note_id: int) -> Note | None:
-        return self._notes.get(note_id)
-
-    def create(self, data: NoteIn) -> Note:
-        note = Note(id=self._next, **data.model_dump())
-        self._notes[note.id] = note
-        self._next += 1
-        return note
-
-    def delete(self, note_id: int) -> bool:
-        return self._notes.pop(note_id, None) is not None
-''')
-
-
 def _readme(title: str, body: str) -> str:
     return f"# {title}\n\n{body.strip()}\n"
 
 
+def demo_readme(tpl: dict[str, Any]) -> str:
+    """README.md демо-проекта (ru) из метаданных шаблона: назначение, запуск, ожидаемый результат, сценарий."""
+    meta = tpl["meta"]
+    parts = [f"# {tpl['name']}", "", "> Демонстрационный проект BlockCode AI 2.0. Исходники рабочие, результаты ниже "
+             "получены реальным исполнением в песочнице BlockCode.", "", "## Назначение", "", meta["purpose"], "",
+             "## Как запустить", "", meta["run"], ""]
+    if tpl.get("expected_stdout"):
+        status = tpl.get("expected_status", "ok")
+        tail = "" if status == "ok" else f" Исполнение завершается со статусом `{status}` (см. сценарий)."
+        parts += ["## Ожидаемый результат", "", f"Вывод `main.py` (контрольные данные).{tail}", "",
+                  "```text", tpl["expected_stdout"].rstrip("\n"), "```", ""]
+    parts += ["## Сценарий демонстрации", ""]
+    parts += [f"{i}. {step}" for i, step in enumerate(meta["scenario"], 1)]
+    if meta.get("notes"):
+        parts += ["", "## Ограничения и примечания", ""] + [f"- {n}" for n in meta["notes"]]
+    return "\n".join(parts) + "\n"
+
+
+_RUN_PY = "Откройте `main.py` и нажмите «Запустить» (Live Execution или Code Studio). Проект исполняется " \
+          "ограниченным интерпретатором BlockCode в отдельном процессе-песочнице."
+
 TEMPLATES: dict[str, dict[str, Any]] = {
     "empty_python": {
         "name": "Пустой Python-проект", "kind": "python", "slug": "",
+        "name_en": "Empty Python project", "description_en": "Minimal project with main.py",
         "description": "Минимальный проект с main.py",
         "files": {"main.py": EMPTY_MAIN},
     },
     "python_calculator": {
-        "name": "Python Calculator (простой)", "kind": "python", "slug": "",
+        "name": "Python Calculator (простой)", "kind": "python", "slug": "", "demo": True, "blocks": True,
+        "name_en": "Python Calculator (simple)",
         "description": "Однофайловый калькулятор: функции, словарь операций, обработка ошибок",
+        "description_en": "Single-file calculator: functions, an operations dictionary and error handling",
         "files": {"main.py": SIMPLE_CALC},
+        "meta": {"purpose": "Первое знакомство с BlockCode: четыре функции, словарь операций и обработка деления "
+                            "на ноль. Файл полностью преобразуется в блоки Blockly.",
+                 "run": _RUN_PY,
+                 "scenario": ["Создайте проект из шаблона и откройте Block Studio — `main.py` показан блоками.",
+                              "Запустите проект: пять примеров, последний — деление на ноль с понятной ошибкой.",
+                              "Измените блок операции и убедитесь, что код в Code Studio обновился."]},
     },
     "algorithm": {
-        "name": "Algorithm Explorer", "kind": "algorithm", "slug": "algo_lab",
+        "name": "Algorithm Explorer", "kind": "algorithm", "slug": "algo_lab", "demo": True, "blocks": True,
+        "name_en": "Algorithm Explorer",
         "description": "Сортировки и поиск с пошаговой записью состояний",
+        "description_en": "Sorting and searching with step-by-step state recording",
         "files": {"main.py": ALGO_MAIN, "algorithms/__init__.py": _src('"""Алгоритмы."""'),
                   "algorithms/sorting.py": ALGO_SORTING, "algorithms/search.py": ALGO_SEARCH},
+        "meta": {"purpose": "Пошаговое исследование алгоритмов: пузырёк, вставки, слияние, линейный и бинарный "
+                            "поиск. Удобен для Live Execution (шаги, переменные, стек вызовов).",
+                 "run": _RUN_PY,
+                 "scenario": ["Запустите `main.py` в Live Execution и пройдите шаги `bubble_sort`.",
+                              "Откройте Architecture Map: `main` вызывает функции модулей `sorting` и `search`.",
+                              "Откройте `algorithms/search.py` в Block Studio."],
+                 "notes": ["Случайные данные фиксированы `random.seed(42)` — вывод воспроизводим."]},
     },
     "multi_file": {
-        "name": "Multi-file Python App", "kind": "multi_file", "slug": "inventory_cli",
+        "name": "Multi-file Python App", "kind": "multi_file", "slug": "inventory_cli", "demo": True,
+        "name_en": "Multi-file Python Project",
         "description": "Учёт склада: несколько модулей, классы, импорты",
+        "description_en": "Warehouse inventory: several modules, classes and imports",
         "files": {"main.py": INV_MAIN, "inventory/__init__.py": INV_INIT, "inventory/models.py": INV_MODELS,
                   "inventory/storage.py": INV_STORAGE, "inventory/report.py": INV_REPORT},
+        "meta": {"purpose": "Проект из нескольких модулей: классы `Item` и `Inventory`, загрузка данных, отчёт. "
+                            "Показывает импорты между файлами и вызовы между модулями.",
+                 "run": _RUN_PY,
+                 "scenario": ["Запустите `main.py`: две команды списания выполняются, третья отклоняется.",
+                              "В Architecture Map найдите связи `main → inventory.storage → inventory.models`.",
+                              "Переименуйте метод в Code Studio и посмотрите, как изменился граф."]},
+    },
+    "architecture": {
+        "name": "Architecture Analysis", "kind": "architecture", "slug": "shop_arch", "demo": True,
+        "name_en": "Architecture Analysis",
+        "description": "Слоистый интернет-магазин: домен, репозитории, сервисы, API — для Architecture Map",
+        "description_en": "Layered online shop (domain, repositories, services, API) for the Architecture Map",
+        "files": {"main.py": ARCH_MAIN, "shop/__init__.py": ARCH_INIT,
+                  "shop/domain/__init__.py": _src('"""Доменный слой."""'), "shop/domain/models.py": ARCH_MODELS,
+                  "shop/repositories.py": ARCH_REPOS,
+                  "shop/services/__init__.py": _src('"""Сервисный слой."""'),
+                  "shop/services/pricing.py": ARCH_PRICING, "shop/services/orders.py": ARCH_ORDERS,
+                  "shop/api/__init__.py": _src('"""Слой API."""'), "shop/api/handlers.py": ARCH_HANDLERS},
+        "meta": {"purpose": "Пример для анализа архитектуры: четыре слоя (api → services → repositories → domain) "
+                            "с однонаправленными зависимостями. UPG показывает модули, классы и вызовы.",
+                 "run": _RUN_PY,
+                 "scenario": ["Откройте Architecture Map: слои и связи IMPORTS/CALLS между ними.",
+                              "Выберите `OrderService.place_order` и посмотрите входящие и исходящие связи.",
+                              "Запустите `main.py`: два заказа оформлены, два отклонены с ошибкой 422.",
+                              "После запуска на карте появляются динамические связи (execution)."]},
     },
     "ai_agent": {
-        "name": "AI Code Assistant", "kind": "agent", "slug": "code_helper",
-        "description": "Агент-помощник по коду на правилах + заготовка workflow с LLM-узлом",
+        "name": "AI Code Assistant", "kind": "agent", "slug": "code_helper", "demo": True,
+        "name_en": "AI Code Assistant",
+        "description": "Помощник по коду: правила работают без AI, пояснение LLM — только при подключённом AI",
+        "description_en": "Code helper: rules work without AI; the LLM explanation needs a connected AI provider",
         "files": {"main.py": HELPER_MAIN, "helper/__init__.py": HELPER_INIT, "helper/rules.py": HELPER_RULES,
                   "helper/agent.py": HELPER_AGENT, ".blockcode/workflows/code_helper.json": HELPER_WORKFLOW},
+        "meta": {"purpose": "Агент-помощник по коду. Детерминированная часть (поиск длинных строк, TODO, функций "
+                            "без документации) работает без AI. Workflow `Code Helper` в Agent Studio передаёт "
+                            "замечания LLM-узлу для пояснения.",
+                 "run": _RUN_PY + " Workflow `Code Helper` загружается в Agent Studio при создании проекта.",
+                 "scenario": ["Запустите `main.py`: три запроса обрабатываются правилами без AI.",
+                              "Откройте Agent Studio → `Code Helper` и запустите его с текстом кода.",
+                              "Без подключения AI узел «Правила» выполняется, а LLM-узел и запуск получают "
+                              "статус blocked с причиной — ответ не имитируется.",
+                              "Подключите AI в AI Connection Manager и повторите запуск."],
+                 "notes": ["AI-часть требует подключения провайдера и согласия на передачу данных."]},
+    },
+    "agent_workflow": {
+        "name": "AI Agent Workflow", "kind": "agent", "slug": "ticket_triage", "demo": True,
+        "name_en": "AI Agent Workflow",
+        "description": "Разбор обращений: workflow без AI (песочница, маршрутизация) и workflow с LLM-узлом",
+        "description_en": "Ticket triage: a no-AI workflow (sandbox, routing) and a workflow with an LLM node",
+        "files": {"main.py": TRIAGE_MAIN, "triage/__init__.py": TRIAGE_INIT, "triage/rules.py": TRIAGE_RULES,
+                  ".blockcode/workflows/ticket_triage.json": TRIAGE_WORKFLOW,
+                  ".blockcode/workflows/ticket_reply_ai.json": TRIAGE_AI_WORKFLOW},
+        "meta": {"purpose": "Демонстрация Agent Studio. `Ticket Triage (без AI)`: Trigger → Input → Restricted Code "
+                            "→ Router → Prompt → Output, полностью работает без AI. `Ticket Reply (AI)`: LLM-узел "
+                            "и подтверждение человеком; без подключения AI запуск честно получает статус blocked.",
+                 "run": _RUN_PY + " Оба workflow загружаются в Agent Studio при создании проекта.",
+                 "scenario": ["Запустите `main.py`: четыре обращения разобраны правилами.",
+                              "Agent Studio → `Ticket Triage (без AI)` → запуск с текстом «Не проходит оплата»: "
+                              "результат — команда «Финансы».",
+                              "Запустите `Ticket Reply (AI)` без AI: статус blocked и причина в журнале.",
+                              "С подключённым AI запуск останавливается на Human Approval до решения оператора."]},
     },
     "web_app": {
-        "name": "Application Builder: Task Board", "kind": "web", "slug": "task_board_app",
-        "description": "Веб-приложение FastAPI + статическая страница (код анализируется, не исполняется)",
-        "settings": {"execution": {"entry": "app/main.py"}},
-        "files": {"app/__init__.py": _src('"""Приложение Task Board."""'), "app/main.py": WEB_MAIN,
-                  "app/models.py": WEB_MODELS, "app/store.py": WEB_STORE, "static/index.html": WEB_INDEX,
-                  "requirements.txt": "fastapi>=0.115\nuvicorn>=0.30\n",
-                  "README.md": _readme("Task Board", "Запуск: `uvicorn app.main:app --reload`.")},
+        "name": "Web Application Builder", "kind": "web", "slug": "task_board_app", "demo": True,
+        "name_en": "Web Application Builder",
+        "description": "Task Board: FastAPI-код + модель App Builder «todo_app» (генерация, preview, экспорт)",
+        "description_en": "Task Board: FastAPI code plus the App Builder model “todo_app” (generate, preview, export)",
+        "app_sample": "todo",
+        "files": {"main.py": WEB_SCENARIO, "app/__init__.py": _src('"""Приложение Task Board."""'),
+                  "app/main.py": WEB_MAIN, "app/models.py": WEB_MODELS, "app/store.py": WEB_STORE,
+                  "static/index.html": WEB_INDEX, "requirements.txt": "fastapi>=0.115\nuvicorn>=0.30\n"},
+        "meta": {"purpose": "Веб-приложение «список задач» в двух видах: написанный вручную FastAPI-код "
+                            "(анализируется, логика хранилища исполняется `main.py`) и модель App Builder "
+                            "`todo_app`, из которой генерируется самостоятельное приложение FastAPI + SQLite.",
+                 "run": _RUN_PY + " FastAPI-сервер вручную: `pip install -r requirements.txt && "
+                                  "uvicorn app.main:app`.",
+                 "scenario": ["Запустите `main.py`: логика хранилища задач без веб-сервера.",
+                              "Откройте App Builder: UI Designer, Backend Designer, API Designer, Database Designer "
+                              "показывают модель `todo_app`.",
+                              "Preview: интерфейс в песочнице iframe, запросы API записываются в журнал.",
+                              "Export: проверки и zip; распакуйте, `pip install -r requirements.txt`, `./run.sh` — "
+                              "задачи создаются, отмечаются (PATCH) и удаляются."]},
     },
     "api_service": {
-        "name": "API Service: Notes", "kind": "api", "slug": "notes_api",
-        "description": "REST API на FastAPI с Pydantic-схемами (код анализируется, не исполняется)",
-        "settings": {"execution": {"entry": "service/main.py"}},
-        "files": {"service/__init__.py": _src('"""Сервис заметок."""'), "service/main.py": API_MAIN,
-                  "service/schemas.py": API_SCHEMAS, "service/repository.py": API_REPO,
-                  "requirements.txt": "fastapi>=0.115\nuvicorn>=0.30\n",
-                  "README.md": _readme("Notes API", "Запуск: `uvicorn service.main:app`.")},
+        "name": "API Service", "kind": "api", "slug": "notes_api", "demo": True,
+        "name_en": "API Service",
+        "description": "REST API заметок с проверкой данных + модель App Builder «contacts_api» (ошибки 422)",
+        "description_en": "Notes REST API with data validation plus the App Builder model “contacts_api” (422 errors)",
+        "app_sample": "validated_api",
+        "files": {"main.py": API_SCENARIO, "service/__init__.py": _src('"""Сервис заметок."""'),
+                  "service/main.py": API_MAIN, "service/schemas.py": API_SCHEMAS,
+                  "service/validation.py": API_VALIDATION, "service/repository.py": API_REPO,
+                  "requirements.txt": "fastapi>=0.115\nuvicorn>=0.30\n"},
+        "meta": {"purpose": "API-сервис с проверкой входных данных. Правила проверки — чистый Python "
+                            "(`service/validation.py`), их исполняет `main.py`. Модель App Builder `contacts_api` "
+                            "генерирует сервис регистрации: имя, e-mail (регулярное выражение), возраст "
+                            "(диапазон); неверные данные → 422, повтор e-mail → 409.",
+                 "run": _RUN_PY + " FastAPI-сервер вручную: `uvicorn service.main:app`.",
+                 "scenario": ["Запустите `main.py`: одна заметка создана, четыре запроса отклонены (422).",
+                              "Откройте App Builder → API Designer: маршруты, коды ошибок, модели.",
+                              "Export → запуск → `POST /api/contacts` с неверным e-mail возвращает 422."]},
+    },
+    "database_app": {
+        "name": "Database Application", "kind": "database", "slug": "library_db", "demo": True,
+        "name_en": "Database Application",
+        "description": "Библиотека: авторы и книги, внешний ключ, уникальность, каскад; модель App Builder на SQLite",
+        "description_en": "Library: authors and books with a foreign key, uniqueness and cascade; App Builder on SQLite",
+        "app_sample": "library_db",
+        "files": {"main.py": LIB_MAIN, "library/__init__.py": LIB_INIT, "library/db.py": LIB_DB},
+        "meta": {"purpose": "Приложение с базой данных. `main.py` показывает ограничения целостности на мини-СУБД "
+                            "в памяти. Модель App Builder `library_db` (Database Designer: authors ← books) "
+                            "генерирует приложение на SQLite: данные сохраняются между перезапусками.",
+                 "run": _RUN_PY,
+                 "scenario": ["Запустите `main.py`: повтор автора и книга без автора отклонены, удаление автора "
+                              "удаляет его книги.",
+                              "Откройте App Builder → Database Designer: сущности, PK/FK, диаграмма.",
+                              "Export → запуск → добавьте автора и книгу, перезапустите сервер — данные на месте."]},
     },
     "calc_engine": {
         "name": "Python Calculator", "kind": "demo", "slug": "calc_engine", "demo": True,
+        "name_en": "Python Calculator",
         "description": "Демо-проект: калькулятор выражений (токенизатор, парсер, вычислитель)",
+        "description_en": "Demo project: expression calculator (tokenizer, parser, evaluator)",
         "settings": {"analysis": {"exclude": ["tests/**"]}},
         "files": {"main.py": CALC_MAIN, "calculator/__init__.py": CALC_INIT,
                   "calculator/tokenizer.py": CALC_TOKENIZER, "calculator/parser.py": CALC_PARSER,
                   "calculator/errors.py": CALC_ERRORS, "calculator/evaluator.py": CALC_EVALUATOR,
                   "calculator/ops.py": CALC_OPS, "tests/test_evaluator.py": CALC_TESTS,
                   "pyproject.toml": CALC_PYPROJECT},
+        "meta": {"purpose": "Основной демо-проект по DEMO_DATA: калькулятор выражений из токенизатора, парсера и "
+                            "вычислителя. Используется во всех студиях и в App Builder (модель `calc_web`).",
+                 "run": _RUN_PY,
+                 "scenario": ["Запустите `main.py`: три выражения вычислены, на `12 / (3 - 3)` исполнение "
+                              "останавливается с ZeroDivisionError в `calculator/ops.py:9` — это намеренный дефект "
+                              "демо (DEMO_DATA), исправляемый через changeset.",
+                              "Live Execution: остановитесь в `Evaluator.evaluate` и посмотрите переменные.",
+                              "Architecture Map: путь `main → calculate → Parser → Evaluator → apply_op`.",
+                              "App Builder → «Загрузить демо calc_web» → Preview и Export."]},
     },
 }
+
+# Контрольные данные: вывод main.py при реальном исполнении в песочнице (проверяется тестом test_demo_projects).
+EXPECTED_STDOUT: dict[str, str] = {
+    'python_calculator': (
+        '7 + 5 = 12\n'
+        '10 - 4 = 6\n'
+        '6 * 7 = 42\n'
+        '9 / 3 = 3.0\n'
+        '1 / 0 -> ошибка: Деление на ноль\n'
+    ),
+    'algorithm': (
+        'Исходные данные: [82, 15, 4, 95, 36, 32, 29, 18]\n'
+        'Пузырёк: [4, 15, 18, 29, 32, 36, 82, 95] обменов: 17\n'
+        '  шаг: [15, 82, 4, 95, 36, 32, 29, 18]\n'
+        '  шаг: [15, 4, 82, 95, 36, 32, 29, 18]\n'
+        '  шаг: [15, 4, 82, 36, 95, 32, 29, 18]\n'
+        'Вставками: [4, 15, 18, 29, 32, 36, 82, 95] шагов: 7\n'
+        'Слиянием: [4, 15, 18, 29, 32, 36, 82, 95]\n'
+        'Линейный поиск 36 -> 4\n'
+        'Бинарный поиск 36 -> индекс 5 проб: 2\n'
+    ),
+    'multi_file': (
+        'Списано 20 шт. A-100\n'
+        'Списано 5 шт. C-300\n'
+        'Ошибка: Недостаточно товара B-200\n'
+        'A-100  Карандаш  x100\n'
+        'B-200  Тетрадь  x40\n'
+        'C-300  Ластик  x3\n'
+        'Итого: 4186.0\n'
+        "Мало на складе: ['C-300']\n"
+    ),
+    'architecture': (
+        "Анна -> {'status': 201, 'order_id': 'ORD-1', 'total': 1008.0, 'lines': 2}\n"
+        "Борис -> {'status': 201, 'order_id': 'ORD-2', 'total': 370.0, 'lines': 1}\n"
+        'Вера -> {\'status\': 422, \'error\': "\'Товар не найден: XX-9\'"}\n'
+        "Глеб -> {'status': 422, 'error': 'Количество должно быть больше нуля'}\n"
+        'Заказов сохранено: 2\n'
+    ),
+    'ai_agent': (
+        "Где нет документации? -> {'docstrings': ['def area', 'class Shape']}\n"
+        "Найди TODO -> {'todo': [2]}\n"
+        "Проверь всё -> {'long_lines': [], 'docstrings': ['def area', 'class Shape'], 'todo': [2]}\n"
+    ),
+    'agent_workflow': (
+        'billing high Финансы | Срочно! Не проходит оплата картой\n'
+        'bug normal Разработка | Приложение падает при открытии отчёта\n'
+        'access normal Поддержка | Забыл пароль от личного кабинета\n'
+        'other normal Поддержка | Подскажите график работы\n'
+    ),
+    'web_app': (
+        'Ошибка: Название задачи не должно быть пустым\n'
+        '1 Сверстать главную done True\n'
+        'Задач: 1\n'
+    ),
+    'api_service': (
+        "201 {'id': 1, 'title': 'Купить хлеб', 'body': '', 'tags': ['дом']}\n"
+        "422 ['title: обязательное поле']\n"
+        "422 ['tags: только буквы и цифры']\n"
+        "422 ['title: длиннее 200 символов']\n"
+        "422 ['tags: ожидается список']\n"
+        'Заметок с тегом дом: 1\n'
+    ),
+    'database_app': (
+        'Отклонено: authors.name должно быть уникальным\n'
+        'Отклонено: books.author_id: нет записи в authors\n'
+        'Книг: 2 авторов: 2\n'
+        'После удаления автора Чехов — книг: 1\n'
+        "Каталог: ['Война и мир']\n"
+    ),
+    'calc_engine': (
+        '2 * (3 + 4) = 14.0\n'
+        '2 ^ 10 = 1024.0\n'
+        '(1 + 2) * 3 = 9.0\n'
+    ),
+}
+# Статус исполнения main.py: calc_engine намеренно завершается ZeroDivisionError (DEMO_DATA: run-0412, ops.py:9) —
+# на этой ошибке демонстрируются Live Execution и AI changeset; остальные демо завершаются успешно.
+EXPECTED_STATUS: dict[str, str] = {"calc_engine": "error"}
+
+for _tid, _tpl in TEMPLATES.items():
+    if "meta" in _tpl:
+        _tpl["expected_stdout"] = EXPECTED_STDOUT.get(_tid, "")
+        _tpl["expected_status"] = EXPECTED_STATUS.get(_tid, "ok")
+        _tpl["files"]["README.md"] = demo_readme({"id": _tid, **_tpl})
 
 
 def get_template(template_id: str) -> dict[str, Any]:
@@ -916,4 +1021,8 @@ def get_template(template_id: str) -> dict[str, Any]:
 
 def list_templates() -> list[dict[str, Any]]:
     return [{"id": tid, "name": t["name"], "description": t["description"], "kind": t["kind"],
-             "files": len(t["files"]), "demo": bool(t.get("demo"))} for tid, t in TEMPLATES.items()]
+             "files": len(t["files"]), "demo": bool(t.get("demo")), "name_en": t.get("name_en", t["name"]),
+             "description_en": t.get("description_en", t["description"]), "blocks": bool(t.get("blocks")),
+             "app_model": t.get("app_sample"),
+             "workflows": sorted(p for p in t["files"] if p.startswith(WORKFLOWS_DIR) and p.endswith(".json"))}
+            for tid, t in TEMPLATES.items()]

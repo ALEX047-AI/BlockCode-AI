@@ -747,7 +747,43 @@ def create_project(name: str, template_id: str | None = None, description: str |
                              base_id=tpl.get("slug") or None,
                              message=f"Проект создан из шаблона «{tpl['name']}»")
     _try_analyze(pid)
+    apply_template_extras(pid, tpl)
     return get_project(pid)
+
+
+def apply_template_extras(pid: str, tpl: dict[str, Any]) -> list[str]:
+    """Загружает в Agent Studio workflows шаблона (``.blockcode/workflows/*.json``) и модель App Builder
+    (``app_sample``). Возвращает список проблем; ошибка дополнения не отменяет создание проекта."""
+    import logging
+
+    from .templates import WORKFLOWS_DIR
+
+    problems: list[str] = []
+    wf_files = {p: c for p, c in tpl["files"].items() if p.startswith(WORKFLOWS_DIR) and p.endswith(".json")}
+    if wf_files:
+        try:
+            from ..workflows import store as wf_store
+            from ..workflows.model import Workflow
+            from ..workflows.upg_contrib import publish_contribution as publish_wf
+
+            for _path, content in sorted(wf_files.items()):
+                wf_store.save_workflow(pid, Workflow.model_validate_json(content))
+            publish_wf(pid)
+        except Exception as exc:  # noqa: BLE001 — шаблон создаётся и без workflows, проблема записывается в лог
+            problems.append(f"workflows: {exc}")
+    if tpl.get("app_sample"):
+        try:
+            from ..appbuilder import store as app_store
+            from ..appbuilder.samples import sample_app
+            from ..appbuilder.upg_contrib import publish_contribution as publish_app
+
+            model = app_store.save_model(pid, sample_app(str(tpl["app_sample"])))
+            publish_app(pid, model)
+        except Exception as exc:  # noqa: BLE001
+            problems.append(f"app_model: {exc}")
+    for problem in problems:
+        logging.getLogger(__name__).warning("Шаблон %s, проект %s: %s", tpl.get("id"), pid, problem)
+    return problems
 
 
 def _try_analyze(pid: str) -> None:

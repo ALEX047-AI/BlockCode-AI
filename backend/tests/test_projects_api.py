@@ -17,7 +17,7 @@ def test_templates_endpoint(client):
     r = client.get(f"{V2}/templates")
     assert r.status_code == 200
     calc = next(t for t in r.json() if t["id"] == "calc_engine")
-    assert calc["files"] == 9 and calc["kind"] == "demo"
+    assert calc["files"] == 10 and calc["kind"] == "demo"  # 9 файлов DEMO_DATA + README.md (OPE-005)
 
 
 def test_create_get_and_project_shape(client):
@@ -26,7 +26,7 @@ def test_create_get_and_project_shape(client):
                 "revision", "file_count", "demo", "settings", "files"):
         assert key in pr
     assert pr["description"] == "Учебный" and pr["template"] == "python_calculator"
-    meta = pr["files"][0]
+    meta = next(f for f in pr["files"] if f["path"] == "main.py")
     assert set(meta) >= {"path", "version", "size", "language", "updated_at", "origin", "ai_lines"}
     assert meta["language"] == "python" and meta["version"].startswith("sha256:")
     assert client.get(f"{V2}/projects/{pr['id']}").json()["id"] == pr["id"]
@@ -162,4 +162,4 @@ def test_blocks_api(client):
 def test_integrity_endpoint(client):
     pid = _create(client, template_id="ai_agent")["id"]
     r = client.get(f"{V2}/projects/{pid}/integrity").json()
-    assert r["ok"] is True and r["checked_files"] == 5
+    assert r["ok"] is True and r["checked_files"] == 6

@@ -358,7 +358,14 @@ APP_JS = r"""/* Сгенерировано BlockCode App Builder: runtime инт
     else { el.textContent = formatValue(ev.format, data); el.hidden = false; }
   }
 
-  function errorBox(scope) { return (scope || document).querySelector("[data-bc-role=error]"); }
+  function errorBox(scope) {
+    var box = (scope || document).querySelector("[data-bc-role=error]");
+    if (!box && scope && scope.tagName === "FORM") {
+      var page = scope.closest("[data-bc-page]");
+      box = (page || document).querySelector("[data-bc-role=error]");
+    }
+    return box;
+  }
   function showError(scope, message) {
     var box = errorBox(scope);
     if (box) { box.textContent = message; box.hidden = false; }
@@ -379,7 +386,8 @@ APP_JS = r"""/* Сгенерировано BlockCode App Builder: runtime инт
   function callApi(ev, source) {
     var route = cfg.routes[ev.route_id];
     if (!route) { return; }
-    var scope = source.closest("[data-bc-page]") || document;
+    // Поля собираются из ближайшей формы (Form), иначе — со всей страницы.
+    var scope = source.closest("form") || source.closest("[data-bc-page]") || document;
     var req = buildRequest(route, collectFields(scope));
     if (cfg.preview) {
       // Preview не обращается к сети: backend не запущен, показываем честную запись в журнале.

@@ -1,6 +1,6 @@
 /** Сетка шаблонов (GET /templates): щелчок — диалог создания с выбранным шаблоном. */
 import { useTranslation } from 'react-i18next';
-import { AppWindow, Bot, Calculator, FileCode, Files, Network, RefreshCw, Sigma, type LucideIcon } from 'lucide-react';
+import { AppWindow, Bot, Calculator, Database, FileCode, Files, Layers, Network, RefreshCw, Sigma, type LucideIcon } from 'lucide-react';
 import { Banner, Button, Chip, Icon, Skeleton } from '../../ds';
 import { useTemplates } from '../../api/hooks';
 import { errorText } from './actions';
@@ -14,6 +14,8 @@ const KIND_ICON: Record<string, LucideIcon> = {
   web: AppWindow,
   api: Network,
   demo: Calculator,
+  architecture: Layers,
+  database: Database,
 };
 
 export interface TemplateGridProps {
@@ -56,7 +58,7 @@ export function TemplateGrid({ onPick, limit }: TemplateGridProps) {
           <span className="bc-hub-template__body">
             <span className="bc-hub-template__name">
               {text.name}
-              {tpl.kind === 'demo' && <Chip dot="acc">{t('hub.demo')}</Chip>}
+              {(tpl.demo ?? tpl.kind === 'demo') && <Chip dot="acc">{t('hub.demo')}</Chip>}
             </span>
             <span className="bc-hub-template__desc">{text.description}</span>
             <span className="bc-faint bc-mono">{t('hub.templates.files', { count: tpl.files })}</span>

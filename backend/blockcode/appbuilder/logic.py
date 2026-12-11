@@ -9,6 +9,8 @@
 * ``validate_non_empty {param, message?}`` — 422, если строка пустая/None; значение обрезается (strip);
 * ``validate_max_length {param, max}`` — 422, если длина больше ``max``;
 * ``validate_range {param, min?, max?}`` — 422, если число вне диапазона;
+* ``validate_pattern {param, pattern, message?}`` — 422, если строка не соответствует регулярному выражению
+  целиком (``re.fullmatch``; выражение до 200 символов, проверяется при валидации модели);
 * ``arith_eval {param, into, error_into?}`` — безопасное вычисление арифметики (+ - * / // % **, скобки)
   без eval: разбор AST с белым списком; при ``error_into`` ошибка вычисления записывается в переменную,
   иначе — 422;
@@ -28,14 +30,16 @@
 from __future__ import annotations
 
 import ast
+import re
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .model import AppModel, ServiceFunction
 
-LOGIC_OPS = ("validate_non_empty", "validate_max_length", "validate_range", "arith_eval", "insert", "list", "get",
+LOGIC_OPS = ("validate_non_empty", "validate_max_length", "validate_range", "validate_pattern", "arith_eval", "insert", "list", "get",
              "delete", "db_health", "return", "return_expression")
-RESERVED_NAMES = ("db", "safe_arith", "ArithError", "ServiceError", "exc", "models", "services")
+RESERVED_NAMES = ("db", "safe_arith", "ArithError", "ServiceError", "exc", "models", "services", "re")
+MAX_PATTERN_LEN = 200
 SAFE_CALLS = ("len", "str", "int", "float", "round", "abs", "min", "max", "bool")
 _EXPR_NODES = (ast.Expression, ast.BoolOp, ast.BinOp, ast.UnaryOp, ast.Compare, ast.IfExp, ast.Name, ast.Load,
                ast.Constant, ast.Dict, ast.List, ast.Tuple, ast.Call, ast.Subscript, ast.And, ast.Or, ast.Not,
@@ -96,11 +100,20 @@ def validate_logic(fn: ServiceFunction, model: AppModel) -> list[str]:
         for ref in _refs({k: v for k, v in step.items() if k not in ("op", "into", "error_into")}):
             if ref not in variables:
                 problems.append(f"шаг {i} ({op}): неизвестная переменная ${ref}")
-        if op in ("validate_non_empty", "validate_max_length", "validate_range", "arith_eval"):
+        if op in ("validate_non_empty", "validate_max_length", "validate_range", "validate_pattern", "arith_eval"):
             if step.get("param") not in variables:
                 problems.append(f"шаг {i} ({op}): param «{step.get('param')}» не является переменной")
         if op == "validate_max_length" and not isinstance(step.get("max"), int):
             problems.append(f"шаг {i}: max должен быть целым")
+        if op == "validate_pattern":
+            pattern = step.get("pattern")
+            if not isinstance(pattern, str) or not pattern or len(pattern) > MAX_PATTERN_LEN:
+                problems.append(f"шаг {i}: pattern должен быть непустой строкой до {MAX_PATTERN_LEN} символов")
+            else:
+                try:
+                    re.compile(pattern)
+                except re.error as exc:
+                    problems.append(f"шаг {i}: некорректное регулярное выражение: {exc}")
         if op == "validate_range":
             for k in ("min", "max"):
                 if k in step and (not isinstance(step[k], int | float) or isinstance(step[k], bool)):
@@ -178,6 +191,11 @@ def function_body(fn: ServiceFunction, model: AppModel) -> list[str]:
             if "max" in step:
                 lines += [f"if {p} is not None and {p} > {step['max']!r}:",
                           f"    raise ServiceError(422, {f'Поле {p} больше {step['max']}'!r})"]
+        elif op == "validate_pattern":
+            p = step["param"]
+            msg = step.get("message") or f"Поле {p} имеет недопустимый формат"
+            lines += [f"if {p} is not None and re.fullmatch({str(step['pattern'])!r}, str({p})) is None:",
+                      f"    raise ServiceError(422, {msg!r})"]
         elif op == "arith_eval":
             p, into = step["param"], step["into"]
             if step.get("error_into"):

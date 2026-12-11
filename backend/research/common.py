@@ -36,6 +36,8 @@ RESULTS = REPO / "docs" / "RESEARCH" / "results"
 BASELINE_COMMIT = "c8956f8"
 
 # Шаблоны, исполняемые ограниченным интерпретатором (web_app и api_service — FastAPI, только анализ)
+RC1_TEMPLATES = ("empty_python", "python_calculator", "algorithm", "multi_file", "ai_agent", "web_app",
+                 "api_service", "calc_engine")
 RUNNABLE_TEMPLATES = ("empty_python", "python_calculator", "algorithm", "multi_file", "ai_agent", "calc_engine")
 
 
@@ -71,8 +73,10 @@ def template_programs() -> list[Program]:
     from blockcode.storage.templates import TEMPLATES
 
     out = []
-    for tid, tpl in TEMPLATES.items():
-        files = {p: c for p, c in tpl["files"].items() if p.endswith(".py")}
+    for tid in TEMPLATES:
+        if tid not in RC1_TEMPLATES:  # набор исследования зафиксирован на шаблонах 2.0.0-rc.1
+            continue
+        files = project_files(f"template/{tid}")
         entry = "main.py" if tid in RUNNABLE_TEMPLATES and "main.py" in files else None
         out.append(Program(f"template/{tid}", "template", files, entry, {"template_id": tid}))
     return out
@@ -118,6 +122,12 @@ def project_files(program_id: str) -> dict[str, str]:
     """Файлы проекта по id: ``template/<id>`` или ``project/<name>``."""
     kind, name = program_id.split("/", 1)
     if kind == "template":
+        # Эталоны собраны на исходниках шаблонов 2.0.0-rc.1. Шаблоны, переработанные позже (OPE-005: web_app,
+        # api_service), берутся из замороженной копии, чтобы эталоны и результаты экспериментов оставались
+        # воспроизводимыми.
+        frozen = DATASETS / "templates_rc1" / name
+        if frozen.is_dir():
+            return _read_tree(frozen)
         from blockcode.storage.templates import TEMPLATES
 
         return {p: c for p, c in TEMPLATES[name]["files"].items() if p.endswith(".py")}

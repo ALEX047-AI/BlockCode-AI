@@ -34,6 +34,10 @@ _transport_override: httpx.AsyncBaseTransport | None = None
 _RETRYABLE: frozenset[str] = frozenset({"network_error", "timeout", "rate_limited"})
 MAX_RETRY_AFTER_SEC = 30.0
 CHECK_TIMEOUT_SEC = 10.0
+# Предел размера ответа провайдера: JSON-ответ (в т.ч. список моделей OpenRouter, ~ единицы МБ) и поток генерации.
+MAX_RESPONSE_BYTES = 16 * 1024 * 1024
+MAX_STREAM_BYTES = 8 * 1024 * 1024
+TOO_LARGE_MESSAGE = "Ответ провайдера слишком большой"
 
 STATUS_MESSAGES: dict[str, str] = {
     "invalid_key": "Неверный ключ API",
@@ -116,6 +120,48 @@ def _retry_after(resp: httpx.Response) -> float | None:
         return max(0.0, float(raw))
     except ValueError:
         return None
+
+
+def too_large(limit: int) -> ProviderError:
+    return ProviderError("provider_error", f"{TOO_LARGE_MESSAGE} (больше {limit // (1024 * 1024)} МБ) — "
+                                           "ответ отброшен")
+
+
+async def read_limited(resp: httpx.Response, limit: int = MAX_RESPONSE_BYTES) -> httpx.Response:
+    """Читает потоковый ответ не больше ``limit`` байт и возвращает обычный (прочитанный) Response."""
+    declared = resp.headers.get("content-length")
+    try:
+        if declared is not None and int(declared) > limit:
+            await resp.aclose()
+            raise too_large(limit)
+    except ValueError:
+        pass
+    chunks: list[bytes] = []
+    size = 0
+    try:
+        async for chunk in resp.aiter_bytes():
+            size += len(chunk)
+            if size > limit:
+                raise too_large(limit)
+            chunks.append(chunk)
+    finally:
+        await resp.aclose()
+    headers = [(k, v) for k, v in resp.headers.multi_items()
+               if k.lower() not in ("content-encoding", "content-length", "transfer-encoding")]
+    return httpx.Response(resp.status_code, headers=headers, content=b"".join(chunks), request=resp.request)
+
+
+class StreamLimiter:
+    """Счётчик байтов потока генерации: превышение ``MAX_STREAM_BYTES`` → ProviderError."""
+
+    def __init__(self, limit: int = MAX_STREAM_BYTES) -> None:
+        self.limit = limit
+        self.size = 0
+
+    def add(self, line: str) -> None:
+        self.size += len(line.encode("utf-8", errors="replace")) + 1
+        if self.size > self.limit:
+            raise too_large(self.limit)
 
 
 def status_from_response(resp: httpx.Response, *, model_context: bool) -> ProviderError:
@@ -211,15 +257,17 @@ class BaseAdapter:
             request = client.build_request(method, url, headers=self._headers(),
                                            json=body if body is not None else None)
             try:
-                resp = await client.send(request, stream=stream)
+                resp = await client.send(request, stream=True)
+                if resp.status_code < 300 and stream:
+                    return resp
+                resp = await read_limited(resp)
+            except ProviderError:
+                raise
             except (httpx.HTTPError, OSError) as exc:
                 last = self.normalize_error(exc)
             else:
                 if resp.status_code < 300:
                     return resp
-                if stream:
-                    await resp.aread()
-                    await resp.aclose()
                 last = status_from_response(resp, model_context=model_context)
             if last.status not in _RETRYABLE or attempt == attempts - 1:
                 break
@@ -273,7 +321,12 @@ class BaseAdapter:
         await netpolicy.check_url(url, self.kind)
         async with self._client(CHECK_TIMEOUT_SEC) as client:
             try:
-                resp = await client.get(url, headers={"User-Agent": "BlockCode-AI/2.0"})
+                resp = await client.send(client.build_request("GET", url, headers={"User-Agent": "BlockCode-AI/2.0"}),
+                                         stream=True)
+                if resp.status_code < 300:
+                    await resp.aclose()  # для проверки доступности тело успешного ответа не нужно
+                else:
+                    resp = await read_limited(resp)  # тело ошибки — для понятного сообщения
             except (httpx.HTTPError, OSError) as exc:
                 raise self.normalize_error(exc) from None
             if 300 <= resp.status_code < 400:
@@ -378,8 +431,10 @@ class BaseAdapter:
         async with self._client(params.timeout_sec) as client:
             resp = await self._send(client, "POST", self.chat_path, body=self.chat_body(messages, model, params, True),
                                     stream=True, model_context=True, retries=params.retries)
+            limiter = StreamLimiter()
             try:
                 async for line in resp.aiter_lines():
+                    limiter.add(line)
                     line = line.strip()
                     if not line or line.startswith(":") or not line.startswith("data:"):
                         continue

@@ -77,9 +77,10 @@ URL узла API Request (`check_api_url`): только `https`; `http` — т�
 - LLM идёт только через AI Gateway: применяются профиль, назначение `agents_llm`, политика проекта,
   согласие на внешнюю передачу и резервные провайдеры.
 - Restricted Code исполняется в отдельном процессе с лимитами (см. [EXECUTION_ENGINE.md](EXECUTION_ENGINE.md)).
-- **Ограничение:** узел API Request проверяет хост по списку `api_hosts`, но не проверяет IP после
-  DNS-разрешения, как это делает сетевая политика AI Gateway. Хост из списка, который указывает на частный
-  адрес, будет вызван. Список хостов задаёт сам пользователь. Пункт внесён в технический долг (HANDOFF.md).
+- Узел API Request, кроме списка `api_hosts`, проходит сетевую политику AI Gateway (`ai/netpolicy.check_url`,
+  OPE-005): имя хоста разрешается через DNS, каждый IP проверяется — частные сети (без
+  `BLOCKCODE_ALLOW_PRIVATE_AI=1`), link-local и метаданные облака запрещены, loopback — только при
+  `allow_http_localhost`. Остаётся общее ограничение netpolicy: подмена DNS между проверкой и соединением.
 - Общего лимита на число одновременных запусков разных workflows нет (внутри запуска параллелизм равен 1).
 
 ## 1.6. Демонстрационные workflows (`workflows/demos.py`, `POST /projects/{pid}/workflows/demos`)
@@ -102,10 +103,10 @@ e2e `studios-agents-app.mjs`, `full-scenario.mjs`; BC-TC-044…048, 099 — PASS
 
 ## 1.9. Известные несоответствия
 
-- Шаблон проекта «AI Code Assistant» (`storage/templates.py`, ключ `ai_agent`) кладёт в проект файл
-  `.blockcode/workflows/code_helper.json` с типами узлов в нижнем регистре (`trigger`, `restricted_code`, `llm`,
-  `output`). Agent Studio этот файл автоматически не загружает, а при импорте валидатор отвечает
-  `unknown_type` (проверено вызовом `validate_workflow`). Нужно привести файл к типам из `NODE_TYPES` (HANDOFF.md, TD-6).
+- Исправлено в OPE-005 (TD-6): файл `.blockcode/workflows/code_helper.json` шаблона «AI Code Assistant» приведён к
+  типам `NODE_TYPES` (`wf_code_helper`), а workflows из `.blockcode/workflows/*.json` шаблона загружаются в
+  Agent Studio при создании проекта (`storage/projects.apply_template_extras`). Проверка —
+  `tests/test_demo_projects.py`.
 
 # Часть 2. App Builder
 

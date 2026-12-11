@@ -7,7 +7,7 @@ export const UI_TYPES = ['Container', 'Text', 'Heading', 'Button', 'Input', 'Tex
 export const CONTAINER_TYPES = ['Container', 'Card', 'Form'] as const;
 export const CRUD_OPS = ['list', 'get', 'create', 'update', 'delete'] as const;
 export const EVENT_ACTIONS = ['call_api', 'navigate', 'set_text'] as const;
-export const LOGIC_OPS = ['validate_non_empty', 'validate_max_length', 'validate_range', 'arith_eval', 'insert', 'list', 'get', 'delete', 'db_health', 'return', 'return_expression'] as const;
+export const LOGIC_OPS = ['validate_non_empty', 'validate_max_length', 'validate_range', 'validate_pattern', 'arith_eval', 'insert', 'list', 'get', 'delete', 'db_health', 'return', 'return_expression'] as const;
 
 export type UiType = (typeof UI_TYPES)[number];
 export type EventAction = (typeof EVENT_ACTIONS)[number];

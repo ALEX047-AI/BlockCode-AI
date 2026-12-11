@@ -30,6 +30,16 @@ def n(nid: str, type_: str, **config: Any) -> dict[str, Any]:
     return {"id": nid, "type": type_, "config": config}
 
 
+def public_dns(monkeypatch: pytest.MonkeyPatch, ip: str = "93.184.216.34") -> None:
+    """Подменённый DNS: хост разрешается в заданный адрес (без сетевых запросов)."""
+    from blockcode.ai import netpolicy
+
+    async def resolver(host: str) -> list[str]:
+        return [ip]
+
+    monkeypatch.setattr(netpolicy, "_resolver_override", resolver)
+
+
 def codes(w: Workflow) -> set[str]:
     return {i.code for i in validate_workflow(w) if i.level == "error"}
 
@@ -325,6 +335,7 @@ def test_api_request_allowed_host_no_redirects_and_size(monkeypatch: pytest.Monk
         return httpx.Response(200, json={"echo": request.content.decode()})
 
     monkeypatch.setattr(engine, "_http_transport", httpx.MockTransport(handler))
+    public_dns(monkeypatch)
 
     def make(path: str) -> Workflow:
         return wf([n("t", "Trigger"), n("a", "API Request", url=f"https://api.example.com{path}", method="POST"),

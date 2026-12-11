@@ -33,9 +33,12 @@ export type TemplateId =
   | 'python_calculator'
   | 'algorithm'
   | 'multi_file'
+  | 'architecture'
   | 'ai_agent'
+  | 'agent_workflow'
   | 'web_app'
   | 'api_service'
+  | 'database_app'
   | 'calc_engine';
 
 export interface Template {
@@ -44,6 +47,16 @@ export interface Template {
   description: string;
   kind: string;
   files: number;
+  /** Демонстрационный проект (комплект OPE-005). */
+  demo?: boolean;
+  name_en?: string;
+  description_en?: string;
+  /** Исходники полностью преобразуются в блоки. */
+  blocks?: boolean;
+  /** Контрольная модель App Builder, загружаемая при создании проекта. */
+  app_model?: string | null;
+  /** Workflows Agent Studio, загружаемые при создании проекта. */
+  workflows?: string[];
 }
 
 export type ProjectSort = 'updated' | 'name' | 'created' | 'opened';

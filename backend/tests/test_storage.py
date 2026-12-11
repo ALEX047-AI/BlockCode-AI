@@ -10,20 +10,21 @@ from blockcode.errors import Conflict, NotFound, ValidationFailed
 from blockcode.storage import projects as store
 from blockcode.storage.templates import TEMPLATES, list_templates
 
-CALC_FILES = ["calculator/__init__.py", "calculator/errors.py", "calculator/evaluator.py", "calculator/ops.py",
+CALC_FILES = ["README.md", "calculator/__init__.py", "calculator/errors.py", "calculator/evaluator.py", "calculator/ops.py",
               "calculator/parser.py", "calculator/tokenizer.py", "main.py", "pyproject.toml",
               "tests/test_evaluator.py"]
 
 
 def test_templates_list_has_all_contract_ids():
     ids = {t["id"] for t in list_templates()}
-    assert ids == {"empty_python", "python_calculator", "algorithm", "multi_file", "ai_agent", "web_app",
-                   "api_service", "calc_engine"}
+    assert ids == {"empty_python", "python_calculator", "algorithm", "multi_file", "architecture", "ai_agent",
+                   "agent_workflow", "web_app", "api_service", "database_app", "calc_engine"}
     demo = [t["id"] for t in list_templates() if t["demo"]]
-    assert demo == ["calc_engine"]
+    assert len(demo) == 10 and "empty_python" not in demo
 
 
-@pytest.mark.parametrize("tid", ["empty_python", "python_calculator", "algorithm", "multi_file", "ai_agent"])
+@pytest.mark.parametrize("tid", ["empty_python", "python_calculator", "algorithm", "multi_file", "architecture",
+                                 "ai_agent", "agent_workflow", "database_app", "calc_engine"])
 def test_runnable_templates_respect_interpreter_restrictions(tid):
     import ast
 
@@ -85,7 +86,7 @@ def test_calc_engine_runs_with_zero_division_at_ops_line_9(make_project, tmp_pat
 
 def test_create_sets_revision_settings_and_graph(make_project):
     pr = make_project("multi_file", name="Склад")
-    assert pr["revision"] == 1 and pr["file_count"] == 5
+    assert pr["revision"] == 1 and pr["file_count"] == 6  # 5 модулей + README.md
     assert pr["settings"]["execution"]["entry"] == "main.py"
     assert pr["settings"]["autosave"] == {"enabled": True, "interval_ms": 1500}
     assert pr["settings"]["generation"] == {"indent": 4, "debounce_ms": 300}
