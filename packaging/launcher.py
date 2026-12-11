@@ -132,6 +132,9 @@ def port_is_free(port: int) -> bool:
         if exclusive is not None:
             # Windows: без SO_EXCLUSIVEADDRUSE разрешена «совместная» привязка к уже занятому порту
             s.setsockopt(socket.SOL_SOCKET, exclusive, 1)
+        else:
+            # POSIX: как uvicorn — порт в TIME_WAIT после прошлого запуска свободен; слушающий сокет — занят
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind(("127.0.0.1", port))
         except OSError:
