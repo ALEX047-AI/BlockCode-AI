@@ -75,7 +75,9 @@ export const hardNavigate = {
 
 /** Безопасный адрес возврата после входа: только внутренний путь приложения. */
 export function safeNext(next: string | null | undefined): string {
-  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
+  if (!next || !next.startsWith('/') || next.startsWith('//')) return '/';
+  // SEC-10: браузер удаляет TAB/CR/LF из URL («/\t/evil» → «//evil»), а «\» трактует как «/»
+  if ([...next].some((ch) => ch === '\\' || ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f)) return '/';
   if (/^\/(login|register|reset)(\/|\?|$)/.test(next)) return '/';
   return next;
 }
