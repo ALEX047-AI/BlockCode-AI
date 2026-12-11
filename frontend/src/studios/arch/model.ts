@@ -149,7 +149,8 @@ export function toGEdge(e: UPGEdge, extra: Partial<GEdge> = {}): GEdge {
     id: e.id,
     source: e.source,
     target: e.target,
-    variant: edgeVariantOf({ dynamic: e.dynamic, aiInferred: isAiEdge(e), confidence: e.confidence }),
+    // Связь AI, подтверждённая пользователем, показывается как подтверждённая (тег origin:ai сохраняется)
+    variant: edgeVariantOf({ dynamic: e.dynamic, aiInferred: isAiEdge(e) && e.attrs?.review !== 'confirmed', confidence: e.confidence }),
     members: [e.id],
     data: { tags: upgEdgeTags(e), upg: [e.id] },
     ...extra,

@@ -27,6 +27,7 @@ from ..config import get_settings
 from ..core.upg import (
     Confidence,
     Origin,
+    UPGEdge,
     UPGGraph,
     file_version,
     merge_contribution,
@@ -563,12 +564,36 @@ def merge_static(graph: UPGGraph | None, contribution: UPGGraph) -> UPGGraph:
         if e.id not in eids:
             edges.append(e)
             eids.add(e.id)
+    new_versions = contribution.file_versions
     for e in graph.edges:
         if e.origin != Origin.STATIC_ANALYSIS and e.id not in eids and e.source in ids and e.target in ids:
+            if _stale_dynamic(e, new_versions):
+                continue
             edges.append(e)
             eids.add(e.id)
     return UPGGraph(project_id=graph.project_id, file_versions=dict(contribution.file_versions),
                     nodes=nodes, edges=edges)
+
+
+def _stale_dynamic(edge: UPGEdge, versions: dict[str, str]) -> bool:
+    """Динамическая связь устарела, если файл её концов изменился после запуска (attrs.file_versions)."""
+    recorded = edge.attrs.get("file_versions") if edge.dynamic else None
+    if not isinstance(recorded, dict):
+        return False
+    return any(versions.get(path) != ver for path, ver in recorded.items())
+
+
+def drop_orphans(graph: UPGGraph, existing_files: set[str]) -> UPGGraph:
+    """Убирает нестатические узлы, привязанные к удалённым файлам (например, блоки удалённого файла),
+    и связи с отсутствующими концами."""
+    nodes = [n for n in graph.nodes
+             if n.origin == Origin.STATIC_ANALYSIS or n.file is None or n.file in existing_files]
+    ids = {n.id for n in nodes}
+    edges = [e for e in graph.edges if e.source in ids and e.target in ids]
+    if len(nodes) == len(graph.nodes) and len(edges) == len(graph.edges):
+        return graph
+    return UPGGraph(project_id=graph.project_id, generated_at=graph.generated_at,
+                    file_versions=dict(graph.file_versions), nodes=nodes, edges=edges)
 
 
 def merge_graph_contribution(pid: str, contribution: UPGGraph, origin: Origin) -> UPGGraph:
@@ -609,7 +634,8 @@ def analyze_and_store(pid: str) -> Any:
     with transaction() as conn:
         _project_row(conn, pid)
         graph, _ = _load_graph(conn, pid)
-        merged = merge_static(graph, result.graph)
+        existing = {r["path"] for r in conn.execute("SELECT path FROM project_files WHERE project_id=?", (pid,))}
+        merged = drop_orphans(merge_static(graph, result.graph), existing)
         _store_graph(conn, pid, merged, revision)
     result.graph = merged
     return result
@@ -676,8 +702,12 @@ def _validate_name(name: Any) -> str:
 def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str], template: str | None,
                    description: str = "", version: str = "0.1.0", settings: dict[str, Any] | None = None,
                    demo: bool = False, project_id: str | None = None, base_id: str | None = None,
-                   source: str = "template", message: str = "Проект создан") -> str:
-    """Создаёт проект с первой ревизией (в открытой транзакции)."""
+                   source: str = "template", message: str = "Проект создан",
+                   initial_revision: bool = True) -> str:
+    """Создаёт проект с первой ревизией (в открытой транзакции).
+
+    ``initial_revision=False`` — только запись проекта (ревизия 0, без файлов): используется импортом
+    архива, который переносит собственный журнал ревизий и снимки (storage/archive.py)."""
     from ..accounts.context import current_user_id
 
     name = _validate_name(name)
@@ -700,7 +730,8 @@ def insert_project(conn: sqlite3.Connection, *, name: str, files: dict[str, str]
                  " revision, demo, settings, owner_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                  (pid, name, (description or "")[:2000], (version or "0.1.0")[:40], template, at, at, None, 0,
                   int(demo), json.dumps(normalize_settings(settings)), owner))
-    apply_changes(conn, pid, sorted(files.items()), source=source, message=message, allow_empty=True)
+    if initial_revision:
+        apply_changes(conn, pid, sorted(files.items()), source=source, message=message, allow_empty=True)
     return pid
 
 

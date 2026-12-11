@@ -51,7 +51,9 @@ def test_export_import_round_trip(make_project):
         manifest = json.loads(zf.read("manifest.json"))
         assert manifest["format"] == "blockcode.project" and manifest["format_version"] == 2
         assert {f["path"] for f in manifest["files"]} == set(store.read_all_files(pid))
-        assert manifest["graph"]["project_id"] == pid and manifest["blocks"][0]["path"] == "main.py"
+        assert set(manifest["sections"]) == set(archive.SECTIONS)
+        assert json.loads(zf.read("data/graph.json"))["project_id"] == pid
+        assert json.loads(zf.read("data/blocks.json"))[0]["path"] == "main.py"
     imported = archive.import_project(data, "calc.bcproj.zip")
     assert imported["id"] != pid
     assert store.read_all_files(imported["id"]) == store.read_all_files(pid)

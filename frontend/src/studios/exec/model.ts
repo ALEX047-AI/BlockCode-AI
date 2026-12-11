@@ -3,7 +3,7 @@
  * навигация по трассе (шаг, переход к ошибке), фильтры событий, стек вызовов,
  * сопоставление строк старой версии файла с текущей через UPG (BC-TC-076).
  */
-import type { ExecEvent, ExecEventKind, FileMeta, RunError, RunResult, RunStatus, RunStreamEvent, UPGGraph, UPGNode } from '../../api/types';
+import type { ExecEvent, ExecEventKind, FileMeta, RunControlPhase, RunError, RunResult, RunStatus, RunStreamEvent, UPGGraph, UPGNode } from '../../api/types';
 
 export type RunMode = 'live' | 'recorded';
 export type RunPhase = 'idle' | 'starting' | 'running' | 'done' | 'failed';
@@ -32,6 +32,12 @@ export interface RunState {
   failure: string | null;
   /** Запуск сохранён на сервере (есть в истории). */
   saved: boolean;
+  /** Пауза живого исполнения: состояние по подтверждениям исполнителя (event: control). */
+  control: RunControlPhase;
+  /** Суммарная длительность пауз, мс. */
+  pausedMs: number;
+  /** Где исполнение остановлено паузой. */
+  pausedAt: { file: string; line: number; steps: number } | null;
 }
 
 export function emptyRun(mode: RunMode = 'recorded', entry = '', projectId: string | null = null): RunState {
@@ -55,6 +61,9 @@ export function emptyRun(mode: RunMode = 'recorded', entry = '', projectId: stri
     finalVars: {},
     failure: null,
     saved: false,
+    control: 'running',
+    pausedMs: 0,
+    pausedAt: null,
   };
 }
 
@@ -80,6 +89,9 @@ export function runFromResult(r: RunResult): RunState {
     finalVars: r.final_vars ?? {},
     failure: null,
     saved: !!r.project_id,
+    control: 'finished',
+    pausedMs: r.paused_ms ?? 0,
+    pausedAt: null,
   };
 }
 
@@ -117,6 +129,15 @@ export function reduceStream(s: RunState, ev: RunStreamEvent): RunState {
         stdout: s.stdout + (data.text ?? ''),
         events: isEvent ? insertEvent(s.events, data as ExecEvent) : s.events,
       };
+    }
+    case 'control': {
+      const d = ev.data;
+      if (d.state === 'paused') {
+        // resume уже отправлен, а исполнитель ещё не обработал его — не откатываем состояние
+        const control = s.control === 'resuming' ? 'resuming' : 'paused';
+        return { ...s, control, pausedMs: d.paused_ms, pausedAt: { file: d.file, line: d.line, steps: d.steps } };
+      }
+      return { ...s, control: s.control === 'pausing' ? 'pausing' : 'running', pausedMs: d.paused_ms, pausedAt: null };
     }
     case 'end': {
       const r = runFromResult(ev.data);

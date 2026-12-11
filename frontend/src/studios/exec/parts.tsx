@@ -18,7 +18,7 @@ import { useProjectStore } from '../../state/project';
 import { setRevealHint } from '../../sync';
 import { reveal, useProjectGraph } from '../../upg';
 import { EVENT_KINDS, callStackAt, entityForEvent, errorIndex, eventSummary, filterEvents, runFromResult, stepIndex, traceJson, type RunState } from './model';
-import { cancelRun, isRunning, startRun } from './runner';
+import { cancelRun, isRunning, pauseRun, resumeRun, startRun } from './runner';
 import { useExecStore } from './store';
 
 /* ------------------------------------------------------------ метки */
@@ -67,12 +67,15 @@ export function RunStatusLine({ run }: { run: RunState }) {
   const { t: tr } = useTranslation();
   if (run.phase === 'idle') return <span className="bc-faint">{tr('exec.status.idle')}</span>;
   if (run.phase === 'starting') return <span className="bc-faint">{tr('exec.status.starting')}</span>;
+  if (run.phase === 'running' && run.control === 'paused' && run.pausedAt)
+    return <StatusDot status="warn">{tr('exec.status.paused', { file: run.pausedAt.file, line: run.pausedAt.line, count: run.events.length })}</StatusDot>;
   if (run.phase === 'running') return <StatusDot status="ok">{tr('exec.status.running', { count: run.events.length })}</StatusDot>;
   if (run.phase === 'failed') return <StatusDot status="err">{tr('exec.status.failed')}{run.failure ? ` · ${run.failure}` : ''}</StatusDot>;
   return (
     <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
       <StatusDot status={statusTone(run.status)}>{tr(`exec.status.${run.status ?? 'idle'}`)}{run.error ? ` · ${run.error.type}` : ''}</StatusDot>
       <span className="bc-faint bc-mono">{tr('exec.status.summary', { steps: run.steps, ms: Math.round(run.durationMs ?? 0) })}</span>
+      {run.pausedMs > 0 && <span className="bc-faint bc-mono">{tr('exec.status.pausedTotal', { ms: Math.round(run.pausedMs) })}</span>}
       {run.eventsTruncated && <Chip dot="warn">{tr('exec.status.truncated')}</Chip>}
     </span>
   );
@@ -130,10 +133,22 @@ export function RunControls({ pid }: { pid: string }) {
             {tr('exec.controls.run')}
           </Button>
         )}
-        {s.run.mode === 'live' && running && (
-          <Button size="sm" icon={Pause} disabledReason={tr('exec.controls.pauseReason')} data-testid="live-pause">
+        {running && s.run.mode !== 'live' && (
+          <Button size="sm" icon={Pause} disabledReason={tr('exec.controls.pauseRecordedReason')} data-testid="live-pause">
             {tr('exec.controls.pause')}
           </Button>
+        )}
+        {s.run.mode === 'live' && running && (s.run.control === 'paused' || s.run.control === 'resuming') && (
+          <Button size="sm" variant="primary" icon={Play} onClick={() => void resumeRun()} disabledReason={s.run.control === 'resuming' ? tr('exec.controls.resuming') : undefined} data-testid="live-resume">
+            {tr('exec.controls.resume')}
+          </Button>
+        )}
+        {s.run.mode === 'live' && running && s.run.control !== 'paused' && s.run.control !== 'resuming' && (
+          <Tooltip content={tr('exec.controls.pauseHint')}>
+            <Button size="sm" icon={Pause} onClick={() => void pauseRun()} disabledReason={!s.run.runId ? tr('exec.status.starting') : s.run.control === 'pausing' ? tr('exec.controls.pausing') : undefined} data-testid="live-pause">
+              {tr('exec.controls.pause')}
+            </Button>
+          </Tooltip>
         )}
       </div>
       {showStdin && (

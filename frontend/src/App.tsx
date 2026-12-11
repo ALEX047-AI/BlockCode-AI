@@ -13,6 +13,8 @@
  * входа, уводит на /login; в локальном режиме страниц входа нет.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { installUnsavedGuard, registerDirtyCheck } from './editor/unsavedGuard';
+import { useProjectStore } from './state/project';
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import {
   createBrowserRouter,
@@ -71,6 +73,14 @@ function useFirstRunRedirect(): void {
 
 /** Корневой маршрут: фоновые синхронизации и глобальные обработчики оболочки. */
 function RootLayout() {
+  useEffect(() => {
+    const off = registerDirtyCheck(() => useProjectStore.getState().dirtyFiles().length > 0);
+    const uninstall = installUnsavedGuard();
+    return () => {
+      off();
+      uninstall();
+    };
+  }, []);
   useBackendMonitor();
   useSettingsSync();
   useFirstRunRedirect();

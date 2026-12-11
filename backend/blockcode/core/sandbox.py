@@ -40,6 +40,7 @@ from .interpreter import (
     DEFAULT_SEED,
     ExecEvent,
     Limits,
+    PauseControl,
     RunError,
     RunResult,
     new_run_id,
@@ -47,7 +48,7 @@ from .interpreter import (
 )
 from .upg import file_version
 
-__all__ = ["Limits", "RunResult", "run_isolated", "IS_POSIX"]
+__all__ = ["Limits", "RunControl", "RunResult", "run_isolated", "IS_POSIX"]
 
 IS_POSIX = os.name == "posix"
 HARD_KILL_GRACE_S = 1.0
@@ -92,8 +93,69 @@ def _apply_rlimits(limits: Limits) -> list[str]:
     return applied
 
 
+class RunControl:
+    """Управление активным изолированным запуском со стороны родителя: пауза и продолжение.
+
+    Команды передаются в дочерний процесс по отдельному каналу (Pipe родитель → потомок); поток в
+    потомке меняет :class:`~blockcode.core.interpreter.PauseControl`, а интерпретатор проверяет его между
+    шагами. Фактическое состояние (``paused``/``running``) приходит от потомка сообщением ``control``.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._pending: list[str] = []
+        self.state: Literal["running", "pausing", "paused", "resuming", "finished"] = "running"
+        self.paused_ms = 0.0
+
+    def pause(self) -> str:
+        with self._lock:
+            if self.state in ("running", "resuming"):
+                self._pending.append("pause")
+                self.state = "pausing"
+            return self.state
+
+    def resume(self) -> str:
+        with self._lock:
+            if self.state in ("paused", "pausing"):
+                self._pending.append("resume")
+                self.state = "resuming"
+            return self.state
+
+    def take(self) -> list[str]:
+        with self._lock:
+            out, self._pending = self._pending, []
+            return out
+
+    def _set(self, state: Literal["running", "paused", "finished"], paused_ms: float | None = None) -> None:
+        with self._lock:
+            if paused_ms is not None:
+                self.paused_ms = paused_ms
+            if state == "finished":
+                self.state = "finished"
+            elif state == "paused":
+                # resume уже отправлен — потомок его ещё не обработал
+                self.state = "resuming" if self.state == "resuming" else "paused"
+            else:
+                self.state = "pausing" if self.state == "pausing" else "running"
+
+
+def _control_reader(ctl: Connection, pause: PauseControl) -> None:
+    """Поток дочернего процесса: команды паузы из канала управления."""
+    while True:
+        try:
+            cmd = ctl.recv()
+        except (EOFError, OSError):
+            pause.resume()  # родитель закрыл канал — паузу не держим
+            return
+        if cmd == "pause":
+            pause.request_pause()
+        elif cmd == "resume":
+            pause.resume()
+
+
 def _child_main(conn: Connection, files: dict[str, str], entry: str, stdin: list[str] | None,
-                limits_data: dict[str, Any], run_id: str, project_id: str | None, mode: str, seed: int) -> None:
+                limits_data: dict[str, Any], run_id: str, project_id: str | None, mode: str, seed: int,
+                ctl: Connection | None = None) -> None:
     """Точка входа дочернего процесса: rlimit → интерпретатор → события и результат в Pipe."""
     # Вывод самого процесса (не пользователя) не пишется в файлы родителя
     sys.stdout = io.StringIO()
@@ -105,9 +167,16 @@ def _child_main(conn: Connection, files: dict[str, str], entry: str, stdin: list
         def send_event(ev: dict[str, Any]) -> None:
             conn.send(("event", ev))
 
+        def send_control(info: dict[str, Any]) -> None:
+            conn.send(("control", info))
+
+        pause: PauseControl | None = None
+        if ctl is not None:
+            pause = PauseControl()
+            threading.Thread(target=_control_reader, args=(ctl, pause), name="bc-control", daemon=True).start()
         result = run_program(files, entry, stdin=stdin, limits=limits, on_event=send_event, run_id=run_id,
                              project_id=project_id, mode=mode,  # type: ignore[arg-type]
-                             seed=seed)
+                             seed=seed, pause=pause, on_control=send_control if pause is not None else None)
         data = result.model_dump(mode="json", exclude={"events"})
         conn.send(("result", data))
     except MemoryError:
@@ -132,7 +201,7 @@ def _child_main(conn: Connection, files: dict[str, str], entry: str, stdin: list
 
 def _partial_result(status: str, message: str, err_type: str, *, run_id: str, entry: str,
                     files: dict[str, str], limits: Limits, events: list[dict[str, Any]], started_at: str,
-                    t0: float, project_id: str | None, mode: str) -> RunResult:
+                    t0: float, project_id: str | None, mode: str, paused_ms: float = 0.0) -> RunResult:
     """Результат, собранный родителем, когда дочерний процесс не вернул итог (kill/отмена/сбой)."""
     stdout = "".join(ev.get("text") or "" for ev in events if ev.get("kind") == "stdout")
     last = events[-1] if events else None
@@ -144,18 +213,21 @@ def _partial_result(status: str, message: str, err_type: str, *, run_id: str, en
                        line=(last or {}).get("line") or 0),
         events=[ExecEvent.model_validate(ev) for ev in events], events_truncated=True,
         steps=0, duration_ms=round((time.monotonic() - t0) * 1000, 3),
-        file_versions={p: file_version(c) for p, c in files.items()}, limits=limits, started_at=started_at)
+        file_versions={p: file_version(c) for p, c in files.items()}, limits=limits, started_at=started_at,
+        paused_ms=round(paused_ms, 3))
 
 
 def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None = None,
                  limits: Limits | None = None, on_event: Callable[[dict[str, Any]], None] | None = None,
                  cancel: threading.Event | None = None, run_id: str | None = None,
                  project_id: str | None = None, mode: Literal["live", "recorded"] | None = None,
-                 seed: int = DEFAULT_SEED) -> RunResult:
+                 seed: int = DEFAULT_SEED, control: RunControl | None = None,
+                 on_control: Callable[[dict[str, Any]], None] | None = None) -> RunResult:
     """Исполняет программу в отдельном процессе с лимитами; без сети и без записи на диск.
 
     ``on_event`` вызывается в потоке вызывающего для каждого события по мере исполнения
-    (тогда по умолчанию ``mode="live"``). ``cancel`` — событие отмены.
+    (тогда по умолчанию ``mode="live"``). ``cancel`` — событие отмены. ``control`` — пауза/продолжение
+    (``on_control`` получает подтверждения потомка ``{state: "paused"|"running", steps, file, line, ...}``).
     """
     limits = limits or Limits()
     run_id = run_id or new_run_id()
@@ -164,9 +236,13 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
     t0 = time.monotonic()
     ctx = multiprocessing.get_context("spawn")
     parent_conn, child_conn = ctx.Pipe(duplex=False)
+    ctl_recv: Any = None  # Connection (POSIX) / PipeConnection (Windows)
+    ctl_send: Any = None
+    if control is not None:
+        ctl_recv, ctl_send = ctx.Pipe(duplex=False)
     proc = ctx.Process(target=_child_main, name=f"blockcode-run-{run_id}", daemon=True,
                        args=(child_conn, dict(files), entry, list(stdin or []), limits.model_dump(), run_id,
-                             project_id, mode_v, seed))
+                             project_id, mode_v, seed, ctl_recv))
     # Детерминированный порядок множеств строк в дочернем процессе (воспроизводимость трасс)
     with _env_lock:
         old_seed = os.environ.get("PYTHONHASHSEED")
@@ -179,8 +255,12 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
             else:
                 os.environ["PYTHONHASHSEED"] = old_seed
     child_conn.close()
+    if ctl_recv is not None:
+        ctl_recv.close()
 
     events: list[dict[str, Any]] = []
+    paused_since: float | None = None  # момент подтверждённой паузы (по часам родителя)
+    paused_total = 0.0
     final: dict[str, Any] | None = None
     crash: dict[str, Any] | None = None
     # До первого события учитываем время старта процесса; затем — тайм-аут + 1 с от начала исполнения
@@ -190,17 +270,31 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
 
     def common() -> dict[str, Any]:
         return {"run_id": run_id, "entry": entry, "files": files, "limits": limits, "events": events,
-                "started_at": started_at, "t0": t0, "project_id": project_id, "mode": mode_v}
+                "started_at": started_at, "t0": t0, "project_id": project_id, "mode": mode_v,
+                "paused_ms": (paused_total + ((time.monotonic() - paused_since) if paused_since else 0.0)) * 1000}
 
     try:
         while True:
             if cancel is not None and cancel.is_set():
                 outcome = ("cancelled", "Исполнение отменено пользователем.", "Cancelled")
                 break
-            if time.monotonic() > deadline:
+            now = time.monotonic()
+            if paused_since is not None:
+                # Пока потомок на паузе, срок исполнения не идёт, но пауза ограничена max_pause_s
+                if paused_total + (now - paused_since) > limits.max_pause_s + HARD_KILL_GRACE_S + 1.0:
+                    outcome = ("timeout", f"Пауза длилась дольше допустимого ({limits.max_pause_s:g} с): "
+                                          f"процесс исполнения принудительно остановлен.", "PauseLimit")
+                    break
+            elif now > deadline:
                 outcome = ("timeout", f"Превышено время выполнения ({limits.timeout_s:g} с): процесс "
                                       f"исполнения принудительно остановлен.", "Timeout")
                 break
+            if control is not None and ctl_send is not None:
+                for cmd in control.take():
+                    try:
+                        ctl_send.send(cmd)
+                    except (OSError, ValueError):
+                        pass
             try:
                 ready = parent_conn.poll(0.05)
             except (EOFError, OSError):
@@ -221,6 +315,19 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
                     events.append(payload)
                     if on_event is not None:
                         on_event(payload)
+                elif kind == "control":
+                    if payload.get("state") == "paused":
+                        paused_since = time.monotonic()
+                    elif paused_since is not None:
+                        dt = time.monotonic() - paused_since
+                        paused_total += dt
+                        deadline += dt
+                        paused_since = None
+                    if control is not None:
+                        control._set("paused" if payload.get("state") == "paused" else "running",
+                                     float(payload.get("paused_ms") or 0.0))
+                    if on_control is not None:
+                        on_control(payload)
                 elif kind == "result":
                     final = payload
                     break
@@ -238,7 +345,7 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
                                 on_event(payload)
                         elif kind == "result":
                             final = payload
-                        else:
+                        elif kind == "crash":
                             crash = payload
                 except (EOFError, OSError):
                     pass
@@ -258,6 +365,13 @@ def run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None =
             parent_conn.close()
         except OSError:
             pass
+        if ctl_send is not None:
+            try:
+                ctl_send.close()
+            except OSError:
+                pass
+        if control is not None:
+            control._set("finished")
 
     if final is not None:
         result = RunResult.model_validate(final)

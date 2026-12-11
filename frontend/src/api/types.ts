@@ -322,6 +322,8 @@ export interface RunLimits {
   max_depth?: number;
   max_collection?: number;
   memory_mb?: number;
+  /** Суммарная длительность пауз запуска, с (по умолчанию 120, максимум 600). */
+  max_pause_s?: number;
 }
 
 export type RunStatus = 'ok' | 'error' | 'unsupported' | 'syntax_error' | 'timeout' | 'limit' | 'cancelled';
@@ -378,6 +380,26 @@ export interface RunResult {
   final_vars: Record<string, string>;
   limits: RunLimits;
   started_at: string;
+  /** Суммарное время пауз, мс (не входит в duration_ms). */
+  paused_ms?: number;
+  pauses?: number;
+}
+
+/** Состояние управления активным запуском (пауза/продолжение). */
+export type RunControlPhase = 'running' | 'pausing' | 'paused' | 'resuming' | 'finished';
+export interface RunControlState {
+  run_id: string;
+  state: RunControlPhase;
+  paused_ms: number;
+}
+/** Подтверждение исполнителя в SSE (event: control). */
+export interface RunControlInfo {
+  state: 'paused' | 'running';
+  steps: number;
+  file: string;
+  line: number;
+  events: number;
+  paused_ms: number;
 }
 
 export type RunSummary = Pick<
@@ -404,6 +426,7 @@ export type RunStreamEvent =
   | { event: 'start'; data: { run_id: string; entry: string; mode: 'live' } & Record<string, unknown> }
   | { event: 'event'; data: ExecEvent }
   | { event: 'stdout'; data: { text: string } & Record<string, unknown> }
+  | { event: 'control'; data: RunControlInfo }
   | { event: 'end'; data: RunResult }
   | { event: 'error'; data: { status?: number; code?: string; message: string } };
 

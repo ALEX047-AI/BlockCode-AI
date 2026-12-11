@@ -68,8 +68,13 @@ export function renameModel(pid: string, from: string, to: string): void {
   if (next && next.getValue() !== text) next.setValue(text);
 }
 
-export function disposeProjectModels(pid: string): void {
+/** Уничтожить модели проекта, кроме путей из ``keep`` (несохранённые правки). */
+export function disposeProjectModels(pid: string, keep: ReadonlySet<string> = new Set()): void {
   const monaco = ensureMonaco();
-  for (const m of monaco.editor.getModels()) if (m.uri.scheme === 'bc' && m.uri.authority === pid) m.dispose();
-  for (const k of [...saved.keys()]) if (k.startsWith(`${pid}\u0000`)) saved.delete(k);
+  for (const m of monaco.editor.getModels()) {
+    if (m.uri.scheme === 'bc' && m.uri.authority === pid && !keep.has(m.uri.path.slice(1))) m.dispose();
+  }
+  for (const k of [...saved.keys()]) {
+    if (k.startsWith(`${pid}\u0000`) && !keep.has(k.slice(pid.length + 1))) saved.delete(k);
+  }
 }

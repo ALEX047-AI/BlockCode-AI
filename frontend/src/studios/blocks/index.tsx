@@ -25,7 +25,7 @@ import { registerDockPanel } from '../../shell/dockRegistry';
 import { askAi } from '../../shell/events';
 import { findNode, reveal, selectEntity, useProjectGraph, useRevealTarget } from '../../upg';
 import { useDiagnosticsStore } from '../../editor/diagnostics';
-import { getModel, getSaved, setSaved } from '../../editor/models';
+import { getModel, getSaved, replaceModelText, setSaved } from '../../editor/models';
 import { DiffView } from '../../editor/DiffView';
 import {
   fileVersion, fromCheck, isSuspended, keepAsCodeBlocks, marksAfterGeneration, nextBlockState, planWrite, setRevealHint, syncApi, useSyncStore,
@@ -420,7 +420,7 @@ function BlocksStudioInner({ pid }: StudioProps) {
     // Открытый в Code Studio файл без несохранённых правок обновляется; с правками — 409 при сохранении.
     if (model && saved && model.getValue() === saved.content) {
       setSaved(pid, path, content, version);
-      model.setValue(content);
+      replaceModelText(model, content); // через undo-стек: запись из блоков можно отменить в Code Studio
       useProjectStore.getState().markSaved(path, version);
     }
   };

@@ -23,7 +23,13 @@ const loading = new Map<string, Promise<void>>();
 
 /** Загрузить файл в модель Monaco (один раз). */
 export function loadFile(pid: string, path: string): Promise<void> {
-  if (getModel(pid, path)) return Promise.resolve();
+  const existing = getModel(pid, path);
+  if (existing) {
+    // Модель могла остаться с несохранёнными правками (переход в другой проект и обратно) — вкладка «грязная».
+    const saved = getSaved(pid, path);
+    if (saved && saved.content !== existing.getValue()) useProjectStore.getState().setBuffer(path, existing.getValue());
+    return Promise.resolve();
+  }
   const k = `${pid}/${path}`;
   const inflight = loading.get(k);
   if (inflight) return inflight;

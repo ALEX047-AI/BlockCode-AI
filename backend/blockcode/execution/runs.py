@@ -23,8 +23,9 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from ..core.interpreter import Limits, RunResult, new_run_id
+from ..core.sandbox import RunControl
 from ..core.upg import EdgeKind, NodeKind, Origin, UPGEdge, UPGGraph, edge_id, file_version, node_id
-from ..errors import BCError, NotFound, ValidationFailed
+from ..errors import BCError, Conflict, NotFound, ValidationFailed
 from ..storage.db import get_conn, register_schema, transaction
 
 log = logging.getLogger("blockcode.execution")
@@ -52,7 +53,7 @@ register_schema("execution", SCHEMA)
 
 # Верхние границы лимитов, которые может запросить клиент
 MAX_LIMITS = Limits(timeout_s=60, max_steps=5_000_000, max_events=50_000, max_output_chars=1_000_000,
-                    max_depth=200, max_collection=1_000_000, memory_mb=2048)
+                    max_depth=200, max_collection=1_000_000, memory_mb=2048, max_pause_s=600)
 MAX_FILES = 500
 MAX_TOTAL_BYTES = 8 * 1024 * 1024
 KEEP_RUNS_PER_PROJECT = 200
@@ -71,6 +72,7 @@ class LimitsPatch(BaseModel):
     max_depth: int | None = Field(default=None, ge=1)
     max_collection: int | None = Field(default=None, ge=1)
     memory_mb: int | None = Field(default=None, ge=64)
+    max_pause_s: float | None = Field(default=None, gt=0)
 
 
 class RunSummary(BaseModel):
@@ -147,10 +149,12 @@ def validate_files(files: dict[str, str], entry: str) -> None:
 
 _active: dict[str, threading.Event] = {}
 _active_owner: dict[str, str] = {}
+_controls: dict[str, tuple[str | None, RunControl]] = {}
 _active_lock = threading.Lock()
 
 
-def register_active(run_id: str) -> threading.Event:
+def register_active(run_id: str, project_id: str | None = None,
+                    control: RunControl | None = None) -> threading.Event:
     from ..accounts.context import current_user_or_none
 
     ev = threading.Event()
@@ -159,6 +163,8 @@ def register_active(run_id: str) -> threading.Event:
         owner = current_user_or_none()
         if owner is not None:
             _active_owner[run_id] = owner
+        if control is not None:
+            _controls[run_id] = (project_id, control)
     return ev
 
 
@@ -166,12 +172,39 @@ def unregister_active(run_id: str) -> None:
     with _active_lock:
         _active.pop(run_id, None)
         _active_owner.pop(run_id, None)
+        _controls.pop(run_id, None)
 
 
 def active_owner(run_id: str) -> str | None:
     """Владелец активного запуска (для проверки доступа к отмене); None — запуск не активен."""
     with _active_lock:
         return _active_owner.get(run_id)
+
+
+def _control_for(run_id: str, project_id: str) -> RunControl:
+    with _active_lock:
+        item = _controls.get(run_id)
+    if item is None or item[0] != project_id:
+        raise Conflict("Запуск не выполняется (уже завершён или не найден)", code="run_not_active",
+                       details={"run_id": run_id})
+    return item[1]
+
+
+def pause_run(run_id: str, project_id: str) -> dict[str, Any]:
+    """Запрашивает паузу активного запуска проекта. Фактическая пауза наступает между шагами
+    интерпретатора; подтверждение приходит событием ``control`` (SSE)."""
+    ctl = _control_for(run_id, project_id)
+    return {"run_id": run_id, "state": ctl.pause(), "paused_ms": ctl.paused_ms}
+
+
+def resume_run(run_id: str, project_id: str) -> dict[str, Any]:
+    ctl = _control_for(run_id, project_id)
+    return {"run_id": run_id, "state": ctl.resume(), "paused_ms": ctl.paused_ms}
+
+
+def run_state(run_id: str, project_id: str) -> dict[str, Any]:
+    ctl = _control_for(run_id, project_id)
+    return {"run_id": run_id, "state": ctl.state, "paused_ms": ctl.paused_ms}
 
 
 def is_active(run_id: str) -> bool:
@@ -289,17 +322,21 @@ def _default_runner() -> Runner:
 
 def execute_prepared(prep: PreparedRun, *, run_id: str | None = None, mode: Literal["live", "recorded"] = "recorded",
                      on_event: Callable[[dict[str, Any]], None] | None = None,
+                     on_control: Callable[[dict[str, Any]], None] | None = None,
                      runner: Runner | None = None) -> RunResult:
-    """Запускает подготовленный проект в песочнице, сохраняет результат и вклад в UPG."""
+    """Запускает подготовленный проект в песочнице, сохраняет результат и вклад в UPG.
+
+    Активный запуск можно приостановить (:func:`pause_run`) и продолжить (:func:`resume_run`)."""
     from ..accounts.quotas import run_slot
 
     run_id = run_id or new_run_id()
+    control = RunControl()
     with run_slot():
-        cancel = register_active(run_id)
+        cancel = register_active(run_id, prep.project_id, control)
         try:
             result = (runner or _default_runner())(
                 prep.files, prep.entry, stdin=prep.stdin, limits=prep.limits, on_event=on_event, cancel=cancel,
-                run_id=run_id, project_id=prep.project_id, mode=mode)
+                run_id=run_id, project_id=prep.project_id, mode=mode, control=control, on_control=on_control)
         finally:
             unregister_active(run_id)
     result.project_id = prep.project_id
@@ -363,7 +400,18 @@ def build_dynamic_contribution(project_id: str, result: RunResult, graph: UPGGra
         if gv is not None and gv != ver:
             return None
     ids = {n.id for n in graph.nodes}
+    node_file = {n.id: n.file for n in graph.nodes if n.file}
     from ..core.analyzer import module_name_for
+
+    def versions_of(*nids: str) -> dict[str, str]:
+        """Версии файлов концов связи: связь устаревает, когда любой из них меняется (merge_static)."""
+        out: dict[str, str] = {}
+        for nid in nids:
+            f = node_file.get(nid)
+            if f and f in result.file_versions:
+                out[f] = result.file_versions[f]
+        return out
+
 
     entry_module = node_id(NodeKind.MODULE, project_id, module_name_for(result.entry))
     attrs_base = {"run_id": result.run_id, "revision": result.revision}
@@ -382,12 +430,14 @@ def build_dynamic_contribution(project_id: str, result: RunResult, graph: UPGGra
             edges[eid].attrs["count"] += count
         else:
             edges[eid] = UPGEdge(id=eid, kind=EdgeKind.CALLS, source=src, target=dst, origin=Origin.EXECUTION,
-                                 dynamic=True, attrs={"count": count, **attrs_base})
+                                 dynamic=True, attrs={"count": count, **attrs_base,
+                                                      "file_versions": versions_of(src, dst)})
     if entry_module in ids:
         for dst, count in executed.items():
             eid = edge_id(EdgeKind.EXECUTES, entry_module, dst, "dynamic")
             edges[eid] = UPGEdge(id=eid, kind=EdgeKind.EXECUTES, source=entry_module, target=dst,
-                                 origin=Origin.EXECUTION, dynamic=True, attrs={"count": count, **attrs_base})
+                                 origin=Origin.EXECUTION, dynamic=True,
+                                 attrs={"count": count, **attrs_base, "file_versions": versions_of(entry_module, dst)})
     if not edges:
         return None
     return UPGGraph(project_id=project_id, file_versions=dict(result.file_versions), nodes=[],

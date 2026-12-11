@@ -8,7 +8,8 @@ import { jsonResponse, mockFetch } from '../../test-utils';
 import { archEn, archRu } from './i18n';
 import { execEn, execRu } from '../exec/i18n';
 import { IDS, makeGraph } from './fixture.test-data';
-import { buildMapModel, indexUpg, mapEntityId, modeForEntity, resolveFrame, type MapMode } from './model';
+import { buildMapModel, indexUpg, mapEntityId, modeForEntity, resolveFrame, toGEdge, type MapMode } from './model';
+import type { UPGEdge } from '../../api/types';
 import { computeMapView } from './view';
 import { INITIAL_MAP_STATE, useMapStore } from './store';
 import ArchitectureStudio from './index';
@@ -78,6 +79,21 @@ describe('построение графа из UPG по режимам', () => {
     expect(modeForEntity(ix.byId.get(IDS.applyOp), 'canvas')).toBe('canvas');
     expect(mapEntityId(ix, IDS.applyOp, 'calls')).toBe(IDS.applyOp);
     expect(resolveFrame(ix, 'calculator/evaluator.py', 'Evaluator.evaluate')?.id).toBe(IDS.evaluate);
+  });
+});
+
+describe('виды связей: confirmed / inferred / dynamic / ai', () => {
+  const base: UPGEdge = { id: 'e', kind: 'CALLS', source: 'a', target: 'b', origin: 'static_analysis', dynamic: false, confidence: 'confirmed', attrs: {} } as UPGEdge;
+  it('различает четыре вида и учитывает ревью AI-связи', () => {
+    expect(toGEdge(base).variant).toBe('confirmed');
+    expect(toGEdge({ ...base, confidence: 'inferred' }).variant).toBe('heuristic');
+    expect(toGEdge({ ...base, origin: 'execution', dynamic: true }).variant).toBe('dynamic');
+    const ai = { ...base, origin: 'project', confidence: 'inferred', attrs: { ai_inferred: true } } as UPGEdge;
+    expect(toGEdge(ai).variant).toBe('aiInferred');
+    expect(toGEdge(ai).data?.tags).toContain('origin:ai');
+    const confirmed = { ...ai, confidence: 'confirmed', attrs: { ai_inferred: true, review: 'confirmed' } } as UPGEdge;
+    expect(toGEdge(confirmed).variant).toBe('confirmed');
+    expect(toGEdge(confirmed).data?.tags).toContain('origin:ai');
   });
 });
 

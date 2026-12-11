@@ -27,8 +27,8 @@
 | POST `/projects/{pid}/duplicate` | `{name}` | `Project` |
 | DELETE `/projects/{pid}` | `?confirm=<pid>` (обязателен) | `{deleted: true}` |
 | POST `/projects/{pid}/open` | — | `Project` (отметка «недавние») |
-| GET `/projects/{pid}/export` | — | `application/zip` (`<pid>.bcproj.zip`, без секретов) |
-| POST `/projects/import` | multipart `file` (`.bcproj.zip` или legacy `.json`) | `Project` или 422 с `details.problems[]` |
+| GET `/projects/{pid}/export` | — | `application/zip` (`<pid>.bcproj.zip`, format_version 2, без секретов; схема — [PROJECT_FORMAT.md](PROJECT_FORMAT.md)) |
+| POST `/projects/import` | multipart `file` (`.bcproj.zip` v2/rc.1 или legacy `.json` v1) | `Project` или 422 `invalid_archive` с `details.problems[{code, message, path?}]` (проект не создаётся) |
 | GET `/projects/{pid}/integrity` | — | `{ok, problems[], checked_files}` |
 | GET `/projects/{pid}/revisions` | — | `Revision[] {revision, at, source, message, changeset_id?, files[]}` |
 | POST `/projects/{pid}/restore` | `{revision}` | `Project` (восстановление = новая ревизия) |
@@ -63,17 +63,27 @@
 | GET `/projects/{pid}/graph/export` | — | JSON (attachment) |
 
 UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_analysis` (анализатор), `blocks` (Block → MAPS_TO код), `execution` (EXECUTES/CALLS dynamic), `workflow` (Agent/Tool/Workflow), `app_builder` (UIComponent/APIEndpoint/DataModel + GENERATED_FROM). Поле `attrs.ai_inferred=true` + `confidence=inferred` — вывод AI; `attrs.review="rejected"` — отклонённая связь.
+Виды связей на карте: `confirmed` (статический анализ или подтверждено ревью), `inferred` (эвристика анализатора),
+`dynamic` (`dynamic=true`, origin `execution`), `ai` (`attrs.ai_inferred`; после ревью `confirm` — confidence
+`confirmed`, источник AI сохраняется). Динамические связи хранят `attrs.file_versions` файлов своих концов и
+удаляются при повторном анализе, если любой из этих файлов изменился (OPE-005). Нестатические узлы, привязанные
+к удалённым файлам (например, блоки), удаляются при анализе.
 
 ## 3. Исполнение (`routes_exec.py`, `core/interpreter.py`, `core/sandbox.py`)
 | POST `/execute` | `{files: {path: content}, entry, stdin?: str[], limits?}` | `RunResult` (stateless) |
 | POST `/projects/{pid}/runs` | `{entry?, stdin?, limits?, label?}` | `RunResult` (mode `recorded`, сохраняется) |
-| POST `/projects/{pid}/runs/stream` | то же | SSE: `event: start|event|stdout|end|error`, `data: JSON`; mode `live` |
+| POST `/projects/{pid}/runs/stream` | то же | SSE: `event: start|event|stdout|control|end|error`, `data: JSON`; mode `live`. `control` = `{state: "paused"|"running", steps, file, line, events, paused_ms}` — подтверждение паузы/продолжения от исполнителя |
 | POST `/runs/{run_id}/cancel` | — | `{cancelled: bool}` |
+| POST `/projects/{pid}/runs/{run_id}/pause` | — | `RunControlState {run_id, state: "running"|"pausing"|"paused"|"resuming"|"finished", paused_ms}`; 409 `run_not_active`. Пауза наступает между шагами интерпретатора в изолированном процессе |
+| POST `/projects/{pid}/runs/{run_id}/resume` | — | `RunControlState`; 409 `run_not_active` |
+| GET `/projects/{pid}/runs/{run_id}/state` | — | `RunControlState` активного запуска; 409 `run_not_active` |
 | GET `/projects/{pid}/runs` | — | `RunSummary[]` |
 | GET `/projects/{pid}/runs/{run_id}` | — | `RunResult` |
 | GET `/projects/{pid}/runs/{run_id}/export` | — | JSON трассы (attachment) |
 
-`RunResult = {run_id, project_id?, mode: "live"|"recorded", status: "ok"|"error"|"unsupported"|"syntax_error"|"timeout"|"limit"|"cancelled", entry, stdout, error?: {type, message, file, line, traceback: [{file, line, func}]}, events: ExecEvent[], events_truncated: bool, steps, duration_ms, unsupported: [{file, line, construct, message}], file_versions: {path: version}, revision?, calls: [[caller_qualname, callee_qualname, count]], final_vars: {name: repr}, limits, started_at}`.
+`RunResult = {run_id, project_id?, mode: "live"|"recorded", status: "ok"|"error"|"unsupported"|"syntax_error"|"timeout"|"limit"|"cancelled", entry, stdout, error?: {type, message, file, line, traceback: [{file, line, func}]}, events: ExecEvent[], events_truncated: bool, steps, duration_ms, unsupported: [{file, line, construct, message}], file_versions: {path: version}, revision?, calls: [[caller_qualname, callee_qualname, count]], final_vars: {name: repr}, limits, started_at, paused_ms: float, pauses: int}`.
+Пауза: время паузы не входит в `timeout_s` и `duration_ms`, но суммарно ограничено `limits.max_pause_s`
+(по умолчанию 120 с, максимум для клиента 600 с); превышение → `status: "timeout"`, `error.type: "PauseLimit"`.
 `ExecEvent = {seq, kind: "start"|"line"|"call"|"return"|"assign"|"branch"|"loop"|"stdout"|"exception"|"except"|"end", file, line, func, stack: str[], vars: {name: repr}, text?: str, t_ms: float}`.
 
 ## 4. AI (`routes_ai.py`, пакет `blockcode/ai`)
@@ -157,7 +167,8 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 
 `blockcode.core.sandbox` (исполнение):
 - `run_isolated(files: dict[str, str], entry: str, *, stdin: list[str] | None = None, limits: Limits | None = None, on_event: Callable[[dict], None] | None = None, cancel: threading.Event | None = None) -> RunResult` — исполнение в отдельном процессе с лимитами; без сети, без записи на диск.
-- `Limits` (pydantic): `timeout_s=5, max_steps=200_000, max_events=5000, max_output_chars=65536, max_depth=64, max_collection=100_000, memory_mb=512`.
+- `Limits` (pydantic): `timeout_s=5, max_steps=200_000, max_events=5000, max_output_chars=65536, max_depth=64, max_collection=100_000, memory_mb=512, max_pause_s=120`.
+- Дополнительно `run_isolated(..., control: RunControl | None = None, on_control: Callable[[dict], None] | None = None)` — пауза/продолжение (`RunControl.pause()`, `.resume()`, `.state`).
 
 `blockcode.ai.gateway` (AI):
 - `async def generate(messages: list[dict], *, feature: str, profile_id: str | None = None, model: str | None = None, project_id: str | None = None, max_tokens: int | None = None) -> GenerationResult {text, model, profile_id, usage}` — бросает `AiUnavailable(status: ConnStatus, message)` если AI выключен/не настроен/ошибка; никогда не имитирует ответ.

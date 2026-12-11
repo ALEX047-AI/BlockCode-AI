@@ -18,8 +18,9 @@ import {
   runFromResult,
   stepIndex,
   traceJson,
+  type RunState,
 } from './model';
-import { cancelRun, installExecLineEmitter, onExecLine, startRun } from './runner';
+import { cancelRun, installExecLineEmitter, onExecLine, pauseRun, startRun } from './runner';
 import { useExecStore } from './store';
 import { RunControls, Timeline, exportTrace } from './parts';
 
@@ -286,20 +287,73 @@ describe('компоненты исполнения', () => {
     expect(screen.getByTestId('replay-step').textContent).toContain('7 / 9');
   });
 
-  it('пауза живого исполнения неактивна и объясняет причину', async () => {
-    mockFetch({
+  it('пауза живого исполнения: POST …/pause, затем «Продолжить» после подтверждения control', async () => {
+    const calls = mockFetch({
       'GET /api/v2/projects/calc': () => jsonResponse({ id: 'calc', settings: { execution: { entry: 'main.py' } }, files: [] }),
       'GET /api/v2/projects/calc/files': () => jsonResponse([]),
+      'POST /api/v2/projects/calc/runs/r/pause': () => jsonResponse({ run_id: 'r', state: 'pausing', paused_ms: 0 }),
+      'POST /api/v2/projects/calc/runs/r/resume': () => jsonResponse({ run_id: 'r', state: 'resuming', paused_ms: 900 }),
     });
     useExecStore.setState({ run: { ...emptyRun('live', 'main.py', 'calc'), phase: 'running', runId: 'r' } });
     wrap(<RunControls pid="calc" />);
     const pause = screen.getByTestId('live-pause');
-    expect(pause).toHaveAttribute('aria-disabled', 'true');
-    expect(screen.getByTestId('run-cancel')).toBeInTheDocument();
+    expect(pause).not.toHaveAttribute('aria-disabled', 'true');
     await act(async () => {
       fireEvent.click(pause);
     });
-    expect(useExecStore.getState().run.phase).toBe('running');
+    expect(calls.some((c) => c.url === '/api/v2/projects/calc/runs/r/pause')).toBe(true);
+    expect(useExecStore.getState().run.control).toBe('pausing');
+    // Кнопка «Продолжить» появляется только после подтверждения исполнителем (не имитация)
+    expect(screen.queryByTestId('live-resume')).toBeNull();
+    act(() => {
+      useExecStore.getState().applyStream([{ event: 'control', data: { state: 'paused', steps: 120, file: 'main.py', line: 3, events: 40, paused_ms: 0 } }]);
+    });
+    const resume = await screen.findByTestId('live-resume');
+    await act(async () => {
+      fireEvent.click(resume);
+    });
+    expect(calls.some((c) => c.url === '/api/v2/projects/calc/runs/r/resume')).toBe(true);
+    expect(useExecStore.getState().run.control).toBe('resuming');
+    act(() => {
+      useExecStore.getState().applyStream([{ event: 'control', data: { state: 'running', steps: 120, file: 'main.py', line: 3, events: 40, paused_ms: 900 } }]);
+    });
+    expect(useExecStore.getState().run.control).toBe('running');
+    expect(useExecStore.getState().run.pausedMs).toBe(900);
+    expect(screen.getByTestId('live-pause')).toBeInTheDocument();
+  });
+
+  it('пауза недоступна для записанной трассы и объясняет причину', async () => {
+    mockFetch({
+      'GET /api/v2/projects/calc': () => jsonResponse({ id: 'calc', settings: { execution: { entry: 'main.py' } }, files: [] }),
+      'GET /api/v2/projects/calc/files': () => jsonResponse([]),
+    });
+    useExecStore.setState({ run: { ...emptyRun('recorded', 'main.py', 'calc'), phase: 'running', runId: 'r' } });
+    wrap(<RunControls pid="calc" />);
+    expect(screen.getByTestId('live-pause')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('ошибка паузы (запуск уже завершён) возвращает состояние running', async () => {
+    mockFetch({
+      'POST /api/v2/projects/calc/runs/r/pause': () => jsonResponse({ error: { code: 'run_not_active', message: 'Запуск не выполняется' } }, 409),
+    });
+    useExecStore.setState({ run: { ...emptyRun('live', 'main.py', 'calc'), phase: 'running', runId: 'r' } });
+    await pauseRun();
+    expect(useExecStore.getState().run.control).toBe('running');
+  });
+});
+
+describe('модель паузы', () => {
+  it('control: paused/running; resume в пути не откатывается сообщением paused', () => {
+    let s: RunState = { ...emptyRun('live', 'main.py', 'calc'), phase: 'running' };
+    s = reduceStream(s, { event: 'control', data: { state: 'paused', steps: 5, file: 'a.py', line: 2, events: 3, paused_ms: 0 } });
+    expect(s.control).toBe('paused');
+    expect(s.pausedAt).toEqual({ file: 'a.py', line: 2, steps: 5 });
+    s = { ...s, control: 'resuming' };
+    s = reduceStream(s, { event: 'control', data: { state: 'paused', steps: 5, file: 'a.py', line: 2, events: 3, paused_ms: 0 } });
+    expect(s.control).toBe('resuming');
+    s = reduceStream(s, { event: 'control', data: { state: 'running', steps: 5, file: 'a.py', line: 2, events: 3, paused_ms: 10 } });
+    expect(s.control).toBe('running');
+    expect(runFromResult(result({ paused_ms: 1500, pauses: 1 })).pausedMs).toBe(1500);
   });
 });
 

@@ -7,6 +7,13 @@ import { i18n } from '../../i18n';
 export const codeRu = {
   common: { ok: 'Готово' },
   crumbs: 'Путь к файлу',
+  external: {
+    refreshed: 'Файл обновлён: его изменила другая подсистема',
+    conflicted: 'Файл {{path}} изменён другой подсистемой, а у вас есть несохранённые правки',
+    conflictedDesc: 'Ваши правки сохранены в редакторе. При сохранении откроется сравнение «моя / входящая».',
+    kept: 'Несохранённые правки проекта {{pid}} сохранены в памяти редактора',
+    keptDesc: 'Вернитесь в проект и сохраните файлы: {{paths}}',
+  },
   toast: {
     saved: 'Файл сохранён', saveFailed: 'Не удалось сохранить файл', analyzeFailed: 'Анализ проекта не выполнен',
     createFailed: 'Не удалось создать файл', renamed: 'Переименовано', renameFailed: 'Не удалось переименовать',
@@ -88,6 +95,13 @@ type Dict = { [k: string]: string | Dict };
 export const codeEn: typeof codeRu = {
   common: { ok: 'Done' },
   crumbs: 'File path',
+  external: {
+    refreshed: 'File updated: it was changed by another subsystem',
+    conflicted: 'File {{path}} was changed by another subsystem while you have unsaved edits',
+    conflictedDesc: 'Your edits are kept in the editor. Saving will open the “mine / incoming” comparison.',
+    kept: 'Unsaved edits of project {{pid}} are kept in editor memory',
+    keptDesc: 'Return to the project and save the files: {{paths}}',
+  },
   toast: {
     saved: 'File saved', saveFailed: 'Could not save the file', analyzeFailed: 'Project analysis failed',
     createFailed: 'Could not create the file', renamed: 'Renamed', renameFailed: 'Could not rename',

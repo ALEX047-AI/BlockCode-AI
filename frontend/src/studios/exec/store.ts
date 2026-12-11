@@ -28,6 +28,7 @@ export interface ExecStoreState {
   pendingRequest: RunRequest | null;
 
   setRun: (run: RunState, cursor?: number | null) => void;
+  setControl: (control: RunState['control']) => void;
   applyStream: (events: RunStreamEvent[]) => void;
   select: (i: number | null, manual?: boolean) => void;
   toggleKind: (k: ExecEventKind) => void;
@@ -60,6 +61,7 @@ export const useExecStore = create<ExecStoreState>((set) => ({
 
   setRun: (run, cursor) =>
     set({ run, cursor: cursor !== undefined ? cursor : run.events.length ? (errorIndex(run.events) >= 0 ? errorIndex(run.events) : 0) : null, follow: run.phase === 'running' || run.phase === 'starting', playing: false }),
+  setControl: (control) => set((s) => ({ run: { ...s.run, control } })),
   applyStream: (events) =>
     set((s) => {
       let run = s.run;
