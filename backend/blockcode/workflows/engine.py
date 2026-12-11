@@ -22,6 +22,7 @@ import threading
 import time
 from collections.abc import Callable, Coroutine
 from typing import Any
+from urllib.parse import urlsplit
 
 from ..errors import Conflict, ValidationFailed
 from . import store
@@ -490,6 +491,17 @@ class _Executor:
         err = check_api_url(url, self.wf)
         if err:
             raise NodeError(f"Запрос запрещён: {err}")
+        # Сетевая политика AI Gateway: DNS-разрешение и проверка каждого IP (частные сети, link-local,
+        # метаданные облака запрещены; loopback — только при allow_http_localhost).
+        from ..ai import netpolicy
+
+        host = (urlsplit(url).hostname or "").lower()
+        kind = "local" if netpolicy.is_loopback_host(host) and self.wf.permissions.allow_http_localhost \
+            else "external"
+        try:
+            _run_coro(netpolicy.check_url(url.split("?", 1)[0].split("#", 1)[0], kind))
+        except netpolicy.NetPolicyError as exc:
+            raise NodeError(f"Запрос запрещён сетевой политикой: {exc}") from exc
         method = str(cfg.get("method", "GET")).upper()
         timeout = min(float(cfg.get("timeout_s", 10)), max(0.1, self.remaining_s()))
         headers = {str(k): str(v) for k, v in (cfg.get("headers") or {}).items()
