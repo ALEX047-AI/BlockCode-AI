@@ -6,6 +6,11 @@
  *   /settings              глобальные настройки
  *   /p/:pid/settings       настройки проекта
  *   /p/:pid/:studio        рабочая область: blocks | code | map | exec | agents | app
+ *   /login, /register, /reset   вход, регистрация, восстановление (только облачный режим без сессии)
+ *   /account               учётная запись (только облачный режим)
+ *
+ * Режим (local/cloud) загружается до остального (SystemGate). В облаке без сессии всё, кроме страниц
+ * входа, уводит на /login; в локальном режиме страниц входа нет.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
@@ -29,10 +34,15 @@ import { StudioWorkspace } from './shell/StudioWorkspace';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { SkeletonRows, ToastViewport } from './ds';
 import { AiHost } from './ai';
+import { AuthPagesGate, CloudOnly, RequireSession, SystemGate } from './account/AuthGate';
 
 const HubPage = lazy(() => import('./studios/hub'));
 const OnboardingPage = lazy(() => import('./studios/onboarding'));
 const SettingsPage = lazy(() => import('./studios/settings'));
+const AccountPage = lazy(() => import('./account/AccountPage'));
+const LoginPage = lazy(() => import('./account/AuthPages').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./account/AuthPages').then((m) => ({ default: m.RegisterPage })));
+const ResetPage = lazy(() => import('./account/AuthPages').then((m) => ({ default: m.ResetPage })));
 
 function PageFallback() {
   return (
@@ -92,21 +102,49 @@ function BareLayout() {
 
 export const routes: RouteObject[] = [
   {
-    element: <RootLayout />,
+    element: <SystemGate />,
     children: [
       {
-        element: <BareLayout />,
-        children: [{ path: 'onboarding', element: <OnboardingPage /> }],
+        element: <AuthPagesGate />,
+        children: [
+          {
+            element: (
+              <Suspense fallback={<PageFallback />}>
+                <Outlet />
+              </Suspense>
+            ),
+            children: [
+              { path: 'login', element: <LoginPage /> },
+              { path: 'register', element: <RegisterPage /> },
+              { path: 'reset', element: <ResetPage /> },
+            ],
+          },
+        ],
       },
       {
-        element: <ResponsiveShell />,
+        element: <RequireSession />,
         children: [
-          { index: true, element: <HubPage /> },
-          { path: 'settings', element: <SettingsPage /> },
-          { path: 'p/:pid/settings', element: <SettingsPage /> },
-          { path: 'p/:pid', element: <Navigate to="code" replace /> },
-          { path: 'p/:pid/:studio', element: <StudioWorkspace /> },
-          { path: '*', element: <Navigate to="/" replace /> },
+          {
+            element: <RootLayout />,
+            children: [
+              {
+                element: <BareLayout />,
+                children: [{ path: 'onboarding', element: <OnboardingPage /> }],
+              },
+              {
+                element: <ResponsiveShell />,
+                children: [
+                  { index: true, element: <HubPage /> },
+                  { path: 'settings', element: <SettingsPage /> },
+                  { element: <CloudOnly />, children: [{ path: 'account', element: <AccountPage /> }] },
+                  { path: 'p/:pid/settings', element: <SettingsPage /> },
+                  { path: 'p/:pid', element: <Navigate to="code" replace /> },
+                  { path: 'p/:pid/:studio', element: <StudioWorkspace /> },
+                  { path: '*', element: <Navigate to="/" replace /> },
+                ],
+              },
+            ],
+          },
         ],
       },
     ],

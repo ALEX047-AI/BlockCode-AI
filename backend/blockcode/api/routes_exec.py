@@ -13,6 +13,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from ..accounts.context import spawn_context
 from ..core.interpreter import RunResult, new_run_id
 from ..errors import BCError
 from ..execution import runs
@@ -68,7 +69,8 @@ def run_project_stream(pid: str, req: ProjectRunRequest) -> StreamingResponse:
             q.put(("error", {"code": "internal_error", "message": "Внутренняя ошибка исполнения"}))
 
     async def stream() -> AsyncIterator[str]:
-        thread = threading.Thread(target=worker, name=f"run-stream-{run_id}", daemon=True)
+        # Копия контекста: поток исполняется от имени пользователя запроса (квоты, владелец запуска)
+        thread = threading.Thread(target=spawn_context(worker), name=f"run-stream-{run_id}", daemon=True)
         thread.start()
         yield _sse("start", {"run_id": run_id, "project_id": pid, "mode": "live", "entry": prep.entry,
                              "revision": prep.revision, "file_versions": prep.file_versions,

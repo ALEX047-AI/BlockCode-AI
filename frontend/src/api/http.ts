@@ -1,6 +1,7 @@
 /** Низкоуровневый HTTP-слой: fetch, таймауты, AbortController, структурированные ошибки. */
 import { ApiError } from './errors';
 import type { ApiErrorBody } from './types';
+import { csrfHeaders, noteAuthFailure } from './session';
 
 export const API_BASE = '/api/v2';
 
@@ -81,7 +82,7 @@ export async function http<T>(method: HttpMethod, path: string, opts: RequestOpt
     else opts.signal.addEventListener('abort', onAbort, { once: true });
   }
   const isForm = typeof FormData !== 'undefined' && opts.body instanceof FormData;
-  const headers: Record<string, string> = { Accept: 'application/json' };
+  const headers: Record<string, string> = { Accept: 'application/json', ...csrfHeaders(method) };
   if (opts.body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
   try {
     let res: Response;
@@ -97,7 +98,11 @@ export async function http<T>(method: HttpMethod, path: string, opts: RequestOpt
       if (opts.signal?.aborted) throw new ApiError(0, 'aborted', 'Запрос отменён');
       throw new ApiError(0, 'network_error', 'Backend недоступен', String(e));
     }
-    if (!res.ok) throw await toApiError(res);
+    if (!res.ok) {
+      const err = await toApiError(res);
+      noteAuthFailure(err.status, err.code);
+      throw err;
+    }
     if (opts.raw) return res as unknown as T;
     if (res.status === 204) return undefined as T;
     const text = await res.text();
@@ -124,6 +129,7 @@ export function uploadWithProgress<T>(
     const xhr = new XMLHttpRequest();
     xhr.open('POST', buildUrl(API_BASE + path));
     xhr.setRequestHeader('Accept', 'application/json');
+    for (const [k, v] of Object.entries(csrfHeaders('POST'))) xhr.setRequestHeader(k, v);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);
     };
@@ -142,6 +148,7 @@ export function uploadWithProgress<T>(
         return;
       }
       if (isErrorBody(body)) {
+        noteAuthFailure(xhr.status, body.error.code);
         reject(new ApiError(xhr.status, body.error.code, body.error.message, body.error.details, body.error.request_id));
       } else {
         reject(new ApiError(xhr.status, `http_${xhr.status}`, `Ошибка импорта (HTTP ${xhr.status})`, body));

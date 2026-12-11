@@ -23,6 +23,7 @@ import time
 from collections.abc import Callable, Coroutine
 from typing import Any
 
+from ..accounts.context import spawn_context
 from ..errors import Conflict, ValidationFailed
 from . import store
 from .model import LogEntry, NodeState, Workflow, WorkflowNode, WorkflowRun
@@ -109,7 +110,7 @@ def _run_coro(coro: Coroutine[Any, Any, Any]) -> Any:
             box["result"] = asyncio.run(coro)
         except BaseException as exc:  # noqa: BLE001 — пробрасываем в вызывающий поток
             box["error"] = exc
-    t = threading.Thread(target=target, daemon=True)
+    t = threading.Thread(target=spawn_context(target), daemon=True)
     t.start()
     t.join()
     if "error" in box:
@@ -641,7 +642,8 @@ def start_run(pid: str, wf: Workflow, input_value: Any, *, wait: bool = True) ->
         return _execute(wf, run, ctx)
     with _registry_lock:
         _cancel_events[run.id] = threading.Event()
-        t = threading.Thread(target=_execute, args=(wf, run.model_copy(deep=True), ctx), daemon=True,
+        t = threading.Thread(target=spawn_context(_execute), args=(wf, run.model_copy(deep=True), ctx),
+                             daemon=True,
                              name=f"workflow-{run.id}")
         _threads[run.id] = t
     t.start()

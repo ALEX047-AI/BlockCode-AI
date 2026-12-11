@@ -12,18 +12,21 @@ import platform
 import uuid
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from .. import API_VERSION, __version__
+from ..accounts.access import enforce_ownership
+from ..accounts.middleware import AuthMiddleware
 from ..config import get_settings
 from ..errors import BCError
 from . import (
     routes_ai,
     routes_analysis,
     routes_app,
+    routes_auth,
     routes_blocks,
     routes_exec,
     routes_projects,
@@ -234,15 +237,25 @@ def create_app() -> FastAPI:
 
     @app.post("/api/execute", tags=["Execution"], summary="Совместимое ограниченное исполнение")
     def legacy_execute(req: LegacyExecuteRequest) -> dict[str, Any]:
+        from ..accounts.quotas import run_slot
         from ..core import sandbox
 
-        return sandbox.run_isolated({"main.py": req.code}, "main.py", stdin=req.stdin).model_dump(mode="json")
+        with run_slot():
+            return sandbox.run_isolated({"main.py": req.code}, "main.py", stdin=req.stdin).model_dump(mode="json")
 
     for module, tag in ((routes_projects, "Projects"), (routes_analysis, "Analysis"), (routes_exec, "Execution"),
                         (routes_ai, "AI"), (routes_workflows, "Workflows"), (routes_app, "App Builder"),
-                        (routes_settings, "Settings"), (routes_blocks, "Blocks")):
-        app.include_router(module.router, prefix=V2, tags=[tag])
+                        (routes_settings, "Settings"), (routes_blocks, "Blocks"), (routes_auth, "Accounts")):
+        # Проверка владельца ресурса по параметрам пути — для всех маршрутов (accounts/access.py)
+        app.include_router(module.router, prefix=V2, tags=[tag], dependencies=[Depends(enforce_ownership)])
     _mount_static(app)
+    if settings.ignored_in_cloud:
+        import logging
+
+        logging.getLogger("blockcode").warning(
+            "Облачный режим: проигнорированы параметры %s", ", ".join(settings.ignored_in_cloud))
+    # Пользователь запроса и обязательная сессия в облачном режиме (после проверки Host/Origin).
+    app.add_middleware(AuthMiddleware)
     # Внешний слой (добавляется последним): Host и лимит тела проверяются до CORS и маршрутов.
     app.add_middleware(GuardMiddleware)
     return app

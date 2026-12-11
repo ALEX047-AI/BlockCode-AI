@@ -1,10 +1,13 @@
 # BlockCode AI 2.0 — зафиксированные зависимости backend (runtime).
 # Получено из рабочего окружения QA (Python 3.13.18, Linux x86-64) 2026-12-10:
-# транзитивное замыкание зависимостей из backend/pyproject.toml (fastapi, uvicorn, pydantic, httpx, cryptography).
+# транзитивное замыкание зависимостей из backend/pyproject.toml (fastapi, uvicorn, pydantic, httpx, cryptography,
+# argon2-cffi — добавлен в OPE-005 2026-12-11, версии из pip того же окружения).
 # На Windows pip дополнительно поставит colorama (зависимость click по маркеру платформы).
 # Установка: pip install -r backend/requirements.lock && pip install --no-deps -e backend
 annotated-doc==0.0.7
 annotated-types==0.8.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
 anyio==4.16.0
 certifi==2026.11.20
 cffi==2.1.1

@@ -47,6 +47,26 @@ CREATE TABLE IF NOT EXISTS ai_logs (
     operation TEXT NOT NULL, status TEXT NOT NULL, latency_ms INTEGER, detail TEXT);
 CREATE TABLE IF NOT EXISTS ai_project_policy (project_id TEXT PRIMARY KEY, data TEXT NOT NULL);
 """)
+# OPE-005: AI-профили, состояние, назначения и журнал принадлежат пользователю. Существующие записи
+# переходят локальному пользователю ('local'); прежние таблицы ai_state/ai_assignments сохраняются.
+register_schema("ai_owner", """
+ALTER TABLE ai_profiles ADD COLUMN owner_id TEXT NOT NULL DEFAULT 'local';
+CREATE INDEX IF NOT EXISTS idx_ai_profiles_owner ON ai_profiles(owner_id);
+ALTER TABLE ai_logs ADD COLUMN owner_id TEXT NOT NULL DEFAULT 'local';
+CREATE INDEX IF NOT EXISTS idx_ai_logs_owner ON ai_logs(owner_id, id);
+CREATE TABLE IF NOT EXISTS ai_user_state (
+    owner_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (owner_id, key));
+INSERT OR IGNORE INTO ai_user_state(owner_id, key, value) SELECT 'local', key, value FROM ai_state;
+CREATE TABLE IF NOT EXISTS ai_user_assignments (
+    owner_id TEXT NOT NULL, feature TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (owner_id, feature));
+INSERT OR IGNORE INTO ai_user_assignments(owner_id, feature, data) SELECT 'local', feature, data FROM ai_assignments;
+""")
+
+
+def _owner() -> str:
+    from ..accounts.context import current_user_id
+
+    return current_user_id()
 
 _STORED_FIELDS = {"id", "name", "provider", "kind", "base_url", "key_storage", "key_ref", "default_model",
                   "language", "params", "custom", "status", "last_checked_at", "latency_ms"}
@@ -83,14 +103,16 @@ def _store_profile(conn: Any, profile: AiProfile, *, created: bool = False) -> N
     now = now_iso()
     if created:
         pos = conn.execute("SELECT COALESCE(MAX(position), 0) + 1 FROM ai_profiles").fetchone()[0]
-        conn.execute("INSERT INTO ai_profiles(id, data, position, created_at, updated_at) VALUES(?,?,?,?,?)",
-                     (profile.id, json.dumps(data), pos, now, now))
+        conn.execute("INSERT INTO ai_profiles(id, data, position, created_at, updated_at, owner_id)"
+                     " VALUES(?,?,?,?,?,?)", (profile.id, json.dumps(data), pos, now, now, _owner()))
     else:
-        conn.execute("UPDATE ai_profiles SET data=?, updated_at=? WHERE id=?", (json.dumps(data), now, profile.id))
+        conn.execute("UPDATE ai_profiles SET data=?, updated_at=? WHERE id=? AND owner_id=?",
+                     (json.dumps(data), now, profile.id, _owner()))
 
 
 def _raw(profile_id: str) -> dict[str, Any]:
-    row = get_conn().execute("SELECT data FROM ai_profiles WHERE id=?", (profile_id,)).fetchone()
+    row = get_conn().execute("SELECT data FROM ai_profiles WHERE id=? AND owner_id=?",
+                             (profile_id, _owner())).fetchone()
     if row is None:
         raise NotFound(f"AI-профиль {profile_id} не найден", code="profile_not_found")
     data: dict[str, Any] = json.loads(row["data"])
@@ -115,7 +137,8 @@ def _validated_target(inp: AiProfileInput) -> tuple[str, ConnectionKind]:
 # ---------------------------------------------------------------------- profiles
 
 def list_profiles() -> list[AiProfile]:
-    rows = get_conn().execute("SELECT data FROM ai_profiles ORDER BY position, created_at").fetchall()
+    rows = get_conn().execute("SELECT data FROM ai_profiles WHERE owner_id=? ORDER BY position, created_at",
+                              (_owner(),)).fetchall()
     return [_hydrate(json.loads(r["data"])) for r in rows]
 
 
@@ -124,7 +147,8 @@ def get_profile(profile_id: str) -> AiProfile:
 
 
 def profile_exists(profile_id: str) -> bool:
-    return get_conn().execute("SELECT 1 FROM ai_profiles WHERE id=?", (profile_id,)).fetchone() is not None
+    return get_conn().execute("SELECT 1 FROM ai_profiles WHERE id=? AND owner_id=?",
+                              (profile_id, _owner())).fetchone() is not None
 
 
 def create_profile(inp: AiProfileInput) -> AiProfile:
@@ -178,13 +202,16 @@ def delete_profile(profile_id: str) -> None:
     current = AiProfile.model_validate(_raw(profile_id))
     get_store().delete(current.key_ref)
     with transaction() as conn:
-        conn.execute("DELETE FROM ai_profiles WHERE id=?", (profile_id,))
+        owner = _owner()
+        conn.execute("DELETE FROM ai_profiles WHERE id=? AND owner_id=?", (profile_id, owner))
         conn.execute("DELETE FROM ai_model_cache WHERE profile_id=?", (profile_id,))
-        conn.execute("DELETE FROM ai_assignments WHERE json_extract(data, '$.profile_id')=?", (profile_id,))
+        conn.execute("DELETE FROM ai_user_assignments WHERE owner_id=? AND json_extract(data, '$.profile_id')=?",
+                     (owner, profile_id))
         if _state_get(conn, "active_profile_id") == profile_id:
-            row = conn.execute("SELECT id FROM ai_profiles ORDER BY position LIMIT 1").fetchone()
+            row = conn.execute("SELECT id FROM ai_profiles WHERE owner_id=? ORDER BY position LIMIT 1",
+                               (owner,)).fetchone()
             if row is None:
-                conn.execute("DELETE FROM ai_state WHERE key='active_profile_id'")
+                conn.execute("DELETE FROM ai_user_state WHERE owner_id=? AND key='active_profile_id'", (owner,))
             else:
                 _state_set(conn, "active_profile_id", row["id"])
 
@@ -256,12 +283,12 @@ def export_profiles() -> dict[str, Any]:
 # ---------------------------------------------------------------------- state
 
 def _state_get(conn: Any, key: str) -> str | None:
-    row = conn.execute("SELECT value FROM ai_state WHERE key=?", (key,)).fetchone()
+    row = conn.execute("SELECT value FROM ai_user_state WHERE owner_id=? AND key=?", (_owner(), key)).fetchone()
     return None if row is None else str(row["value"])
 
 
 def _state_set(conn: Any, key: str, value: str) -> None:
-    conn.execute("INSERT OR REPLACE INTO ai_state(key, value) VALUES(?, ?)", (key, value))
+    conn.execute("INSERT OR REPLACE INTO ai_user_state(owner_id, key, value) VALUES(?, ?, ?)", (_owner(), key, value))
 
 
 def is_enabled() -> bool:
@@ -287,7 +314,7 @@ def set_active(profile_id: str) -> AiProfile:
 # ---------------------------------------------------------------------- assignments
 
 def get_assignments() -> list[FeatureAssignment]:
-    rows = get_conn().execute("SELECT data FROM ai_assignments").fetchall()
+    rows = get_conn().execute("SELECT data FROM ai_user_assignments WHERE owner_id=?", (_owner(),)).fetchall()
     items = [FeatureAssignment.model_validate(json.loads(r["data"])) for r in rows]
     return sorted(items, key=lambda a: FEATURES.index(a.feature))
 
@@ -306,15 +333,17 @@ def put_assignments(items: list[FeatureAssignment]) -> list[FeatureAssignment]:
             raise ValidationFailed("Параметры не подходят для модели", code="invalid_params",
                                    details={"feature": item.feature, "problems": problems})
     with transaction() as conn:
-        conn.execute("DELETE FROM ai_assignments")
+        owner = _owner()
+        conn.execute("DELETE FROM ai_user_assignments WHERE owner_id=?", (owner,))
         for item in items:
-            conn.execute("INSERT INTO ai_assignments(feature, data) VALUES(?, ?)",
-                         (item.feature, json.dumps(item.model_dump(mode="json"))))
+            conn.execute("INSERT INTO ai_user_assignments(owner_id, feature, data) VALUES(?, ?, ?)",
+                         (owner, item.feature, json.dumps(item.model_dump(mode="json"))))
     return get_assignments()
 
 
 def get_assignment(feature: str) -> FeatureAssignment | None:
-    row = get_conn().execute("SELECT data FROM ai_assignments WHERE feature=?", (feature,)).fetchone()
+    row = get_conn().execute("SELECT data FROM ai_user_assignments WHERE owner_id=? AND feature=?",
+                             (_owner(), feature)).fetchone()
     return None if row is None else FeatureAssignment.model_validate(json.loads(row["data"]))
 
 
@@ -373,14 +402,18 @@ def add_log(*, profile_id: str | None, provider: str | None, operation: str, sta
             latency_ms: int | None = None, detail: str | None = None) -> None:
     """Запись журнала: только метаданные. detail проходит redact и обрезается."""
     safe = redact(detail)[:300] if detail else None
+    owner = _owner()
     with transaction() as conn:
-        conn.execute("INSERT INTO ai_logs(at, profile_id, provider, operation, status, latency_ms, detail) "
-                     "VALUES(?,?,?,?,?,?,?)", (now_iso(), profile_id, provider, operation, status, latency_ms, safe))
-        conn.execute("DELETE FROM ai_logs WHERE id <= (SELECT MAX(id) FROM ai_logs) - ?", (MAX_LOG_ROWS,))
+        conn.execute("INSERT INTO ai_logs(at, profile_id, provider, operation, status, latency_ms, detail, owner_id) "
+                     "VALUES(?,?,?,?,?,?,?,?)",
+                     (now_iso(), profile_id, provider, operation, status, latency_ms, safe, owner))
+        conn.execute("DELETE FROM ai_logs WHERE owner_id=? AND id NOT IN (SELECT id FROM ai_logs WHERE owner_id=?"
+                     " ORDER BY id DESC LIMIT ?)", (owner, owner, MAX_LOG_ROWS))
 
 
 def list_logs(limit: int = 200) -> list[ConnectionLogEntry]:
-    rows = get_conn().execute("SELECT * FROM ai_logs ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+    rows = get_conn().execute("SELECT * FROM ai_logs WHERE owner_id=? ORDER BY id DESC LIMIT ?",
+                              (_owner(), limit)).fetchall()
     return [ConnectionLogEntry(id=r["id"], at=r["at"], profile_id=r["profile_id"], provider=r["provider"],
                                operation=r["operation"], status=r["status"], latency_ms=r["latency_ms"],
                                detail=r["detail"]) for r in rows]

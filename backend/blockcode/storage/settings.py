@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from ..config import get_settings
 from ..errors import ValidationFailed
 from .db import reading, register_schema, table_columns, table_names, transaction
 
@@ -19,6 +20,17 @@ CREATE TABLE IF NOT EXISTS global_settings (
 );
 """
 register_schema("global_settings", SCHEMA)
+# OPE-005: настройки стали пользовательскими. Прежняя глобальная запись переносится локальному
+# пользователю ('local'); таблица global_settings сохраняется (данные не удаляются).
+register_schema("user_settings", """
+CREATE TABLE IF NOT EXISTS user_settings (
+    owner_id TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+INSERT OR IGNORE INTO user_settings(owner_id, value, updated_at)
+    SELECT 'local', value, updated_at FROM global_settings WHERE id = 1;
+""")
 
 
 class _Strict(BaseModel):
@@ -58,8 +70,11 @@ def _merge(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
 
 
 def get_global_settings() -> dict[str, Any]:
+    """Настройки интерфейса текущего пользователя (имя функции сохранено ради совместимости)."""
+    from ..accounts.context import current_user_id
+
     with reading() as conn:
-        row = conn.execute("SELECT value FROM global_settings WHERE id=1").fetchone()
+        row = conn.execute("SELECT value FROM user_settings WHERE owner_id=?", (current_user_id(),)).fetchone()
     stored = json.loads(row["value"]) if row else {}
     try:
         return GlobalSettings.model_validate(_merge(GlobalSettings().model_dump(), stored)).model_dump()
@@ -77,11 +92,13 @@ def update_global_settings(patch: dict[str, Any]) -> dict[str, Any]:
     except ValidationError as exc:
         raise ValidationFailed("Недопустимые настройки", code="invalid_settings",
                                details=json.loads(exc.json(include_url=False))) from exc
+    from ..accounts.context import current_user_id
     from .projects import now_iso
 
     with transaction() as conn:
-        conn.execute("INSERT INTO global_settings(id, value, updated_at) VALUES(1, ?, ?) ON CONFLICT(id) DO UPDATE"
-                     " SET value=excluded.value, updated_at=excluded.updated_at", (json.dumps(value), now_iso()))
+        conn.execute("INSERT INTO user_settings(owner_id, value, updated_at) VALUES(?, ?, ?) ON CONFLICT(owner_id)"
+                     " DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+                     (current_user_id(), json.dumps(value), now_iso()))
     return value
 
 
@@ -108,13 +125,20 @@ def inbox(limit: int = 50) -> list[dict[str, Any]]:
 
     Таблицы других подсистем читаются, только если существуют; их схема определяется по столбцам.
     """
+    from ..accounts.context import current_user_id
+
+    owner = current_user_id()
+    # Только проекты текущего пользователя (изоляция, ADR-016)
+    mine = "project_id IN (SELECT id FROM projects WHERE owner_id=?)"
+    # Локальный режим: запуски без проекта (проект удалён) показываются, как в rc.1; в облаке — нет.
+    orphans = "" if get_settings().is_cloud else " OR w.project_id IS NULL"
     items: list[dict[str, Any]] = []
     with reading() as conn:
         tables = table_names(conn)
         if "changesets" in tables:
             for r in _safe_rows(conn, "SELECT id, project_id, title, created_at, origin FROM changesets"
-                                      " WHERE status IN ('pending', 'conflict') ORDER BY created_at DESC LIMIT ?",
-                                (limit,)):
+                                      f" WHERE status IN ('pending', 'conflict') AND {mine}"
+                                      " ORDER BY created_at DESC LIMIT ?", (owner, limit)):
                 items.append({"id": f"changeset:{r['id']}", "kind": "changeset", "project_id": r["project_id"],
                               "title": r["title"], "at": r["created_at"], "ref": r["id"]})
         for table in ("runs", "exec_runs", "project_runs"):
@@ -126,8 +150,8 @@ def inbox(limit: int = 50) -> list[dict[str, Any]]:
             order = f'ORDER BY "{tcol}" DESC' if tcol else "ORDER BY rowid DESC"
             marks = ",".join("?" for _ in FAILED_RUN_STATUSES)
             # Последние 50 запусков, из них — неудачные
-            rows = _safe_rows(conn, f'SELECT * FROM (SELECT * FROM "{table}" {order} LIMIT 50)'
-                                    f" WHERE status IN ({marks})", FAILED_RUN_STATUSES)
+            rows = _safe_rows(conn, f'SELECT * FROM (SELECT * FROM "{table}" WHERE {mine} {order} LIMIT 50)'
+                                    f" WHERE status IN ({marks})", (owner, *FAILED_RUN_STATUSES))
             for r in rows:
                 title = f"Запуск завершился с ошибкой ({r['status']})"
                 if title_col and r[title_col]:
@@ -140,14 +164,13 @@ def inbox(limit: int = 50) -> list[dict[str, Any]]:
             tcol = _first(cols, _TIME_COLUMNS)
             if "project_id" in cols:
                 rows = _safe_rows(conn, "SELECT r.*, r.project_id AS pid FROM workflow_runs r"
-                                        " WHERE r.status='awaiting_approval'", ())
+                                        f" WHERE r.status='awaiting_approval' AND r.{mine}", (owner,))
             elif "workflow_id" in cols and "project_id" in table_columns(conn, "workflows"):
                 rows = _safe_rows(conn, "SELECT r.*, w.project_id AS pid FROM workflow_runs r"
                                         " LEFT JOIN workflows w ON w.id = r.workflow_id"
-                                        " WHERE r.status='awaiting_approval'", ())
+                                        f" WHERE r.status='awaiting_approval' AND (w.{mine}{orphans})", (owner,))
             else:
-                rows = _safe_rows(conn, "SELECT r.*, NULL AS pid FROM workflow_runs r"
-                                        " WHERE r.status='awaiting_approval'", ())
+                rows = []
             for r in rows:
                 wf = r["workflow_id"] if "workflow_id" in cols else None
                 items.append({"id": f"approval:{r['id']}", "kind": "approval", "project_id": r["pid"],

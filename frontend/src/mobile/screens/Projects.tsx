@@ -14,6 +14,7 @@ import { toast } from '../../state/notifications';
 import { useChangesets, useRuns } from '../data';
 import { useMt } from '../i18n';
 import { AppBar, BottomActions, ListRow, SectionTitle, errText } from '../ui';
+import { UserMenu } from '../../account/UserMenu';
 
 export default function ProjectsScreen() {
   const [params] = useSearchParams();
@@ -46,7 +47,12 @@ function ProjectList() {
     <div className="bc-m-screen">
       <AppBar
         title={mt('projects.title')}
-        actions={<IconButton icon={Settings} label={mt('projects.settings')} onClick={() => navigate('/settings')} className="bc-m-touch" tooltip={false} />}
+        actions={
+          <>
+            <IconButton icon={Settings} label={mt('projects.settings')} onClick={() => navigate('/settings')} className="bc-m-touch" tooltip={false} />
+            <UserMenu compact />
+          </>
+        }
       />
       <div className="bc-m-scroll" data-m-scroll>
         <div className="bc-m-pad">

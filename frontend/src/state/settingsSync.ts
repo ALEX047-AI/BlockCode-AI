@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import { useSettings, useSaveSettings } from '../api/hooks';
 import { useBackendStore } from '../api/health';
 import { API_BASE, buildUrl } from '../api/http';
+import { csrfHeaders } from '../api/session';
 import { toGlobalSettings, useUiStore, type UiState } from './ui';
 
 export const SETTINGS_PUSH_DEBOUNCE_MS = 800;
@@ -71,7 +72,7 @@ export function useSettingsSync(): void {
         void fetch(buildUrl(API_BASE + '/settings'), {
           method: 'PUT',
           keepalive: true,
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...csrfHeaders('PUT') },
           body: JSON.stringify(toGlobalSettings(useUiStore.getState())),
         });
       } catch {

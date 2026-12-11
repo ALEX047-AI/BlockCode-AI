@@ -388,12 +388,24 @@ async def stream_chat(resolved: Resolved, messages: list[dict[str, str]], reques
 # ---------------------------------------------------------------------- cancellation
 
 _requests: dict[str, tuple[asyncio.AbstractEventLoop, asyncio.Task[Any]]] = {}
+_request_owner: dict[str, str] = {}
 _req_lock = threading.Lock()
 
 
 def _register(request_id: str, task: asyncio.Task[Any]) -> None:
+    from ..accounts.context import current_user_or_none
+
+    owner = current_user_or_none()
     with _req_lock:
         _requests[request_id] = (asyncio.get_running_loop(), task)
+        if owner is not None:
+            _request_owner[request_id] = owner
+
+
+def request_owner(request_id: str) -> str | None:
+    """Владелец активного AI-запроса (проверка доступа к отмене); None — запрос не активен."""
+    with _req_lock:
+        return _request_owner.get(request_id) if request_id in _requests else None
 
 
 def _unregister(request_id: str, task: asyncio.Task[Any]) -> None:
@@ -401,6 +413,7 @@ def _unregister(request_id: str, task: asyncio.Task[Any]) -> None:
         current = _requests.get(request_id)
         if current is not None and current[1] is task:
             del _requests[request_id]
+            _request_owner.pop(request_id, None)
 
 
 def cancel_request(request_id: str) -> bool:
