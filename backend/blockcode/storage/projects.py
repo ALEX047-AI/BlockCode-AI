@@ -660,8 +660,10 @@ def analysis_files(pid: str) -> tuple[dict[str, str], int]:
 # Результат analyze_project — чистая функция (файлы, project_id). Последние результаты хранятся в памяти
 # процесса, чтобы повторный анализ неизменённого проекта (например, при каждом открытии Code Studio) не
 # повторял разбор: на проекте ≈ 50 тыс. строк это ≈ 3 с из ≈ 4 с ответа (docs/QA/PERFORMANCE.md).
+# Хранится JSON-текст, а не модели: миллионы живых объектов Pydantic замедляли сборщик мусора и все
+# остальные операции процесса (замер в docs/QA/PERFORMANCE.md, «Кэш анализа»).
 _ANALYSIS_CACHE_SIZE = 2
-_analysis_cache: OrderedDict[tuple[str, str], Any] = OrderedDict()
+_analysis_cache: OrderedDict[tuple[str, str], str] = OrderedDict()
 _analysis_cache_lock = threading.Lock()
 
 
@@ -673,21 +675,23 @@ def _analysis_key(pid: str, files: dict[str, str]) -> tuple[str, str]:
 
 
 def cached_analysis(pid: str, files: dict[str, str]) -> Any:
-    """``analyze_project(files, pid)`` с памятью последних результатов (поверхностная копия результата)."""
-    from ..core.analyzer import analyze_project
+    """``analyze_project(files, pid)`` с памятью последних результатов (каждый вызов — новый объект)."""
+    from ..core.analyzer import AnalysisResult, analyze_project
 
     key = _analysis_key(pid, files)
     with _analysis_cache_lock:
         hit = _analysis_cache.get(key)
         if hit is not None:
             _analysis_cache.move_to_end(key)
-            return hit.model_copy()
+    if hit is not None:
+        return AnalysisResult.model_validate_json(hit)
     result = analyze_project(files, pid)
+    dumped = result.model_dump_json()
     with _analysis_cache_lock:
-        _analysis_cache[key] = result
+        _analysis_cache[key] = dumped
         while len(_analysis_cache) > _ANALYSIS_CACHE_SIZE:
             _analysis_cache.popitem(last=False)
-    return result.model_copy()
+    return result
 
 
 def clear_analysis_cache() -> None:
