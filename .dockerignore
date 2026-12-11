@@ -21,3 +21,9 @@ build
 secrets
 .blockcode
 .blockcode-data
+website/dist
+website/.env
+frontend/.env
+deploy/.env
+deploy/certs
+deploy/downloads

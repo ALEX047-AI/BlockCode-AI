@@ -1,0 +1,70 @@
+# Общие фрагменты конфигурации обратного прокси BlockCode AI (импортируются Caddyfile.single и Caddyfile.subdomains).
+# Все адреса — из переменных окружения контейнера (deploy/.env → deploy/compose.yaml), доменов здесь нет.
+
+# Заголовки безопасности для всех ответов. HSTS включается только для сайтов с TLS (все сайты ниже — https).
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+# Сертификат: BLOCKCODE_TLS = «internal» (самоподписанный внутренний центр Caddy — проверки и смоук),
+# «<email>» (ACME Let's Encrypt/ZeroSSL, нужен публичный DNS и порты 80/443),
+# «/certs/fullchain.pem /certs/privkey.pem» (свои сертификаты, каталог deploy/certs монтируется только для чтения).
+(tls_config) {
+	tls {$BLOCKCODE_TLS}
+}
+
+# API: только /api/* уходит на backend. Swagger FastAPI (/docs, /openapi.json) наружу не публикуется.
+# Caddy сам выставляет X-Forwarded-For/-Proto/-Host и не доверяет таким заголовкам от клиента;
+# backend (uvicorn --proxy-headers) берёт из них адрес клиента (ограничение попыток входа) и схему (cookie Secure).
+(api_proxy) {
+	handle /api/* {
+		request_body {
+			max_size 64MB
+		}
+		header Cache-Control "no-store"
+		reverse_proxy {$BLOCKCODE_BACKEND_UPSTREAM} {
+			# SSE (запуски, AI-чат): ответ передаётся без буферизации
+			flush_interval -1
+			transport http {
+				read_timeout 15m
+			}
+		}
+	}
+}
+
+# Сборка IDE (SPA). Хешированные ресурсы /assets/* — долгий кэш и честный 404; остальные пути — index.html.
+(ide_spa) {
+	root * /srv/app
+	handle /assets/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Публичный сайт и Developer Center (статический, относительные ссылки — работает в корне домена).
+(site_static) {
+	root * /srv/site
+	header Cache-Control "public, max-age=300"
+	file_server
+}
+
+# Файлы загрузок (необязательно): каталог deploy/downloads монтируется только для чтения в /srv/downloads.
+(downloads) {
+	handle /downloads/* {
+		root * /srv
+		header Cache-Control "public, max-age=300"
+		file_server
+	}
+}

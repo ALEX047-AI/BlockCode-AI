@@ -1,0 +1,52 @@
+# Раскладка «один домен» (BLOCKCODE_LAYOUT=single):
+#   https://<BLOCKCODE_DOMAIN>/            публичный сайт, Developer Center — /docs/
+#   https://<BLOCKCODE_DOMAIN>/app/        IDE (собрана с VITE_BASE=/app/)
+#   https://<BLOCKCODE_DOMAIN>/api/        API backend
+#   https://<BLOCKCODE_DOMAIN>/downloads/  файлы загрузок (если смонтированы)
+# HTTP (порт 80) → 308 на HTTPS; запросы проверки ACME HTTP-01 Caddy обрабатывает сам.
+{
+	http_port 8080
+	https_port 8443
+	# Перенаправление на https делает блок http:// ниже: автоматическое добавило бы внутренний порт 8443
+	auto_https disable_redirects
+	skip_install_trust
+	admin off
+	log {
+		output stdout
+		format json
+	}
+}
+
+import /etc/caddy/common.caddy
+
+http:// {
+	# Проверка живости прокси (healthcheck контейнера); остальное — на https
+	handle /proxy-health {
+		respond "ok" 200
+	}
+	handle {
+		redir https://{host}{uri} 308
+	}
+}
+
+{$BLOCKCODE_DOMAIN} {
+	import tls_config
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+
+	import api_proxy
+	import downloads
+
+	redir /app /app/ 308
+	handle_path /app/* {
+		import ide_spa
+	}
+
+	handle {
+		import site_static
+	}
+}

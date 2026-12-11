@@ -22,3 +22,8 @@ frontend/playwright-report/
 frontend/e2e/screens/
 dist/
 build/
+# развёртывание (deploy/): сертификаты, файлы загрузок, локальные копии резервных архивов
+deploy/certs/
+deploy/downloads/
+deploy/backups-export/
+*.pem

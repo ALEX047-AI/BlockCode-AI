@@ -1,0 +1,77 @@
+# Раскладка «поддомены» (BLOCKCODE_LAYOUT=subdomains):
+#   https://<SITE_HOST>/            публичный сайт (+ /downloads/, если смонтированы)
+#   https://<APP_HOST>/             IDE (собрана с VITE_BASE=/) и её API /api/ — тот же источник:
+#                                   cookie сессии и CSRF работают без CORS
+#   https://<API_HOST>/api/         API для программных клиентов (CLI, интеграции)
+#   https://<DOCS_HOST>/...         308 на https://<SITE_HOST>/docs/... (Developer Center — часть сайта)
+{
+	http_port 8080
+	https_port 8443
+	auto_https disable_redirects
+	skip_install_trust
+	admin off
+	log {
+		output stdout
+		format json
+	}
+}
+
+import /etc/caddy/common.caddy
+
+http:// {
+	# Проверка живости прокси (healthcheck контейнера); остальное — на https
+	handle /proxy-health {
+		respond "ok" 200
+	}
+	handle {
+		redir https://{host}{uri} 308
+	}
+}
+
+{$SITE_HOST} {
+	import tls_config
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+	import downloads
+	handle {
+		import site_static
+	}
+}
+
+{$APP_HOST} {
+	import tls_config
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+	import api_proxy
+	handle {
+		import ide_spa
+	}
+}
+
+{$API_HOST} {
+	import tls_config
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+	import api_proxy
+	handle {
+		respond "Not found" 404
+	}
+}
+
+{$DOCS_HOST} {
+	import tls_config
+	import security_headers
+	redir https://{$SITE_HOST}/docs{uri} 308
+}

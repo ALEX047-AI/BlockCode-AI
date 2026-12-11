@@ -1,0 +1,6 @@
+# Необязательное дополнение: backend без выхода в интернет (только сеть internal с прокси).
+# AI-провайдеры в интернете тогда недоступны: AI Gateway честно сообщит об ошибке сети.
+#   docker compose -f deploy/compose.yaml -f deploy/compose.no-egress.yaml --env-file deploy/.env up -d
+services:
+  backend:
+    networks: !override [internal]

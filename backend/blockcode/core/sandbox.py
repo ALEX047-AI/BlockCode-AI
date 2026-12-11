@@ -10,7 +10,8 @@
    падение, утечка памяти или зависание в нативном коде не затрагивают сервер.
 3. **Ресурсы ОС (только POSIX).** В дочернем процессе ``resource.setrlimit``:
    ``RLIMIT_AS`` = ``memory_mb``, ``RLIMIT_CPU`` ≈ тайм-аут + запас, ``RLIMIT_NOFILE`` — малый,
-   ``RLIMIT_FSIZE`` = 0 (запись в файлы невозможна). Сетевая изоляция на уровне ОС
+   ``RLIMIT_FSIZE`` = 0 (запись в файлы невозможна); на Linux ``oom_score_adj`` = 1000 (при нехватке
+   памяти контейнера первым завершается процесс программы, а не сервер). Сетевая изоляция на уровне ОС
    (namespaces/seccomp) НЕ применяется: отсутствие сети обеспечивается тем, что
    интерпретатор не предоставляет никаких сетевых API.
 4. **Тайм-аут.** Интерпретатор сам останавливается по ``timeout_s``; родитель дополнительно
@@ -90,6 +91,15 @@ def _apply_rlimits(limits: Limits) -> list[str]:
     setl("RLIMIT_FSIZE", 0)
     setl("RLIMIT_NOFILE", 32)
     setl("RLIMIT_CORE", 0)
+    if sys.platform.startswith("linux"):
+        # При нехватке памяти в контейнере (лимит cgroup) ядро должно завершить процесс пользовательской
+        # программы, а не сервер: повышать свой oom_score_adj процесс может без привилегий.
+        try:
+            with open("/proc/self/oom_score_adj", "w", encoding="ascii") as fh:
+                fh.write("1000")
+            applied.append("oom_score_adj")
+        except OSError:
+            pass
     return applied
 
 
