@@ -1,0 +1,4482 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "npm",
+          "version": "10.9.9"
+        },
+        {
+          "type": "library",
+          "name": "cyclonedx-library",
+          "group": "@cyclonedx",
+          "version": "10.5.1",
+          "author": "Jan Kowalleck",
+          "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "externalReferences": [
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-javascript-library/issues",
+              "type": "issue-tracker",
+              "comment": "as detected from PackageJson property \"bugs.url\""
+            },
+            {
+              "url": "git+https://github.com/CycloneDX/cyclonedx-javascript-library.git",
+              "type": "vcs",
+              "comment": "as detected from PackageJson property \"repository.url\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-javascript-library#readme",
+              "type": "website",
+              "comment": "as detected from PackageJson property \"homepage\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:constraint:engine:node",
+              "value": ">=20.18.0"
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "name": "cyclonedx-npm",
+          "group": "@cyclonedx",
+          "version": "7.0.1",
+          "author": "Jan Kowalleck",
+          "description": "Create CycloneDX Software Bill of Materials (SBOM) from NPM projects.",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "externalReferences": [
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-node-npm/issues",
+              "type": "issue-tracker",
+              "comment": "as detected from PackageJson property \"bugs.url\""
+            },
+            {
+              "url": "git+https://github.com/CycloneDX/cyclonedx-node-npm.git",
+              "type": "vcs",
+              "comment": "as detected from PackageJson property \"repository.url\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-node-npm#readme",
+              "type": "website",
+              "comment": "as detected from PackageJson property \"homepage\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:constraint:engine:node",
+              "value": ">=20.18.0"
+            },
+            {
+              "name": "cdx:npm:package:constraint:engine:npm",
+              "value": ">=9"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "blockcode-frontend",
+      "version": "2.0.0-rc.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1",
+      "purl": "pkg:npm/blockcode-frontend@2.0.0-rc.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:reproducible",
+        "value": "true"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "bytes",
+      "group": "@exodus",
+      "version": "1.16.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@exodus/bytes@1.16.0",
+      "author": "Exodus Movement, Inc.",
+      "description": "Various operations on Uint8Array data",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40exodus/bytes@1.16.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@exodus/bytes/-/bytes-1.16.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/ExodusOSS/bytes/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/ExodusOSS/bytes.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/ExodusOSS/bytes",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^20.19.0 || ^22.12.0 || >=24.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@exodus/bytes"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ibm-plex-sans",
+      "group": "@fontsource",
+      "version": "5.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@fontsource/ibm-plex-sans@5.3.1",
+      "author": "Google Inc.",
+      "description": "Self-host the IBM Plex Sans font in a neatly bundled NPM package.",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40fontsource/ibm-plex-sans@5.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/fontsource/font-files/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/fontsource/font-files.git#fonts/google/ibm-plex-sans",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://fontsource.org/fonts/ibm-plex-sans",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@fontsource/ibm-plex-sans"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jetbrains-mono",
+      "group": "@fontsource",
+      "version": "5.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@fontsource/jetbrains-mono@5.3.1",
+      "author": "Google Inc.",
+      "description": "Self-host the JetBrains Mono font in a neatly bundled NPM package.",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40fontsource/jetbrains-mono@5.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/fontsource/font-files/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/fontsource/font-files.git#fonts/google/jetbrains-mono",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://fontsource.org/fonts/jetbrains-mono",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@fontsource/jetbrains-mono"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "loader",
+      "group": "@monaco-editor",
+      "version": "1.7.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@monaco-editor/loader@1.7.0",
+      "author": "Suren Atoyan",
+      "description": "the library aims to setup monaco editor into your browser",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40monaco-editor/loader@1.7.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@monaco-editor/loader/-/loader-1.7.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/monaco-loader/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/suren-atoyan/monaco-loader.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/monaco-loader.git",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@monaco-editor/loader"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "group": "@monaco-editor",
+      "version": "4.7.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@monaco-editor/react@4.7.0",
+      "author": "Suren Atoyan",
+      "description": "Monaco Editor for React - use the monaco-editor in any React application without needing to use webpack (or rollup/parcel/etc) configuration files / plugins",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40monaco-editor/react@4.7.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@monaco-editor/react/-/react-4.7.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/monaco-react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/suren-atoyan/monaco-react.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/monaco-react#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@monaco-editor/react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "query-core",
+      "group": "@tanstack",
+      "version": "5.108.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@tanstack/query-core@5.108.7",
+      "author": "tannerlinsley",
+      "description": "The framework agnostic core that powers TanStack Query",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tanstack/query-core@5.108.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/TanStack/query/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/TanStack/query.git#packages/query-core",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://tanstack.com/query",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@tanstack/query-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-query",
+      "group": "@tanstack",
+      "version": "5.108.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@tanstack/react-query@5.108.7",
+      "author": "tannerlinsley",
+      "description": "Hooks for managing, caching and syncing asynchronous and remote data in React",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tanstack/react-query@5.108.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/TanStack/query/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/TanStack/query.git#packages/react-query",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://tanstack.com/query",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@tanstack/react-query"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-color",
+      "group": "@types",
+      "version": "3.1.3",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-color@3.1.3",
+      "description": "TypeScript definitions for d3-color",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-color@3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-color",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-color",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-color"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-drag",
+      "group": "@types",
+      "version": "3.0.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-drag@3.0.7",
+      "description": "TypeScript definitions for d3-drag",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-drag@3.0.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-drag/-/d3-drag-3.0.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-drag",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-drag",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-drag"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-interpolate",
+      "group": "@types",
+      "version": "3.0.4",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-interpolate@3.0.4",
+      "description": "TypeScript definitions for d3-interpolate",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-interpolate@3.0.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-interpolate",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-interpolate",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-interpolate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-selection",
+      "group": "@types",
+      "version": "3.0.14",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14",
+      "description": "TypeScript definitions for d3-selection",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-selection@3.0.14",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-selection/-/d3-selection-3.0.14.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-selection",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-selection",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-selection"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-transition",
+      "group": "@types",
+      "version": "3.0.9",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-transition@3.0.9",
+      "description": "TypeScript definitions for d3-transition",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-transition@3.0.9",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-transition/-/d3-transition-3.0.9.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-transition",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-transition",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-transition"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-zoom",
+      "group": "@types",
+      "version": "3.0.9",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-zoom@3.0.9",
+      "description": "TypeScript definitions for d3-zoom",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-zoom@3.0.9",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/d3-zoom/-/d3-zoom-3.0.9.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/d3-zoom",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-zoom",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/d3-zoom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "prop-types",
+      "group": "@types",
+      "version": "15.7.15",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/prop-types@15.7.15",
+      "description": "TypeScript definitions for prop-types",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/prop-types@15.7.15",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/prop-types",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/prop-types",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/prop-types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "group": "@types",
+      "version": "18.3.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/react-dom@18.3.7",
+      "description": "TypeScript definitions for react-dom",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/react-dom@18.3.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/react-dom",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/react-dom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "group": "@types",
+      "version": "18.3.32",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+      "description": "TypeScript definitions for react",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/react@18.3.32",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/react/-/react-18.3.32.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/react",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trusted-types",
+      "group": "@types",
+      "version": "2.0.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@types/trusted-types@2.0.7",
+      "description": "TypeScript definitions for trusted-types",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/trusted-types@2.0.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/trusted-types",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/trusted-types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typescript-linux-x64",
+      "group": "@typescript",
+      "version": "7.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@typescript/typescript-linux-x64@7.0.2",
+      "author": "Microsoft Corp.",
+      "description": "TypeScript is a language for application scale JavaScript development",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-x64@7.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/microsoft/TypeScript/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/microsoft/TypeScript.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://www.typescriptlang.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=16.20.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@typescript/typescript-linux-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "diff",
+      "group": "@vscode",
+      "version": "0.0.2-145",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@vscode/diff@0.0.2-145",
+      "author": "Microsoft Corporation",
+      "description": "A high-performance diff algorithm implementation with WASM backend, ported from VS Code",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vscode/diff@0.0.2-145",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@vscode/diff/-/diff-0.0.2-145.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/microsoft/vscode-packages/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/microsoft/vscode-packages.git#vscode-diff",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/microsoft/vscode-packages/tree/main/vscode-diff",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@vscode/diff"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "group": "@xyflow",
+      "version": "13.0.3",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@xyflow/react@13.0.3",
+      "description": "React Flow - A highly customizable React library for building node-based editors and interactive flow charts.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40xyflow/react@13.0.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@xyflow/react/-/react-13.0.3.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/xyflow/xyflow/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/xyflow/xyflow.git#packages/react",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://reactflow.dev",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@xyflow/react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "system",
+      "group": "@xyflow",
+      "version": "1.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|@xyflow/system@1.0.1",
+      "description": "xyflow core system that powers React Flow and Svelte Flow.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40xyflow/system@1.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@xyflow/system/-/system-1.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/xyflow/xyflow/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/xyflow/xyflow.git#packages/system",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/xyflow/xyflow#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@xyflow/system"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bcp-47-match",
+      "version": "2.0.3",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|bcp-47-match@2.0.3",
+      "author": "Titus Wormer",
+      "description": "Match BCP 47 language tags with language ranges per RFC 4647",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/bcp-47-match@2.0.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/bcp-47-match/-/bcp-47-match-2.0.3.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/wooorm/bcp-47-match/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/wooorm/bcp-47-match.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/wooorm/bcp-47-match#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/bcp-47-match"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bcp-47",
+      "version": "2.1.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|bcp-47@2.1.2",
+      "author": "Titus Wormer",
+      "description": "Parse and stringify BCP 47 language tags",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/bcp-47@2.1.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/bcp-47/-/bcp-47-2.1.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/wooorm/bcp-47/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/wooorm/bcp-47.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/wooorm/bcp-47#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/bcp-47"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "blockly",
+      "version": "13.5.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|blockly@13.5.1",
+      "author": "Neil Fraser",
+      "description": "Blockly is a library for building visual programming editors.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/blockly@13.5.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/blockly/-/blockly-13.5.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/RaspberryPiFoundation/blockly/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/RaspberryPiFoundation/blockly.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://blockly.com",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/blockly"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "classcat",
+      "version": "5.0.5",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|classcat@5.0.5",
+      "author": "Jorge Bucaran",
+      "description": "Build a class attribute string quickly.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/classcat@5.0.5",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/classcat/-/classcat-5.0.5.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jorgebucaran/classcat/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jorgebucaran/classcat.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jorgebucaran/classcat#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/classcat"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookie",
+      "version": "1.1.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|cookie@1.1.1",
+      "author": "Roman Shtylman",
+      "description": "HTTP server cookie parsing and serialization",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/cookie@1.1.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jshttp/cookie.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=18"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/cookie"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "csstype",
+      "version": "3.2.4",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|csstype@3.2.4",
+      "author": "Fredrik Nicol",
+      "description": "Strict TypeScript and Flow types for style based on MDN data",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/csstype@3.2.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/frenic/csstype/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/frenic/csstype.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/frenic/csstype#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/csstype"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-color",
+      "version": "3.1.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-color@3.1.1",
+      "author": "Mike Bostock",
+      "description": "Color spaces! RGB, HSL, Cubehelix, Lab and HCL (Lch).",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-color@3.1.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-color/-/d3-color-3.1.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-color/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-color.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-color/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-color"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-dispatch",
+      "version": "3.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-dispatch@3.0.2",
+      "author": "Mike Bostock",
+      "description": "Register named callbacks and call them with arguments.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-dispatch@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-dispatch/-/d3-dispatch-3.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-dispatch/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-dispatch.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-dispatch/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-dispatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-drag",
+      "version": "3.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-drag@3.0.1",
+      "author": "Mike Bostock",
+      "description": "Drag and drop SVG, HTML or Canvas using mouse or touch input.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-drag@3.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-drag/-/d3-drag-3.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-drag/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-drag.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-drag/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-drag"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-ease",
+      "version": "3.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-ease@3.0.2",
+      "author": "Mike Bostock",
+      "description": "Easing functions for smooth animation.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-ease@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-ease/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-ease.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-ease/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-ease"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-interpolate",
+      "version": "3.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-interpolate@3.0.2",
+      "author": "Mike Bostock",
+      "description": "Interpolate numbers, colors, strings, arrays, objects, whatever!",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-interpolate@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-interpolate/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-interpolate.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-interpolate/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-interpolate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-selection",
+      "version": "3.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1",
+      "author": "Mike Bostock",
+      "description": "Data-driven DOM manipulation: select elements and join them to data.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-selection@3.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-selection/-/d3-selection-3.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-selection/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-selection.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-selection/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-selection"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-timer",
+      "version": "3.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-timer@3.0.2",
+      "author": "Mike Bostock",
+      "description": "An efficient queue capable of managing thousands of concurrent animations.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-timer@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-timer/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-timer.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-timer/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-timer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-transition",
+      "version": "3.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-transition@3.0.2",
+      "author": "Mike Bostock",
+      "description": "Animated transitions for D3 selections.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-transition@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-transition/-/d3-transition-3.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-transition/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-transition.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-transition/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-transition"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "d3-zoom",
+      "version": "3.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|d3-zoom@3.0.1",
+      "author": "Mike Bostock",
+      "description": "Pan and zoom SVG, HTML or Canvas using mouse or touch input.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/d3-zoom@3.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/d3-zoom/-/d3-zoom-3.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/d3/d3-zoom/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/d3/d3-zoom.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://d3js.org/d3-zoom/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/d3-zoom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "data-urls",
+      "version": "8.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|data-urls@8.0.0",
+      "author": "Domenic Denicola",
+      "description": "Parses data: URLs",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/data-urls@8.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/data-urls/-/data-urls-8.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/data-urls/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/data-urls.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/data-urls#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.14.0 || >=24.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/data-urls"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|decimal.js@10.6.0",
+      "author": "Michael Mclaughlin",
+      "description": "An arbitrary-precision Decimal type for JavaScript.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/decimal.js@10.6.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/MikeMcl/decimal.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/MikeMcl/decimal.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/MikeMcl/decimal.js#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/decimal.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dockview-core",
+      "version": "8.11.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|dockview-core@8.11.1",
+      "author": "https://github.com/mathuo",
+      "description": "Zero dependency layout manager supporting tabs, groups, grids and splitviews for vanilla TypeScript",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/dockview-core@8.11.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/dockview-core/-/dockview-core-8.11.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/dockview/dockview/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dockview/dockview.git#packages/dockview-core",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/dockview/dockview",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dockview-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dockview",
+      "version": "8.11.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|dockview@8.11.1",
+      "author": "https://github.com/mathuo",
+      "description": "Docking layout manager — tabs, groups, grids, splitviews, drag and drop, floating panels",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/dockview@8.11.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/dockview/-/dockview-8.11.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/dockview/dockview/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dockview/dockview.git#packages/dockview",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/dockview/dockview",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dockview"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dompurify",
+      "version": "3.5.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|dompurify@3.5.1",
+      "author": "Dr.-Ing. Mario Heiderich, Cure53",
+      "description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in Node.js (via jsdom). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not.",
+      "licenses": [
+        {
+          "expression": "(MPL-2.0 OR Apache-2.0)",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/dompurify@3.5.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/cure53/DOMPurify/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/cure53/DOMPurify.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/cure53/DOMPurify",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dompurify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "elkjs",
+      "version": "0.12.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|elkjs@0.12.2",
+      "author": "Ulf Rüegg",
+      "description": "Automatic graph layout based on Sugiyama's algorithm. Specialized for data flow diagrams and ports.",
+      "licenses": [
+        {
+          "expression": "EPL-2.0 OR GPL-3.0-or-later",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/elkjs@0.12.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/kieler/elkjs/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/kieler/elkjs.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/kieler/elkjs#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/elkjs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "entities",
+      "version": "9.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|entities@9.0.0",
+      "author": "Felix Boehm",
+      "description": "Encode & decode XML and HTML entities with ease & speed",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/entities@9.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/fb55/entities/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/fb55/entities.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/fb55/entities#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.19.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/entities"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "html-encoding-sniffer",
+      "version": "7.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|html-encoding-sniffer@7.0.0",
+      "author": "Domenic Denicola",
+      "description": "Sniff the encoding of an HTML or XML byte stream",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/html-encoding-sniffer@7.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-7.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/html-encoding-sniffer/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/html-encoding-sniffer.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/html-encoding-sniffer#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.13.0 || >=24.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/html-encoding-sniffer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "html-parse-stringify",
+      "version": "4.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|html-parse-stringify@4.0.1",
+      "author": "Henrik Joreteg",
+      "description": "Parses well-formed HTML (meaning all tags closed) into an AST and back. quickly.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/html-parse-stringify@4.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/i18next/html-parse-stringify/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/i18next/html-parse-stringify.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/i18next/html-parse-stringify",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/html-parse-stringify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "i18next",
+      "version": "27.2.11",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|i18next@27.2.11",
+      "author": "Jan Mühlemann",
+      "description": "i18next internationalization framework",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/i18next@27.2.11",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/i18next/-/i18next-27.2.11.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/i18next/i18next/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/i18next/i18next.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://www.i18next.com",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/i18next"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|is-alphabetical@2.0.1",
+      "author": "Titus Wormer",
+      "description": "Check if a character is alphabetical",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-alphabetical@2.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-alphabetical/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/wooorm/is-alphabetical.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-alphabetical#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/is-alphabetical"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|is-alphanumerical@2.0.1",
+      "author": "Titus Wormer",
+      "description": "Check if a character is alphanumerical",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-alphanumerical@2.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-alphanumerical/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/wooorm/is-alphanumerical.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-alphanumerical#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/is-alphanumerical"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|is-decimal@2.0.1",
+      "author": "Titus Wormer",
+      "description": "Check if a character is decimal",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-decimal@2.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-decimal/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/wooorm/is-decimal.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/wooorm/is-decimal#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/is-decimal"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|is-potential-custom-element-name@1.0.1",
+      "author": "Mathias Bynens",
+      "description": "Check whether a given string matches the `PotentialCustomElementName` production as defined in the HTML Standard.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-potential-custom-element-name@1.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/is-potential-custom-element-name/-/is-potential-custom-element-name-1.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/mathiasbynens/is-potential-custom-element-name/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/mathiasbynens/is-potential-custom-element-name.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/mathiasbynens/is-potential-custom-element-name",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/is-potential-custom-element-name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|js-tokens@4.0.0",
+      "author": "Simon Lydell",
+      "description": "A regex that tokenizes JavaScript.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/js-tokens@4.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/lydell/js-tokens/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/lydell/js-tokens.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/lydell/js-tokens#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/js-tokens"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsdom",
+      "version": "31.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|jsdom@31.0.1",
+      "description": "A JavaScript implementation of many web standards",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/jsdom@31.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/jsdom/-/jsdom-31.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/jsdom/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/jsdom.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/jsdom#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.22.2 || ^24.15.0 || >=26.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/jsdom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|loose-envify@1.4.0",
+      "author": "Andres Suarez",
+      "description": "Fast (and loose) selective `process.env` replacer using js-tokens instead of an AST",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/loose-envify@1.4.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/zertosh/loose-envify/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/zertosh/loose-envify.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/zertosh/loose-envify",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/loose-envify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lru-cache",
+      "version": "11.5.4",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|lru-cache@11.5.4",
+      "author": "Isaac Z. Schlueter",
+      "description": "A cache object that deletes the least-recently-used items.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lru-cache@11.5.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/isaacs/node-lru-cache/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+ssh://git@github.com/isaacs/node-lru-cache.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/isaacs/node-lru-cache#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "20 || >=22"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/lru-cache"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lucide-react",
+      "version": "1.89.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|lucide-react@1.89.0",
+      "author": "Eric Fennis",
+      "description": "A Lucide icon library package for React applications.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lucide-react@1.89.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.89.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/lucide-icons/lucide/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/lucide-icons/lucide.git#packages/lucide-react",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://lucide.dev",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/lucide-react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "marked",
+      "version": "14.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|marked@14.0.0",
+      "author": "Christopher Jeffrey",
+      "description": "A markdown parser built for speed",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/marked@14.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/marked/-/marked-14.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "http://github.com/markedjs/marked/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/markedjs/marked.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://marked.js.org",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">= 18"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/marked"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "monaco-editor",
+      "version": "0.58.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|monaco-editor@0.58.0",
+      "author": "Microsoft Corporation",
+      "description": "A browser based code editor",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/monaco-editor@0.58.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.58.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/microsoft/monaco-editor/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/microsoft/monaco-editor.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/microsoft/monaco-editor",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/monaco-editor"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "parse5-parser-stream",
+      "version": "8.1.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|parse5-parser-stream@8.1.1",
+      "author": "Ivan Nikulin",
+      "description": "Streaming HTML parser with scripting support.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/parse5-parser-stream@8.1.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/parse5-parser-stream/-/parse5-parser-stream-8.1.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/inikulin/parse5/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/inikulin/parse5.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://parse5.js.org",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/parse5-parser-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "parse5",
+      "version": "8.1.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|parse5@8.1.1",
+      "author": "Ivan Nikulin",
+      "description": "HTML parser and serializer.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/parse5@8.1.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/inikulin/parse5/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/inikulin/parse5.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://parse5.js.org",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/parse5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "punycode",
+      "version": "2.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|punycode@2.3.1",
+      "author": "Mathias Bynens",
+      "description": "A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/punycode@2.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/mathiasbynens/punycode.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/mathiasbynens/punycode.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://mths.be/punycode",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=6"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/punycode"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-compiler-runtime",
+      "version": "1.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react-compiler-runtime@1.0.0",
+      "description": "Runtime for React Compiler",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-compiler-runtime@1.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react-compiler-runtime/-/react-compiler-runtime-1.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/facebook/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/facebook/react.git#compiler/packages/react-compiler-runtime",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/facebook/react#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-compiler-runtime"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "18.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+      "description": "React package for working with the DOM.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-dom@18.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/facebook/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/facebook/react.git#packages/react-dom",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://reactjs.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-dom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-i18next",
+      "version": "18.0.3",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react-i18next@18.0.3",
+      "author": "Jan Mühlemann",
+      "description": "Internationalization for react done right. Using the i18next i18n ecosystem.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-i18next@18.0.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react-i18next/-/react-i18next-18.0.3.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/i18next/react-i18next/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/i18next/react-i18next.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/i18next/react-i18next",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-i18next"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-router-dom",
+      "version": "7.18.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react-router-dom@7.18.7",
+      "author": "Remix Software",
+      "description": "Declarative routing for React web applications",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-router-dom@7.18.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/remix-run/react-router.git#packages/react-router-dom",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-router-dom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-router",
+      "version": "7.18.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react-router@7.18.7",
+      "author": "Remix Software",
+      "description": "Declarative routing for React",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-router@7.18.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/remix-run/react-router.git#packages/react-router",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-router"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "18.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+      "description": "React is a JavaScript library for building user interfaces.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react@18.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/facebook/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/facebook/react.git#packages/react",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://reactjs.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=0.10.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "saxes",
+      "version": "6.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|saxes@6.0.0",
+      "author": "Louis-Dominique Dubeau",
+      "description": "An evented streaming XML parser in JavaScript",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/saxes@6.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/lddubeau/saxes/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/lddubeau/saxes.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/lddubeau/saxes#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=v12.22.7"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/saxes"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.23.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|scheduler@0.23.2",
+      "description": "Cooperative scheduler for the browser environment.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/scheduler@0.23.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.23.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/facebook/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/facebook/react.git#packages/scheduler",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://reactjs.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/scheduler"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|set-cookie-parser@2.7.3",
+      "author": "Nathan Friedly",
+      "description": "Parses set-cookie headers into objects",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/nfriedly/set-cookie-parser.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/set-cookie-parser"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "state-local",
+      "version": "1.0.7",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|state-local@1.0.7",
+      "author": "Suren Atoyan",
+      "description": "Tiny, simple, and robust technique for defining and acting with local states",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/state-local@1.0.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/state-local/-/state-local-1.0.7.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/state-local/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/suren-atoyan/state-local.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/suren-atoyan/state-local#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/state-local"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tldts-core",
+      "version": "7.6.6",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|tldts-core@7.6.6",
+      "author": "Rémi Berson",
+      "description": "tldts core primitives (internal module)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tldts-core@7.6.6",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/tldts-core/-/tldts-core-7.6.6.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/remusao/tldts/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+ssh://git@github.com/remusao/tldts.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/remusao/tldts#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tldts-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tldts",
+      "version": "7.6.6",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|tldts@7.6.6",
+      "author": "Rémi Berson",
+      "description": "Library to work against complex domain names, subdomains and URIs.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tldts@7.6.6",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/tldts/-/tldts-7.6.6.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/remusao/tldts/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+ssh://git@github.com/remusao/tldts.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/remusao/tldts#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tldts"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tough-cookie",
+      "version": "6.1.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|tough-cookie@6.1.0",
+      "author": "Jeremy Stashewsky",
+      "description": "RFC6265 Cookies and Cookie Jar for node.js",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tough-cookie@6.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.1.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/salesforce/tough-cookie/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git://github.com/salesforce/tough-cookie.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/salesforce/tough-cookie",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=16"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tough-cookie"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tr46",
+      "version": "7.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|tr46@7.0.0",
+      "author": "Sebastian Mayr",
+      "description": "An implementation of the Unicode UTS #46: Unicode IDNA Compatibility Processing",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tr46@7.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/tr46/-/tr46-7.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/tr46/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/tr46.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/tr46#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.14.0 || >=24.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tr46"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "7.0.2",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|typescript@7.0.2",
+      "author": "Microsoft Corp.",
+      "description": "TypeScript is a language for application scale JavaScript development",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/typescript@7.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/microsoft/TypeScript/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/microsoft/TypeScript.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://www.typescriptlang.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=16.20.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/typescript"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "undici",
+      "version": "8.14.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|undici@8.14.1",
+      "description": "An HTTP/1.1 client, written from scratch for Node.js",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/undici@8.14.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/nodejs/undici/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/nodejs/undici.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://undici.nodejs.org",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.19.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/undici"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "w3c-xmlserializer",
+      "version": "6.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|w3c-xmlserializer@6.0.0",
+      "description": "A per-spec XML serializer implementation",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/w3c-xmlserializer@6.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-6.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/w3c-xmlserializer/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/w3c-xmlserializer.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/w3c-xmlserializer#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.22.2 || ^24.15.0 || >=26.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/w3c-xmlserializer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "webidl-conversions",
+      "version": "8.0.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|webidl-conversions@8.0.1",
+      "author": "Domenic Denicola",
+      "description": "Implements the WebIDL algorithms for converting to and from JavaScript values",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/webidl-conversions@8.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/webidl-conversions/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/webidl-conversions.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/webidl-conversions#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/webidl-conversions"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "whatwg-mimetype",
+      "version": "5.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|whatwg-mimetype@5.0.0",
+      "author": "Domenic Denicola",
+      "description": "Parses, serializes, and manipulates MIME types, according to the WHATWG MIME Sniffing Standard",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/whatwg-mimetype@5.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-5.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/whatwg-mimetype/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/whatwg-mimetype.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/whatwg-mimetype#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/whatwg-mimetype"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "whatwg-url",
+      "version": "17.3.1",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|whatwg-url@17.3.1",
+      "author": "Sebastian Mayr",
+      "description": "An implementation of the WHATWG URL Standard's URL API and parsing machinery",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/whatwg-url@17.3.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-17.3.1.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/whatwg-url/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/whatwg-url.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/whatwg-url#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": "^22.14.0 || >=24.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/whatwg-url"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|xml-name-validator@5.0.0",
+      "author": "Domenic Denicola",
+      "description": "Validates whether a string matches the production for an XML name or qualified name",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xml-name-validator@5.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/jsdom/xml-name-validator/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/jsdom/xml-name-validator.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jsdom/xml-name-validator#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=18"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/xml-name-validator"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|xmlchars@2.2.0",
+      "author": "Louis-Dominique Dubeau",
+      "description": "Utilities for determining if characters belong to character classes defined by the XML specs.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xmlchars@2.2.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/lddubeau/xmlchars/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/lddubeau/xmlchars.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/lddubeau/xmlchars#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/xmlchars"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zustand",
+      "version": "5.1.0",
+      "bom-ref": "blockcode-frontend@2.0.0-rc.1|zustand@5.1.0",
+      "author": "Paul Henschel",
+      "description": "🐻 Bear necessities for state management in React",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/zustand@5.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
+          "type": "distribution",
+          "comment": "as detected from npm-ls property \"resolved\""
+        },
+        {
+          "url": "https://github.com/pmndrs/zustand/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/pmndrs/zustand.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/pmndrs/zustand",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12.20.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/zustand"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@fontsource/ibm-plex-sans@5.3.1",
+        "blockcode-frontend@2.0.0-rc.1|@fontsource/jetbrains-mono@5.3.1",
+        "blockcode-frontend@2.0.0-rc.1|@monaco-editor/react@4.7.0",
+        "blockcode-frontend@2.0.0-rc.1|@tanstack/react-query@5.108.7",
+        "blockcode-frontend@2.0.0-rc.1|@xyflow/react@13.0.3",
+        "blockcode-frontend@2.0.0-rc.1|blockly@13.5.1",
+        "blockcode-frontend@2.0.0-rc.1|dockview@8.11.1",
+        "blockcode-frontend@2.0.0-rc.1|elkjs@0.12.2",
+        "blockcode-frontend@2.0.0-rc.1|i18next@27.2.11",
+        "blockcode-frontend@2.0.0-rc.1|lucide-react@1.89.0",
+        "blockcode-frontend@2.0.0-rc.1|monaco-editor@0.58.0",
+        "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|react-i18next@18.0.3",
+        "blockcode-frontend@2.0.0-rc.1|react-router-dom@7.18.7",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|zustand@5.1.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@exodus/bytes@1.16.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@fontsource/ibm-plex-sans@5.3.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@fontsource/jetbrains-mono@5.3.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@monaco-editor/loader@1.7.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|state-local@1.0.7"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@monaco-editor/react@4.7.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@monaco-editor/loader@1.7.0",
+        "blockcode-frontend@2.0.0-rc.1|monaco-editor@0.58.0",
+        "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@tanstack/query-core@5.108.7"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@tanstack/react-query@5.108.7",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@tanstack/query-core@5.108.7",
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-color@3.1.3"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-drag@3.0.7",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-interpolate@3.0.4",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-color@3.1.3"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-transition@3.0.9",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/d3-zoom@3.0.9",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-interpolate@3.0.4",
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/prop-types@15.7.15"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/react-dom@18.3.7",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/prop-types@15.7.15",
+        "blockcode-frontend@2.0.0-rc.1|csstype@3.2.4"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@types/trusted-types@2.0.7"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@typescript/typescript-linux-x64@7.0.2"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@vscode/diff@0.0.2-145"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@xyflow/react@13.0.3",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react-dom@18.3.7",
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|@xyflow/system@1.0.1",
+        "blockcode-frontend@2.0.0-rc.1|classcat@5.0.5",
+        "blockcode-frontend@2.0.0-rc.1|react-compiler-runtime@1.0.0",
+        "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|zustand@5.1.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|@xyflow/system@1.0.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-drag@3.0.7",
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-interpolate@3.0.4",
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-selection@3.0.14",
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-transition@3.0.9",
+        "blockcode-frontend@2.0.0-rc.1|@types/d3-zoom@3.0.9",
+        "blockcode-frontend@2.0.0-rc.1|d3-drag@3.0.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-interpolate@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-zoom@3.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|bcp-47-match@2.0.3"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|bcp-47@2.1.2",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|is-alphabetical@2.0.1",
+        "blockcode-frontend@2.0.0-rc.1|is-alphanumerical@2.0.1",
+        "blockcode-frontend@2.0.0-rc.1|is-decimal@2.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|blockly@13.5.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|jsdom@31.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|classcat@5.0.5"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|cookie@1.1.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|csstype@3.2.4"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-color@3.1.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-dispatch@3.0.2"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-drag@3.0.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|d3-dispatch@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-ease@3.0.2"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-interpolate@3.0.2",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|d3-color@3.1.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-timer@3.0.2"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-transition@3.0.2",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|d3-color@3.1.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-dispatch@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-ease@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-interpolate@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-timer@3.0.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|d3-zoom@3.0.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|d3-dispatch@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-drag@3.0.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-interpolate@3.0.2",
+        "blockcode-frontend@2.0.0-rc.1|d3-selection@3.0.1",
+        "blockcode-frontend@2.0.0-rc.1|d3-transition@3.0.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|data-urls@8.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|whatwg-mimetype@5.0.0",
+        "blockcode-frontend@2.0.0-rc.1|whatwg-url@17.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|decimal.js@10.6.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|dockview-core@8.11.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|dockview@8.11.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|dockview-core@8.11.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|dompurify@3.5.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/trusted-types@2.0.7"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|elkjs@0.12.2"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|entities@9.0.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|html-encoding-sniffer@7.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@exodus/bytes@1.16.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|html-parse-stringify@4.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|i18next@27.2.11",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|typescript@7.0.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|is-alphabetical@2.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|is-alphanumerical@2.0.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|is-alphabetical@2.0.1",
+        "blockcode-frontend@2.0.0-rc.1|is-decimal@2.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|is-decimal@2.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|is-potential-custom-element-name@1.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|js-tokens@4.0.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|jsdom@31.0.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@exodus/bytes@1.16.0",
+        "blockcode-frontend@2.0.0-rc.1|bcp-47-match@2.0.3",
+        "blockcode-frontend@2.0.0-rc.1|bcp-47@2.1.2",
+        "blockcode-frontend@2.0.0-rc.1|data-urls@8.0.0",
+        "blockcode-frontend@2.0.0-rc.1|decimal.js@10.6.0",
+        "blockcode-frontend@2.0.0-rc.1|html-encoding-sniffer@7.0.0",
+        "blockcode-frontend@2.0.0-rc.1|is-potential-custom-element-name@1.0.1",
+        "blockcode-frontend@2.0.0-rc.1|lru-cache@11.5.4",
+        "blockcode-frontend@2.0.0-rc.1|parse5-parser-stream@8.1.1",
+        "blockcode-frontend@2.0.0-rc.1|parse5@8.1.1",
+        "blockcode-frontend@2.0.0-rc.1|saxes@6.0.0",
+        "blockcode-frontend@2.0.0-rc.1|tough-cookie@6.1.0",
+        "blockcode-frontend@2.0.0-rc.1|undici@8.14.1",
+        "blockcode-frontend@2.0.0-rc.1|w3c-xmlserializer@6.0.0",
+        "blockcode-frontend@2.0.0-rc.1|webidl-conversions@8.0.1",
+        "blockcode-frontend@2.0.0-rc.1|whatwg-mimetype@5.0.0",
+        "blockcode-frontend@2.0.0-rc.1|whatwg-url@17.3.1",
+        "blockcode-frontend@2.0.0-rc.1|xml-name-validator@5.0.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|loose-envify@1.4.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|js-tokens@4.0.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|lru-cache@11.5.4"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|lucide-react@1.89.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|marked@14.0.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|monaco-editor@0.58.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@vscode/diff@0.0.2-145",
+        "blockcode-frontend@2.0.0-rc.1|dompurify@3.5.1",
+        "blockcode-frontend@2.0.0-rc.1|marked@14.0.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|parse5-parser-stream@8.1.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|parse5@8.1.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|parse5@8.1.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|entities@9.0.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|punycode@2.3.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react-compiler-runtime@1.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|loose-envify@1.4.0",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|scheduler@0.23.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react-i18next@18.0.3",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|html-parse-stringify@4.0.1",
+        "blockcode-frontend@2.0.0-rc.1|i18next@27.2.11",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|typescript@7.0.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react-router-dom@7.18.7",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|react-router@7.18.7",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react-router@7.18.7",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|cookie@1.1.1",
+        "blockcode-frontend@2.0.0-rc.1|react-dom@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+        "blockcode-frontend@2.0.0-rc.1|set-cookie-parser@2.7.3"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|react@18.3.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|loose-envify@1.4.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|saxes@6.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|xmlchars@2.2.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|scheduler@0.23.2",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|loose-envify@1.4.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|set-cookie-parser@2.7.3"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|state-local@1.0.7"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|tldts-core@7.6.6"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|tldts@7.6.6",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|tldts-core@7.6.6"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|tough-cookie@6.1.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|tldts@7.6.6"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|tr46@7.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|punycode@2.3.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|typescript@7.0.2",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@typescript/typescript-linux-x64@7.0.2"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|undici@8.14.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|w3c-xmlserializer@6.0.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|xml-name-validator@5.0.0"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|webidl-conversions@8.0.1"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|whatwg-mimetype@5.0.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|whatwg-url@17.3.1",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@exodus/bytes@1.16.0",
+        "blockcode-frontend@2.0.0-rc.1|tr46@7.0.0",
+        "blockcode-frontend@2.0.0-rc.1|webidl-conversions@8.0.1"
+      ]
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|xml-name-validator@5.0.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|xmlchars@2.2.0"
+    },
+    {
+      "ref": "blockcode-frontend@2.0.0-rc.1|zustand@5.1.0",
+      "dependsOn": [
+        "blockcode-frontend@2.0.0-rc.1|@types/react@18.3.32",
+        "blockcode-frontend@2.0.0-rc.1|react@18.3.1"
+      ]
+    }
+  ]
+}

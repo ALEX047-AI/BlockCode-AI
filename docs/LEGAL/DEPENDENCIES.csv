@@ -1,0 +1,98 @@
+ecosystem,name,version,license,direct,distributed,copyright,source
+npm,@exodus/bytes,1.16.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) 2024-2025 Exodus Movement,https://github.com/ExodusOSS/bytes
+npm,@fontsource/ibm-plex-sans,5.3.1,OFL-1.1,yes,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.",https://fontsource.org/fonts/ibm-plex-sans
+npm,@fontsource/jetbrains-mono,5.3.1,OFL-1.1,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono),https://fontsource.org/fonts/jetbrains-mono
+npm,@monaco-editor/loader,1.7.0,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2021 Suren Atoyan,https://github.com/suren-atoyan/monaco-loader
+npm,@monaco-editor/react,4.7.0,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2018 Suren Atoyan,https://github.com/suren-atoyan/monaco-react#readme
+npm,@tanstack/query-core,5.108.7,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2021-present Tanner Linsley,https://tanstack.com/query
+npm,@tanstack/react-query,5.108.7,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2021-present Tanner Linsley,https://tanstack.com/query
+npm,@types/d3-color,3.1.3,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-color
+npm,@types/d3-drag,3.0.7,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-drag
+npm,@types/d3-interpolate,3.0.4,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-interpolate
+npm,@types/d3-selection,3.0.14,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-selection
+npm,@types/d3-transition,3.0.9,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-transition
+npm,@types/d3-zoom,3.0.9,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-zoom
+npm,@types/trusted-types,2.0.7,MIT,no,нет (только типы TypeScript),Copyright (c) Microsoft Corporation.,https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types
+npm,@vscode/diff,0.0.2-145,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) Microsoft Corporation.,https://github.com/microsoft/vscode-packages/tree/main/vscode-diff
+npm,@xyflow/react,13.0.3,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2019-2025 webkid GmbH,https://reactflow.dev
+npm,@xyflow/system,1.0.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2019-2025 webkid GmbH,https://github.com/xyflow/xyflow
+npm,bcp-47,2.1.2,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) Titus Wormer <tituswormer@gmail.com>,wooorm/bcp-47
+npm,bcp-47-match,2.0.3,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2018 Titus Wormer <tituswormer@gmail.com>,wooorm/bcp-47-match
+npm,blockly,13.5.1,Apache-2.0,yes,"да (веб-интерфейс: браузер, desktop, Docker)","(c) You must retain, in the Source form of any Derivative Works",https://blockly.com
+npm,classcat,5.0.5,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright © Jorge Bucaran <<https://jorgebucaran.com>>,jorgebucaran/classcat
+npm,cookie,1.1.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) 2012-2014 Roman Shtylman <shtylman@gmail.com>; Copyright (c) 2015 Douglas Christopher Wilson <doug@somethingdoug.com>,jshttp/cookie
+npm,d3-color,3.1.1,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-color/
+npm,d3-dispatch,3.0.2,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-dispatch/
+npm,d3-drag,3.0.1,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-drag/
+npm,d3-ease,3.0.2,BSD-3-Clause,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock; Copyright 2001 Robert Penner,https://d3js.org/d3-ease/
+npm,d3-interpolate,3.0.2,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-interpolate/
+npm,d3-selection,3.0.1,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-selection/
+npm,d3-timer,3.0.2,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-timer/
+npm,d3-transition,3.0.2,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-transition/
+npm,d3-zoom,3.0.1,ISC,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright 2010-2026 Mike Bostock,https://d3js.org/d3-zoom/
+npm,data-urls,8.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Domenic Denicola <d@domenic.me>,https://github.com/jsdom/data-urls
+npm,decimal.js,10.6.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) 2025 Michael Mclaughlin,https://github.com/MikeMcl/decimal.js
+npm,dockview,8.11.1,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2021 mathuo,https://github.com/dockview/dockview
+npm,dockview-core,8.11.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2021 mathuo,https://github.com/dockview/dockview
+npm,dompurify,3.5.1,(MPL-2.0 OR Apache-2.0),no,"да (веб-интерфейс: браузер, desktop, Docker)","(c) You must retain, in the Source form of any Derivative Works; (c) under Patent Claims infringed by Covered Software in the absence of",https://github.com/cure53/DOMPurify
+npm,elkjs,0.12.2,EPL-2.0 OR GPL-3.0-or-later,yes,"да (веб-интерфейс: браузер, desktop, Docker)","copyright rights in its Contribution, if any, to grant the copyright",https://github.com/kieler/elkjs
+npm,entities,9.0.0,BSD-2-Clause,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Felix Böhm,https://github.com/fb55/entities
+npm,html-encoding-sniffer,7.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Domenic Denicola <d@domenic.me>,https://github.com/jsdom/html-encoding-sniffer
+npm,html-parse-stringify,4.0.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2025 Henrik Joreteg <henrik@joreteg.com>; Copyright (c) 2026-present i18next (https://github.com/i18next),https://github.com/i18next/html-parse-stringify
+npm,i18next,27.2.11,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2011-present i18next,https://www.i18next.com
+npm,is-alphabetical,2.0.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>,wooorm/is-alphabetical
+npm,is-alphanumerical,2.0.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>,wooorm/is-alphanumerical
+npm,is-decimal,2.0.1,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>,wooorm/is-decimal
+npm,is-potential-custom-element-name,1.0.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright Mathias Bynens <https://mathiasbynens.be/>,https://github.com/mathiasbynens/is-potential-custom-element-name
+npm,js-tokens,4.0.0,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell",lydell/js-tokens
+npm,jsdom,31.0.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) 2010 Elijah Insua; Copyright (c) Guillaume Lebas; Copyright (C) 2016-2026 by Roman Dvornov …,https://github.com/jsdom/jsdom
+npm,loose-envify,1.4.0,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2015 Andres Suarez <zertosh@gmail.com>,https://github.com/zertosh/loose-envify
+npm,lru-cache,11.5.4,BlueOak-1.0.0,no,"нет (только Node.js, зависимость Blockly)",copyright in it.,https://github.com/isaacs/node-lru-cache
+npm,lucide-react,1.89.0,ISC,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2026 Lucide Icons and Contributors; Copyright (c) 2013-present Cole Bemis,https://lucide.dev
+npm,marked,14.0.0,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/); Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/); Copyright © 2004, John Gruber",https://marked.js.org
+npm,monaco-editor,0.58.0,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2016 - present Microsoft Corporation,https://github.com/microsoft/monaco-editor
+npm,parse5,8.1.1,MIT,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)",https://parse5.js.org
+npm,parse5-parser-stream,8.1.1,MIT,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)",https://parse5.js.org
+npm,punycode,2.3.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright Mathias Bynens <https://mathiasbynens.be/>,https://mths.be/punycode
+npm,react,18.3.1,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright (c) Facebook, Inc. and its affiliates.",https://reactjs.org/
+npm,react-compiler-runtime,1.0.0,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",(в пакете нет строки Copyright и сведений об авторе),https://github.com/facebook/react
+npm,react-dom,18.3.1,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright (c) Facebook, Inc. and its affiliates.",https://reactjs.org/
+npm,react-i18next,18.0.3,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2015-present i18next,https://github.com/i18next/react-i18next
+npm,react-router,7.18.7,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) React Training LLC 2015-2019; Copyright (c) Remix Software Inc. 2020-2021; Copyright (c) Shopify Inc. 2022-2023,https://github.com/remix-run/react-router
+npm,react-router-dom,7.18.7,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) React Training LLC 2015-2019; Copyright (c) Remix Software Inc. 2020-2021; Copyright (c) Shopify Inc. 2022-2023,https://github.com/remix-run/react-router
+npm,saxes,6.0.0,ISC,no,"нет (только Node.js, зависимость Blockly)",(в тексте лицензии нет строки Copyright; автор по метаданным: Louis-Dominique Dubeau),https://github.com/lddubeau/saxes
+npm,scheduler,0.23.2,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)","Copyright (c) Facebook, Inc. and its affiliates.",https://reactjs.org/
+npm,set-cookie-parser,2.7.3,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/),https://github.com/nfriedly/set-cookie-parser
+npm,state-local,1.0.7,MIT,no,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2020 Suren Atoyan,https://github.com/suren-atoyan/state-local#readme
+npm,tldts,7.6.6,MIT,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson",https://github.com/remusao/tldts#readme
+npm,tldts-core,7.6.6,MIT,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson",https://github.com/remusao/tldts#readme
+npm,tough-cookie,6.1.0,BSD-3-Clause,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2015, Salesforce.com, Inc.",https://github.com/salesforce/tough-cookie
+npm,tr46,7.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Sebastian Mayr,https://github.com/jsdom/tr46
+npm,undici,8.14.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Matteo Collina and Undici contributors,https://undici.nodejs.org
+npm,w3c-xmlserializer,6.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Sebastian Mayr,https://github.com/jsdom/w3c-xmlserializer
+npm,webidl-conversions,8.0.1,BSD-2-Clause,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2014, Domenic Denicola",https://github.com/jsdom/webidl-conversions
+npm,whatwg-mimetype,5.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Domenic Denicola <d@domenic.me>,jsdom/whatwg-mimetype
+npm,whatwg-url,17.3.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Sebastian Mayr,https://github.com/jsdom/whatwg-url
+npm,xml-name-validator,5.0.0,Apache-2.0,no,"нет (только Node.js, зависимость Blockly)","(c) You must retain, in the Source form of any Derivative Works",jsdom/xml-name-validator
+npm,xmlchars,2.2.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright Louis-Dominique Dubeau and contributors to xmlchars,https://github.com/lddubeau/xmlchars
+npm,zustand,5.1.0,MIT,yes,"да (веб-интерфейс: браузер, desktop, Docker)",Copyright (c) 2019 Paul Henschel,https://github.com/pmndrs/zustand
+PyPI,annotated-doc,0.0.7,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2025 Sebastián Ramírez,https://github.com/fastapi/annotated-doc
+PyPI,annotated-types,0.8.0,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2022 the contributors,https://github.com/annotated-types/annotated-types
+PyPI,anyio,4.16.0,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2018 Alex Grönholm,https://anyio.readthedocs.io/en/latest/
+PyPI,certifi,2026.11.20,MPL-2.0,no,"да (backend: desktop-сборка, Docker, установка из исходников)",(в тексте лицензии нет строки Copyright; автор по метаданным: Kenneth Reitz),https://github.com/certifi/python-certifi
+PyPI,cffi,2.1.1,MIT-0,no,"да (backend: desktop-сборка, Docker, установка из исходников)","(в тексте лицензии нет строки Copyright; автор по метаданным: Armin Rigo, Maciej Fijalkowski)",https://cffi.readthedocs.io/
+PyPI,click,8.5.1,BSD-3-Clause,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright 2014 Pallets,https://click.palletsprojects.com/page/changes/
+PyPI,cryptography,51.0.1,Apache-2.0 OR BSD-3-Clause,yes,"да (backend: desktop-сборка, Docker, установка из исходников)","(c) You must retain, in the Source form of any Derivative Works; Copyright (c) Individual contributors.",https://cryptography.io/en/latest/changelog/
+PyPI,fastapi,0.166.0,MIT,yes,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2018 Sebastián Ramírez,https://github.com/fastapi/fastapi
+PyPI,h11,0.16.0,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2016 Nathaniel J. Smith <njs@pobox.com> and other contributors,https://github.com/python-hyper/h11
+PyPI,httpcore,1.0.9,BSD-3-Clause,no,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright © 2020, [Encode OSS Ltd](https://www.encode.io/).",https://www.encode.io/httpcore
+PyPI,httpx,0.29.0,BSD-3-Clause,yes,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).",https://github.com/encode/httpx/blob/master/CHANGELOG.md
+PyPI,idna,3.21,BSD-3-Clause,no,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright (c) 2013-2026, Kim Davies and contributors.",https://github.com/kjd/idna/blob/master/HISTORY.md
+PyPI,opentelemetry-api,1.46.1,Apache-2.0,no,"да (backend: desktop-сборка, Docker, установка из исходников)","(c) You must retain, in the Source form of any Derivative Works",https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api
+PyPI,pycparser,3.12,BSD-3-Clause,no,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright (c) 2008-2027, Eli Bendersky",https://github.com/eliben/pycparser
+PyPI,pydantic,2.14.4,MIT,yes,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.,https://github.com/pydantic/pydantic
+PyPI,pydantic_core,2.50.5,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) 2022 Samuel Colvin,https://github.com/pydantic/pydantic
+PyPI,starlette,1.10.0,BSD-3-Clause,no,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright © 2018, [Encode OSS Ltd](https://www.encode.io/).",https://github.com/Kludex/starlette
+PyPI,typing-inspection,0.4.5,MIT,no,"да (backend: desktop-сборка, Docker, установка из исходников)",Copyright (c) Pydantic Services Inc. 2025 to present,https://github.com/pydantic/typing-inspection
+PyPI,typing_extensions,4.16.0,PSF-2.0,no,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright (c) 1991 - 1995, Stichting Mathematisch Centrum Amsterdam,",https://github.com/python/typing_extensions/issues
+PyPI,uvicorn,0.56.0,BSD-3-Clause,yes,"да (backend: desktop-сборка, Docker, установка из исходников)","Copyright © 2017-present, [Encode OSS Ltd](https://www.encode.io/).",https://github.com/Kludex/uvicorn/releases
