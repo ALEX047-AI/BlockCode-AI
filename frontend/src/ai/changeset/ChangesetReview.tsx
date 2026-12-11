@@ -23,14 +23,14 @@ const MonacoDiff = lazy(() => import('./MonacoDiff'));
 
 /** Если Monaco не загрузился, ревью продолжает работать по ханкам ниже (без падения окна). */
 class DiffBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
+  override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
-  componentDidCatch() {
+  override componentDidCatch() {
     /* причина уже видна пользователю в fallback; текст ошибки не логируем */
   }
-  render() {
+  override render() {
     return this.state.failed ? this.props.fallback : this.props.children;
   }
 }

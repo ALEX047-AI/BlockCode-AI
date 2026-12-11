@@ -16,7 +16,7 @@ interface State {
 }
 
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { error: null, key: this.props.resetKey };
+  override state: State = { error: null, key: this.props.resetKey };
 
   static getDerivedStateFromError(error: Error): Partial<State> {
     return { error };
@@ -27,12 +27,12 @@ export class ErrorBoundary extends Component<Props, State> {
     return null;
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo): void {
+  override componentDidCatch(error: Error, info: ErrorInfo): void {
     // Только тип и стек компонентов — без пользовательских данных.
     console.error('[BlockCode] сбой компонента:', error.name, info.componentStack?.split('\n')[1]?.trim());
   }
 
-  render() {
+  override render() {
     if (!this.state.error) return this.props.children;
     return (
       <EmptyState
