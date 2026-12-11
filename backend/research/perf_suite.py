@@ -57,6 +57,8 @@ from research.perf_projects import DEFAULT_SEED, control_projects, describe  # n
 PERF_RESULTS = BACKEND / "research" / "results"
 FRONTEND = REPO / "frontend"
 DEFAULT_PORT = 8890
+# как в frontend/e2e/perf.mjs (переменная CHROME имеет приоритет)
+CHROMIUM_CANDIDATES = ("/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", "/usr/bin/google-chrome")
 PARTS = ("startup", "api", "inprocess", "admin", "bundle", "ui", "desktop")
 DEFAULT_PARTS = ("startup", "api", "inprocess", "admin", "bundle", "ui")
 
@@ -271,8 +273,24 @@ def part_api(ctx: dict[str, Any]) -> dict[str, Any]:
                 res["load_total_ms"] = round((time.perf_counter() - t0) * 1000, 1)
                 res["put_file_ms"] = m.add("api", "put_file", name, stats(put), note="каждый файл проекта")
 
+                # анализ после правки одного файла (результат не может быть взят из памяти процесса)
+                edit_path = "main.py" if "main.py" in files else sorted(files)[0]
+                edits = iter(range(10**6))
+
+                def analyze_after_edit(pid: str = pid, path: str = edit_path, base: str = files[edit_path],
+                                       edits: Any = edits) -> Any:
+                    api.call("PUT", f"/projects/{pid}/files/content",
+                             json={"path": path, "content": base + f"# правка {next(edits)}\n"})
+                    t0 = time.perf_counter()
+                    out = api.call("POST", f"/projects/{pid}/analyze")
+                    return (time.perf_counter() - t0) * 1000, out
+
+                samples = [analyze_after_edit()[0] for _ in range(warmup + repeats)][warmup:]
+                res["analyze_store_ms"] = m.add("api", "analyze_and_store_upg", name, stats(samples),
+                                                note="после правки одного файла")
                 st, graph = measure(lambda pid=pid: api.call("POST", f"/projects/{pid}/analyze"), repeats, warmup)
-                res["analyze_store_ms"] = m.add("api", "analyze_and_store_upg", name, st)
+                res["analyze_unchanged_ms"] = m.add("api", "analyze_unchanged_project", name, st,
+                                                    note="повторный анализ без изменений файлов")
                 res["graph"] = {"nodes": len(graph["graph"]["nodes"]) if "graph" in graph else None,
                                 "edges": len(graph["graph"]["edges"]) if "graph" in graph else None}
 
@@ -460,8 +478,10 @@ def _node_versions() -> dict[str, str]:
     out: dict[str, str] = {}
     try:
         out["node"] = subprocess.run(["node", "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+        exe = os.environ.get("CHROME") or next((p for p in CHROMIUM_CANDIDATES if Path(p).is_file()), "")
         cp = subprocess.run(["node", "-e", "const {chromium}=require('playwright');"
-                             "chromium.launch().then(async b=>{console.log(b.version());await b.close()})"],
+                             "chromium.launch({executablePath: process.argv[1] || undefined})"
+                             ".then(async b=>{console.log(b.version());await b.close()})", exe],
                             cwd=FRONTEND, capture_output=True, text=True, timeout=60)
         out["chromium"] = cp.stdout.strip()
         out["playwright"] = json.loads((FRONTEND / "node_modules" / "playwright" / "package.json")

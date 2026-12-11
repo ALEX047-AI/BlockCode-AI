@@ -117,3 +117,28 @@ def test_get_graph_raw_json_matches_model_and_migrates_legacy(client):
     assert migrated["graph"]["schema_version"] == "upg/1.1"
     assert [n["id"] for n in migrated["graph"]["nodes"]] == ["n1"]
     assert set(migrated["stale"].values()) == {"not_analyzed"}
+
+
+def test_repeated_analysis_of_unchanged_project_reuses_result(client, monkeypatch):
+    """Повторный POST analyze без изменений файлов не повторяет разбор (OPE-005); правка — повторяет."""
+    from blockcode.core import analyzer
+    from blockcode.storage import projects as store
+
+    store.clear_analysis_cache()
+    calls = []
+    real = analyzer.analyze_project
+
+    def counting(files, project_id="default"):
+        calls.append(project_id)
+        return real(files, project_id)
+
+    monkeypatch.setattr(analyzer, "analyze_project", counting)
+    pid = _project(client)
+    first = client.post(f"{V2}/projects/{pid}/analyze").json()
+    second = client.post(f"{V2}/projects/{pid}/analyze").json()
+    assert len(calls) == 1
+    assert first["graph"]["nodes"] == second["graph"]["nodes"] and first["diagnostics"] == second["diagnostics"]
+    client.put(f"{V2}/projects/{pid}/files/content", json={"path": "extra.py", "content": "def z():\n    return 1\n"})
+    third = client.post(f"{V2}/projects/{pid}/analyze").json()
+    assert len(calls) == 2 and "extra.z" in {n["qualname"] for n in third["graph"]["nodes"]}
+    assert client.get(f"{V2}/projects/{pid}/graph").json()["stale"] == {}

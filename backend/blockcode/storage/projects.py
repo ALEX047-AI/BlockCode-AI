@@ -13,9 +13,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
+import threading
+from collections import OrderedDict
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from difflib import SequenceMatcher
@@ -654,12 +657,48 @@ def analysis_files(pid: str) -> tuple[dict[str, str], int]:
         return files, int(row["revision"])
 
 
-def analyze_and_store(pid: str) -> Any:
-    """Анализирует все .py проекта и сохраняет UPG (вклады других origin сохраняются)."""
+# Результат analyze_project — чистая функция (файлы, project_id). Последние результаты хранятся в памяти
+# процесса, чтобы повторный анализ неизменённого проекта (например, при каждом открытии Code Studio) не
+# повторял разбор: на проекте ≈ 50 тыс. строк это ≈ 3 с из ≈ 4 с ответа (docs/QA/PERFORMANCE.md).
+_ANALYSIS_CACHE_SIZE = 2
+_analysis_cache: OrderedDict[tuple[str, str], Any] = OrderedDict()
+_analysis_cache_lock = threading.Lock()
+
+
+def _analysis_key(pid: str, files: dict[str, str]) -> tuple[str, str]:
+    h = hashlib.sha256()
+    for path in sorted(files):
+        h.update(path.encode("utf-8") + b"\0" + files[path].encode("utf-8") + b"\0")
+    return pid, h.hexdigest()
+
+
+def cached_analysis(pid: str, files: dict[str, str]) -> Any:
+    """``analyze_project(files, pid)`` с памятью последних результатов (поверхностная копия результата)."""
     from ..core.analyzer import analyze_project
 
-    files, revision = analysis_files(pid)
+    key = _analysis_key(pid, files)
+    with _analysis_cache_lock:
+        hit = _analysis_cache.get(key)
+        if hit is not None:
+            _analysis_cache.move_to_end(key)
+            return hit.model_copy()
     result = analyze_project(files, pid)
+    with _analysis_cache_lock:
+        _analysis_cache[key] = result
+        while len(_analysis_cache) > _ANALYSIS_CACHE_SIZE:
+            _analysis_cache.popitem(last=False)
+    return result.model_copy()
+
+
+def clear_analysis_cache() -> None:
+    with _analysis_cache_lock:
+        _analysis_cache.clear()
+
+
+def analyze_and_store(pid: str) -> Any:
+    """Анализирует все .py проекта и сохраняет UPG (вклады других origin сохраняются)."""
+    files, revision = analysis_files(pid)
+    result = cached_analysis(pid, files)
     with transaction() as conn:
         _project_row(conn, pid)
         graph, _ = _load_graph(conn, pid)
