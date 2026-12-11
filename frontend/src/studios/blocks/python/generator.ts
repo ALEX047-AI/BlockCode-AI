@@ -211,16 +211,21 @@ export function docstringLiteral(text: string): string {
 
 /** str.splitlines() Python (без сохранения разделителей). */
 export function pySplitLines(s: string): string[] {
+  // Управляющие символы \x1c–\x1e — разделители строк Python (str.splitlines), они нужны намеренно.
+  // eslint-disable-next-line no-control-regex
   const parts = s.split(/\r\n|[\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029]/);
   if (parts.length && parts[parts.length - 1] === '') parts.pop();
   return parts;
 }
 
+// \x1c–\x1f — пробельные символы Python (str.strip), включены намеренно.
+// eslint-disable-next-line no-control-regex
 const PY_WS = /^[\s\x1c-\x1f\x85]+|[\s\x1c-\x1f\x85]+$/g;
 function pyStrip(s: string): string {
   return s.replace(PY_WS, '');
 }
 function pyRstrip(s: string): string {
+  // eslint-disable-next-line no-control-regex
   return s.replace(/[\s\x1c-\x1f\x85]+$/, '');
 }
 

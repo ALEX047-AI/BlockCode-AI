@@ -44,8 +44,7 @@ export function findColorLiterals(source) {
   lines.forEach((line, i) => {
     for (const re of [HEX, FUNC]) {
       re.lastIndex = 0;
-      let m;
-      while ((m = re.exec(line))) hits.push({ line: i + 1, text: line.trim().slice(0, 120) });
+      while (re.exec(line)) hits.push({ line: i + 1, text: line.trim().slice(0, 120) });
     }
   });
   return hits;

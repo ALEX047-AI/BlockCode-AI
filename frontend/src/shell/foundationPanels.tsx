@@ -58,7 +58,7 @@ function ProjectTreePanel({ pid }: DockPanelProps) {
   const [filter, setFilter] = useState('');
   const activeFile = useProjectStore((s) => s.activeFile);
   const openFile = useProjectStore((s) => s.openFile);
-  const list = files.data ?? [];
+  const list = useMemo(() => files.data ?? [], [files.data]);
   const nodes = useMemo(() => {
     const q = filter.trim().toLowerCase();
     return buildFileTree(q ? list.filter((f) => f.path.toLowerCase().includes(q)) : list);

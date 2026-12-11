@@ -61,6 +61,8 @@ export function useRevealTarget(projection: Projection, handler: ProjectionHandl
         canReveal: handler.canReveal ? (id, ctx) => ref.current.canReveal?.(id, ctx) ?? true : undefined,
         reveal: (id) => ref.current.reveal(id),
       }),
+    // Обработчик читается из ref; перерегистрация — только при смене проекции.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [projection],
   );
 }

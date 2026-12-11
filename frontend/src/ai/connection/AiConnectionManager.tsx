@@ -79,8 +79,9 @@ function AicmWindow() {
   const statusQ = useAiStatus();
   const assignQ = useAssignments();
   const policyQ = useAiPolicy(pid);
-  const providers = providersQ.data ?? [];
-  const profiles = profilesQ.data ?? [];
+  // Стабильные ссылки: иначе `?? []` создаёт новый массив на каждый рендер и сбрасывает useMemo/useCallback.
+  const providers = useMemo(() => providersQ.data ?? [], [providersQ.data]);
+  const profiles = useMemo(() => profilesQ.data ?? [], [profilesQ.data]);
   const activeId = statusQ.data?.active_profile_id ?? null;
   const enabled = statusQ.data?.enabled ?? true;
 

@@ -91,6 +91,7 @@ export function useCommand(cmd: Command): void {
         disabledReason: cmd.disabledReason ? () => ref.current.disabledReason?.() ?? null : undefined,
       }),
     // регистрация по id и сочетанию; остальное читается из ref
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [cmd.id, cmd.keybinding, cmd.title],
   );
 }

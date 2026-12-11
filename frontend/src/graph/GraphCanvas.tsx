@@ -177,7 +177,6 @@ function Inner(props: GraphCanvasProps) {
   const nodeTypes = useMemo<NodeTypes>(
     () => ({ ...BASE_NODE_TYPES, ...((props.nodeTypes ?? {}) as NodeTypes) }),
     // nodeTypes должен быть стабильным; студии передают константу
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [props.nodeTypes],
   );
 

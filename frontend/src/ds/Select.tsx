@@ -78,7 +78,7 @@ export function Select<V extends string = string>({
     };
     document.addEventListener('mousedown', onDoc);
     return () => document.removeEventListener('mousedown', onDoc);
-    // открытие — единственный триггер
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- открытие — единственный триггер
   }, [open]);
 
   const choose = (o: SelectOption<V> | undefined) => {

@@ -128,6 +128,6 @@ export function useFocusTrap(
       root.removeEventListener('keydown', onKey);
       if (previous && typeof previous.focus === 'function' && document.contains(previous)) previous.focus();
     };
-    // initialFocus — ref, он стабилен
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initialFocus — ref, он стабилен
   }, [active, ref]);
 }
