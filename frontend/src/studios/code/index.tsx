@@ -11,12 +11,15 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Columns2, History, PanelLeftClose, Save, Search, WandSparkles } from 'lucide-react';
 import { Button, IconButton } from '../../ds';
 import type { StudioProps } from '../../shell/StudioWorkspace';
-import { useFiles, useProject } from '../../api/hooks';
+import { qk, useFiles, useProject } from '../../api/hooks';
 import { useProjectStore } from '../../state/project';
 import { useCommand } from '../../shell/commands';
 import { useRevealTarget, findNode, useProjectGraph } from '../../upg';
 import { ensureMonaco, languageOf } from '../../editor/monaco';
 import { getModel, getSaved, disposeProjectModels } from '../../editor/models';
+import { dirtyPaths, reconcileModels } from '../../editor/unsaved';
+import { api } from '../../api/api';
+import { toast } from '../../state/notifications';
 import { normalizeWhitespace } from '../../editor/format';
 import { toMarkers, useDiagnosticsStore } from '../../editor/diagnostics';
 import { onExecLine } from '../../editor/execLine';
@@ -76,7 +79,10 @@ export default function CodeStudio({ pid }: StudioProps) {
   const lastPid = useRef(pid);
   useEffect(() => {
     if (lastPid.current !== pid) {
-      disposeProjectModels(lastPid.current);
+      // Модели с несохранёнными правками не уничтожаются: правки остаются в памяти до возврата в проект.
+      const kept = dirtyPaths(lastPid.current).map((d) => d.path);
+      disposeProjectModels(lastPid.current, new Set(kept));
+      if (kept.length) toast.warn(t('bcCode:external.kept', { pid: lastPid.current }), { message: t('bcCode:external.keptDesc', { paths: kept.join(', ') }) });
       useCodeStudio.getState().setSplit(false);
       lastPid.current = pid;
     }
@@ -94,6 +100,35 @@ export default function CodeStudio({ pid }: StudioProps) {
     }
     if (useDiagnosticsStore.getState().analyzedAt === null) void analyzeNow(pid, qc);
   }, [files.data, project.data, pid, qc]);
+
+  // Файлы, изменённые другими подсистемами (блоки, AI changeset, App Builder, восстановление ревизии):
+  // модели без правок обновляются, с правками — предупреждение, сохранение откроет сравнение.
+  const notified = useRef(new Set<string>());
+  // При входе в студию — свежий список версий (файл могли изменить вне этой вкладки: другая вкладка, API).
+  useEffect(() => {
+    void qc.invalidateQueries({ queryKey: qk.files(pid) });
+  }, [pid, qc]);
+  useEffect(() => {
+    if (!files.data) return;
+    let cancelled = false;
+    void reconcileModels(pid, files.data, (p) => api.readFile(pid, p)).then((r) => {
+      if (cancelled) return;
+      for (const path of r.refreshed) {
+        const saved = getSaved(pid, path);
+        if (saved) useProjectStore.getState().markSaved(path, saved.version);
+      }
+      for (const path of r.conflicted) {
+        const version = files.data?.find((f) => f.path === path)?.version ?? '';
+        const key = `${pid}:${path}:${version}`;
+        if (notified.current.has(key)) continue;
+        notified.current.add(key);
+        toast.warn(t('bcCode:external.conflicted', { path }), { message: t('bcCode:external.conflictedDesc') });
+      }
+    }).catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [files.data, pid, t]);
 
   // ✎-строки для открытого .py с блоками.
   useEffect(() => {
