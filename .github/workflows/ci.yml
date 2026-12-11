@@ -36,6 +36,9 @@ jobs:
       - name: Mypy
         working-directory: backend
         run: python -m mypy blockcode
+      - name: Mypy (платформа win32)
+        working-directory: backend
+        run: python -m mypy blockcode --platform win32
       - name: Pytest
         working-directory: backend
         run: python -m pytest -p no:cacheprovider
@@ -156,20 +159,100 @@ jobs:
         run: python -m pip install -e backend pyinstaller
       - name: PyInstaller
         run: python packaging/build.py --version 2.0.0-rc.1
-      - name: Самопроверка собранного приложения
+      - name: Сведения о платформе сборки (x64, glibc для Linux)
+        shell: bash
+        run: |
+          python -c "import platform; print(platform.platform(), platform.machine())"
+          if [ "${{ matrix.target }}" = linux ]; then ldd --version | head -n1; fi
+      # Каталоги с пробелом и кириллицей: установка, портативный архив, каталог данных
+      - name: Самопроверка собранного приложения (временный каталог данных)
+        shell: bash
+        run: ./${{ matrix.exe }} --self-test --port 8799
+      - name: Самопроверка с каталогом данных «с пробелом и кириллицей», повторный запуск сохраняет данные
         shell: bash
         env:
-          BLOCKCODE_DATA_DIR: ${{ runner.temp }}/bc-selftest
-        run: ./${{ matrix.exe }} --self-test --port 8799
+          BLOCKCODE_DATA_DIR: ${{ runner.temp }}/Данные BlockCode/сборка
+        run: |
+          ./${{ matrix.exe }} --self-test --persist-check --port 8799 | tee first.log
+          grep -q "persist=created" first.log
+          ./${{ matrix.exe }} --self-test --persist-check --port 8799 | tee second.log
+          grep -q "persist=found" second.log
+      - name: Занятый порт — понятное сообщение и код 2 (--strict-port)
+        shell: bash
+        env:
+          BLOCKCODE_DATA_DIR: ${{ runner.temp }}/bc-port
+        run: |
+          python -c "import socket,time; s=socket.socket(); s.bind(('127.0.0.1',8797)); s.listen(); time.sleep(120)" &
+          sleep 2
+          set +e
+          ./${{ matrix.exe }} --port 8797 --strict-port --no-browser > port.log 2>&1
+          code=$?
+          set -e
+          cat port.log
+          kill %1 || true
+          test "$code" = 2
+          grep -q "8797" port.log
       - name: Установщик Windows (Inno Setup)
         if: matrix.target == 'windows'
         shell: pwsh
         run: |
           choco install innosetup --no-progress -y
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=2.0.0-rc.1 packaging\windows\installer.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Windows — тихая установка, самопроверка, повторная установка, тихое удаление
+        if: matrix.target == 'windows'
+        shell: pwsh
+        env:
+          BLOCKCODE_DATA_DIR: ${{ runner.temp }}\Данные пользователя\BlockCode AI
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem dist\*-setup.exe | Select-Object -First 1
+          $dir = Join-Path $env:RUNNER_TEMP 'Программы тест\BlockCode AI'
+          function Install-App {
+            $p = Start-Process -FilePath $setup.FullName -Wait -PassThru -ArgumentList @(
+              '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"")
+            if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup.log"; throw "установка: код $($p.ExitCode)" }
+          }
+          function Test-App([string]$expect) {
+            $out = & "$dir\BlockCode-AI.exe" --self-test --persist-check --port 8798 2>&1 | Out-String
+            Write-Output $out
+            if ($LASTEXITCODE -ne 0) { throw "self-test: код $LASTEXITCODE" }
+            if ($out -notmatch $expect) { throw "ожидалось $expect" }
+          }
+          Install-App
+          if (-not (Test-Path "$dir\BlockCode-AI.exe")) { throw "exe не установлен в $dir" }
+          Test-App 'persist=created'
+          Test-App 'persist=found'
+          # Обновление поверх установленной версии: данные сохраняются
+          Install-App
+          Test-App 'persist=found'
+          $p = Start-Process -FilePath "$dir\unins000.exe" -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          if ($p.ExitCode -ne 0) { throw "удаление: код $($p.ExitCode)" }
+          Start-Sleep -Seconds 3
+          if (Test-Path "$dir\BlockCode-AI.exe") { throw "после удаления exe остался" }
+          # Правило (docs/DEPLOYMENT_GUIDE.md §10): удаление программы не удаляет каталог данных пользователя
+          if (-not (Test-Path (Join-Path $env:BLOCKCODE_DATA_DIR 'blockcode.db'))) { throw "данные пользователя удалены" }
+          Write-Output "Удаление: программа удалена, данные сохранены в $env:BLOCKCODE_DATA_DIR"
+      - name: Портативный архив — распаковка в каталог с пробелом и кириллицей, самопроверка
+        shell: bash
+        env:
+          BLOCKCODE_DATA_DIR: ${{ runner.temp }}/Портативные данные/bc
+        run: |
+          dest="$RUNNER_TEMP/Портативная версия/BlockCode AI"
+          mkdir -p "$dest"
+          python -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/BlockCode-AI-2.0.0-rc.1-${{ matrix.target }}-x64.zip "$dest"
+          exe="$dest/BlockCode-AI/BlockCode-AI"; [ -f "$exe.exe" ] && exe="$exe.exe"
+          chmod +x "$exe" || true
+          "$exe" --self-test --persist-check --port 8796
       - name: Контрольные суммы
         shell: bash
-        run: cd dist && sha256sum *.zip *.exe 2>/dev/null > SHA256SUMS-${{ matrix.target }}.txt || true; cat SHA256SUMS-${{ matrix.target }}.txt
+        run: |
+          cd dist
+          shopt -s nullglob
+          files=(*.zip *-setup.exe)
+          [ "${#files[@]}" -gt 0 ] || { echo "нет файлов пакета"; exit 1; }
+          sha256sum "${files[@]}" > SHA256SUMS-${{ matrix.target }}.txt
+          cat SHA256SUMS-${{ matrix.target }}.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: blockcode-ai-${{ matrix.target }}
@@ -177,4 +260,64 @@ jobs:
             dist/*.zip
             dist/*-setup.exe
             dist/SHA256SUMS-*.txt
+          if-no-files-found: error
+
+  deploy-smoke:
+    name: Развёртывание (смоук)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Конфигурация (самоподписанный сертификат, ключ секретов, открытая регистрация)
+        run: |
+          cp deploy/.env.example deploy/.env
+          sed -i -e 's|^PROXY_BIND=.*|PROXY_BIND=127.0.0.1|' -e 's|^PROXY_HTTP_PORT=.*|PROXY_HTTP_PORT=8080|' \
+                 -e 's|^PROXY_HTTPS_PORT=.*|PROXY_HTTPS_PORT=8443|' -e 's|^BLOCKCODE_REGISTRATION=.*|BLOCKCODE_REGISTRATION=open|' deploy/.env
+          mkdir -p deploy/certs deploy/secrets
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=blockcode-ai.example" \
+            -addext "subjectAltName=DNS:blockcode-ai.example" \
+            -keyout deploy/certs/privkey.pem -out deploy/certs/fullchain.pem
+          openssl rand 32 | base64 | tr '+/' '-_' > deploy/secrets/secrets.key
+          # В CI владельцы файлов не совпадают с uid контейнеров (10001 backend, 10002 proxy)
+          chmod 644 deploy/certs/*.pem deploy/secrets/secrets.key
+      - name: docker compose config
+        run: docker compose -f deploy/compose.yaml --env-file deploy/.env config -q
+      - name: Сборка и запуск стека
+        run: docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build --wait --wait-timeout 300
+      - name: Смоук (deploy/smoke.sh)
+        env:
+          SMOKE_CACERT: deploy/certs/fullchain.pem
+        run: deploy/smoke.sh
+      - name: Журналы контейнеров
+        if: always()
+        run: docker compose -f deploy/compose.yaml --env-file deploy/.env logs --no-color --tail 200
+      - name: Остановка
+        if: always()
+        run: docker compose -f deploy/compose.yaml --env-file deploy/.env down -v
+
+  release-materials:
+    name: Релизные материалы
+    # Только вручную: архивы и SHA256SUMS как артефакт workflow; релиз на GitHub не создаётся и не публикуется
+    if: github.event_name == 'workflow_dispatch'
+    needs: [package, deploy-smoke, audit, docs]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          pattern: blockcode-ai-*
+          path: release
+          merge-multiple: true
+      - name: Исходный код, SHA256SUMS
+        run: |
+          git archive --format=zip --prefix=blockcode-ai-2.0.0-rc.1/ -o release/blockcode-ai-2.0.0-rc.1-source.zip HEAD
+          cd release
+          rm -f SHA256SUMS-*.txt
+          sha256sum *.zip *.exe > SHA256SUMS
+          cat SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-materials-2.0.0-rc.1
+          path: release/
           if-no-files-found: error
