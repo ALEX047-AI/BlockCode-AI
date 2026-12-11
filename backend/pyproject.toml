@@ -43,5 +43,7 @@ ignore = ["E501", "B008"]
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
-warn_unused_ignores = true
-check_untyped_defs = true
+# strict: все флаги строгого режима, кроме warn_return_any (9 мест динамической диспетчеризации
+# getattr(self, "_e_" + …) и sqlite3.Row из fetchone — см. docs/OPE/OPE-005_QUALITY.md).
+strict = true
+warn_return_any = false
