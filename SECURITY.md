@@ -32,18 +32,22 @@ BlockCode AI 2.0 — **локальное однопользовательско
 | AI: изменения | все AI-изменения — через changeset с ревью; автоприменения и автоисполнения нет | `storage/changesets.py` | BC-TC-041…043 |
 | Agent Studio | внешние действия только по `permissions`; API Request — только HTTPS к перечисленным хостам, без редиректов, ответ ≤ 256 КБ | `workflows/validate.py`, `engine.py` | BC-TC-048 |
 | App Builder | preview в `iframe sandbox="allow-scripts"` без `allow-same-origin`, CSP `connect-src 'none'`; экспорт проверяется на секреты | `appbuilder/gen_ui.py`, `generate.py` | BC-TC-054, 055 |
+| Заголовки HTTP | `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, CSP (`/api/*` — `default-src 'none'`), HSTS по https, `no-store` для API | `api/security_headers.py` | `tests/security/test_sec_headers.py` |
 | Телеметрия | отсутствует (ADR-006) | — | — |
 
 ## Известные ограничения безопасности
 
 - **Нет аутентификации.** Любой локальный процесс пользователя может обращаться к backend на loopback.
-- **`server_secret`:** ключ шифрования `ai_secrets.key` лежит рядом с `ai_secrets.enc`. Это защита от случайного
-  раскрытия (копия одного файла, бэкап), а не от злоумышленника с доступом к каталогу данных (QA D-O5).
+- **`server_secret`:** без `BLOCKCODE_SECRETS_KEY_FILE`/`BLOCKCODE_SECRETS_KEY` ключ шифрования `ai_secrets.key`
+  лежит рядом с `ai_secrets.enc` — защита от случайного раскрытия, а не от злоумышленника с доступом к каталогу
+  данных (QA D-O5). С внешним ключом секреты перешифровываются им, локальный ключ удаляется (SEC-08,
+  [docs/SECURITY/SECURITY_REPORT.md](docs/SECURITY/SECURITY_REPORT.md)); для облака внешний ключ обязателен.
 - **Песочница:** нет сетевой изоляции на уровне ОС. Отсутствие сети обеспечивается тем, что интерпретатор не
   предоставляет сетевых API. **На Windows** нет rlimit: остаются отдельный процесс и тайм-аут. На реальной
   Windows песочница не испытывалась.
-- **Agent Studio, API Request:** хост сверяется со списком `api_hosts`, но IP после DNS не проверяется. Хост из
-  списка, указывающий на частный адрес, будет вызван (TD-7).
+- **Agent Studio, API Request и AI Gateway:** адрес проверяется `netpolicy` после DNS, соединение идёт на
+  проверенный IP (защита от DNS rebinding, SEC-02). При исходящем прокси окружения (`HTTPS_PROXY`) имя
+  разрешает прокси — ограничьте его сами.
 - **Зависимости:** `npm audit` (2026-12-10) показал 4 уязвимости (2 moderate, 2 high):
   `dompurify ≤ 3.4.18` через `monaco-editor ≥ 0.54` (обход `SAFE_FOR_TEMPLATES`) и `react-router 6.x`
   (open redirect, ReDoS в `matchPath`, SSR-гидратация). Исправление требует мажорных изменений: откат
@@ -75,7 +79,8 @@ BlockCode AI 2.0 — **локальное однопользовательско
 
 Требования к развёртыванию облачного режима:
 
-- только HTTPS через обратный прокси; `BLOCKCODE_COOKIE_SECURE=1`; IDE и API на одном домене (cookie и CSRF
+- только HTTPS через обратный прокси; `BLOCKCODE_COOKIE_SECURE=1`; ключ секретов AI вне каталога данных
+  (`BLOCKCODE_SECRETS_KEY_FILE`); IDE и API на одном домене (cookie и CSRF
   рассчитаны на один источник); `BLOCKCODE_ALLOWED_HOSTS` и `BLOCKCODE_CORS_ORIGINS` — только ваши адреса;
 - адрес клиента для ограничения попыток берётся из соединения: за прокси запускайте uvicorn с
   `--proxy-headers --forwarded-allow-ips=<адрес прокси>`, иначе все клиенты будут «одним IP»;
