@@ -47,6 +47,7 @@ import type {
   Revision,
   RunResult,
   RunStreamEvent,
+  RunControlState,
   RunSummary,
   Snapshot,
   SnapshotContent,
@@ -127,6 +128,8 @@ export const api = {
   streamRun: (pid: string, input: ProjectRunInput, onEvent: (e: RunStreamEvent) => void, signal?: Sig) =>
     streamSse<RunStreamEvent>(`${p(pid)}/runs/stream`, { body: input, onEvent, signal }),
   cancelRun: (runId: string) => http<{ cancelled: boolean }>('POST', `/runs/${enc(runId)}/cancel`),
+  pauseRun: (pid: string, runId: string) => http<RunControlState>('POST', `${p(pid)}/runs/${enc(runId)}/pause`),
+  resumeRun: (pid: string, runId: string) => http<RunControlState>('POST', `${p(pid)}/runs/${enc(runId)}/resume`),
   listRuns: (pid: string, signal?: Sig) => http<RunSummary[]>('GET', `${p(pid)}/runs`, { signal }),
   getRun: (pid: string, runId: string, signal?: Sig) =>
     http<RunResult>('GET', `${p(pid)}/runs/${enc(runId)}`, { signal }),

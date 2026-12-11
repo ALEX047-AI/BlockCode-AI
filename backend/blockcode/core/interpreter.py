@@ -27,6 +27,7 @@ import re
 import statistics
 import string
 import sys
+import threading
 import time
 import types
 import uuid
@@ -53,6 +54,8 @@ class Limits(BaseModel):
     max_depth: int = Field(default=64, ge=1, le=200)
     max_collection: int = Field(default=100_000, ge=1, le=10_000_000)
     memory_mb: int = Field(default=512, ge=64, le=8192)
+    # Суммарная длительность пауз одного запуска; превышение → статус timeout, ошибка PauseLimit
+    max_pause_s: float = Field(default=120, gt=0, le=3600)
 
 
 class TraceFrame(BaseModel):
@@ -115,6 +118,8 @@ class RunResult(BaseModel):
     final_vars: dict[str, str] = Field(default_factory=dict)
     limits: Limits = Field(default_factory=Limits)
     started_at: str = ""
+    paused_ms: float = 0.0
+    pauses: int = 0
 
 
 # ============================================================================ константы
@@ -1000,13 +1005,46 @@ class Preflight:
 # ============================================================================ интерпретатор
 
 
+class PauseControl:
+    """Пауза исполнения между шагами (живой режим, RQ-022-02).
+
+    Флаг ``requested`` проверяется интерпретатором на каждом шаге (``tick``); пока он установлен,
+    интерпретатор блокируется в :meth:`wait_resumed` и не выполняет шагов и не порождает событий.
+    В изолированном процессе флаг меняет поток, читающий канал управления (``core/sandbox.py``).
+    """
+
+    def __init__(self) -> None:
+        self._cond = threading.Condition()
+        self.requested = False
+
+    def request_pause(self) -> None:
+        with self._cond:
+            self.requested = True
+
+    def resume(self) -> None:
+        with self._cond:
+            self.requested = False
+            self._cond.notify_all()
+
+    def wait_resumed(self, timeout: float) -> bool:
+        """Ждёт снятия паузы не дольше ``timeout`` секунд; ``True`` — пауза снята."""
+        with self._cond:
+            return self._cond.wait_for(lambda: not self.requested, timeout=max(timeout, 0.0))
+
+
 class Interpreter:
     """Исполнитель AST с трассировкой и лимитами (один запуск = один экземпляр)."""
 
     def __init__(self, files: dict[str, str], entry: str, *, stdin: list[str] | None = None,
                  limits: Limits | None = None, on_event: Callable[[dict[str, Any]], None] | None = None,
-                 should_cancel: Callable[[], bool] | None = None, seed: int = DEFAULT_SEED) -> None:
+                 should_cancel: Callable[[], bool] | None = None, seed: int = DEFAULT_SEED,
+                 pause: PauseControl | None = None,
+                 on_control: Callable[[dict[str, Any]], None] | None = None) -> None:
         self.files = _norm_files(files)
+        self.pause = pause
+        self.on_control = on_control
+        self.paused_s = 0.0
+        self.pauses = 0
         self.entry = _norm_files({entry: ""}).popitem()[0]
         self.stdin = list(stdin or [])
         self._stdin_pos = 0
@@ -1069,6 +1107,8 @@ class Interpreter:
         if self._abort is not None:
             a = self._abort
             raise _Abort(a.status, a.message, a.err_type, a.tb)
+        if self.pause is not None and self.pause.requested:
+            self._pause_here()
         if self.steps > self.limits.max_steps:
             self._fail("limit", f"Превышен лимит шагов исполнения ({self.limits.max_steps}). "
                                 f"Возможно, в программе бесконечный цикл.")
@@ -1078,6 +1118,29 @@ class Interpreter:
                                       f"Возможно, в программе бесконечный цикл.", "Timeout")
             if self.should_cancel is not None and self.should_cancel():
                 self._fail("cancelled", "Исполнение отменено пользователем.", "Cancelled")
+
+    def _pause_here(self) -> None:
+        """Пауза между шагами: время паузы не входит в тайм-аут исполнения, но суммарно ограничено
+        ``limits.max_pause_s`` — пауза не позволяет обойти лимиты."""
+        assert self.pause is not None
+        remaining = self.limits.max_pause_s - self.paused_s
+        frame = self.frames[-1] if self.frames else None
+        where = {"steps": self.steps, "file": frame.file if frame else self.entry, "line": frame.line if frame else 0,
+                 "events": len(self.events)}
+        self.pauses += 1
+        if self.on_control is not None:
+            self.on_control({"state": "paused", **where, "paused_ms": round(self.paused_s * 1000, 3)})
+        t = time.monotonic()
+        resumed = remaining > 0 and self.pause.wait_resumed(remaining)
+        dt = time.monotonic() - t
+        self.paused_s += dt
+        self._deadline += dt
+        self._t0 += dt
+        if not resumed:
+            self._fail("timeout", f"Пауза длилась дольше допустимого ({self.limits.max_pause_s:g} с суммарно): "
+                                  f"исполнение остановлено.", "PauseLimit")
+        if self.on_control is not None:
+            self.on_control({"state": "running", **where, "paused_ms": round(self.paused_s * 1000, 3)})
 
     def _limit_collection(self, n: int) -> None:
         self._fail("limit", f"Коллекция из {n} элементов превышает допустимый размер "
@@ -2497,7 +2560,8 @@ class Interpreter:
             stdout="".join(self.stdout_parts), error=error,
             events=[ExecEvent.model_validate(ev) for ev in self.events],
             events_truncated=self.events_truncated, steps=self.steps, duration_ms=self._t_ms(),
-            calls=calls, final_vars=final_vars, **base)
+            calls=calls, final_vars=final_vars, paused_ms=round(self.paused_s * 1000, 3), pauses=self.pauses,
+            **base)
 
 
 def new_run_id() -> str:
@@ -2508,14 +2572,15 @@ def run_program(files: dict[str, str], entry: str, *, stdin: list[str] | None = 
                 limits: Limits | None = None, on_event: Callable[[dict[str, Any]], None] | None = None,
                 should_cancel: Callable[[], bool] | None = None, run_id: str | None = None,
                 project_id: str | None = None, mode: Literal["live", "recorded"] = "recorded",
-                seed: int = DEFAULT_SEED) -> RunResult:
+                seed: int = DEFAULT_SEED, pause: PauseControl | None = None,
+                on_control: Callable[[dict[str, Any]], None] | None = None) -> RunResult:
     """Исполняет программу в текущем процессе (без изоляции ОС — см. ``sandbox.run_isolated``)."""
     interp = Interpreter(files, entry, stdin=stdin, limits=limits, on_event=on_event,
-                         should_cancel=should_cancel, seed=seed)
+                         should_cancel=should_cancel, seed=seed, pause=pause, on_control=on_control)
     return interp.run(run_id=run_id, project_id=project_id, mode=mode)
 
 
 __all__ = [
-    "ExecEvent", "Interpreter", "Limits", "Preflight", "RunError", "RunResult", "TraceFrame",
+    "ExecEvent", "Interpreter", "Limits", "PauseControl", "Preflight", "RunError", "RunResult", "TraceFrame",
     "UnsupportedItem", "new_run_id", "run_program", "safe_repr",
 ]

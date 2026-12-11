@@ -60,7 +60,8 @@ def run_project_stream(pid: str, req: ProjectRunRequest) -> StreamingResponse:
 
     def worker() -> None:
         try:
-            res = runs.execute_prepared(prep, run_id=run_id, mode="live", on_event=lambda ev: q.put(("event", ev)))
+            res = runs.execute_prepared(prep, run_id=run_id, mode="live", on_event=lambda ev: q.put(("event", ev)),
+                                        on_control=lambda info: q.put(("control", info)))
             q.put(("end", res))
         except BCError as e:
             q.put(("error", {"code": e.code, "message": e.message}))
@@ -83,6 +84,8 @@ def run_project_stream(pid: str, req: ProjectRunRequest) -> StreamingResponse:
                     continue
                 if kind == "event":
                     yield _sse("stdout" if payload.get("kind") == "stdout" else "event", payload)
+                elif kind == "control":
+                    yield _sse("control", payload)
                 elif kind == "end":
                     assert isinstance(payload, RunResult)
                     finished = True
@@ -104,6 +107,21 @@ def run_project_stream(pid: str, req: ProjectRunRequest) -> StreamingResponse:
 @router.post("/runs/{run_id}/cancel", summary="Отмена активного запуска")
 def cancel(run_id: str) -> dict[str, bool]:
     return {"cancelled": runs.cancel_run(run_id)}
+
+
+@router.post("/projects/{pid}/runs/{run_id}/pause", summary="Пауза активного запуска (между шагами)")
+def pause(pid: str, run_id: str) -> dict[str, Any]:
+    return runs.pause_run(run_id, pid)
+
+
+@router.post("/projects/{pid}/runs/{run_id}/resume", summary="Продолжение приостановленного запуска")
+def resume(pid: str, run_id: str) -> dict[str, Any]:
+    return runs.resume_run(run_id, pid)
+
+
+@router.get("/projects/{pid}/runs/{run_id}/state", summary="Состояние активного запуска")
+def run_state(pid: str, run_id: str) -> dict[str, Any]:
+    return runs.run_state(run_id, pid)
 
 
 @router.get("/projects/{pid}/runs", summary="Список запусков проекта")

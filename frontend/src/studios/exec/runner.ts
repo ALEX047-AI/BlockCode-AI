@@ -186,6 +186,37 @@ export async function startRun(pid: string, opts: StartOptions): Promise<void> {
   notifyDone(pid);
 }
 
+/** Пауза живого исполнения: POST /projects/{pid}/runs/{id}/pause. Фактическая пауза подтверждается
+ * событием SSE `control` (исполнитель останавливается между шагами программы). */
+export async function pauseRun(): Promise<void> {
+  const { run } = useExecStore.getState();
+  if (run.mode !== 'live' || run.phase !== 'running' || !run.runId || !run.projectId) return;
+  if (run.control !== 'running') return;
+  useExecStore.getState().setControl('pausing');
+  try {
+    const r = await api.pauseRun(run.projectId, run.runId);
+    if (r.state === 'finished') useExecStore.getState().setControl('finished');
+  } catch (e) {
+    useExecStore.getState().setControl('running');
+    toast.err(tx('exec.controls.pauseFailed'), { message: isApiError(e) ? e.message : String(e) });
+  }
+}
+
+/** Продолжение после паузы: POST /projects/{pid}/runs/{id}/resume. */
+export async function resumeRun(): Promise<void> {
+  const { run } = useExecStore.getState();
+  if (run.phase !== 'running' || !run.runId || !run.projectId) return;
+  if (run.control !== 'paused' && run.control !== 'pausing') return;
+  const prev = run.control;
+  useExecStore.getState().setControl('resuming');
+  try {
+    await api.resumeRun(run.projectId, run.runId);
+  } catch (e) {
+    useExecStore.getState().setControl(prev);
+    toast.err(tx('exec.controls.resumeFailed'), { message: isApiError(e) ? e.message : String(e) });
+  }
+}
+
 /** Остановить текущий запуск: POST /runs/{id}/cancel (поток завершится событием end со статусом cancelled). */
 export async function cancelRun(): Promise<void> {
   const { run } = useExecStore.getState();
