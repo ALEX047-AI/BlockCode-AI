@@ -11,6 +11,7 @@ import json
 import logging
 import re
 import sqlite3
+import threading
 import time
 import zipfile
 from dataclasses import dataclass
@@ -76,14 +77,30 @@ def _window_s() -> float:
     return get_settings().auth_window_minutes * 60.0
 
 
-def _ensure_not_limited(scope: str, key: str, limit: int) -> None:
-    if not key:
-        return
+def _limited(scope: str, key: str) -> RateLimited:
     window = _window_s()
-    if store.count_attempts(scope, key, window) >= limit:
-        oldest = store.oldest_attempt(scope, key, window) or time.time()
-        retry = max(1, int(oldest + window - time.time()) + 1)
-        raise RateLimited("Слишком много попыток. Повторите позже", details={"retry_after": retry, "scope": scope})
+    oldest = store.oldest_attempt(scope, key, window) or time.time()
+    retry = max(1, int(oldest + window - time.time()) + 1)
+    return RateLimited("Слишком много попыток. Повторите позже", details={"retry_after": retry, "scope": scope})
+
+
+def _reserve(scopes: list[tuple[str, str, int]]) -> list[int]:
+    """Резервирует по попытке в каждом окне до проверки пароля (SEC-01).
+
+    Проверка лимита и запись атомарны, поэтому параллельные запросы не могут проверить пароль больше
+    раз, чем разрешает лимит. При отказе уже сделанные резервы снимаются.
+    """
+    window = _window_s()
+    taken: list[int] = []
+    for scope, key, limit in scopes:
+        if not key:
+            continue
+        rid = store.reserve_attempt(scope, key, window, limit)
+        if rid is None:
+            store.release_attempts(taken)
+            raise _limited(scope, key)
+        taken.append(rid)
+    return taken
 
 
 # ------------------------------------------------------------------ регистрация и вход
@@ -100,8 +117,7 @@ def register(email: str, password: str, name: str, *, ip: str, user_agent: str,
         raise Forbidden("Регистрация доступна только в облачном режиме", code="cloud_only")
     if s.registration != "open":
         raise Forbidden("Регистрация закрыта. Обратитесь к администратору", code="registration_closed")
-    _ensure_not_limited("register_ip", ip, s.register_max_per_ip)
-    store.add_attempt("register_ip", ip, _window_s())
+    _reserve([("register_ip", ip, s.register_max_per_ip)])
     email = normalize_email(email)
     name = validate_name(name)
     _check_password(password, email)
@@ -132,15 +148,12 @@ def login(email: str, password: str, *, ip: str, user_agent: str,
     if not s.is_cloud:
         raise Forbidden("Вход нужен только в облачном режиме", code="cloud_only")
     key = (email or "").strip().lower()[:254]
-    _ensure_not_limited("login_ip", ip, s.login_max_per_ip)
-    _ensure_not_limited("login_account", key, s.login_max_per_account)
+    reserved = _reserve([("login_ip", ip, s.login_max_per_ip), ("login_account", key, s.login_max_per_account)])
     user = store.find_user_by_email(key) if key else None
     ok = passwords.verify_password(user.password_hash if user else None, password or "")
     if not ok or user is None:
-        store.add_attempt("login_ip", ip, _window_s())
-        if key:
-            store.add_attempt("login_account", key, _window_s())
-        raise InvalidCredentials("Неверный email или пароль")
+        raise InvalidCredentials("Неверный email или пароль")  # резерв остаётся неудачной попыткой
+    store.release_attempts(reserved)
     store.clear_attempts("login_account", key)
     idle, absolute = _session_limits()
     new_hash = passwords.hash_password(password) if passwords.needs_rehash(user.password_hash) else None
@@ -201,11 +214,20 @@ def update_profile(user_id: str, *, name: str) -> store.User:
     return get_user(user_id)
 
 
+def _verify_current_password(user: store.User, password: str | None, *,
+                             message: str = "Текущий пароль указан неверно") -> None:
+    """Подтверждение действия текущим паролем с тем же лимитом, что и вход по аккаунту (SEC-04)."""
+    s = get_settings()
+    reserved = _reserve([("password_check", user.id, s.login_max_per_account)])
+    if not passwords.verify_password(user.password_hash, password or ""):
+        raise Forbidden(message, code="invalid_password")
+    store.release_attempts(reserved)
+
+
 def change_password(user_id: str, current_password: str, new_password: str, *, keep_session_id: str | None) -> int:
     """Смена пароля; все прочие сессии пользователя отзываются. Возвращает число отозванных сессий."""
     user = get_user(user_id)
-    if not passwords.verify_password(user.password_hash, current_password or ""):
-        raise Forbidden("Текущий пароль указан неверно", code="invalid_password")
+    _verify_current_password(user, current_password)
     _check_password(new_password, user.email)
     pw_hash = passwords.hash_password(new_password)
     at = store.now_iso()
@@ -285,17 +307,23 @@ def request_reset_by_email(email: str, *, ip: str) -> None:
     if not s.smtp_configured:
         raise BCError("Восстановление по почте недоступно: почтовый сервис не настроен. "
                       "Обратитесь к администратору сервера", code="email_unavailable", status=503)
-    _ensure_not_limited("reset_ip", ip, s.register_max_per_ip)
-    store.add_attempt("reset_ip", ip, _window_s())
+    _reserve([("reset_ip", ip, s.register_max_per_ip)])
     try:
         token, _, user = create_reset_token(email, created_by="email")
     except (NotFound, ValidationFailed):
         return
-    try:
-        send_password_reset(user.email, reset_link(token) or token, s.password_reset_ttl_minutes)
-    except MailUnavailable as exc:
-        raise BCError("Не удалось отправить письмо. Обратитесь к администратору сервера",
-                      code="email_send_failed", status=502) from exc
+    # SEC-05: письмо отправляется в фоне — ответ и время ответа не зависят от того, есть ли аккаунт
+    # и доступен ли SMTP; ошибка доставки только журналируется (без адреса и токена).
+    ttl = s.password_reset_ttl_minutes
+    link = reset_link(token) or token
+
+    def deliver() -> None:
+        try:
+            send_password_reset(user.email, link, ttl)
+        except MailUnavailable:
+            log.warning("Не удалось отправить письмо сброса пароля пользователю %s", user.id)
+
+    threading.Thread(target=deliver, name="password-reset-mail", daemon=True).start()
 
 
 # ------------------------------------------------------------------ удаление и экспорт
@@ -350,8 +378,7 @@ def delete_user_data(conn: sqlite3.Connection, user_id: str) -> list[str]:
 def delete_account(user_id: str, password: str) -> None:
     """Удаление аккаунта с подтверждением паролем: все данные — в одной транзакции."""
     user = get_user(user_id)
-    if not passwords.verify_password(user.password_hash, password or ""):
-        raise Forbidden("Пароль указан неверно", code="invalid_password")
+    _verify_current_password(user, password, message="Пароль указан неверно")
     with transaction() as conn:
         refs = delete_user_data(conn, user_id)
     # Секреты лежат вне SQLite (ai_secrets.enc / память процесса): удаляются после фиксации транзакции
