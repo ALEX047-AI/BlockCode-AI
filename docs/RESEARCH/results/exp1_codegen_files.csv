@@ -18,7 +18,7 @@ template/python_calculator,template,main.py,40,True,True,23,23,1.0,23,0,0.0,11,0
 template/algorithm,template,algorithms/__init__.py,1,True,True,1,1,1.0,1,0,0.0,1,0,
 template/algorithm,template,algorithms/search.py,24,True,True,19,19,1.0,19,0,0.0,8,0,
 template/algorithm,template,algorithms/sorting.py,52,True,True,43,43,1.0,43,0,0.0,13,0,
-template/algorithm,template,main.py,26,True,False,20,19,0.95,20,1,0.05,10,0,listcomp
+template/algorithm,template,main.py,28,True,False,22,22,1.0,22,0,0.0,9,0,
 template/multi_file,template,inventory/__init__.py,1,True,True,1,1,1.0,1,0,0.0,1,0,
 template/multi_file,template,inventory/models.py,34,True,True,25,24,0.96,25,1,0.04,10,0,listcomp
 template/multi_file,template,inventory/report.py,14,True,True,10,9,0.9,10,1,0.1,7,0,generatorexp

@@ -17,70 +17,70 @@
       "edges": 46,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "0d0b2b696f77d8cd"
+      "digest": "00dc6ab99ea05a9b"
     },
     {
       "project": "template/multi_file",
       "files": 5,
       "nodes": 51,
-      "edges": 66,
+      "edges": 67,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "4cab3728765a2aee"
+      "digest": "8ee4275279e30b19"
     },
     {
       "project": "template/ai_agent",
       "files": 4,
       "nodes": 39,
-      "edges": 50,
+      "edges": 51,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "0fb31f6f85a71e82"
+      "digest": "09d5d1066c8508e5"
     },
     {
       "project": "template/web_app",
       "files": 4,
       "nodes": 53,
-      "edges": 70,
+      "edges": 73,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "7e0d74a7d19e785c"
+      "digest": "24b431f594680952"
     },
     {
       "project": "template/api_service",
       "files": 4,
       "nodes": 60,
-      "edges": 79,
+      "edges": 83,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "ab3a723fe32a715f"
+      "digest": "b4e9f8f42fba608e"
     },
     {
       "project": "template/calc_engine",
       "files": 8,
       "nodes": 76,
-      "edges": 138,
+      "edges": 140,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "5f7ca60048856eaf"
+      "digest": "07c738c9fdea3c57"
     },
     {
       "project": "project/mm_library",
       "files": 6,
       "nodes": 90,
-      "edges": 128,
+      "edges": 133,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "5bd15d670ee39b16"
+      "digest": "ceeac92816ce667c"
     },
     {
       "project": "project/mm_geometry",
       "files": 5,
       "nodes": 65,
-      "edges": 89,
+      "edges": 95,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "82501bc634da562d"
+      "digest": "d31d6a3875139b15"
     },
     {
       "project": "project/mm_pipeline",
@@ -95,19 +95,19 @@
       "project": "project/mm_cycles",
       "files": 7,
       "nodes": 39,
-      "edges": 61,
+      "edges": 62,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "7aa202ca17a8c340"
+      "digest": "36ffd30fcfd84aa4"
     },
     {
       "project": "backend",
-      "files": 66,
-      "nodes": 5526,
-      "edges": 9753,
+      "files": 81,
+      "nodes": 6690,
+      "edges": 12030,
       "same_process_identical": true,
       "subprocess_digests_identical": true,
-      "digest": "e4b799203cf349ae"
+      "digest": "2cad970cca228b80"
     }
   ],
   "id_stability": {
@@ -220,8 +220,8 @@
     "edges": {
       "M1_append": {
         "CALLS": {
-          "kept": 96,
-          "total": 96,
+          "kept": 119,
+          "total": 119,
           "ratio": 1.0
         },
         "CONTAINS": {
@@ -262,9 +262,9 @@
       },
       "M2_shift": {
         "CALLS": {
-          "kept": 4,
-          "total": 96,
-          "ratio": 0.0417
+          "kept": 6,
+          "total": 119,
+          "ratio": 0.0504
         },
         "CONTAINS": {
           "kept": 389,
@@ -556,8 +556,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
+        "CALLS": 3,
         "IMPORTS": 1,
-        "CALLS": 2,
         "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
@@ -584,9 +584,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "IMPORTS": 2,
         "CALLS": 2,
-        "DEPENDS_ON": 2
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -613,7 +613,7 @@
       },
       "A_edges_only_full": {
         "IMPORTS": 1,
-        "CALLS": 2,
+        "CALLS": 3,
         "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
@@ -640,8 +640,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
+        "CALLS": 4,
         "IMPORTS": 1,
-        "CALLS": 3,
         "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
@@ -692,8 +692,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
-        "DEPENDS_ON": 1
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -741,9 +741,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "CALLS": 1,
         "DEPENDS_ON": 1,
-        "IMPORTS": 1
+        "IMPORTS": 1,
+        "CALLS": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -791,9 +791,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 2,
         "IMPORTS": 2,
-        "CALLS": 1
+        "CALLS": 4,
+        "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -841,8 +841,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "DEPENDS_ON": 1,
+        "IMPORTS": 1,
         "CALLS": 1
       },
       "A_nodes_only_incremental": 1,
@@ -891,9 +891,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 2,
         "IMPORTS": 2,
-        "CALLS": 1
+        "CALLS": 5,
+        "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -970,8 +970,8 @@
       },
       "A_edges_only_full": {
         "DEPENDS_ON": 4,
-        "CALLS": 4,
-        "IMPORTS": 4
+        "IMPORTS": 4,
+        "CALLS": 6
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1019,9 +1019,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
+        "DEPENDS_ON": 2,
         "IMPORTS": 2,
-        "CALLS": 2,
-        "DEPENDS_ON": 2
+        "CALLS": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1069,9 +1069,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
+        "CALLS": 2,
         "DEPENDS_ON": 1,
-        "IMPORTS": 1,
-        "CALLS": 2
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1097,9 +1097,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "CALLS": 1,
-        "DEPENDS_ON": 1
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1125,8 +1125,8 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "IMPORTS": 2,
         "DEPENDS_ON": 2,
+        "IMPORTS": 2,
         "CALLS": 1
       },
       "A_nodes_only_incremental": 1,
@@ -1153,8 +1153,8 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 2,
         "CALLS": 5,
+        "DEPENDS_ON": 2,
         "IMPORTS": 2
       },
       "A_nodes_only_incremental": 1,
@@ -1181,9 +1181,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
+        "DEPENDS_ON": 1,
         "CALLS": 1,
-        "DEPENDS_ON": 1
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1209,9 +1209,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "CALLS": 2,
-        "DEPENDS_ON": 1
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1239,8 +1239,8 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
+        "CALLS": 7,
         "IMPORTS": 2,
-        "CALLS": 4,
         "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
@@ -1361,8 +1361,8 @@
         "IMPORTS": 3
       },
       "A_edges_only_full": {
-        "CALLS": 2,
         "IMPORTS": 3,
+        "CALLS": 2,
         "DEPENDS_ON": 3
       },
       "A_nodes_only_incremental": 1,
@@ -1389,8 +1389,8 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
+        "CALLS": 7,
         "IMPORTS": 2,
-        "CALLS": 4,
         "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
@@ -1417,8 +1417,8 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
+        "CALLS": 8,
         "IMPORTS": 2,
-        "CALLS": 5,
         "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
@@ -1474,9 +1474,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "IMPORTS": 2,
         "CALLS": 2,
-        "DEPENDS_ON": 2
+        "DEPENDS_ON": 2,
+        "IMPORTS": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1502,9 +1502,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 1,
+        "CALLS": 1,
         "IMPORTS": 1,
-        "CALLS": 1
+        "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1552,9 +1552,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 2,
+        "CALLS": 7,
         "IMPORTS": 2,
-        "CALLS": 2
+        "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1580,9 +1580,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 1,
+        "CALLS": 1,
         "IMPORTS": 1,
-        "CALLS": 1
+        "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1609,8 +1609,8 @@
       },
       "A_edges_only_full": {
         "CALLS": 2,
-        "DEPENDS_ON": 1,
-        "IMPORTS": 1
+        "IMPORTS": 1,
+        "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1638,9 +1638,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "IMPORTS": 2,
+        "CALLS": 3,
         "DEPENDS_ON": 2,
-        "CALLS": 3
+        "IMPORTS": 2
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1689,8 +1689,8 @@
       },
       "A_edges_only_full": {
         "DEPENDS_ON": 1,
-        "CALLS": 1,
-        "IMPORTS": 1
+        "IMPORTS": 1,
+        "CALLS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1787,10 +1787,10 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "CALLS": 2,
-        "DEPENDS_ON": 1,
-        "INHERITS": 1
+        "INHERITS": 1,
+        "IMPORTS": 1,
+        "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 2,
       "A_nodes_only_full": 0,
@@ -1817,8 +1817,8 @@
       },
       "A_edges_only_full": {
         "CALLS": 1,
-        "IMPORTS": 1,
-        "DEPENDS_ON": 1
+        "DEPENDS_ON": 1,
+        "IMPORTS": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1844,9 +1844,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
+        "CALLS": 1,
         "IMPORTS": 1,
-        "DEPENDS_ON": 1,
-        "CALLS": 1
+        "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
       "A_nodes_only_full": 0,
@@ -1901,9 +1901,9 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
+        "IMPORTS": 1,
         "DEPENDS_ON": 1,
-        "INHERITS": 1,
-        "IMPORTS": 1
+        "INHERITS": 1
       },
       "A_nodes_only_incremental": 2,
       "A_nodes_only_full": 0,
@@ -1929,9 +1929,9 @@
         "IMPORTS": 2
       },
       "A_edges_only_full": {
-        "DEPENDS_ON": 2,
+        "CALLS": 3,
         "IMPORTS": 2,
-        "CALLS": 2
+        "DEPENDS_ON": 2
       },
       "A_nodes_only_incremental": 2,
       "A_nodes_only_full": 0,
@@ -1979,8 +1979,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "CALLS": 1,
+        "IMPORTS": 1,
         "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,
@@ -2007,8 +2007,8 @@
         "IMPORTS": 1
       },
       "A_edges_only_full": {
-        "IMPORTS": 1,
         "CALLS": 2,
+        "IMPORTS": 1,
         "DEPENDS_ON": 1
       },
       "A_nodes_only_incremental": 1,

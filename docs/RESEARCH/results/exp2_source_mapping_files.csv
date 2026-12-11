@@ -18,7 +18,7 @@ template/python_calculator,template,main.py,0,[],23,23,23,1.0,1.0,0,1.0,24,24,24
 template/algorithm,template,algorithms/__init__.py,0,[],1,1,1,1.0,1.0,0,1.0,1,1,1,1,1,1,1,0,0,0,0
 template/algorithm,template,algorithms/search.py,0,[],19,19,19,1.0,1.0,0,1.0,20,20,20,20,20,20,19,2,2,2,2
 template/algorithm,template,algorithms/sorting.py,0,[],43,43,43,1.0,1.0,0,1.0,44,44,44,44,44,44,43,4,4,4,4
-template/algorithm,template,main.py,0,[],20,20,20,1.0,1.0,0,1.0,20,20,20,20,20,20,2,1,1,1,1
+template/algorithm,template,main.py,0,[],22,22,22,1.0,1.0,0,1.0,22,22,22,22,22,22,2,1,1,1,1
 template/multi_file,template,inventory/__init__.py,0,[],1,1,1,1.0,1.0,0,1.0,1,1,1,1,1,1,1,0,0,0,0
 template/multi_file,template,inventory/models.py,0,[],25,25,25,1.0,1.0,0,1.0,26,26,26,26,26,26,25,8,8,8,8
 template/multi_file,template,inventory/report.py,0,[],10,10,10,1.0,1.0,0,1.0,10,10,10,10,10,10,10,2,2,2,2

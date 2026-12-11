@@ -11,7 +11,9 @@
 * 5 запусков через песочницу ``run_isolated`` (отдельный процесс, ``PYTHONHASHSEED=0``) для всех программ;
 * пауза (OPE-005): запуск с паузой в середине трассы (событие ``len(events) // 2``) и продолжением через
   ``PAUSE_MS`` — в процессе (``PauseControl``) и в песочнице (``RunControl``); отпечаток сравнивается
-  с запуском без паузы;
+  с запуском без паузы в той же среде (в процессе / в песочнице). В песочнице команда паузы идёт из
+  родителя по событию, полученному асинхронно: короткая программа может завершиться раньше, тогда пауза
+  не наступает (``pause_sandbox_pauses = 0``);
 * пробы: порядок обхода множества строк; ``random`` без явного seed (seed интерпретатора по умолчанию 42)
   и с другим seed запуска.
 """
@@ -127,7 +129,8 @@ def check_program(pid: str, files: dict[str, str], entry: str, sandbox: bool = T
         if sandbox:
             ps = paused_in_sandbox(files, entry, at)
             row["pause_sandbox_pauses"] = ps.pauses
-            row["pause_sandbox_matches"] = fingerprint(ps) == fps[0]
+            # эталон — запуск в песочнице без паузы (там PYTHONHASHSEED=0, как и у запуска с паузой)
+            row["pause_sandbox_matches"] = fingerprint(ps) == fingerprint(sb[0])
     return row
 
 

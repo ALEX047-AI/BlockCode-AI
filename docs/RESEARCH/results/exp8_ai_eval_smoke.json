@@ -7,7 +7,7 @@
       "case": "zero_division_empty",
       "input_tokens_estimate": 351,
       "model": "test-echo",
-      "latency_ms": 3.3,
+      "latency_ms": 1.3,
       "usage": {
         "input_tokens": 349,
         "output_tokens": 20
@@ -26,7 +26,7 @@
       "case": "index_off_by_one",
       "input_tokens_estimate": 334,
       "model": "test-echo",
-      "latency_ms": 1.9,
+      "latency_ms": 0.8,
       "usage": {
         "input_tokens": 333,
         "output_tokens": 20
@@ -45,7 +45,7 @@
       "case": "name_typo",
       "input_tokens_estimate": 332,
       "model": "test-echo",
-      "latency_ms": 1.0,
+      "latency_ms": 0.8,
       "usage": {
         "input_tokens": 331,
         "output_tokens": 20
@@ -63,7 +63,7 @@
       "case": "type_str_int",
       "input_tokens_estimate": 327,
       "model": "test-echo",
-      "latency_ms": 1.2,
+      "latency_ms": 0.9,
       "usage": {
         "input_tokens": 325,
         "output_tokens": 20
@@ -81,7 +81,7 @@
       "case": "key_error",
       "input_tokens_estimate": 367,
       "model": "test-echo",
-      "latency_ms": 1.0,
+      "latency_ms": 0.9,
       "usage": {
         "input_tokens": 366,
         "output_tokens": 20
@@ -99,7 +99,7 @@
       "case": "infinite_loop",
       "input_tokens_estimate": 5262,
       "model": "test-echo",
-      "latency_ms": 0.8,
+      "latency_ms": 0.7,
       "usage": {
         "input_tokens": 5260,
         "output_tokens": 20
@@ -134,7 +134,7 @@
       "case": "mutable_default",
       "input_tokens_estimate": 310,
       "model": "test-echo",
-      "latency_ms": 0.6,
+      "latency_ms": 0.8,
       "usage": {
         "input_tokens": 309,
         "output_tokens": 22
@@ -169,7 +169,7 @@
       "case": "modify_while_iterating",
       "input_tokens_estimate": 299,
       "model": "test-echo",
-      "latency_ms": 0.6,
+      "latency_ms": 0.7,
       "usage": {
         "input_tokens": 299,
         "output_tokens": 20
@@ -186,7 +186,7 @@
       "case": "integer_division",
       "input_tokens_estimate": 282,
       "model": "test-echo",
-      "latency_ms": 0.8,
+      "latency_ms": 0.9,
       "usage": {
         "input_tokens": 280,
         "output_tokens": 16
@@ -203,7 +203,7 @@
       "case": "attribute_typo",
       "input_tokens_estimate": 605,
       "model": "test-echo",
-      "latency_ms": 0.9,
+      "latency_ms": 0.8,
       "usage": {
         "input_tokens": 604,
         "output_tokens": 20
@@ -221,7 +221,7 @@
       "case": "import_missing_name",
       "input_tokens_estimate": 564,
       "model": "test-echo",
-      "latency_ms": 0.9,
+      "latency_ms": 0.7,
       "usage": {
         "input_tokens": 563,
         "output_tokens": 20
@@ -239,7 +239,7 @@
       "case": "syntax_missing_colon",
       "input_tokens_estimate": 341,
       "model": "test-echo",
-      "latency_ms": 0.9,
+      "latency_ms": 0.6,
       "usage": {
         "input_tokens": 340,
         "output_tokens": 20

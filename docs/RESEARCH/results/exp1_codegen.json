@@ -3,15 +3,15 @@
   "summary": {
     "all": {
       "files": 84,
-      "lines": 2209,
+      "lines": 2211,
       "roundtrip_ast": 84,
       "identical_text": 68,
-      "statements": 1579,
-      "statements_in_blocks": 1521,
-      "coverage": 0.9633,
-      "statement_blocks": 1558,
-      "raw_blocks": 45,
-      "raw_share": 0.0289
+      "statements": 1581,
+      "statements_in_blocks": 1524,
+      "coverage": 0.9639,
+      "statement_blocks": 1560,
+      "raw_blocks": 44,
+      "raw_share": 0.0282
     },
     "fixture": {
       "files": 12,
@@ -63,19 +63,19 @@
     },
     "template": {
       "files": 30,
-      "lines": 639,
+      "lines": 641,
       "roundtrip_ast": 30,
       "identical_text": 24,
-      "statements": 439,
-      "statements_in_blocks": 430,
-      "coverage": 0.9795,
-      "statement_blocks": 437,
-      "raw_blocks": 9,
-      "raw_share": 0.0206
+      "statements": 441,
+      "statements_in_blocks": 433,
+      "coverage": 0.9819,
+      "statement_blocks": 439,
+      "raw_blocks": 8,
+      "raw_share": 0.0182
     }
   },
   "unsupported_constructs_frequency": {
-    "listcomp": 14,
+    "listcomp": 13,
     "generatorexp": 5,
     "comment_inside_statement": 3,
     "lambda": 3,
@@ -1169,19 +1169,17 @@
       "program": "template/algorithm",
       "group": "template",
       "path": "main.py",
-      "lines": 26,
+      "lines": 28,
       "roundtrip_ast": true,
       "identical_text": false,
-      "statements": 20,
-      "statements_in_blocks": 19,
-      "coverage": 0.95,
-      "statement_blocks": 20,
-      "raw_blocks": 1,
-      "raw_share": 0.05,
-      "unsupported_constructs": [
-        "listcomp"
-      ],
-      "block_types": 10,
+      "statements": 22,
+      "statements_in_blocks": 22,
+      "coverage": 1.0,
+      "statement_blocks": 22,
+      "raw_blocks": 0,
+      "raw_share": 0.0,
+      "unsupported_constructs": [],
+      "block_types": 9,
       "generator_warnings": 0
     },
     {
@@ -2306,7 +2304,7 @@
   ],
   "notes": [
     "Тексты, совпадающие побайтно у нескольких программ, учитываются один раз.",
-    "Лимиты исполнения: {'timeout_s': 30.0, 'max_steps': 5000000, 'max_events': 200, 'max_output_chars': 65536, 'max_depth': 64, 'max_collection': 100000, 'memory_mb': 512}",
+    "Лимиты исполнения: {'timeout_s': 30.0, 'max_steps': 5000000, 'max_events': 200, 'max_output_chars': 65536, 'max_depth': 64, 'max_collection': 100000, 'memory_mb': 512, 'max_pause_s': 120}",
     "Каталог backend: backend"
   ]
 }
