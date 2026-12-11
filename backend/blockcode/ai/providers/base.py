@@ -174,6 +174,9 @@ def status_from_response(resp: httpx.Response, *, model_context: bool) -> Provid
         ra = _retry_after(resp)
         tail = f"; повтор через {int(ra)} с" if ra is not None else ""
         return ProviderError("rate_limited", f"Превышен лимит · 429{tail}", http_status=code, retry_after=ra)
+    if code == 402:
+        return ProviderError("provider_error", f"У провайдера нет оплаченного тарифа или средств для этого запроса · 402{suffix}",
+                             http_status=code)
     if code == 408:
         return ProviderError("timeout", "Тайм-аут ответа · 408", http_status=code)
     if code == 404 and model_context:

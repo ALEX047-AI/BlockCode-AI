@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "started_at": "2026-12-11T18:02:02.376242+00:00",
+    "finished_at": "2026-12-11T18:02:06.630980+00:00",
+    "mode": "live",
+    "provider": "mistral",
+    "base_url": "https://api.mistral.ai/v1",
+    "model": "mistral-small-latest",
+    "max_requests": 30,
+    "max_tokens": 200,
+    "blockcode_version": "2.0.0-rc.1",
+    "via": "BlockCode AI Gateway (API /api/v2, ai/gateway.py)",
+    "note": "Реальные запросы к Mistral через прокси среды"
+  },
+  "requests": {
+    "sent": 11,
+    "refused": 0,
+    "log": [
+      {
+        "n": 1,
+        "method": "GET",
+        "host": "api.mistral.ai",
+        "path": "/v1/models"
+      },
+      {
+        "n": 2,
+        "method": "GET",
+        "host": "api.mistral.ai",
+        "path": "/v1/models"
+      },
+      {
+        "n": 3,
+        "method": "GET",
+        "host": "api.mistral.ai",
+        "path": "/v1/models"
+      },
+      {
+        "n": 4,
+        "method": "GET",
+        "host": "api.mistral.ai",
+        "path": "/v1/models"
+      },
+      {
+        "n": 5,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 80,
+        "stream": false
+      },
+      {
+        "n": 6,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 200,
+        "stream": true
+      },
+      {
+        "n": 7,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 200,
+        "stream": true
+      },
+      {
+        "n": 8,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "blockcode-nonexistent-model",
+        "max_tokens": 5,
+        "stream": false
+      },
+      {
+        "n": 9,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 60,
+        "stream": false
+      },
+      {
+        "n": 10,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 200,
+        "stream": true
+      },
+      {
+        "n": 11,
+        "method": "POST",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "max_tokens": 20,
+        "stream": false
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "setup",
+      "title": "профиль Mistral, временный проект, согласие",
+      "planned_requests": 0,
+      "status": "ok",
+      "result": {
+        "profile_id": "aip_f1a366f21bd7",
+        "kind": "external",
+        "project_id": "live-ai-acceptance"
+      },
+      "requests": 0,
+      "latency_ms": 104
+    },
+    {
+      "id": "models",
+      "title": "список моделей (GET /models)",
+      "planned_requests": 1,
+      "status": "ok",
+      "result": {
+        "count": 51,
+        "state": "partial",
+        "has_default_model": true,
+        "sample": [
+          "codestral-2508",
+          "codestral-embed",
+          "codestral-embed-2505",
+          "codestral-latest",
+          "magistral-medium-latest",
+          "magistral-small-latest",
+          "ministral-14b-2512",
+          "ministral-14b-latest",
+          "ministral-3b-2512",
+          "ministral-3b-latest"
+        ]
+      },
+      "requests": 1,
+      "latency_ms": 885
+    },
+    {
+      "id": "auth",
+      "title": "проверка авторизации (этапы reachability/auth/model)",
+      "planned_requests": 3,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "stages": [
+          {
+            "id": "reachability",
+            "status": "ok",
+            "latency_ms": 275,
+            "detail": null
+          },
+          {
+            "id": "auth",
+            "status": "ok",
+            "latency_ms": 608,
+            "detail": null
+          },
+          {
+            "id": "model",
+            "status": "ok",
+            "latency_ms": 270,
+            "detail": null
+          },
+          {
+            "id": "generation",
+            "status": "skipped",
+            "latency_ms": null,
+            "detail": "не запрашивалась"
+          }
+        ]
+      },
+      "requests": 3,
+      "latency_ms": 1163
+    },
+    {
+      "id": "generate",
+      "title": "короткая генерация через Gateway",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "AiUnavailable: Ошибка запроса · 402: You need a subscription to access this API.",
+      "requests": 1,
+      "latency_ms": 233
+    },
+    {
+      "id": "stream",
+      "title": "потоковая генерация",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "ProviderError: Ошибка запроса · 402: You need a subscription to access this API.",
+      "requests": 1,
+      "latency_ms": 519
+    },
+    {
+      "id": "stream_cancel",
+      "title": "отмена потока",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "ProviderError: Ошибка запроса · 402: You need a subscription to access this API.",
+      "requests": 1,
+      "latency_ms": 259
+    },
+    {
+      "id": "bad_model",
+      "title": "ошибка: несуществующая модель → model_unavailable",
+      "planned_requests": 1,
+      "status": "ok",
+      "result": {
+        "conn_status": "model_unavailable",
+        "message": "Модель недоступна · 400: Invalid model: blockcode-nonexistent-model"
+      },
+      "requests": 1,
+      "latency_ms": 198
+    },
+    {
+      "id": "structured",
+      "title": "structured output (JSON)",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "AiUnavailable: Ошибка запроса · 402: You need a subscription to access this API.",
+      "requests": 1,
+      "latency_ms": 376
+    },
+    {
+      "id": "changeset",
+      "title": "AI changeset через ассистента: запрос → diff → применение → откат",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "проверка не пройдена: нет события done: ['meta', 'error'] ('error', {'status': 'provider_error', 'message': 'Ошибка запроса · 402: You need a subscription to access this API.', 'retry_after': None, 'request_id': 'req_60251f7f1dc529f1'})",
+      "requests": 1,
+      "latency_ms": 229
+    },
+    {
+      "id": "llm_node",
+      "title": "LLM-узел Agent Studio",
+      "planned_requests": 1,
+      "status": "failed",
+      "detail": "проверка не пройдена: статус blocked: Узел l заблокирован: AI недоступен (provider_error): Ошибка запроса · 402: You need a subscription to access this API.",
+      "requests": 1,
+      "latency_ms": 253
+    },
+    {
+      "id": "logs",
+      "title": "журнал без ключей",
+      "planned_requests": 0,
+      "status": "ok",
+      "result": {
+        "entries": 10,
+        "operations": [
+          "chat",
+          "enable",
+          "generate",
+          "models",
+          "test"
+        ]
+      },
+      "requests": 0,
+      "latency_ms": 5
+    }
+  ],
+  "summary": {
+    "ok": 5,
+    "failed": 6,
+    "skipped": 0
+  }
+}

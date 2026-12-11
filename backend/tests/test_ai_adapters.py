@@ -569,3 +569,10 @@ def test_reachability_error_body_is_read_for_message(monkeypatch: pytest.MonkeyP
                              kind="custom_server", params=AiParams(retries=0))
     res = asyncio.run(adapter.validate_connection("m", False))
     assert res.status == "provider_error" and "bad gateway" in (res.stages[0].detail or "")
+
+
+def test_payment_required_is_explained() -> None:
+    from blockcode.ai.providers.base import status_from_response
+
+    err = status_from_response(httpx.Response(402, json={"message": "You need a subscription"}), model_context=True)
+    assert err.status == "provider_error" and "402" in str(err) and "тарифа" in str(err)
