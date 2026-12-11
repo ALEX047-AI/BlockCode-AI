@@ -1,0 +1,58 @@
+part,metric,project,n,unit,median,p95,min,max,note,run_at
+api,put_file,small,10,ms,4.53,6.1,4.02,6.47,каждый файл проекта,2026-12-11T20:01:14
+api,analyze_and_store_upg,small,10,ms,14.91,17.19,12.33,17.86,,2026-12-11T20:01:14
+api,get_graph,small,10,ms,5.62,6.02,5.11,6.09,,2026-12-11T20:01:14
+api,open_project,small,10,ms,18.79,20.86,16.6,21.8,open + project + files + content + graph,2026-12-11T20:01:14
+api,python_to_blocks,small,10,ms,8.84,9.82,8.17,9.88,,2026-12-11T20:01:14
+api,blocks_to_python,small,10,ms,4.05,4.86,3.64,5.08,,2026-12-11T20:01:14
+api,export_bcproj_zip,small,10,ms,10.94,11.46,10.59,11.52,,2026-12-11T20:01:14
+api,export_bytes,small,1,B,20358,20358,20358,20358,,2026-12-11T20:01:14
+api,import_bcproj_zip,small,10,ms,19.43,45.29,17.74,63.8,,2026-12-11T20:01:14
+api,restore_revision,small,10,ms,4.2,5.03,3.37,5.26,откат 8 изменённых файлов,2026-12-11T20:01:14
+api,put_file,medium,56,ms,3.87,4.75,3.06,5.39,каждый файл проекта,2026-12-11T20:01:14
+api,analyze_and_store_upg,medium,10,ms,322.51,388.11,297.99,391.88,,2026-12-11T20:01:14
+api,get_graph,medium,10,ms,68.55,92.47,58.89,103.31,,2026-12-11T20:01:14
+api,open_project,medium,10,ms,108.03,128.89,85.22,141.94,open + project + files + content + graph,2026-12-11T20:01:14
+api,python_to_blocks,medium,10,ms,13.77,34.85,11.27,51.14,,2026-12-11T20:01:14
+api,blocks_to_python,medium,10,ms,5.08,5.89,4.5,6.01,,2026-12-11T20:01:14
+api,export_bcproj_zip,medium,10,ms,152.71,165.85,134.4,168.38,,2026-12-11T20:01:14
+api,export_bytes,medium,1,B,194678,194678,194678,194678,,2026-12-11T20:01:14
+api,import_bcproj_zip,medium,10,ms,405.52,479.01,362.86,487.29,,2026-12-11T20:01:14
+api,restore_revision,medium,10,ms,5.3,5.95,3.69,6.1,откат 10 изменённых файлов,2026-12-11T20:01:14
+api,put_file,large,551,ms,4.12,5.69,2.83,47.21,каждый файл проекта,2026-12-11T20:01:14
+api,analyze_and_store_upg,large,10,ms,4368.99,4676.7,3931.13,4767.43,,2026-12-11T20:01:14
+api,get_graph,large,10,ms,989.97,1088.94,786.13,1093.24,,2026-12-11T20:01:14
+api,open_project,large,10,ms,1203.13,1343.85,943.42,1367.86,open + project + files + content + graph,2026-12-11T20:01:14
+api,python_to_blocks,large,10,ms,14.58,16.87,12.61,17.86,,2026-12-11T20:01:14
+api,blocks_to_python,large,10,ms,6.12,7.3,5.76,7.9,,2026-12-11T20:01:14
+api,export_bcproj_zip,large,10,ms,1590.13,1717.58,1436.86,1753.95,,2026-12-11T20:01:14
+api,export_bytes,large,1,B,1903663,1903663,1903663,1903663,,2026-12-11T20:01:14
+api,import_bcproj_zip,large,10,ms,5762.42,6013.64,5287.82,6035.59,,2026-12-11T20:01:14
+api,restore_revision,large,10,ms,15.21,17.86,12.58,18.13,откат 10 изменённых файлов,2026-12-11T20:01:14
+api,backend_rss_final,all,1,MiB,425.3,425.3,425.3,425.3,,2026-12-11T20:01:14
+api,backend_rss_peak,all,1,MiB,641.3,641.3,641.3,641.3,,2026-12-11T20:01:14
+inprocess,analyze_project,small,10,ms,6.33,6.74,6.18,6.85,,2026-12-11T20:01:14
+inprocess,python_to_blocks_all_files,small,10,ms,12.86,14.36,12.56,14.51,,2026-12-11T20:01:14
+inprocess,blocks_to_python_all_files,small,10,ms,1.07,1.16,1.02,1.16,,2026-12-11T20:01:14
+inprocess,analyze_project,medium,10,ms,216.97,254.41,205.29,256.48,,2026-12-11T20:01:14
+inprocess,python_to_blocks_all_files,medium,10,ms,423.25,439.92,388.81,440.87,,2026-12-11T20:01:14
+inprocess,blocks_to_python_all_files,medium,10,ms,40.12,68.59,36.89,85.2,,2026-12-11T20:01:14
+inprocess,analyze_project,large,10,ms,3258.17,3434.29,2869.3,3477.92,,2026-12-11T20:01:14
+inprocess,python_to_blocks_all_files,large,10,ms,4899.14,5422.49,4350.68,5567.5,,2026-12-11T20:01:14
+inprocess,blocks_to_python_all_files,large,10,ms,436.79,670.17,400.94,842.95,,2026-12-11T20:01:14
+ui,open_project_ui,small,10,ms,339.66,555.01,249.16,561.87,,2026-12-11T20:01:14
+ui,graph_render_ui,small,10,ms,441.98,493.2,413.76,502.05,,2026-12-11T20:01:14
+ui,js_heap_used,small,3,MiB,8.58,8.76,8.57,8.78,,2026-12-11T20:01:14
+ui,open_project_ui,medium,10,ms,532.27,607.77,457.56,614.71,,2026-12-11T20:01:14
+ui,graph_render_ui,medium,10,ms,950.14,994.17,917.92,1016.81,,2026-12-11T20:01:14
+ui,js_heap_used,medium,3,MiB,13,13.04,13,13.04,,2026-12-11T20:01:14
+ui,open_project_ui,large,10,ms,6234.46,7733.38,3185.74,7741.87,,2026-12-11T20:01:14
+ui,graph_render_ui,large,10,ms,3092.61,3254.73,3016.77,3309,,2026-12-11T20:01:14
+ui,js_heap_used,large,3,MiB,37.15,37.22,36.98,37.23,,2026-12-11T20:01:14
+ui,monaco_input_latency,small,140,ms,18.75,31.33,10.8,35.5,,2026-12-11T20:01:14
+ui,studio_switch_blocks,small,10,ms,173.66,207.4,134.54,208.02,,2026-12-11T20:01:14
+ui,studio_switch_map,small,10,ms,195.97,249.36,159.22,273.42,,2026-12-11T20:01:14
+ui,studio_switch_exec,small,10,ms,99.1,128.46,72.18,129.48,,2026-12-11T20:01:14
+ui,studio_switch_agents,small,10,ms,105.89,135.61,70.18,135.82,,2026-12-11T20:01:14
+ui,studio_switch_app,small,10,ms,97.97,128.78,82.62,131.4,,2026-12-11T20:01:14
+ui,studio_switch_code,small,10,ms,136.2,152.51,118.19,153.93,,2026-12-11T20:01:14

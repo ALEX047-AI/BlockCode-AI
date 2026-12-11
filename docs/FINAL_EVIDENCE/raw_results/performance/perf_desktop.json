@@ -1,0 +1,55 @@
+{
+ "part": "desktop",
+ "run_at": "2026-12-11T20:20:04",
+ "repeats": 10,
+ "warmup": 1,
+ "seed": 20261211,
+ "wall_s": 35.0,
+ "build_s": 25.6,
+ "build_runs": 1,
+ "onedir_bytes": 90119526,
+ "onedir_files": 364,
+ "archive": "BlockCode-AI-2.0.0-rc.1-linux-x64.zip",
+ "archive_bytes": 35111845,
+ "pyinstaller": "6.22.3",
+ "time_to_health_ms": {
+  "n": 10,
+  "unit": "ms",
+  "median": 620.87,
+  "p95": 704.08,
+  "min": 576.49,
+  "max": 740.73,
+  "samples": [
+   617.08,
+   593.78,
+   637.82,
+   624.66,
+   583.3,
+   740.73,
+   603.27,
+   659.29,
+   647.29,
+   576.49
+  ]
+ },
+ "rss_after_ready_mib": {
+  "n": 10,
+  "unit": "MiB",
+  "median": 74.59,
+  "p95": 74.61,
+  "min": 74.49,
+  "max": 74.61,
+  "samples": [
+   74.59,
+   74.6,
+   74.59,
+   74.49,
+   74.61,
+   74.51,
+   74.61,
+   74.6,
+   74.59,
+   74.57
+  ]
+ }
+}

@@ -1,0 +1,336 @@
+{
+  "experiment": "7. Производительность",
+  "tag": "baseline",
+  "environment": {
+    "captured_at": "2026-12-11T20:41:54+00:00",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "BogoMIPS": "4200.00",
+      "Hypervisor vendor": "KVM",
+      "L1d cache": "192 KiB (4 instances)",
+      "L2 cache": "8 MiB (4 instances)",
+      "L3 cache": "260 MiB (1 instance)"
+    },
+    "cpu_count_os": 4,
+    "ram_total_mib": 16087,
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.44-fc-v1523",
+    "python": "3.13.18",
+    "python_impl": "CPython",
+    "packages": {
+      "pydantic": "2.14.4",
+      "fastapi": "0.166.0",
+      "starlette": "1.10.0",
+      "httpx": "0.29.0",
+      "pytest": "9.2.0"
+    },
+    "git_head": "3b77daf",
+    "product_code_modified_vs_head": false
+  },
+  "analyzer": {
+    "analyzer_module": "/tmp/bc-research-baseline-c8956f8/backend/blockcode",
+    "repeats": 5,
+    "rows": [
+      {
+        "set": "synthetic/10",
+        "files": 11,
+        "lines": 824,
+        "nodes": 279,
+        "edges": 560,
+        "time_ms": {
+          "n": 5,
+          "median": 37.6085,
+          "q1": 35.2831,
+          "q3": 39.7672,
+          "iqr": 4.4841,
+          "min": 33.8294,
+          "max": 42.4283
+        },
+        "lines_per_s": 21910
+      },
+      {
+        "set": "synthetic/50",
+        "files": 52,
+        "lines": 4306,
+        "nodes": 1442,
+        "edges": 3242,
+        "time_ms": {
+          "n": 5,
+          "median": 605.1815,
+          "q1": 571.6318,
+          "q3": 626.0161,
+          "iqr": 54.3843,
+          "min": 536.5523,
+          "max": 628.3414
+        },
+        "lines_per_s": 7115
+      },
+      {
+        "set": "synthetic/100",
+        "files": 104,
+        "lines": 8660,
+        "nodes": 2898,
+        "edges": 6596,
+        "time_ms": {
+          "n": 5,
+          "median": 2659.6365,
+          "q1": 2583.7619,
+          "q3": 2661.4381,
+          "iqr": 77.6762,
+          "min": 2376.9989,
+          "max": 2687.3027
+        },
+        "lines_per_s": 3256
+      },
+      {
+        "set": "synthetic/500",
+        "files": 520,
+        "lines": 43492,
+        "nodes": 14546,
+        "edges": 33428,
+        "time_ms": {
+          "n": 5,
+          "median": 77188.6304,
+          "q1": 76777.3064,
+          "q3": 77685.4577,
+          "iqr": 908.1513,
+          "min": 75910.6156,
+          "max": 78215.1151
+        },
+        "lines_per_s": 563
+      },
+      {
+        "set": "backend/blockcode",
+        "files": 81,
+        "lines": 22838,
+        "nodes": 6690,
+        "edges": 11965,
+        "diagnostics": 2,
+        "time_ms": {
+          "n": 5,
+          "median": 12196.4822,
+          "q1": 12116.9151,
+          "q3": 12218.756,
+          "iqr": 101.8409,
+          "min": 12047.9199,
+          "max": 12242.472
+        },
+        "lines_per_s": 1873
+      },
+      {
+        "set": "stdlib/json",
+        "files": 5,
+        "lines": 1343,
+        "nodes": 207,
+        "edges": 278,
+        "diagnostics": 0,
+        "time_ms": {
+          "n": 5,
+          "median": 31.5693,
+          "q1": 30.5429,
+          "q3": 32.7,
+          "iqr": 2.1571,
+          "min": 30.222,
+          "max": 33.6674
+        },
+        "lines_per_s": 42541
+      },
+      {
+        "set": "stdlib/email",
+        "files": 29,
+        "lines": 10542,
+        "nodes": 2152,
+        "edges": 3385,
+        "diagnostics": 1,
+        "time_ms": {
+          "n": 5,
+          "median": 927.9856,
+          "q1": 863.503,
+          "q3": 936.1791,
+          "iqr": 72.6761,
+          "min": 842.6515,
+          "max": 960.5411
+        },
+        "lines_per_s": 11360
+      },
+      {
+        "set": "stdlib/asyncio",
+        "files": 33,
+        "lines": 14902,
+        "nodes": 3934,
+        "edges": 5329,
+        "diagnostics": 1,
+        "time_ms": {
+          "n": 5,
+          "median": 2563.9036,
+          "q1": 2502.9064,
+          "q3": 2610.9882,
+          "iqr": 108.0818,
+          "min": 2331.0357,
+          "max": 2764.6424
+        },
+        "lines_per_s": 5812
+      },
+      {
+        "set": "stdlib/json+email+asyncio+http+unittest+logging",
+        "files": 88,
+        "lines": 44692,
+        "nodes": 10142,
+        "edges": 14593,
+        "diagnostics": 3,
+        "time_ms": {
+          "n": 5,
+          "median": 19199.6992,
+          "q1": 19008.4508,
+          "q3": 19213.1502,
+          "iqr": 204.6994,
+          "min": 18983.0237,
+          "max": 19249.1535
+        },
+        "lines_per_s": 2328
+      }
+    ],
+    "wall_s": 690.6
+  },
+  "blocks": {
+    "repeats": 5,
+    "rows": [
+      {
+        "set": "backend/blockcode",
+        "files": 81,
+        "lines": 22838,
+        "py2blocks_total_ms": {
+          "n": 5,
+          "median": 7209.3161,
+          "q1": 7091.4759,
+          "q3": 7525.8928,
+          "iqr": 434.4169,
+          "min": 6481.6756,
+          "max": 7598.3266
+        },
+        "blocks2py_total_ms": {
+          "n": 5,
+          "median": 199.6305,
+          "q1": 194.0694,
+          "q3": 207.0854,
+          "iqr": 13.016,
+          "min": 177.5238,
+          "max": 287.7468
+        },
+        "py2blocks_lines_per_s": 3168,
+        "largest_files": [
+          {
+            "file": "blockcode/core/interpreter.py",
+            "lines": 2587,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 1920.4454,
+              "q1": 1777.8169,
+              "q3": 2017.6707,
+              "iqr": 239.8538,
+              "min": 1644.0882,
+              "max": 2056.9086
+            }
+          },
+          {
+            "file": "blockcode/storage/projects.py",
+            "lines": 1224,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 472.2584,
+              "q1": 468.4582,
+              "q3": 472.6946,
+              "iqr": 4.2364,
+              "min": 460.9376,
+              "max": 570.1749
+            }
+          },
+          {
+            "file": "blockcode/storage/archive.py",
+            "lines": 1046,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 509.1949,
+              "q1": 491.1538,
+              "q3": 520.4881,
+              "iqr": 29.3343,
+              "min": 419.0801,
+              "max": 561.1014
+            }
+          }
+        ]
+      },
+      {
+        "set": "stdlib/json+email+asyncio",
+        "files": 67,
+        "lines": 26787,
+        "py2blocks_total_ms": {
+          "n": 5,
+          "median": 4229.2366,
+          "q1": 4173.3329,
+          "q3": 4287.4028,
+          "iqr": 114.0699,
+          "min": 3955.4816,
+          "max": 4603.7153
+        },
+        "blocks2py_total_ms": {
+          "n": 5,
+          "median": 159.2601,
+          "q1": 158.9237,
+          "q3": 167.6957,
+          "iqr": 8.772,
+          "min": 158.0801,
+          "max": 172.0199
+        },
+        "py2blocks_lines_per_s": 6334,
+        "largest_files": [
+          {
+            "file": "email/_header_value_parser.py",
+            "lines": 3165,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 2200.2657,
+              "q1": 1842.8897,
+              "q3": 2200.7587,
+              "iqr": 357.869,
+              "min": 1815.8809,
+              "max": 2249.518
+            }
+          },
+          {
+            "file": "asyncio/base_events.py",
+            "lines": 2087,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 242.807,
+              "q1": 242.7109,
+              "q3": 247.1341,
+              "iqr": 4.4232,
+              "min": 229.3702,
+              "max": 346.8944
+            }
+          },
+          {
+            "file": "asyncio/unix_events.py",
+            "lines": 1551,
+            "py2blocks_ms": {
+              "n": 5,
+              "median": 208.247,
+              "q1": 204.2717,
+              "q3": 211.9312,
+              "iqr": 7.6595,
+              "min": 203.7448,
+              "max": 249.3725
+            }
+          }
+        ]
+      }
+    ],
+    "wall_s": 114.7
+  }
+}
