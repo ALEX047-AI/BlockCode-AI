@@ -102,10 +102,10 @@ e2e `studios-agents-app.mjs`, `full-scenario.mjs`; BC-TC-044…048, 099 — PASS
 
 ## 1.9. Известные несоответствия
 
-- Шаблон проекта «AI Code Assistant» (`storage/templates.py`, ключ `ai_agent`) кладёт в проект файл
-  `.blockcode/workflows/code_helper.json` с типами узлов в нижнем регистре (`trigger`, `restricted_code`, `llm`,
-  `output`). Agent Studio этот файл автоматически не загружает, а при импорте валидатор отвечает
-  `unknown_type` (проверено вызовом `validate_workflow`). Нужно привести файл к типам из `NODE_TYPES` (HANDOFF.md, TD-6).
+- Исправлено в OPE-005 (TD-6): файл `.blockcode/workflows/code_helper.json` шаблона «AI Code Assistant» приведён к
+  типам `NODE_TYPES` (`wf_code_helper`), а workflows из `.blockcode/workflows/*.json` шаблона загружаются в
+  Agent Studio при создании проекта (`storage/projects.apply_template_extras`). Проверка —
+  `tests/test_demo_projects.py`.
 
 # Часть 2. App Builder
 

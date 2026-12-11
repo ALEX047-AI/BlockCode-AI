@@ -16,7 +16,7 @@
 ## 1. Проекты и файлы (`routes_projects.py`, пакет `blockcode/storage`)
 | Метод и путь | Тело / параметры | Ответ |
 |---|---|---|
-| GET `/templates` | — | `Template[] {id, name, description, kind, files:int}` (id: `empty_python`, `python_calculator`, `algorithm`, `multi_file`, `ai_agent`, `web_app`, `api_service`, `calc_engine`) |
+| GET `/templates` | — | `Template[] {id, name, description, kind, files:int, demo: bool, name_en, description_en, blocks: bool, app_model: str\|null, workflows: str[]}` (id: `empty_python`, `python_calculator`, `algorithm`, `multi_file`, `architecture`, `ai_agent`, `agent_workflow`, `web_app`, `api_service`, `database_app`, `calc_engine`). OPE-005: `demo=true` — комплект демо-проектов (README.md в проекте); `app_model` — контрольная модель App Builder, `workflows` — файлы `.blockcode/workflows/*.json`; при `POST /projects` из такого шаблона модель и workflows загружаются в App Builder и Agent Studio |
 | GET `/projects` | `?query=&sort=updated|name|created|opened` | `ProjectSummary[]` |
 | POST `/projects` | `{name, template_id?, description?}` | `Project` |
 | GET `/projects/{pid}` | — | `Project` |
@@ -132,6 +132,7 @@ UPG — `blockcode/core/upg.py` (схема `upg/1.1`). Вклады: `static_an
 | POST `/projects/{pid}/app/export/check` | — | `{ok, checks: [{id, status, message}]}` |
 | POST `/projects/{pid}/app/export` | — | `application/zip` |
 | POST `/projects/{pid}/app/write` | — | `Changeset` (origin `app_builder`, генерированные файлы в `app/`) |
+LogicSpec — `{steps: [{op, ...}]}`, операции: `validate_non_empty`, `validate_max_length`, `validate_range`, `validate_pattern` (OPE-005), `arith_eval`, `insert`, `list`, `get`, `delete`, `db_health`, `return`, `return_expression` (`appbuilder/logic.py`). Маршрут CRUD `update` с методом PATCH принимает частичное тело `{Entity}Update` (все поля необязательны, `null` для обязательных полей → 422), PUT — полное тело `{Entity}Create`.
 `AppModel {version: 1, name, ui: {pages: [{id, name, route, root: UiNode}]}, backend: {services: [{id, name, functions: [{id, name, params: [{name, type}], returns, logic: LogicSpec, description}]}]}, api: {routes: [{id, method, path, summary, params: [{name, location: "path"|"query", type, required}], request_model?, response_model?, errors: [{status, description}], handler: {kind: "crud"|"service", entity?, op?, service_id?, function_id?}}]}, db: {entities: [{id, name, table, fields: [{name, type: "uuid"|"int"|"float"|"text"|"bool"|"datetime", primary_key, nullable, unique, default?, foreign_key?: {entity, field}}]}]}}`.
 `UiNode {id, type: Container|Text|Heading|Button|Input|Textarea|Select|Checkbox|Image|Card|Table|Form|Navigation, props: {}, style: {}, events: {on_click?: {action: "call_api"|"navigate"|"set_text", route_id?, target?}}, responsive?: {}, children: UiNode[]}`.
 
