@@ -323,7 +323,10 @@ class BaseAdapter:
             try:
                 resp = await client.send(client.build_request("GET", url, headers={"User-Agent": "BlockCode-AI/2.0"}),
                                          stream=True)
-                await resp.aclose()  # для проверки доступности тело не нужно
+                if resp.status_code < 300:
+                    await resp.aclose()  # для проверки доступности тело успешного ответа не нужно
+                else:
+                    resp = await read_limited(resp)  # тело ошибки — для понятного сообщения
             except (httpx.HTTPError, OSError) as exc:
                 raise self.normalize_error(exc) from None
             if 300 <= resp.status_code < 400:

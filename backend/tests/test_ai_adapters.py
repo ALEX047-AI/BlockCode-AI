@@ -557,3 +557,15 @@ def test_parse_proposals_formats() -> None:
     proposals = parse_proposals(text)
     assert proposals == [{"path": "main.py", "content": "print('a')\n"},
                          {"path": "utils/helpers.py", "content": "def f():\n    return 1\n"}]
+
+
+def test_reachability_error_body_is_read_for_message(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Регрессия OPE-005: 5xx на этапе reachability даёт provider_error с текстом, а не исключение."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(502, json={"error": {"message": "bad gateway"}})
+
+    monkeypatch.setattr(pbase, "_transport_override", httpx.MockTransport(handler))
+    adapter = create_adapter("openai_compatible", base_url="https://llm.example.org/v1", api_key=None,
+                             kind="custom_server", params=AiParams(retries=0))
+    res = asyncio.run(adapter.validate_connection("m", False))
+    assert res.status == "provider_error" and "bad gateway" in (res.stages[0].detail or "")

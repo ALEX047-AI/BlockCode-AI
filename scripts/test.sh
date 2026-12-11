@@ -39,14 +39,15 @@ run_frontend() {
 run_e2e() {
   [ -f "$ROOT/frontend/dist/index.html" ] || (cd "$ROOT/frontend" && npx vite build)
   local port=8781 failed=0
-  for script in foundation-smoke studios-code-blocks studios-map-exec studios-agents-app ai mobile-tablet full-scenario visual-qa; do
+  for script in foundation-smoke studios-code-blocks studios-map-exec studios-agents-app ai mobile-tablet full-scenario visual-qa \
+      appbuilder-apps aicm-providers; do
     local data; data="$(mktemp -d)"
     BLOCKCODE_DATA_DIR="$data" BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATIC_DIR="$ROOT/frontend/dist" \
       "$PY" -m uvicorn blockcode.api.app:app --host 127.0.0.1 --port "$port" --log-level warning &
     local pid=$!
     for _ in $(seq 1 50); do curl -fs "http://127.0.0.1:$port/api/health" >/dev/null 2>&1 && break; sleep 0.2; done
     say "E2E: $script"
-    if ! (cd "$ROOT/frontend" && BC_URL="http://127.0.0.1:$port" node "e2e/$script.mjs"); then failed=1; fi
+    if ! (cd "$ROOT/frontend" && BC_URL="http://127.0.0.1:$port" BC_PYTHON="$PY" node "e2e/$script.mjs"); then failed=1; fi
     kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true
     rm -rf "$data"
   done
