@@ -20,14 +20,14 @@
       "ok": false
     },
     "D3": {
-      "files_100_s": 3.333,
-      "files_200_s": 12.74,
-      "ratio_200_to_100": 3.82
+      "files_100_s": 2.598,
+      "files_200_s": 10.815,
+      "ratio_200_to_100": 4.16
     },
     "D4": {
       "file": "email/_header_value_parser.py",
       "lines": 3165,
-      "seconds": 3.567
+      "seconds": 2.094
     },
     "D5": {
       "detected": [],
@@ -35,7 +35,7 @@
     }
   },
   "current": {
-    "blockcode_path": "/home/user/blockcode-ai/backend/blockcode",
+    "blockcode_path": "/home/user/wt-perf/backend/blockcode",
     "D1": {
       "statement_blocks": [
         "variables_set"
@@ -55,14 +55,14 @@
       "ok": true
     },
     "D3": {
-      "files_100_s": 0.744,
-      "files_200_s": 1.19,
-      "ratio_200_to_100": 1.6
+      "files_100_s": 0.514,
+      "files_200_s": 0.919,
+      "ratio_200_to_100": 1.79
     },
     "D4": {
       "file": "email/_header_value_parser.py",
       "lines": 3165,
-      "seconds": 0.348
+      "seconds": 0.335
     },
     "D5": {
       "detected": [

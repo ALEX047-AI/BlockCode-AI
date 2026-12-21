@@ -1,37 +1,37 @@
 {
   "baseline_commit": "c8956f8",
   "timings_s": {
-    "exp1_2_codegen_mapping": 2.2,
-    "exp3_graphs": 0.6,
+    "exp1_2_codegen_mapping": 1.8,
+    "exp3_graphs": 0.5,
     "exp3_graphs_baseline": 0.3,
-    "exp4_static_limits": 0.9,
-    "exp5_upg": 21.1,
-    "exp6_repro": 87.2,
-    "exp7_perf": 118.2,
-    "exp7_perf_baseline": 917.6,
+    "exp4_static_limits": 0.8,
+    "exp5_upg": 20.6,
+    "exp6_repro": 84.1,
+    "exp7_perf": 106.4,
+    "exp7_perf_baseline": 805.4,
     "exp8_ai_context": 0.6,
-    "exp8_ai_smoke": 0.3,
-    "defects": 22.4
+    "exp8_ai_smoke": 0.2,
+    "defects": 17.6
   },
   "environment": {
     "os": "Ubuntu 24.04.5 LTS",
     "python": "3.13.18",
     "cpu_count_os": 4,
     "ram_total_mib": 16087,
-    "git_head": "8926c00"
+    "git_head": "3b77daf"
   },
   "exp1_2_codegen_mapping": {
     "codegen": {
       "files": 84,
-      "lines": 2209,
+      "lines": 2211,
       "roundtrip_ast": 84,
       "identical_text": 68,
-      "statements": 1579,
-      "statements_in_blocks": 1521,
-      "coverage": 0.9633,
-      "statement_blocks": 1558,
-      "raw_blocks": 45,
-      "raw_share": 0.0289
+      "statements": 1581,
+      "statements_in_blocks": 1524,
+      "coverage": 0.9639,
+      "statement_blocks": 1560,
+      "raw_blocks": 44,
+      "raw_share": 0.0282
     },
     "execution": {
       "programs": 42,
@@ -48,14 +48,14 @@
       "interp_equals_cpython": 28
     },
     "mapping": {
-      "truth_statements": 1571,
-      "predicted_blocks": 1558,
-      "pairs_correct": 1557,
+      "truth_statements": 1573,
+      "predicted_blocks": 1560,
+      "pairs_correct": 1559,
       "statements_nested_in_raw": 13,
-      "src_lines_in_statements": 1682,
-      "src_line_correct": 1669,
-      "gen_lines_in_statements": 1654,
-      "gen_line_correct": 1640,
+      "src_lines_in_statements": 1684,
+      "src_line_correct": 1671,
+      "gen_lines_in_statements": 1656,
+      "gen_line_correct": 1642,
       "upg_ids": 386,
       "upg_ids_correct": 386,
       "upg_nodes_expected": 391,
@@ -70,7 +70,7 @@
       "code_to_block_gen_accuracy": 0.9915,
       "upg_id_precision": 1.0,
       "upg_id_recall": 0.9872,
-      "same_start_line_ratio": 0.824
+      "same_start_line_ratio": 0.823
     }
   },
   "exp3_graphs": {
@@ -136,12 +136,12 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 84,
+          "tp": 103,
           "fp": 0,
-          "fn": 51,
+          "fn": 32,
           "precision": 1.0,
-          "recall": 0.6222,
-          "f1": 0.7671
+          "recall": 0.763,
+          "f1": 0.8655
         }
       },
       "calls_recall_by_kind": {
@@ -151,9 +151,9 @@
           "recall": 1.0
         },
         "instance": {
-          "found": 0,
+          "found": 16,
           "total": 33,
-          "recall": 0.0
+          "recall": 0.4848
         },
         "module_attr": {
           "found": 8,
@@ -176,9 +176,9 @@
           "recall": 1.0
         },
         "super": {
-          "found": 0,
+          "found": 3,
           "total": 3,
-          "recall": 0.0
+          "recall": 1.0
         },
         "value": {
           "found": 0,
@@ -222,13 +222,13 @@
     "cases": 18,
     "totals": {
       "expected": 63,
-      "found": 30,
+      "found": 35,
       "absent": 5,
-      "absent_reported": 2,
+      "absent_reported": 1,
       "other_fp": 0,
       "dynamic_edges": 56,
       "dynamic_not_in_expected": 0,
-      "recall": 0.4762
+      "recall": 0.5556
     }
   },
   "exp5_upg": {
@@ -280,7 +280,13 @@
       "identical_across_hashseeds": 33,
       "identical_in_sandbox": 34,
       "sandbox_stdout_equals_in_process": 34,
-      "total_events_compared": 324080
+      "total_events_compared": 324420,
+      "pause_programs": 30,
+      "pause_in_process_identical": 30,
+      "pause_in_process_paused": 29,
+      "pause_sandbox_identical": 30,
+      "pause_sandbox_paused": 26,
+      "pause_ms": 30
     },
     "probes": [
       {
@@ -288,8 +294,8 @@
         "distinct_fingerprints_in_process": 1,
         "distinct_fingerprints_hashseed": 3,
         "distinct_fingerprints_sandbox": 1,
-        "stdout_seed42": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
-        "stdout_seed7": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
+        "stdout_seed42": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
+        "stdout_seed7": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
         "hashseed_stdouts": [
           "абрикос\nгруша\nбанан\nслива\nяблоко\nвишня\n",
           "абрикос\nяблоко\nгруша\nвишня\nбанан\nслива\n",
@@ -310,14 +316,14 @@
     ]
   },
   "exp7_perf": {
-    "analyzer": 56.7,
-    "blocks": 39.2,
-    "interpreter": 19.6,
-    "sandbox": 2.5
+    "analyzer": 48.5,
+    "blocks": 38.6,
+    "interpreter": 16.9,
+    "sandbox": 2.3
   },
   "exp7_perf_baseline": {
     "returncode": 0,
-    "wall_s": 917.6,
+    "wall_s": 805.4,
     "stderr_tail": ""
   },
   "exp8_ai_context": {
@@ -343,40 +349,72 @@
       "maximal": {
         "n": 14,
         "median": 455.5,
-        "q1": 415.5,
+        "q1": 415.75,
         "q3": 548.75,
-        "iqr": 133.25,
+        "iqr": 133.0,
         "min": 377,
         "max": 5335
+      }
+    },
+    "relevance_by_variant": {
+      "minimal": {
+        "cases": 14,
+        "file_recall": "14/15",
+        "line_recall_micro": 0.963,
+        "line_precision_micro": 0.3562,
+        "cases_all_relevant_lines_sent": 13,
+        "extra_files_sent": 0,
+        "run_sent": 0,
+        "error_line_in_run": 0
+      },
+      "case": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3462,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
+      },
+      "maximal": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3375,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
       }
     },
     "by_variant_build_ms": {
       "minimal": {
         "n": 14,
-        "median": 0.091,
-        "q1": 0.0794,
-        "q3": 0.0983,
-        "iqr": 0.0189,
-        "min": 0.0761,
-        "max": 0.1281
+        "median": 0.1006,
+        "q1": 0.0887,
+        "q3": 0.1051,
+        "iqr": 0.0164,
+        "min": 0.0718,
+        "max": 0.1591
       },
       "case": {
         "n": 14,
-        "median": 0.2751,
-        "q1": 0.1948,
-        "q3": 0.7185,
-        "iqr": 0.5237,
-        "min": 0.175,
-        "max": 2.841
+        "median": 0.2605,
+        "q1": 0.1922,
+        "q3": 0.5134,
+        "iqr": 0.3212,
+        "min": 0.166,
+        "max": 2.654
       },
       "maximal": {
         "n": 14,
-        "median": 1.0412,
-        "q1": 0.7246,
-        "q3": 1.325,
-        "iqr": 0.6005,
-        "min": 0.5303,
-        "max": 3.5473
+        "median": 0.8436,
+        "q1": 0.6774,
+        "q3": 0.971,
+        "iqr": 0.2936,
+        "min": 0.5752,
+        "max": 3.2029
       }
     },
     "dataset_ok": "14/14",
@@ -441,14 +479,14 @@
         "ok": false
       },
       "D3": {
-        "files_100_s": 3.333,
-        "files_200_s": 12.74,
-        "ratio_200_to_100": 3.82
+        "files_100_s": 2.598,
+        "files_200_s": 10.815,
+        "ratio_200_to_100": 4.16
       },
       "D4": {
         "file": "email/_header_value_parser.py",
         "lines": 3165,
-        "seconds": 3.567
+        "seconds": 2.094
       },
       "D5": {
         "detected": [],
@@ -456,7 +494,7 @@
       }
     },
     "current": {
-      "blockcode_path": "/home/user/blockcode-ai/backend/blockcode",
+      "blockcode_path": "/home/user/wt-perf/backend/blockcode",
       "D1": {
         "statement_blocks": [
           "variables_set"
@@ -476,14 +514,14 @@
         "ok": true
       },
       "D3": {
-        "files_100_s": 0.744,
-        "files_200_s": 1.19,
-        "ratio_200_to_100": 1.6
+        "files_100_s": 0.514,
+        "files_200_s": 0.919,
+        "ratio_200_to_100": 1.79
       },
       "D4": {
         "file": "email/_header_value_parser.py",
         "lines": 3165,
-        "seconds": 0.348
+        "seconds": 0.335
       },
       "D5": {
         "detected": [

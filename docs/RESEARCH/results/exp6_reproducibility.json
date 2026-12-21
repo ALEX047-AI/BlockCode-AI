@@ -7,7 +7,13 @@
     "identical_across_hashseeds": 33,
     "identical_in_sandbox": 34,
     "sandbox_stdout_equals_in_process": 34,
-    "total_events_compared": 324080
+    "total_events_compared": 324420,
+    "pause_programs": 30,
+    "pause_in_process_identical": 30,
+    "pause_in_process_paused": 29,
+    "pause_sandbox_identical": 30,
+    "pause_sandbox_paused": 26,
+    "pause_ms": 30
   },
   "probes": [
     {
@@ -25,8 +31,12 @@
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
       "sandbox_stdout_equals_in_process": false,
-      "stdout_seed42": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
-      "stdout_seed7": "вишня\nяблоко\nбанан\nабрикос\nгруша\nслива\n",
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true,
+      "stdout_seed42": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
+      "stdout_seed7": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
       "hashseed_stdouts": [
         "абрикос\nгруша\nбанан\nслива\nяблоко\nвишня\n",
         "абрикос\nяблоко\nгруша\nвишня\nбанан\nслива\n",
@@ -48,6 +58,10 @@
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
       "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 0,
+      "pause_sandbox_matches": true,
       "stdout_seed42": "[82, 15, 4, 95, 36]\n0.24489185380347622\n",
       "stdout_seed7": "[42, 20, 51, 84, 7]\n0.07243628666754276\n",
       "hashseed_stdouts": [
@@ -70,7 +84,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 0,
+      "pause_sandbox_matches": true
     },
     {
       "program": "fixture/exceptions",
@@ -134,7 +152,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 0,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 0,
+      "pause_sandbox_matches": true
     },
     {
       "program": "fixture/variables_math",
@@ -150,7 +172,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/empty_python",
@@ -166,7 +192,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 0,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/python_calculator",
@@ -182,13 +212,17 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/algorithm",
       "status": "ok",
-      "events": 737,
-      "steps": 487,
+      "events": 754,
+      "steps": 497,
       "events_truncated": false,
       "runs": 20,
       "distinct_fingerprints_in_process": 1,
@@ -198,7 +232,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/multi_file",
@@ -214,7 +252,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/ai_agent",
@@ -230,7 +272,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "template/calc_engine",
@@ -246,7 +292,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p01_gcd_lcm",
@@ -262,7 +312,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p02_primes_sieve",
@@ -278,7 +332,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p03_fibonacci_memo",
@@ -310,7 +368,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p05_binary_search_tree",
@@ -326,7 +388,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p06_stack_queue",
@@ -342,7 +408,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p07_bank_account",
@@ -358,7 +428,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p08_matrix",
@@ -374,7 +448,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p09_text_stats",
@@ -390,7 +468,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p10_roman_numerals",
@@ -406,7 +488,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p11_shapes_polymorphism",
@@ -422,7 +508,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p12_random_walk",
@@ -438,7 +528,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p13_exceptions_chain",
@@ -454,7 +548,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p14_graph_bfs_dfs",
@@ -470,7 +568,11 @@
       "hashseed_matches_in_process": false,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p15_bisection_newton",
@@ -486,7 +588,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p16_vending_state_machine",
@@ -502,7 +608,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p17_statistics_report",
@@ -518,7 +628,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "own/p18_hanoi",
@@ -534,7 +648,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "project/mm_cycles",
@@ -550,7 +668,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 0,
+      "pause_sandbox_matches": true
     },
     {
       "program": "project/mm_geometry",
@@ -566,7 +688,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "project/mm_library",
@@ -582,7 +708,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     },
     {
       "program": "project/mm_pipeline",
@@ -598,7 +728,11 @@
       "hashseed_matches_in_process": true,
       "sandbox_runs": 5,
       "distinct_fingerprints_sandbox": 1,
-      "sandbox_stdout_equals_in_process": true
+      "sandbox_stdout_equals_in_process": true,
+      "pause_in_process_pauses": 1,
+      "pause_in_process_matches": true,
+      "pause_sandbox_pauses": 1,
+      "pause_sandbox_matches": true
     }
   ],
   "limits": {
@@ -608,6 +742,7 @@
     "max_output_chars": 65536,
     "max_depth": 64,
     "max_collection": 100000,
-    "memory_mb": 512
+    "memory_mb": 512,
+    "max_pause_s": 120
   }
 }

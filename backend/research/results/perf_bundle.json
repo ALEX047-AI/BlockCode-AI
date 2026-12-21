@@ -1,0 +1,1343 @@
+{
+ "part": "bundle",
+ "run_at": "2026-12-11T20:09:53",
+ "repeats": 10,
+ "warmup": 1,
+ "seed": 20261211,
+ "wall_s": 0.6,
+ "dist": "frontend/dist",
+ "gzip": "zlib, уровень 6",
+ "totals": {
+  "all": {
+   "files": 241,
+   "bytes": 21666162,
+   "gzip_bytes": 6019185
+  },
+  "js": {
+   "files": 149,
+   "bytes": 20280455,
+   "gzip_bytes": 5160077
+  },
+  "css": {
+   "files": 16,
+   "bytes": 521656,
+   "gzip_bytes": 88293
+  },
+  "initial": {
+   "files": 5,
+   "bytes": 1244636,
+   "gzip_bytes": 328960
+  }
+ },
+ "largest_js": [
+  {
+   "file": "assets/ts.worker-6C4636xT.js",
+   "bytes": 6963023,
+   "gzip_bytes": 1496368
+  },
+  {
+   "file": "assets/monaco--O8Fb4Rn.js",
+   "bytes": 4147004,
+   "gzip_bytes": 1046152
+  },
+  {
+   "file": "assets/elk-worker.min-CrqHDrIe.js",
+   "bytes": 1634903,
+   "gzip_bytes": 476014
+  },
+  {
+   "file": "assets/elk.bundled-taHo6gyw.js",
+   "bytes": 1465100,
+   "gzip_bytes": 446859
+  },
+  {
+   "file": "assets/css.worker-nWQAViWU.js",
+   "bytes": 1115227,
+   "gzip_bytes": 252274
+  },
+  {
+   "file": "assets/index-D21s2VXd.js",
+   "bytes": 1028057,
+   "gzip_bytes": 293346
+  },
+  {
+   "file": "assets/blocks-DBZi-NiP.js",
+   "bytes": 992704,
+   "gzip_bytes": 258355
+  },
+  {
+   "file": "assets/html.worker-D63v4V74.js",
+   "bytes": 780462,
+   "gzip_bytes": 202221
+  },
+  {
+   "file": "assets/json.worker-DiHcrKWG.js",
+   "bytes": 470270,
+   "gzip_bytes": 134553
+  },
+  {
+   "file": "assets/editor.worker-9yALF1G_.js",
+   "bytes": 341280,
+   "gzip_bytes": 99025
+  },
+  {
+   "file": "assets/dist-BAtrmfdH.js",
+   "bytes": 247437,
+   "gzip_bytes": 83935
+  },
+  {
+   "file": "assets/app-IQJtX0jq.js",
+   "bytes": 110965,
+   "gzip_bytes": 31193
+  },
+  {
+   "file": "assets/agents-_-XzvAz4.js",
+   "bytes": 66531,
+   "gzip_bytes": 20555
+  },
+  {
+   "file": "assets/exec-kyLTW0Xa.js",
+   "bytes": 51424,
+   "gzip_bytes": 15638
+  },
+  {
+   "file": "assets/arch-wBsEx5ZH.js",
+   "bytes": 50885,
+   "gzip_bytes": 16218
+  }
+ ],
+ "initial_files": [
+  {
+   "file": "assets/index-D21s2VXd.js",
+   "bytes": 1028057,
+   "gzip_bytes": 293346
+  },
+  {
+   "file": "assets/index-DhVRaBAB.css",
+   "bytes": 214443,
+   "gzip_bytes": 34614
+  },
+  {
+   "file": "favicon.svg",
+   "bytes": 479,
+   "gzip_bytes": 240
+  },
+  {
+   "file": "icons/apple-touch-icon.png",
+   "bytes": 728,
+   "gzip_bytes": 387
+  },
+  {
+   "file": "manifest.webmanifest",
+   "bytes": 929,
+   "gzip_bytes": 373
+  }
+ ],
+ "files": [
+  {
+   "file": "assets/AccountPage-CnnK-VNR.js",
+   "bytes": 5504,
+   "gzip_bytes": 1916
+  },
+  {
+   "file": "assets/Ai-B-XdGTcC.js",
+   "bytes": 22686,
+   "gzip_bytes": 6979
+  },
+  {
+   "file": "assets/AuthPages-CnlSsXJb.js",
+   "bytes": 7153,
+   "gzip_bytes": 2167
+  },
+  {
+   "file": "assets/Blocks-5ZJfk9k3.js",
+   "bytes": 22797,
+   "gzip_bytes": 7703
+  },
+  {
+   "file": "assets/Code-CpLVs4Cz.js",
+   "bytes": 18759,
+   "gzip_bytes": 6537
+  },
+  {
+   "file": "assets/CodeView-DxysM3My.js",
+   "bytes": 503,
+   "gzip_bytes": 364
+  },
+  {
+   "file": "assets/Exec-H54JcbMH.js",
+   "bytes": 7763,
+   "gzip_bytes": 2823
+  },
+  {
+   "file": "assets/Inbox-Cpkr-o8E.js",
+   "bytes": 3957,
+   "gzip_bytes": 1644
+  },
+  {
+   "file": "assets/MapScreen-DWEsV1NJ.js",
+   "bytes": 9124,
+   "gzip_bytes": 3402
+  },
+  {
+   "file": "assets/MobileShell-CkCzfG9H.js",
+   "bytes": 36312,
+   "gzip_bytes": 12443
+  },
+  {
+   "file": "assets/MobileShell-DEX4DPkv.css",
+   "bytes": 14240,
+   "gzip_bytes": 2967
+  },
+  {
+   "file": "assets/MonacoBody-D4ILvZjB.js",
+   "bytes": 871,
+   "gzip_bytes": 567
+  },
+  {
+   "file": "assets/MonacoDiff-DeDzSyCt.js",
+   "bytes": 739,
+   "gzip_bytes": 463
+  },
+  {
+   "file": "assets/Preview-CRVuSmKW.js",
+   "bytes": 2023,
+   "gzip_bytes": 921
+  },
+  {
+   "file": "assets/Projects-kQFDEHil.js",
+   "bytes": 8208,
+   "gzip_bytes": 2728
+  },
+  {
+   "file": "assets/TabletShell-C-vZoF3A.js",
+   "bytes": 12142,
+   "gzip_bytes": 4477
+  },
+  {
+   "file": "assets/TabletShell-CqmEdSoh.css",
+   "bytes": 4445,
+   "gzip_bytes": 1131
+  },
+  {
+   "file": "assets/ThemePreview-B7Q8fhh6.js",
+   "bytes": 1609,
+   "gzip_bytes": 399
+  },
+  {
+   "file": "assets/ThemePreview-Bwhey0uW.css",
+   "bytes": 885,
+   "gzip_bytes": 359
+  },
+  {
+   "file": "assets/Workflows-zOzlLERe.js",
+   "bytes": 12220,
+   "gzip_bytes": 4421
+  },
+  {
+   "file": "assets/abap-08VXUWAP.js",
+   "bytes": 11690,
+   "gzip_bytes": 5081
+  },
+  {
+   "file": "assets/agents-B9ECtVq1.css",
+   "bytes": 12271,
+   "gzip_bytes": 2645
+  },
+  {
+   "file": "assets/agents-_-XzvAz4.js",
+   "bytes": 66531,
+   "gzip_bytes": 20555
+  },
+  {
+   "file": "assets/apex-BWPQTe0t.js",
+   "bytes": 3469,
+   "gzip_bytes": 1666
+  },
+  {
+   "file": "assets/app-IQJtX0jq.js",
+   "bytes": 110965,
+   "gzip_bytes": 31193
+  },
+  {
+   "file": "assets/app-MotCU7op.css",
+   "bytes": 14944,
+   "gzip_bytes": 3099
+  },
+  {
+   "file": "assets/arch-BgOPjCja.css",
+   "bytes": 4065,
+   "gzip_bytes": 1203
+  },
+  {
+   "file": "assets/arch-wBsEx5ZH.js",
+   "bytes": 50885,
+   "gzip_bytes": 16218
+  },
+  {
+   "file": "assets/arrow-right-CijcS2r1.js",
+   "bytes": 195,
+   "gzip_bytes": 178
+  },
+  {
+   "file": "assets/azcli-Bc_sGQ0U.js",
+   "bytes": 707,
+   "gzip_bytes": 282
+  },
+  {
+   "file": "assets/bat-i0X4ZdIN.js",
+   "bytes": 1696,
+   "gzip_bytes": 814
+  },
+  {
+   "file": "assets/bicep-B5-_aFwp.js",
+   "bytes": 2367,
+   "gzip_bytes": 913
+  },
+  {
+   "file": "assets/blocks-CCUVvwLC.css",
+   "bytes": 4052,
+   "gzip_bytes": 1228
+  },
+  {
+   "file": "assets/blocks-DBZi-NiP.js",
+   "bytes": 992704,
+   "gzip_bytes": 258355
+  },
+  {
+   "file": "assets/cameligo-DMUM7wLl.js",
+   "bytes": 1975,
+   "gzip_bytes": 915
+  },
+  {
+   "file": "assets/clojure-Cm7r79vr.js",
+   "bytes": 8211,
+   "gzip_bytes": 3451
+  },
+  {
+   "file": "assets/code-DAmjJ1rG.js",
+   "bytes": 27152,
+   "gzip_bytes": 9843
+  },
+  {
+   "file": "assets/codicon-MIjLT6Vj.ttf",
+   "bytes": 154520,
+   "gzip_bytes": 75891
+  },
+  {
+   "file": "assets/coffee-Ba7i2nA0.js",
+   "bytes": 3364,
+   "gzip_bytes": 1239
+  },
+  {
+   "file": "assets/cpp-C7h46wYY.js",
+   "bytes": 4743,
+   "gzip_bytes": 1995
+  },
+  {
+   "file": "assets/csharp-BKxtCVv1.js",
+   "bytes": 4117,
+   "gzip_bytes": 1645
+  },
+  {
+   "file": "assets/csp-bTuwJoIa.js",
+   "bytes": 1278,
+   "gzip_bytes": 483
+  },
+  {
+   "file": "assets/css-DIMkf-bt.js",
+   "bytes": 4361,
+   "gzip_bytes": 1318
+  },
+  {
+   "file": "assets/css.worker-nWQAViWU.js",
+   "bytes": 1115227,
+   "gzip_bytes": 252274
+  },
+  {
+   "file": "assets/cssMode-J1KbTXgq.js",
+   "bytes": 2938,
+   "gzip_bytes": 1131
+  },
+  {
+   "file": "assets/cypher-CVaqCwHa.js",
+   "bytes": 3048,
+   "gzip_bytes": 1376
+  },
+  {
+   "file": "assets/dart-onAF5SnQ.js",
+   "bytes": 3931,
+   "gzip_bytes": 1574
+  },
+  {
+   "file": "assets/data-C58FOjq3.js",
+   "bytes": 2243,
+   "gzip_bytes": 746
+  },
+  {
+   "file": "assets/dist-BAtrmfdH.js",
+   "bytes": 247437,
+   "gzip_bytes": 83935
+  },
+  {
+   "file": "assets/dockActivate-BrF33QIH.js",
+   "bytes": 415,
+   "gzip_bytes": 316
+  },
+  {
+   "file": "assets/dockActivate-bSyOAvy0.css",
+   "bytes": 15990,
+   "gzip_bytes": 2699
+  },
+  {
+   "file": "assets/dockerfile-DZFCIeNp.js",
+   "bytes": 1728,
+   "gzip_bytes": 622
+  },
+  {
+   "file": "assets/ecl-94qehhXe.js",
+   "bytes": 4509,
+   "gzip_bytes": 2150
+  },
+  {
+   "file": "assets/editor.worker-9yALF1G_.js",
+   "bytes": 341280,
+   "gzip_bytes": 99025
+  },
+  {
+   "file": "assets/elixir-DLKbichz.js",
+   "bytes": 10212,
+   "gzip_bytes": 2498
+  },
+  {
+   "file": "assets/elk-api-DU1f0mIk.js",
+   "bytes": 4427,
+   "gzip_bytes": 1762
+  },
+  {
+   "file": "assets/elk-worker.min-CrqHDrIe.js",
+   "bytes": 1634903,
+   "gzip_bytes": 476014
+  },
+  {
+   "file": "assets/elk-worker.min-DAk8KkJV.js",
+   "bytes": 64,
+   "gzip_bytes": 84
+  },
+  {
+   "file": "assets/elk.bundled-taHo6gyw.js",
+   "bytes": 1465100,
+   "gzip_bytes": 446859
+  },
+  {
+   "file": "assets/exec-kyLTW0Xa.js",
+   "bytes": 51424,
+   "gzip_bytes": 15638
+  },
+  {
+   "file": "assets/exec-s_us1dQX.css",
+   "bytes": 10122,
+   "gzip_bytes": 2259
+  },
+  {
+   "file": "assets/execLine-CJwMpoCi.js",
+   "bytes": 262,
+   "gzip_bytes": 189
+  },
+  {
+   "file": "assets/file-plus-BLQGtbkb.js",
+   "bytes": 379,
+   "gzip_bytes": 257
+  },
+  {
+   "file": "assets/flow9-C5_-GSwl.js",
+   "bytes": 1669,
+   "gzip_bytes": 801
+  },
+  {
+   "file": "assets/folder-open-Bfrg47oQ.js",
+   "bytes": 322,
+   "gzip_bytes": 239
+  },
+  {
+   "file": "assets/format-BX1EIiUw.js",
+   "bytes": 1402,
+   "gzip_bytes": 640
+  },
+  {
+   "file": "assets/freemarker2-BYmfO-S4.js",
+   "bytes": 15544,
+   "gzip_bytes": 3856
+  },
+  {
+   "file": "assets/fsharp-C8Ef5oNN.js",
+   "bytes": 2651,
+   "gzip_bytes": 1253
+  },
+  {
+   "file": "assets/go-C-y9NEjX.js",
+   "bytes": 2350,
+   "gzip_bytes": 1085
+  },
+  {
+   "file": "assets/graph-DQMKUKNk.js",
+   "bytes": 17505,
+   "gzip_bytes": 6534
+  },
+  {
+   "file": "assets/graph-Dgsha_B4.css",
+   "bytes": 17028,
+   "gzip_bytes": 3388
+  },
+  {
+   "file": "assets/graphql-fmXr3nnJ.js",
+   "bytes": 2119,
+   "gzip_bytes": 981
+  },
+  {
+   "file": "assets/handlebars-D4gqyUWF.js",
+   "bytes": 6280,
+   "gzip_bytes": 1357
+  },
+  {
+   "file": "assets/hcl-CpzslTdj.js",
+   "bytes": 3449,
+   "gzip_bytes": 1437
+  },
+  {
+   "file": "assets/html-CHUDl4tl.js",
+   "bytes": 4512,
+   "gzip_bytes": 1145
+  },
+  {
+   "file": "assets/html.worker-D63v4V74.js",
+   "bytes": 780462,
+   "gzip_bytes": 202221
+  },
+  {
+   "file": "assets/htmlMode-DatovGtY.js",
+   "bytes": 3392,
+   "gzip_bytes": 1242
+  },
+  {
+   "file": "assets/hub-Bo4Lz9-e.css",
+   "bytes": 6307,
+   "gzip_bytes": 1354
+  },
+  {
+   "file": "assets/hub-QlYps_wC.js",
+   "bytes": 18418,
+   "gzip_bytes": 5737
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-400-normal-BTotfTJu.woff",
+   "bytes": 13512,
+   "gzip_bytes": 13484
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-400-normal-DZqxrq2p.woff2",
+   "bytes": 14800,
+   "gzip_bytes": 14823
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-500-normal-ByOcLdNv.woff",
+   "bytes": 13856,
+   "gzip_bytes": 13819
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-500-normal-CocWQlwt.woff2",
+   "bytes": 15000,
+   "gzip_bytes": 15023
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-600-normal-71GNu3SW.woff2",
+   "bytes": 15040,
+   "gzip_bytes": 15063
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-600-normal-BGq0mW3O.woff",
+   "bytes": 13888,
+   "gzip_bytes": 13854
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-400-normal-Dsrv2Tcn.woff",
+   "bytes": 10288,
+   "gzip_bytes": 10242
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-400-normal-g30qAdWV.woff2",
+   "bytes": 12148,
+   "gzip_bytes": 12171
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-500-normal-Cs5J6C77.woff2",
+   "bytes": 12308,
+   "gzip_bytes": 12331
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-500-normal-DB5PtV2g.woff",
+   "bytes": 10592,
+   "gzip_bytes": 10523
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-600-normal-Bz0x94Yp.woff",
+   "bytes": 10616,
+   "gzip_bytes": 10567
+  },
+  {
+   "file": "assets/ibm-plex-sans-cyrillic-ext-600-normal-DUMzJB7m.woff2",
+   "bytes": 12304,
+   "gzip_bytes": 12327
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-400-normal-D9ESIMu3.woff",
+   "bytes": 8760,
+   "gzip_bytes": 8705
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-400-normal-_efipK4i.woff2",
+   "bytes": 9940,
+   "gzip_bytes": 9963
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-500-normal-CuWXN6rf.woff",
+   "bytes": 9148,
+   "gzip_bytes": 9099
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-500-normal-JMMifIXV.woff2",
+   "bytes": 10376,
+   "gzip_bytes": 10399
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-600-normal-D-CqTdkO.woff",
+   "bytes": 9220,
+   "gzip_bytes": 9177
+  },
+  {
+   "file": "assets/ibm-plex-sans-greek-600-normal-DzTrcv_p.woff2",
+   "bytes": 10368,
+   "gzip_bytes": 10391
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2",
+   "bytes": 22588,
+   "gzip_bytes": 22592
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff",
+   "bytes": 22104,
+   "gzip_bytes": 21969
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2",
+   "bytes": 24184,
+   "gzip_bytes": 24173
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff",
+   "bytes": 23916,
+   "gzip_bytes": 23701
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff",
+   "bytes": 23876,
+   "gzip_bytes": 23673
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2",
+   "bytes": 24252,
+   "gzip_bytes": 24235
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-400-normal-C5H60-Va.woff2",
+   "bytes": 15980,
+   "gzip_bytes": 16003
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-400-normal-RBey6euL.woff",
+   "bytes": 14360,
+   "gzip_bytes": 14311
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-500-normal-D0aIdm-b.woff",
+   "bytes": 14736,
+   "gzip_bytes": 14678
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-500-normal-DakdToA3.woff2",
+   "bytes": 16456,
+   "gzip_bytes": 16480
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-600-normal-DIrixKbi.woff",
+   "bytes": 14772,
+   "gzip_bytes": 14723
+  },
+  {
+   "file": "assets/ibm-plex-sans-latin-ext-600-normal-DOrvGEcy.woff2",
+   "bytes": 16448,
+   "gzip_bytes": 16474
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-400-normal-DG4YqDda.woff2",
+   "bytes": 8204,
+   "gzip_bytes": 8227
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-400-normal-fK1oJ5dG.woff",
+   "bytes": 6392,
+   "gzip_bytes": 6356
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-500-normal-BEb3_waV.woff",
+   "bytes": 6588,
+   "gzip_bytes": 6548
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-500-normal-e4dixQRQ.woff2",
+   "bytes": 8416,
+   "gzip_bytes": 8439
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-600-normal-DgdngZtN.woff",
+   "bytes": 6584,
+   "gzip_bytes": 6550
+  },
+  {
+   "file": "assets/ibm-plex-sans-vietnamese-600-normal-DpPYBSTl.woff2",
+   "bytes": 8460,
+   "gzip_bytes": 8483
+  },
+  {
+   "file": "assets/image-COiTljSe.js",
+   "bytes": 299,
+   "gzip_bytes": 238
+  },
+  {
+   "file": "assets/index-D21s2VXd.js",
+   "bytes": 1028057,
+   "gzip_bytes": 293346
+  },
+  {
+   "file": "assets/index-DhVRaBAB.css",
+   "bytes": 214443,
+   "gzip_bytes": 34614
+  },
+  {
+   "file": "assets/ini-rItnaP01.js",
+   "bytes": 960,
+   "gzip_bytes": 487
+  },
+  {
+   "file": "assets/java-BEtHBSE6.js",
+   "bytes": 2906,
+   "gzip_bytes": 1328
+  },
+  {
+   "file": "assets/javascript-Dehm7r9K.js",
+   "bytes": 688,
+   "gzip_bytes": 415
+  },
+  {
+   "file": "assets/jetbrains-mono-cyrillic-400-normal-BEIGL1Tu.woff2",
+   "bytes": 5328,
+   "gzip_bytes": 5351
+  },
+  {
+   "file": "assets/jetbrains-mono-cyrillic-400-normal-ugxPyKxw.woff",
+   "bytes": 6976,
+   "gzip_bytes": 6944
+  },
+  {
+   "file": "assets/jetbrains-mono-cyrillic-500-normal-DJqRU3vO.woff",
+   "bytes": 7024,
+   "gzip_bytes": 6982
+  },
+  {
+   "file": "assets/jetbrains-mono-cyrillic-500-normal-DmUKJPL_.woff2",
+   "bytes": 5356,
+   "gzip_bytes": 5379
+  },
+  {
+   "file": "assets/jetbrains-mono-greek-400-normal-B9oWc5Lo.woff",
+   "bytes": 5664,
+   "gzip_bytes": 5606
+  },
+  {
+   "file": "assets/jetbrains-mono-greek-400-normal-C190GLew.woff2",
+   "bytes": 4228,
+   "gzip_bytes": 4251
+  },
+  {
+   "file": "assets/jetbrains-mono-greek-500-normal-D7SFKleX.woff",
+   "bytes": 5720,
+   "gzip_bytes": 5665
+  },
+  {
+   "file": "assets/jetbrains-mono-greek-500-normal-JpySY46c.woff2",
+   "bytes": 4284,
+   "gzip_bytes": 4307
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff",
+   "bytes": 27496,
+   "gzip_bytes": 27480
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+   "bytes": 21168,
+   "gzip_bytes": 21196
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
+   "bytes": 21832,
+   "gzip_bytes": 21860
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff",
+   "bytes": 28208,
+   "gzip_bytes": 28184
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-ext-400-normal-Bc8Ftmh3.woff2",
+   "bytes": 7336,
+   "gzip_bytes": 7359
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-ext-400-normal-fXTG6kC5.woff",
+   "bytes": 10128,
+   "gzip_bytes": 10087
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2",
+   "bytes": 7528,
+   "gzip_bytes": 7551
+  },
+  {
+   "file": "assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff",
+   "bytes": 10336,
+   "gzip_bytes": 10286
+  },
+  {
+   "file": "assets/jetbrains-mono-vietnamese-400-normal-CqNFfHCs.woff",
+   "bytes": 5372,
+   "gzip_bytes": 5327
+  },
+  {
+   "file": "assets/jetbrains-mono-vietnamese-500-normal-DNRqzVM1.woff",
+   "bytes": 5476,
+   "gzip_bytes": 5429
+  },
+  {
+   "file": "assets/json.worker-DiHcrKWG.js",
+   "bytes": 470270,
+   "gzip_bytes": 134553
+  },
+  {
+   "file": "assets/jsonMode-BABzWrjo.js",
+   "bytes": 12157,
+   "gzip_bytes": 4410
+  },
+  {
+   "file": "assets/julia-Bri6UV-V.js",
+   "bytes": 6505,
+   "gzip_bytes": 2559
+  },
+  {
+   "file": "assets/kotlin-BOotOW0E.js",
+   "bytes": 3041,
+   "gzip_bytes": 1388
+  },
+  {
+   "file": "assets/language-CuDtuWZi.js",
+   "bytes": 736,
+   "gzip_bytes": 371
+  },
+  {
+   "file": "assets/layout-grid-_GRgBCqG.js",
+   "bytes": 376,
+   "gzip_bytes": 210
+  },
+  {
+   "file": "assets/less-B9JPFI3C.js",
+   "bytes": 3749,
+   "gzip_bytes": 1351
+  },
+  {
+   "file": "assets/lexon-CfSJPG6W.js",
+   "bytes": 2288,
+   "gzip_bytes": 879
+  },
+  {
+   "file": "assets/liquid-CKpwcLLK.js",
+   "bytes": 3340,
+   "gzip_bytes": 1398
+  },
+  {
+   "file": "assets/lspLanguageFeatures-D31KAxuM.js",
+   "bytes": 27866,
+   "gzip_bytes": 7051
+  },
+  {
+   "file": "assets/lua-CsQS60Ue.js",
+   "bytes": 1982,
+   "gzip_bytes": 874
+  },
+  {
+   "file": "assets/m3-D-oSqn_W.js",
+   "bytes": 2520,
+   "gzip_bytes": 1260
+  },
+  {
+   "file": "assets/markdown-Cimd5fb3.js",
+   "bytes": 3639,
+   "gzip_bytes": 1330
+  },
+  {
+   "file": "assets/maximize-D3KTVxsJ.js",
+   "bytes": 323,
+   "gzip_bytes": 223
+  },
+  {
+   "file": "assets/mdx-Da319GKZ.js",
+   "bytes": 4315,
+   "gzip_bytes": 1200
+  },
+  {
+   "file": "assets/mips-CIPQ_RoX.js",
+   "bytes": 2325,
+   "gzip_bytes": 1016
+  },
+  {
+   "file": "assets/monaco--O8Fb4Rn.js",
+   "bytes": 4147004,
+   "gzip_bytes": 1046152
+  },
+  {
+   "file": "assets/monaco-O69KHunI.css",
+   "bytes": 190749,
+   "gzip_bytes": 28056
+  },
+  {
+   "file": "assets/msdax-DauUninz.js",
+   "bytes": 4270,
+   "gzip_bytes": 1863
+  },
+  {
+   "file": "assets/mysql-SOo6toE5.js",
+   "bytes": 9659,
+   "gzip_bytes": 3898
+  },
+  {
+   "file": "assets/objective-c-FvmIjYaQ.js",
+   "bytes": 2102,
+   "gzip_bytes": 1000
+  },
+  {
+   "file": "assets/onboarding-BrOfhvhW.js",
+   "bytes": 7773,
+   "gzip_bytes": 2772
+  },
+  {
+   "file": "assets/onboarding-OLh--gDH.css",
+   "bytes": 3476,
+   "gzip_bytes": 933
+  },
+  {
+   "file": "assets/panels-C97iLgBM.css",
+   "bytes": 5572,
+   "gzip_bytes": 1484
+  },
+  {
+   "file": "assets/panels-CIJqiWbY.js",
+   "bytes": 40030,
+   "gzip_bytes": 14058
+  },
+  {
+   "file": "assets/pascal-DrH0SRf2.js",
+   "bytes": 2639,
+   "gzip_bytes": 1334
+  },
+  {
+   "file": "assets/pascaligo-D-ptJ9y-.js",
+   "bytes": 1859,
+   "gzip_bytes": 863
+  },
+  {
+   "file": "assets/pause-CSQSO6nW.js",
+   "bytes": 380,
+   "gzip_bytes": 251
+  },
+  {
+   "file": "assets/pencil-ulTHS5NP.js",
+   "bytes": 306,
+   "gzip_bytes": 242
+  },
+  {
+   "file": "assets/perl-oz_6vUea.js",
+   "bytes": 7352,
+   "gzip_bytes": 2989
+  },
+  {
+   "file": "assets/pgsql-DTj74zXo.js",
+   "bytes": 11913,
+   "gzip_bytes": 4371
+  },
+  {
+   "file": "assets/php-nr791fC2.js",
+   "bytes": 7743,
+   "gzip_bytes": 2000
+  },
+  {
+   "file": "assets/pla-CopQ2nXW.js",
+   "bytes": 1542,
+   "gzip_bytes": 602
+  },
+  {
+   "file": "assets/postiats-43DmfD33.js",
+   "bytes": 7364,
+   "gzip_bytes": 2348
+  },
+  {
+   "file": "assets/powerquery-D3hlyOfw.js",
+   "bytes": 15343,
+   "gzip_bytes": 4725
+  },
+  {
+   "file": "assets/powershell-DmHpPYUd.js",
+   "bytes": 3057,
+   "gzip_bytes": 1311
+  },
+  {
+   "file": "assets/protobuf-C531GsRP.js",
+   "bytes": 8897,
+   "gzip_bytes": 2012
+  },
+  {
+   "file": "assets/pug-Z5eAx3Zn.js",
+   "bytes": 4468,
+   "gzip_bytes": 1580
+  },
+  {
+   "file": "assets/python-Bcos7BmN.js",
+   "bytes": 3451,
+   "gzip_bytes": 1414
+  },
+  {
+   "file": "assets/qsharp-DkqhCAOL.js",
+   "bytes": 2722,
+   "gzip_bytes": 1360
+  },
+  {
+   "file": "assets/r-BwWrilGY.js",
+   "bytes": 2836,
+   "gzip_bytes": 1233
+  },
+  {
+   "file": "assets/razor-DKk-o3ZD.js",
+   "bytes": 8109,
+   "gzip_bytes": 2022
+  },
+  {
+   "file": "assets/redis-ClamHrr6.js",
+   "bytes": 3032,
+   "gzip_bytes": 1391
+  },
+  {
+   "file": "assets/redshift-DT7zqm-g.js",
+   "bytes": 10331,
+   "gzip_bytes": 4177
+  },
+  {
+   "file": "assets/restructuredtext-BYgofb2h.js",
+   "bytes": 3744,
+   "gzip_bytes": 1313
+  },
+  {
+   "file": "assets/rotate-ccw-clock-DvTa9SiW.js",
+   "bytes": 574,
+   "gzip_bytes": 349
+  },
+  {
+   "file": "assets/ruby-DezsRK8O.js",
+   "bytes": 8217,
+   "gzip_bytes": 2511
+  },
+  {
+   "file": "assets/rust-DdL9SqIa.js",
+   "bytes": 3661,
+   "gzip_bytes": 1756
+  },
+  {
+   "file": "assets/save-BOywsGso.js",
+   "bytes": 357,
+   "gzip_bytes": 244
+  },
+  {
+   "file": "assets/sb-CcwsVR0C.js",
+   "bytes": 1688,
+   "gzip_bytes": 778
+  },
+  {
+   "file": "assets/scala-DHpiXF5c.js",
+   "bytes": 7112,
+   "gzip_bytes": 2055
+  },
+  {
+   "file": "assets/scheme-BeGwcela.js",
+   "bytes": 1626,
+   "gzip_bytes": 769
+  },
+  {
+   "file": "assets/scss-gp-XZpBa.js",
+   "bytes": 6260,
+   "gzip_bytes": 1684
+  },
+  {
+   "file": "assets/settings-BXs6OcjI.css",
+   "bytes": 3067,
+   "gzip_bytes": 874
+  },
+  {
+   "file": "assets/settings-BiHPF3og.js",
+   "bytes": 25926,
+   "gzip_bytes": 7077
+  },
+  {
+   "file": "assets/shell-CC2rA5mh.js",
+   "bytes": 2811,
+   "gzip_bytes": 1137
+  },
+  {
+   "file": "assets/sliders-horizontal-CCEbeXXZ.js",
+   "bytes": 454,
+   "gzip_bytes": 257
+  },
+  {
+   "file": "assets/solidity-BEEn4gHE.js",
+   "bytes": 15992,
+   "gzip_bytes": 4282
+  },
+  {
+   "file": "assets/sophia-CRfGWb83.js",
+   "bytes": 2481,
+   "gzip_bytes": 1132
+  },
+  {
+   "file": "assets/sparql-D_Lu-MrJ.js",
+   "bytes": 2217,
+   "gzip_bytes": 1092
+  },
+  {
+   "file": "assets/sql-NEE52Syq.js",
+   "bytes": 8840,
+   "gzip_bytes": 3669
+  },
+  {
+   "file": "assets/st-DbInun42.js",
+   "bytes": 6946,
+   "gzip_bytes": 2216
+  },
+  {
+   "file": "assets/swift-Bxkupp3x.js",
+   "bytes": 4483,
+   "gzip_bytes": 1966
+  },
+  {
+   "file": "assets/sync-B8mRDmSe.js",
+   "bytes": 19628,
+   "gzip_bytes": 7588
+  },
+  {
+   "file": "assets/systemverilog-Bz4Y3fRF.js",
+   "bytes": 6850,
+   "gzip_bytes": 2670
+  },
+  {
+   "file": "assets/tcl-DISqw1ZD.js",
+   "bytes": 3271,
+   "gzip_bytes": 1305
+  },
+  {
+   "file": "assets/ts.worker-6C4636xT.js",
+   "bytes": 6963023,
+   "gzip_bytes": 1496368
+  },
+  {
+   "file": "assets/tsMode-C3hEV9Vy.js",
+   "bytes": 21743,
+   "gzip_bytes": 6097
+  },
+  {
+   "file": "assets/twig-De2hgUGE.js",
+   "bytes": 5781,
+   "gzip_bytes": 1467
+  },
+  {
+   "file": "assets/typescript-DmE9Y8Wc.js",
+   "bytes": 4671,
+   "gzip_bytes": 1900
+  },
+  {
+   "file": "assets/typespec-B8J7ngcE.js",
+   "bytes": 2625,
+   "gzip_bytes": 1015
+  },
+  {
+   "file": "assets/ui-BTG6OtmE.js",
+   "bytes": 4196,
+   "gzip_bytes": 1715
+  },
+  {
+   "file": "assets/useImportFlow-fgheTjxf.js",
+   "bytes": 11314,
+   "gzip_bytes": 3489
+  },
+  {
+   "file": "assets/vb-DV3o63ZY.js",
+   "bytes": 5300,
+   "gzip_bytes": 1979
+  },
+  {
+   "file": "assets/wand-sparkles-D6sK7Aaf.js",
+   "bytes": 562,
+   "gzip_bytes": 320
+  },
+  {
+   "file": "assets/wgsl-DpFanUEy.js",
+   "bytes": 7182,
+   "gzip_bytes": 2703
+  },
+  {
+   "file": "assets/workers-BTjS6ZmY.js",
+   "bytes": 1216,
+   "gzip_bytes": 568
+  },
+  {
+   "file": "assets/wrap-DNviNAJr.js",
+   "bytes": 828,
+   "gzip_bytes": 449
+  },
+  {
+   "file": "assets/xml-DKyHwmD0.js",
+   "bytes": 1919,
+   "gzip_bytes": 727
+  },
+  {
+   "file": "assets/yaml-CGQasApV.js",
+   "bytes": 3539,
+   "gzip_bytes": 1276
+  },
+  {
+   "file": "blockly-media/1x1.gif",
+   "bytes": 43,
+   "gzip_bytes": 55
+  },
+  {
+   "file": "blockly-media/delete-icon.svg",
+   "bytes": 315,
+   "gzip_bytes": 227
+  },
+  {
+   "file": "blockly-media/dropdown-arrow.svg",
+   "bytes": 569,
+   "gzip_bytes": 343
+  },
+  {
+   "file": "blockly-media/foldout-icon.svg",
+   "bytes": 150,
+   "gzip_bytes": 145
+  },
+  {
+   "file": "blockly-media/handclosed.cur",
+   "bytes": 326,
+   "gzip_bytes": 119
+  },
+  {
+   "file": "blockly-media/handdelete.cur",
+   "bytes": 766,
+   "gzip_bytes": 173
+  },
+  {
+   "file": "blockly-media/handopen.cur",
+   "bytes": 198,
+   "gzip_bytes": 132
+  },
+  {
+   "file": "blockly-media/pilcrow.png",
+   "bytes": 1010,
+   "gzip_bytes": 1033
+  },
+  {
+   "file": "blockly-media/quote0.png",
+   "bytes": 771,
+   "gzip_bytes": 773
+  },
+  {
+   "file": "blockly-media/quote1.png",
+   "bytes": 738,
+   "gzip_bytes": 761
+  },
+  {
+   "file": "blockly-media/resize-handle.svg",
+   "bytes": 218,
+   "gzip_bytes": 166
+  },
+  {
+   "file": "blockly-media/sprites.svg",
+   "bytes": 1775,
+   "gzip_bytes": 651
+  },
+  {
+   "file": "favicon.svg",
+   "bytes": 479,
+   "gzip_bytes": 240
+  },
+  {
+   "file": "icons/apple-touch-icon.png",
+   "bytes": 728,
+   "gzip_bytes": 387
+  },
+  {
+   "file": "icons/icon-192.png",
+   "bytes": 1903,
+   "gzip_bytes": 1641
+  },
+  {
+   "file": "icons/icon-512.png",
+   "bytes": 6286,
+   "gzip_bytes": 4231
+  },
+  {
+   "file": "icons/maskable-192.png",
+   "bytes": 725,
+   "gzip_bytes": 315
+  },
+  {
+   "file": "icons/maskable-512.png",
+   "bytes": 3015,
+   "gzip_bytes": 742
+  },
+  {
+   "file": "index.html",
+   "bytes": 1403,
+   "gzip_bytes": 644
+  },
+  {
+   "file": "manifest.webmanifest",
+   "bytes": 929,
+   "gzip_bytes": 373
+  },
+  {
+   "file": "offline.html",
+   "bytes": 7244,
+   "gzip_bytes": 2953
+  },
+  {
+   "file": "sw.js",
+   "bytes": 2512,
+   "gzip_bytes": 1223
+  }
+ ]
+}

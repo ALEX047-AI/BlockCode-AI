@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-10T16:12:51+00:00",
+  "captured_at": "2026-12-11T21:00:08+00:00",
   "cpu": {
     "Architecture": "x86_64",
     "CPU(s)": "4",
@@ -16,7 +16,7 @@
   "cpu_count_os": 4,
   "ram_total_mib": 16087,
   "os": "Ubuntu 24.04.5 LTS",
-  "kernel": "6.18.44-fc-v1478",
+  "kernel": "6.18.44-fc-v1523",
   "python": "3.13.18",
   "python_impl": "CPython",
   "packages": {
@@ -26,6 +26,6 @@
     "httpx": "0.29.0",
     "pytest": "9.2.0"
   },
-  "git_head": "8926c00",
-  "product_code_modified_vs_head": true
+  "git_head": "3b77daf",
+  "product_code_modified_vs_head": false
 }

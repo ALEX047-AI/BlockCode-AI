@@ -16,8 +16,20 @@
         "context_item_tokens": 34,
         "excluded": [],
         "system_chars": 965,
-        "build_ms_median": 0.0815,
-        "build_ms_iqr": 0.0138
+        "build_ms_median": 0.0875,
+        "build_ms_iqr": 0.0141,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.3333,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "zero_division_empty",
@@ -32,8 +44,20 @@
         "context_item_tokens": 123,
         "excluded": [],
         "system_chars": 1321,
-        "build_ms_median": 0.175,
-        "build_ms_iqr": 0.0991
+        "build_ms_median": 0.2828,
+        "build_ms_iqr": 0.5141,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.3333,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "zero_division_empty",
@@ -50,8 +74,20 @@
         "context_item_tokens": 237,
         "excluded": [],
         "system_chars": 1777,
-        "build_ms_median": 0.7401,
-        "build_ms_iqr": 0.0661
+        "build_ms_median": 0.8317,
+        "build_ms_iqr": 0.019,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.3333,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "index_off_by_one",
@@ -65,8 +101,20 @@
         "context_item_tokens": 32,
         "excluded": [],
         "system_chars": 958,
-        "build_ms_median": 0.0842,
-        "build_ms_iqr": 0.0172
+        "build_ms_median": 0.0923,
+        "build_ms_iqr": 0.0117,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "index_off_by_one",
@@ -81,8 +129,20 @@
         "context_item_tokens": 106,
         "excluded": [],
         "system_chars": 1256,
-        "build_ms_median": 0.2055,
-        "build_ms_iqr": 0.078
+        "build_ms_median": 0.1873,
+        "build_ms_iqr": 0.0261,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "index_off_by_one",
@@ -99,8 +159,20 @@
         "context_item_tokens": 196,
         "excluded": [],
         "system_chars": 1619,
-        "build_ms_median": 0.7194,
-        "build_ms_iqr": 0.1754
+        "build_ms_median": 0.7024,
+        "build_ms_iqr": 0.0385,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "name_typo",
@@ -114,14 +186,26 @@
         "context_item_tokens": 31,
         "excluded": [],
         "system_chars": 955,
-        "build_ms_median": 0.0968,
-        "build_ms_iqr": 0.0243
+        "build_ms_median": 0.103,
+        "build_ms_iqr": 0.0156,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "name_typo",
         "variant": "case",
         "input_tokens": 332,
-        "chars": 1324,
+        "chars": 1325,
         "system_prompt_tokens": 192,
         "context_items": [
           "selection:31",
@@ -129,15 +213,27 @@
         ],
         "context_item_tokens": 104,
         "excluded": [],
-        "system_chars": 1247,
-        "build_ms_median": 0.1805,
-        "build_ms_iqr": 0.0698
+        "system_chars": 1248,
+        "build_ms_median": 0.1935,
+        "build_ms_iqr": 0.0216,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "name_typo",
         "variant": "maximal",
-        "input_tokens": 417,
-        "chars": 1665,
+        "input_tokens": 418,
+        "chars": 1666,
         "system_prompt_tokens": 192,
         "context_items": [
           "file:29",
@@ -147,9 +243,21 @@
         ],
         "context_item_tokens": 189,
         "excluded": [],
-        "system_chars": 1588,
-        "build_ms_median": 0.6672,
-        "build_ms_iqr": 0.356
+        "system_chars": 1589,
+        "build_ms_median": 0.673,
+        "build_ms_iqr": 0.0529,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "type_str_int",
@@ -163,8 +271,20 @@
         "context_item_tokens": 20,
         "excluded": [],
         "system_chars": 912,
-        "build_ms_median": 0.0761,
-        "build_ms_iqr": 0.0132
+        "build_ms_median": 0.1005,
+        "build_ms_iqr": 0.0344,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 3,
+          "line_recall": 1.0,
+          "line_precision": 0.6667,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "type_str_int",
@@ -179,8 +299,20 @@
         "context_item_tokens": 98,
         "excluded": [],
         "system_chars": 1226,
-        "build_ms_median": 0.1912,
-        "build_ms_iqr": 0.0262
+        "build_ms_median": 0.1967,
+        "build_ms_iqr": 0.0164,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 3,
+          "line_recall": 1.0,
+          "line_precision": 0.6667,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "type_str_int",
@@ -197,8 +329,20 @@
         "context_item_tokens": 186,
         "excluded": [],
         "system_chars": 1579,
-        "build_ms_median": 0.5303,
-        "build_ms_iqr": 0.0686
+        "build_ms_median": 0.5864,
+        "build_ms_iqr": 0.0236,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 3,
+          "line_recall": 1.0,
+          "line_precision": 0.6667,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "key_error",
@@ -212,8 +356,20 @@
         "context_item_tokens": 47,
         "excluded": [],
         "system_chars": 1019,
-        "build_ms_median": 0.0963,
-        "build_ms_iqr": 0.0433
+        "build_ms_median": 0.1014,
+        "build_ms_iqr": 0.0063,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 10,
+          "line_recall": 1.0,
+          "line_precision": 0.2,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "key_error",
@@ -229,8 +385,20 @@
         "context_item_tokens": 139,
         "excluded": [],
         "system_chars": 1388,
-        "build_ms_median": 0.8233,
-        "build_ms_iqr": 0.0839
+        "build_ms_median": 0.7344,
+        "build_ms_iqr": 0.1289,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 10,
+          "line_recall": 1.0,
+          "line_precision": 0.2,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "key_error",
@@ -247,8 +415,20 @@
         "context_item_tokens": 274,
         "excluded": [],
         "system_chars": 1930,
-        "build_ms_median": 0.9711,
-        "build_ms_iqr": 0.1498
+        "build_ms_median": 0.9192,
+        "build_ms_iqr": 0.0205,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 10,
+          "line_recall": 1.0,
+          "line_precision": 0.2,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "infinite_loop",
@@ -262,8 +442,20 @@
         "context_item_tokens": 24,
         "excluded": [],
         "system_chars": 927,
-        "build_ms_median": 0.0787,
-        "build_ms_iqr": 0.0038
+        "build_ms_median": 0.1007,
+        "build_ms_iqr": 0.0158,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 4,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "infinite_loop",
@@ -278,8 +470,20 @@
         "context_item_tokens": 5034,
         "excluded": [],
         "system_chars": 20966,
-        "build_ms_median": 2.841,
-        "build_ms_iqr": 0.0684
+        "build_ms_median": 2.654,
+        "build_ms_iqr": 0.0344,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 4,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "infinite_loop",
@@ -296,8 +500,20 @@
         "context_item_tokens": 5106,
         "excluded": [],
         "system_chars": 21257,
-        "build_ms_median": 3.5473,
-        "build_ms_iqr": 0.2873
+        "build_ms_median": 3.2029,
+        "build_ms_iqr": 0.0712,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 4,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "recursion_no_base",
@@ -311,8 +527,20 @@
         "context_item_tokens": 25,
         "excluded": [],
         "system_chars": 932,
-        "build_ms_median": 0.0856,
-        "build_ms_iqr": 0.0057
+        "build_ms_median": 0.1058,
+        "build_ms_iqr": 0.0187,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "recursion_no_base",
@@ -327,8 +555,20 @@
         "context_item_tokens": 950,
         "excluded": [],
         "system_chars": 4631,
-        "build_ms_median": 0.5755,
-        "build_ms_iqr": 0.0636
+        "build_ms_median": 0.571,
+        "build_ms_iqr": 0.0016,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "recursion_no_base",
@@ -345,8 +585,20 @@
         "context_item_tokens": 1066,
         "excluded": [],
         "system_chars": 5097,
-        "build_ms_median": 1.4426,
-        "build_ms_iqr": 0.3897
+        "build_ms_median": 1.1526,
+        "build_ms_iqr": 0.3551,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "mutable_default",
@@ -360,8 +612,20 @@
         "context_item_tokens": 39,
         "excluded": [],
         "system_chars": 985,
-        "build_ms_median": 0.0984,
-        "build_ms_iqr": 0.003
+        "build_ms_median": 0.1126,
+        "build_ms_iqr": 0.0034,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 7,
+          "line_recall": 1.0,
+          "line_precision": 0.2857,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "mutable_default",
@@ -376,8 +640,20 @@
         "context_item_tokens": 81,
         "excluded": [],
         "system_chars": 1155,
-        "build_ms_median": 0.1889,
-        "build_ms_iqr": 0.0294
+        "build_ms_median": 0.1918,
+        "build_ms_iqr": 0.008,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 7,
+          "line_recall": 1.0,
+          "line_precision": 0.2857,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "mutable_default",
@@ -394,8 +670,20 @@
         "context_item_tokens": 217,
         "excluded": [],
         "system_chars": 1700,
-        "build_ms_median": 1.2978,
-        "build_ms_iqr": 0.0908
+        "build_ms_median": 0.9369,
+        "build_ms_iqr": 0.1715,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 7,
+          "line_recall": 1.0,
+          "line_precision": 0.2857,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "missing_return",
@@ -409,8 +697,20 @@
         "context_item_tokens": 32,
         "excluded": [],
         "system_chars": 960,
-        "build_ms_median": 0.0779,
-        "build_ms_iqr": 0.0118
+        "build_ms_median": 0.1061,
+        "build_ms_iqr": 0.0052,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 3,
+          "relevant_lines_sent": 3,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "missing_return",
@@ -425,8 +725,20 @@
         "context_item_tokens": 115,
         "excluded": [],
         "system_chars": 1291,
-        "build_ms_median": 0.2669,
-        "build_ms_iqr": 0.0624
+        "build_ms_median": 0.2382,
+        "build_ms_iqr": 0.0415,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 3,
+          "relevant_lines_sent": 3,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "missing_return",
@@ -443,8 +755,20 @@
         "context_item_tokens": 257,
         "excluded": [],
         "system_chars": 1860,
-        "build_ms_median": 1.1083,
-        "build_ms_iqr": 0.2228
+        "build_ms_median": 0.8554,
+        "build_ms_iqr": 0.0332,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 3,
+          "relevant_lines_sent": 3,
+          "code_lines_sent": 6,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "modify_while_iterating",
@@ -458,8 +782,20 @@
         "context_item_tokens": 33,
         "excluded": [],
         "system_chars": 964,
-        "build_ms_median": 0.1054,
-        "build_ms_iqr": 0.0205
+        "build_ms_median": 0.1591,
+        "build_ms_iqr": 0.0794,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "modify_while_iterating",
@@ -474,8 +810,20 @@
         "context_item_tokens": 72,
         "excluded": [],
         "system_chars": 1120,
-        "build_ms_median": 0.2775,
-        "build_ms_iqr": 0.0397
+        "build_ms_median": 0.1724,
+        "build_ms_iqr": 0.0279,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "modify_while_iterating",
@@ -492,8 +840,20 @@
         "context_item_tokens": 150,
         "excluded": [],
         "system_chars": 1433,
-        "build_ms_median": 1.0361,
-        "build_ms_iqr": 0.0589
+        "build_ms_median": 0.6905,
+        "build_ms_iqr": 0.221,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 5,
+          "line_recall": 1.0,
+          "line_precision": 0.4,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "integer_division",
@@ -507,8 +867,20 @@
         "context_item_tokens": 18,
         "excluded": [],
         "system_chars": 903,
-        "build_ms_median": 0.1281,
-        "build_ms_iqr": 0.0247
+        "build_ms_median": 0.0718,
+        "build_ms_iqr": 0.0163,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 1,
+          "line_recall": 1.0,
+          "line_precision": 1.0,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "integer_division",
@@ -523,8 +895,20 @@
         "context_item_tokens": 57,
         "excluded": [],
         "system_chars": 1061,
-        "build_ms_median": 0.2727,
-        "build_ms_iqr": 0.0732
+        "build_ms_median": 0.166,
+        "build_ms_iqr": 0.0161,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 1,
+          "line_recall": 1.0,
+          "line_precision": 1.0,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "integer_division",
@@ -541,8 +925,20 @@
         "context_item_tokens": 159,
         "excluded": [],
         "system_chars": 1468,
-        "build_ms_median": 1.0463,
-        "build_ms_iqr": 0.012
+        "build_ms_median": 0.6153,
+        "build_ms_iqr": 0.647,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 3,
+          "line_recall": 1.0,
+          "line_precision": 0.3333,
+          "run_sent": true,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "attribute_typo",
@@ -556,14 +952,26 @@
         "context_item_tokens": 51,
         "excluded": [],
         "system_chars": 1035,
-        "build_ms_median": 0.1217,
-        "build_ms_iqr": 0.0164
+        "build_ms_median": 0.0816,
+        "build_ms_iqr": 0.0103,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 11,
+          "line_recall": 1.0,
+          "line_precision": 0.1818,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "attribute_typo",
         "variant": "case",
         "input_tokens": 605,
-        "chars": 2417,
+        "chars": 2416,
         "system_prompt_tokens": 192,
         "context_items": [
           "file:51",
@@ -572,15 +980,27 @@
         ],
         "context_item_tokens": 377,
         "excluded": [],
-        "system_chars": 2340,
-        "build_ms_median": 0.7662,
-        "build_ms_iqr": 0.0817
+        "system_chars": 2339,
+        "build_ms_median": 0.3204,
+        "build_ms_iqr": 0.0275,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 11,
+          "line_recall": 1.0,
+          "line_precision": 0.1818,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "attribute_typo",
         "variant": "maximal",
-        "input_tokens": 617,
-        "chars": 2462,
+        "input_tokens": 616,
+        "chars": 2461,
         "system_prompt_tokens": 192,
         "context_items": [
           "file:51",
@@ -590,9 +1010,21 @@
         ],
         "context_item_tokens": 388,
         "excluded": [],
-        "system_chars": 2385,
-        "build_ms_median": 1.3341,
-        "build_ms_iqr": 0.1391
+        "system_chars": 2384,
+        "build_ms_median": 0.9824,
+        "build_ms_iqr": 0.2683,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 11,
+          "line_recall": 1.0,
+          "line_precision": 0.1818,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "import_missing_name",
@@ -606,8 +1038,20 @@
         "context_item_tokens": 21,
         "excluded": [],
         "system_chars": 916,
-        "build_ms_median": 0.0767,
-        "build_ms_iqr": 0.0129
+        "build_ms_median": 0.0828,
+        "build_ms_iqr": 0.0114,
+        "relevance": {
+          "relevant_files": 2,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 3,
+          "line_recall": 0.5,
+          "line_precision": 0.3333,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "import_missing_name",
@@ -625,8 +1069,20 @@
         "context_item_tokens": 335,
         "excluded": [],
         "system_chars": 2175,
-        "build_ms_median": 1.4558,
-        "build_ms_iqr": 0.0557
+        "build_ms_median": 0.9775,
+        "build_ms_iqr": 0.144,
+        "relevance": {
+          "relevant_files": 2,
+          "relevant_files_sent": 2,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 8,
+          "line_recall": 1.0,
+          "line_precision": 0.25,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "import_missing_name",
@@ -644,8 +1100,20 @@
         "context_item_tokens": 335,
         "excluded": [],
         "system_chars": 2175,
-        "build_ms_median": 1.4546,
-        "build_ms_iqr": 0.053
+        "build_ms_median": 1.1258,
+        "build_ms_iqr": 0.4105,
+        "relevance": {
+          "relevant_files": 2,
+          "relevant_files_sent": 2,
+          "extra_files_sent": 0,
+          "relevant_lines": 2,
+          "relevant_lines_sent": 2,
+          "code_lines_sent": 8,
+          "line_recall": 1.0,
+          "line_precision": 0.25,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "syntax_missing_colon",
@@ -659,14 +1127,26 @@
         "context_item_tokens": 15,
         "excluded": [],
         "system_chars": 891,
-        "build_ms_median": 0.098,
-        "build_ms_iqr": 0.0175
+        "build_ms_median": 0.0963,
+        "build_ms_iqr": 0.0079,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 2,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": false,
+          "error_line_in_run": false
+        }
       },
       {
         "case": "syntax_missing_colon",
         "variant": "case",
         "input_tokens": 341,
-        "chars": 1359,
+        "chars": 1360,
         "system_prompt_tokens": 192,
         "context_items": [
           "file:15",
@@ -675,15 +1155,27 @@
         ],
         "context_item_tokens": 112,
         "excluded": [],
-        "system_chars": 1282,
-        "build_ms_median": 0.5345,
-        "build_ms_iqr": 0.0804
+        "system_chars": 1283,
+        "build_ms_median": 0.3408,
+        "build_ms_iqr": 0.0407,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 2,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       },
       {
         "case": "syntax_missing_colon",
         "variant": "maximal",
         "input_tokens": 377,
-        "chars": 1502,
+        "chars": 1503,
         "system_prompt_tokens": 192,
         "context_items": [
           "file:15",
@@ -693,9 +1185,21 @@
         ],
         "context_item_tokens": 148,
         "excluded": [],
-        "system_chars": 1425,
-        "build_ms_median": 0.6754,
-        "build_ms_iqr": 0.0369
+        "system_chars": 1426,
+        "build_ms_median": 0.5752,
+        "build_ms_iqr": 0.0308,
+        "relevance": {
+          "relevant_files": 1,
+          "relevant_files_sent": 1,
+          "extra_files_sent": 0,
+          "relevant_lines": 1,
+          "relevant_lines_sent": 1,
+          "code_lines_sent": 2,
+          "line_recall": 1.0,
+          "line_precision": 0.5,
+          "run_sent": true,
+          "error_line_in_run": true
+        }
       }
     ],
     "by_variant_input_tokens": {
@@ -720,9 +1224,9 @@
       "maximal": {
         "n": 14,
         "median": 455.5,
-        "q1": 415.5,
+        "q1": 415.75,
         "q3": 548.75,
-        "iqr": 133.25,
+        "iqr": 133.0,
         "min": 377,
         "max": 5335
       }
@@ -730,30 +1234,62 @@
     "by_variant_build_ms": {
       "minimal": {
         "n": 14,
-        "median": 0.091,
-        "q1": 0.0794,
-        "q3": 0.0983,
-        "iqr": 0.0189,
-        "min": 0.0761,
-        "max": 0.1281
+        "median": 0.1006,
+        "q1": 0.0887,
+        "q3": 0.1051,
+        "iqr": 0.0164,
+        "min": 0.0718,
+        "max": 0.1591
       },
       "case": {
         "n": 14,
-        "median": 0.2751,
-        "q1": 0.1948,
-        "q3": 0.7185,
-        "iqr": 0.5237,
-        "min": 0.175,
-        "max": 2.841
+        "median": 0.2605,
+        "q1": 0.1922,
+        "q3": 0.5134,
+        "iqr": 0.3212,
+        "min": 0.166,
+        "max": 2.654
       },
       "maximal": {
         "n": 14,
-        "median": 1.0412,
-        "q1": 0.7246,
-        "q3": 1.325,
-        "iqr": 0.6005,
-        "min": 0.5303,
-        "max": 3.5473
+        "median": 0.8436,
+        "q1": 0.6774,
+        "q3": 0.971,
+        "iqr": 0.2936,
+        "min": 0.5752,
+        "max": 3.2029
+      }
+    },
+    "relevance_by_variant": {
+      "minimal": {
+        "cases": 14,
+        "file_recall": "14/15",
+        "line_recall_micro": 0.963,
+        "line_precision_micro": 0.3562,
+        "cases_all_relevant_lines_sent": 13,
+        "extra_files_sent": 0,
+        "run_sent": 0,
+        "error_line_in_run": 0
+      },
+      "case": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3462,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
+      },
+      "maximal": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3375,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
       }
     },
     "build_repeats": 5,

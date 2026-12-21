@@ -3,13 +3,13 @@
   "cases": 18,
   "totals": {
     "expected": 63,
-    "found": 30,
+    "found": 35,
     "absent": 5,
-    "absent_reported": 2,
+    "absent_reported": 1,
     "other_fp": 0,
     "dynamic_edges": 56,
     "dynamic_not_in_expected": 0,
-    "recall": 0.4762
+    "recall": 0.5556
   },
   "rows": [
     {
@@ -175,13 +175,7 @@
         ]
       ],
       "absent": 2,
-      "absent_reported": [
-        [
-          "main.main",
-          "service.fetch",
-          "исходная функция после подмены не вызывается"
-        ]
-      ],
+      "absent_reported": [],
       "other_static_edges": [],
       "dynamic_ok": true,
       "dynamic_edges": 2,
@@ -324,7 +318,7 @@
       "case": "c08_instance_methods",
       "construct": "obj.method(): локальная переменная, атрибут self, цепочка Car().drive(), аннотированный параметр",
       "expected": 6,
-      "found": 3,
+      "found": 4,
       "found_edges": [
         [
           "main.Car.__init__",
@@ -335,6 +329,11 @@
           "main.main",
           "main.Car",
           "прямое создание экземпляра"
+        ],
+        [
+          "main.main",
+          "main.Car.drive",
+          "car.drive() и Car().drive()"
         ],
         [
           "main.main",
@@ -352,11 +351,6 @@
           "main.use",
           "main.Car.drive",
           "параметр с аннотацией car: Car"
-        ],
-        [
-          "main.main",
-          "main.Car.drive",
-          "car.drive() и Car().drive()"
         ]
       ],
       "absent": 0,
@@ -444,15 +438,8 @@
       "case": "c11_super_calls",
       "construct": "super().__init__() и super().method()",
       "expected": 4,
-      "found": 1,
+      "found": 4,
       "found_edges": [
-        [
-          "main.main",
-          "main.Dog",
-          "прямое создание экземпляра"
-        ]
-      ],
-      "missed_edges": [
         [
           "main.Dog.__init__",
           "main.Animal.__init__",
@@ -465,10 +452,16 @@
         ],
         [
           "main.main",
+          "main.Dog",
+          "прямое создание экземпляра"
+        ],
+        [
+          "main.main",
           "main.Dog.speak",
           "метод экземпляра Dog(...).speak()"
         ]
       ],
+      "missed_edges": [],
       "absent": 0,
       "absent_reported": [],
       "other_static_edges": [],
@@ -639,12 +632,17 @@
       "case": "c18_attribute_callable",
       "construct": "функция-стратегия в атрибуте объекта: self.strategy(x)",
       "expected": 4,
-      "found": 1,
+      "found": 2,
       "found_edges": [
         [
           "main.main",
           "main.Runner",
           "прямое создание экземпляра"
+        ],
+        [
+          "main.main",
+          "main.Runner.run",
+          "метод экземпляра Runner(...).run()"
         ]
       ],
       "missed_edges": [
@@ -657,11 +655,6 @@
           "main.Runner.run",
           "main.slow_strategy",
           "через атрибут self.strategy"
-        ],
-        [
-          "main.main",
-          "main.Runner.run",
-          "метод экземпляра Runner(...).run()"
         ]
       ],
       "absent": 0,

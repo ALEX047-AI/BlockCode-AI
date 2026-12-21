@@ -1,7 +1,7 @@
 {
   "experiment": "3. Корректность архитектурных графов",
   "tag": "current",
-  "blockcode_path": "/home/user/blockcode-ai/backend/blockcode",
+  "blockcode_path": "/home/user/wt-perf/backend/blockcode",
   "projects": 11,
   "totals": {
     "entities": {
@@ -64,12 +64,12 @@
         "f1": 1.0
       },
       "CALLS": {
-        "tp": 84,
+        "tp": 103,
         "fp": 0,
-        "fn": 51,
+        "fn": 32,
         "precision": 1.0,
-        "recall": 0.6222,
-        "f1": 0.7671
+        "recall": 0.763,
+        "f1": 0.8655
       }
     },
     "calls_recall_by_kind": {
@@ -79,9 +79,9 @@
         "recall": 1.0
       },
       "instance": {
-        "found": 0,
+        "found": 16,
         "total": 33,
-        "recall": 0.0
+        "recall": 0.4848
       },
       "module_attr": {
         "found": 8,
@@ -104,9 +104,9 @@
         "recall": 1.0
       },
       "super": {
-        "found": 0,
+        "found": 3,
         "total": 3,
-        "recall": 0.0
+        "recall": 1.0
       },
       "value": {
         "found": 0,
@@ -203,12 +203,12 @@
           "f1": null
         },
         "CALLS": {
-          "tp": 3,
+          "tp": 4,
           "fp": 0,
-          "fn": 5,
+          "fn": 4,
           "precision": 1.0,
-          "recall": 0.375,
-          "f1": 0.5455
+          "recall": 0.5,
+          "f1": 0.6667
         }
       },
       "discrepancies": [
@@ -220,7 +220,7 @@
             "helper.agent.Tool.matches"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -251,16 +251,6 @@
           ],
           "call_kind": "value",
           "reason": "вызов через значение (словарь, параметр, атрибут-функция)"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "main.main",
-            "helper.agent.CodeHelper.handle"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
         }
       ],
       "calls_recall_by_kind": {
@@ -269,7 +259,7 @@
           "total": 3
         },
         "instance": {
-          "found": 0,
+          "found": 1,
           "total": 2
         },
         "value": {
@@ -285,7 +275,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 15,
+      "unresolved_calls": 14,
       "truth_validation": {
         "ok": true,
         "program_exception": null,
@@ -380,7 +370,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 6,
+      "unresolved_calls": 7,
       "truth_validation": {
         "ok": true,
         "program_exception": null,
@@ -452,63 +442,22 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 2,
+          "tp": 6,
           "fp": 0,
-          "fn": 4,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.3333,
-          "f1": 0.5
+          "recall": 1.0,
+          "f1": 1.0
         }
       },
-      "discrepancies": [
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "service.main.create_note",
-            "service.repository.NoteRepository.create"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "service.main.delete_note",
-            "service.repository.NoteRepository.delete"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "service.main.get_note",
-            "service.repository.NoteRepository.get"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "service.main.list_notes",
-            "service.repository.NoteRepository.list"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        }
-      ],
+      "discrepancies": [],
       "calls_recall_by_kind": {
         "direct": {
           "found": 2,
           "total": 2
         },
         "instance": {
-          "found": 0,
+          "found": 4,
           "total": 4
         }
       },
@@ -520,7 +469,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 11
+      "unresolved_calls": 7
     },
     {
       "project": "template/calc_engine",
@@ -584,43 +533,22 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 26,
+          "tp": 28,
           "fp": 0,
-          "fn": 2,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.9286,
-          "f1": 0.963
+          "recall": 1.0,
+          "f1": 1.0
         }
       },
-      "discrepancies": [
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "calculator.calculate",
-            "calculator.evaluator.Evaluator.evaluate"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "calculator.calculate",
-            "calculator.parser.Parser.parse_expr"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        }
-      ],
+      "discrepancies": [],
       "calls_recall_by_kind": {
         "direct": {
           "found": 19,
           "total": 19
         },
         "instance": {
-          "found": 0,
+          "found": 2,
           "total": 2
         },
         "self": {
@@ -636,7 +564,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 4,
+      "unresolved_calls": 3,
       "truth_validation": {
         "ok": true,
         "program_exception": "ZeroDivisionError",
@@ -708,33 +636,22 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 7,
+          "tp": 8,
           "fp": 0,
-          "fn": 1,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.875,
-          "f1": 0.9333
+          "recall": 1.0,
+          "f1": 1.0
         }
       },
-      "discrepancies": [
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "main",
-            "a_child.Child.run"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        }
-      ],
+      "discrepancies": [],
       "calls_recall_by_kind": {
         "direct": {
           "found": 2,
           "total": 2
         },
         "instance": {
-          "found": 0,
+          "found": 1,
           "total": 1
         },
         "module_attr": {
@@ -826,12 +743,12 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 8,
+          "tp": 12,
           "fp": 0,
-          "fn": 12,
+          "fn": 8,
           "precision": 1.0,
-          "recall": 0.4,
-          "f1": 0.5714
+          "recall": 0.6,
+          "f1": 0.75
         }
       },
       "discrepancies": [
@@ -843,7 +760,7 @@
             "geometry.vector.Vector.cross"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -853,7 +770,7 @@
             "geometry.vector.Vector.sub"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -863,7 +780,7 @@
             "geometry.vector.Vector.sub"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -873,17 +790,7 @@
             "geometry.vector.Vector.length"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "geometry.shapes.Triangle.__init__",
-            "geometry.shapes.Polygon.__init__"
-          ],
-          "call_kind": "super",
-          "reason": "вызов super().m() не разрешается"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -893,7 +800,7 @@
             "geometry.vector.Vector.dot"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -903,37 +810,7 @@
             "geometry.vector.Vector.sub"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "main",
-            "geometry.shapes.Polygon.area"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "main",
-            "geometry.shapes.Polygon.perimeter"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "main",
-            "geometry.shapes.Triangle.is_right"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -962,7 +839,7 @@
           "total": 5
         },
         "instance": {
-          "found": 0,
+          "found": 3,
           "total": 9
         },
         "module_attr": {
@@ -978,7 +855,7 @@
           "total": 2
         },
         "super": {
-          "found": 0,
+          "found": 1,
           "total": 1
         }
       },
@@ -990,7 +867,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 18,
+      "unresolved_calls": 13,
       "truth_validation": {
         "ok": true,
         "program_exception": null,
@@ -1067,25 +944,15 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 15,
+          "tp": 18,
           "fp": 0,
-          "fn": 12,
+          "fn": 9,
           "precision": 1.0,
-          "recall": 0.5556,
-          "f1": 0.7143
+          "recall": 0.6667,
+          "f1": 0.8
         }
       },
       "discrepancies": [
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "library.build_catalog",
-            "library.catalog.Catalog.add"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
         {
           "type": "CALLS",
           "kind": "FN",
@@ -1094,7 +961,7 @@
             "library.models.Book.is_available"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1104,7 +971,7 @@
             "library.models.Member.can_borrow"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1130,31 +997,11 @@
           "type": "CALLS",
           "kind": "FN",
           "item": [
-            "library.models.Student.__init__",
-            "library.models.Member.__init__"
-          ],
-          "call_kind": "super",
-          "reason": "вызов super().m() не разрешается"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "library.models.Student.describe",
-            "library.models.Member.describe"
-          ],
-          "call_kind": "super",
-          "reason": "вызов super().m() не разрешается"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
             "main.main",
             "library.catalog.Catalog.give_back"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1164,7 +1011,7 @@
             "library.catalog.Catalog.lend"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1174,7 +1021,7 @@
             "library.catalog.Catalog.register"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1184,7 +1031,7 @@
             "library.catalog.Catalog.register_student"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1194,7 +1041,7 @@
             "library.models.Student.describe"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         }
       ],
       "calls_recall_by_kind": {
@@ -1203,7 +1050,7 @@
           "total": 10
         },
         "instance": {
-          "found": 0,
+          "found": 1,
           "total": 8
         },
         "polymorphic": {
@@ -1215,7 +1062,7 @@
           "total": 5
         },
         "super": {
-          "found": 0,
+          "found": 2,
           "total": 2
         }
       },
@@ -1227,7 +1074,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 20,
+      "unresolved_calls": 17,
       "truth_validation": {
         "ok": true,
         "program_exception": null,
@@ -1439,12 +1286,12 @@
           "f1": null
         },
         "CALLS": {
-          "tp": 7,
+          "tp": 8,
           "fp": 0,
-          "fn": 4,
+          "fn": 3,
           "precision": 1.0,
-          "recall": 0.6364,
-          "f1": 0.7778
+          "recall": 0.7273,
+          "f1": 0.8421
         }
       },
       "discrepancies": [
@@ -1456,17 +1303,7 @@
             "inventory.models.Item.total"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "inventory.storage.load_inventory",
-            "inventory.models.Inventory.add"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1476,7 +1313,7 @@
             "inventory.models.Inventory.low_stock"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         },
         {
           "type": "CALLS",
@@ -1486,7 +1323,7 @@
             "inventory.models.Inventory.remove"
           ],
           "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
+          "reason": "вызов метода экземпляра obj.m(): класс obj не выводится (результат функции, элемент коллекции, параметр)"
         }
       ],
       "calls_recall_by_kind": {
@@ -1495,7 +1332,7 @@
           "total": 7
         },
         "instance": {
-          "found": 0,
+          "found": 1,
           "total": 4
         }
       },
@@ -1507,7 +1344,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 9,
+      "unresolved_calls": 8,
       "truth_validation": {
         "ok": true,
         "program_exception": null,
@@ -1719,53 +1556,22 @@
           "f1": 1.0
         },
         "CALLS": {
-          "tp": 2,
+          "tp": 5,
           "fp": 0,
-          "fn": 3,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.4,
-          "f1": 0.5714
+          "recall": 1.0,
+          "f1": 1.0
         }
       },
-      "discrepancies": [
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "app.main.complete_task",
-            "app.store.TaskStore.complete"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "app.main.create_task",
-            "app.store.TaskStore.create"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        },
-        {
-          "type": "CALLS",
-          "kind": "FN",
-          "item": [
-            "app.main.list_tasks",
-            "app.store.TaskStore.list"
-          ],
-          "call_kind": "instance",
-          "reason": "вызов метода экземпляра obj.m(): тип obj статически не выводится"
-        }
-      ],
+      "discrepancies": [],
       "calls_recall_by_kind": {
         "direct": {
           "found": 2,
           "total": 2
         },
         "instance": {
-          "found": 0,
+          "found": 3,
           "total": 3
         }
       },
@@ -1777,7 +1583,7 @@
         "recall": null,
         "f1": null
       },
-      "unresolved_calls": 9
+      "unresolved_calls": 6
     }
   ]
 }

@@ -13,9 +13,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
+import threading
+from collections import OrderedDict
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from difflib import SequenceMatcher
@@ -25,6 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..config import get_settings
 from ..core.upg import (
+    UPG_SCHEMA_VERSION,
     Confidence,
     Origin,
     UPGEdge,
@@ -534,6 +538,34 @@ def get_graph_state(pid: str) -> tuple[UPGGraph | None, int | None]:
         return _load_graph(conn, pid)
 
 
+def get_graph_json(pid: str) -> tuple[str, dict[str, str], int | None]:
+    """UPG проекта как JSON-текст для ``GET graph`` без построения моделей Pydantic.
+
+    Граф текущей схемы хранится в виде ``UPGGraph.model_dump_json()`` и отдаётся как есть: разбор в модели и
+    повторная сериализация занимали основную часть времени ответа на больших проектах (OPE-005,
+    docs/QA/PERFORMANCE.md). Граф прежней схемы проходит ``migrate_graph``. Возвращает (JSON графа,
+    file_versions, analyzed_revision); для проекта без графа — пустой граф.
+    """
+    with reading() as conn:
+        _project_row(conn, pid)
+        row = conn.execute("SELECT graph, analyzed_revision FROM project_graphs WHERE project_id=?",
+                           (pid,)).fetchone()
+    if row is None:
+        empty = UPGGraph(project_id=pid)
+        return empty.model_dump_json(), {}, None
+    raw: str = row["graph"]
+    data = json.loads(raw)
+    if data.get("schema_version") != UPG_SCHEMA_VERSION:
+        graph = migrate_graph(data)
+        return graph.model_dump_json(), dict(graph.file_versions), row["analyzed_revision"]
+    return raw, dict(data.get("file_versions") or {}), row["analyzed_revision"]
+
+
+def stale_by_versions(pid: str, file_versions: dict[str, str]) -> dict[str, str]:
+    """Как :func:`graph_stale`, но по одним ``file_versions`` графа."""
+    return graph_stale(pid, UPGGraph(project_id=pid, file_versions=file_versions))
+
+
 def save_graph(pid: str, graph: UPGGraph) -> None:
     with transaction() as conn:
         _project_row(conn, pid)
@@ -625,12 +657,52 @@ def analysis_files(pid: str) -> tuple[dict[str, str], int]:
         return files, int(row["revision"])
 
 
+# Результат analyze_project — чистая функция (файлы, project_id). Последние результаты хранятся в памяти
+# процесса, чтобы повторный анализ неизменённого проекта (например, при каждом открытии Code Studio) не
+# повторял разбор: на проекте ≈ 50 тыс. строк это ≈ 3 с из ≈ 4 с ответа (docs/QA/PERFORMANCE.md).
+# Хранится JSON-текст, а не модели: миллионы живых объектов Pydantic замедляли сборщик мусора и все
+# остальные операции процесса (замер в docs/QA/PERFORMANCE.md, «Кэш анализа»).
+_ANALYSIS_CACHE_SIZE = 2
+_analysis_cache: OrderedDict[tuple[str, str], str] = OrderedDict()
+_analysis_cache_lock = threading.Lock()
+
+
+def _analysis_key(pid: str, files: dict[str, str]) -> tuple[str, str]:
+    h = hashlib.sha256()
+    for path in sorted(files):
+        h.update(path.encode("utf-8") + b"\0" + files[path].encode("utf-8") + b"\0")
+    return pid, h.hexdigest()
+
+
+def cached_analysis(pid: str, files: dict[str, str]) -> Any:
+    """``analyze_project(files, pid)`` с памятью последних результатов (каждый вызов — новый объект)."""
+    from ..core.analyzer import AnalysisResult, analyze_project
+
+    key = _analysis_key(pid, files)
+    with _analysis_cache_lock:
+        hit = _analysis_cache.get(key)
+        if hit is not None:
+            _analysis_cache.move_to_end(key)
+    if hit is not None:
+        return AnalysisResult.model_validate_json(hit)
+    result = analyze_project(files, pid)
+    dumped = result.model_dump_json()
+    with _analysis_cache_lock:
+        _analysis_cache[key] = dumped
+        while len(_analysis_cache) > _ANALYSIS_CACHE_SIZE:
+            _analysis_cache.popitem(last=False)
+    return result
+
+
+def clear_analysis_cache() -> None:
+    with _analysis_cache_lock:
+        _analysis_cache.clear()
+
+
 def analyze_and_store(pid: str) -> Any:
     """Анализирует все .py проекта и сохраняет UPG (вклады других origin сохраняются)."""
-    from ..core.analyzer import analyze_project
-
     files, revision = analysis_files(pid)
-    result = analyze_project(files, pid)
+    result = cached_analysis(pid, files)
     with transaction() as conn:
         _project_row(conn, pid)
         graph, _ = _load_graph(conn, pid)

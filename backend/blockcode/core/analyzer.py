@@ -6,6 +6,8 @@ Produces a UPG fragment for one or more project files:
 * imports (internal vs external), module dependencies and dependency cycles;
 * supported calls (local functions, imported names, ``module.func``, ``self.method``,
   class instantiation) — unresolved calls are reported, never invented;
+* method calls on instances with a statically known class (``x = Cls(...)`` as the only binding of ``x``
+  in the function or module, ``Cls(...).m()``) and ``super().m()`` — edges with confidence ``inferred``;
 * inheritance (resolved to project classes when possible, otherwise external);
 * global READS / WRITES of module variables from functions;
 * FastAPI endpoints (``@app.get(...)``) and Pydantic models as APIEndpoint / DataModel.
@@ -109,6 +111,8 @@ class _Module:
     variables: dict[str, str] = field(default_factory=dict)
     # local alias -> ("module", modname) | ("symbol", modname, symbol)
     aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    # module variable -> class id, когда единственное связывание имени в модуле — ``x = Cls(...)``
+    instances: dict[str, str] = field(default_factory=dict)
 
 
 class ProjectAnalyzer:
@@ -126,6 +130,8 @@ class ProjectAnalyzer:
         self._edge_ids: set[str] = set()
         self._bases: dict[str, list[str]] = {}  # id класса → id базовых классов (INHERITS)
         self._class_index: dict[str, tuple[_Module, str]] = {}  # id класса проекта → (модуль, имя)
+        self._patched: set[tuple[str, str]] = set()  # (id класса, метод), подменяемые присваиванием
+        self._patched_funcs: set[str] = set()  # id функций модулей, подменяемых «модуль.f = ...»
 
     # -------------------------------------------------------------- public API
     def analyze(self, files: dict[str, str]) -> AnalysisResult:
@@ -299,8 +305,13 @@ class ProjectAnalyzer:
 
     # -------------------------------------------------------------- phase 3
     def _collect_imports(self, mod: _Module) -> None:
+        patched: list[tuple[str, str]] = []  # (имя класса в модуле, атрибут) для «Класс.атрибут = ...»
         for stmt in ast.walk(mod.tree):
-            if isinstance(stmt, ast.Import):
+            if isinstance(stmt, ast.Attribute) and isinstance(stmt.ctx, ast.Store | ast.Del):
+                dotted = _dotted(stmt.value)
+                if dotted:
+                    patched.append((dotted, stmt.attr))
+            elif isinstance(stmt, ast.Import):
                 for alias in stmt.names:
                     target = self._resolve_module(alias.name)
                     local = alias.asname or alias.name.split(".")[0]
@@ -317,6 +328,18 @@ class ProjectAnalyzer:
                     else:
                         mod.aliases[local] = ("symbol", base, alias.name)
                         self._import_edge(mod, stmt, base, self._resolve_module(base), alias.name)
+        # Подмена метода класса во время исполнения (monkey patching): вызовы этого метода через экземпляр
+        # не разрешаются — статически неизвестно, какая реализация будет вызвана.
+        for dotted, attr in patched:
+            cid = self._resolve_symbol(mod, dotted, kinds=("class",))
+            if cid in self._class_index:
+                self._patched.add((cid, attr))
+                continue
+            # «модуль.функция = ...»: вызовы модуль.функция() не разрешаются (имя, импортированное через
+            # from … import, подмена не затрагивает)
+            target = self._resolve_symbol(mod, f"{dotted}.{attr}", kinds=("function",))
+            if target and dotted.split(".")[0] in mod.aliases and mod.aliases[dotted.split(".")[0]][0] == "module":
+                self._patched_funcs.add(target)
 
     def _absolute_from(self, mod: _Module, stmt: ast.ImportFrom) -> str:
         if not stmt.level:
@@ -364,6 +387,13 @@ class ProjectAnalyzer:
 
     # -------------------------------------------------------------- phase 4
     def _collect_bodies(self, mod: _Module) -> None:
+        module_level = [s for s in mod.tree.body
+                        if not isinstance(s, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)]
+        module_nodes = [n for stmt in module_level for n in ast.walk(stmt)]
+        mod.instances = self._instance_types(mod, module_nodes, set())
+        if mod.instances:  # полный обход модуля — только когда есть кандидаты
+            rebound = {n for node in ast.walk(mod.tree) if isinstance(node, ast.Global) for n in node.names}
+            mod.instances = {k: v for k, v in mod.instances.items() if k not in rebound}
         for stmt in mod.tree.body:
             if isinstance(stmt, ast.FunctionDef | ast.AsyncFunctionDef):
                 self._scan_function(mod, stmt, mod.defs[stmt.name], None)
@@ -373,7 +403,58 @@ class ProjectAnalyzer:
                         self._scan_function(mod, item, mod.class_methods[stmt.name][item.name], stmt.name)
             else:
                 # module-level statements: calls from module scope
-                self._scan_calls(mod, stmt, mod.node_id, None, set())
+                self._scan_calls(mod, stmt, mod.node_id, None, set(), mod.instances)
+
+    def _instance_types(self, mod: _Module, nodes: list[ast.AST], shadowed: set[str],
+                        excluded: frozenset[str] = frozenset()) -> dict[str, str]:
+        """Имена, все связывания которых среди ``nodes`` — ``имя = Класс(...)`` одного класса проекта.
+
+        Любое другое связывание имени (параметр, цикл, ``with``, распаковка, ``+=``, другой класс)
+        исключает его: тип выводится только там, где он однозначен без исполнения кода.
+        """
+        stores: dict[str, int] = {}
+        typed: dict[str, list[str]] = {}
+        for node in nodes:
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                stores[node.id] = stores.get(node.id, 0) + 1
+            elif isinstance(node, ast.arg | ast.alias):
+                name = node.arg if isinstance(node, ast.arg) else (node.asname or node.name.split(".")[0])
+                stores[name] = stores.get(name, 0) + 2  # параметр/импорт — никогда не тип экземпляра
+            elif isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+                stores[node.name] = stores.get(node.name, 0) + 2
+            if isinstance(node, ast.Assign | ast.AnnAssign) and node.value is not None:
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                if len(targets) == 1 and isinstance(targets[0], ast.Name) and isinstance(node.value, ast.Call):
+                    cid = self._class_of_call(mod, node.value, shadowed)
+                    if cid:
+                        typed.setdefault(targets[0].id, []).append(cid)
+        return {name: cids[0] for name, cids in typed.items()
+                if len(set(cids)) == 1 and stores.get(name, 0) == len(cids) and name not in excluded}
+
+    def _class_of_call(self, mod: _Module, call: ast.Call, shadowed: set[str]) -> str | None:
+        dotted = _dotted(call.func)
+        if not dotted or dotted.split(".")[0] in shadowed:
+            return None
+        target = self._resolve_symbol(mod, dotted, kinds=("class",))
+        return target if target in self._class_index else None
+
+    def _method_of(self, cid: str, name: str) -> str | None:
+        """Метод ``name`` класса ``cid`` проекта: собственный или унаследованный (обход баз в глубину)."""
+        owner = self._class_index.get(cid)
+        if owner is None or (cid, name) in self._patched:
+            return None
+        hit = owner[0].class_methods.get(owner[1], {}).get(name) or self._inherited_method(owner[0], owner[1], name)
+        if hit and any((base, name) in self._patched for base in self._bases.get(cid, [])):
+            return None
+        return hit
+
+    def _super_method(self, mod: _Module, cls: str, name: str) -> str | None:
+        """``super().name()`` внутри класса ``cls``: поиск только в базовых классах проекта."""
+        for base in self._bases.get(mod.classes.get(cls, ""), []):
+            hit = self._method_of(base, name)
+            if hit:
+                return hit
+        return None
 
     def _collect_inheritance(self, mod: _Module) -> None:
         for stmt in mod.tree.body:
@@ -399,42 +480,70 @@ class ProjectAnalyzer:
 
     def _scan_function(self, mod: _Module, fn: ast.FunctionDef | ast.AsyncFunctionDef, fid: str,
                        cls: str | None) -> None:
+        # Один обход тела функции на все проходы: ast.walk — основная доля времени анализа (OPE-005).
+        body_nodes = [n for stmt in fn.body for n in ast.walk(stmt)]
+        header: list[ast.AST] = [fn.args, *fn.decorator_list, *([fn.returns] if fn.returns else [])]
+        fn_nodes = [n for h in header for n in ast.walk(h)] + body_nodes
         local_names = {a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs}
         globals_declared: set[str] = set()
-        for node in ast.walk(fn):
+        for node in fn_nodes:
             if isinstance(node, ast.Global):
                 globals_declared.update(node.names)
             elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
                 local_names.add(node.id)
         local_names -= globals_declared
-        for node in ast.walk(fn):
+        params = frozenset(a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs)
+        params |= {a.arg for a in (fn.args.vararg, fn.args.kwarg) if a is not None}
+        own = self._instance_types(mod, body_nodes, local_names, params | globals_declared)
+        instances = {**{k: v for k, v in mod.instances.items() if k not in local_names}, **own}
+        for node in fn_nodes:
             if isinstance(node, ast.Name) and node.id in mod.variables:
                 if isinstance(node.ctx, ast.Store) and node.id in globals_declared:
                     self._edge(EdgeKind.WRITES, fid, mod.variables[node.id], node, mod.path)
                 elif isinstance(node.ctx, ast.Load) and node.id not in local_names:
                     self._edge(EdgeKind.READS, fid, mod.variables[node.id], node, mod.path)
-        for stmt in fn.body:
-            self._scan_calls(mod, stmt, fid, cls, local_names)
+        self._scan_calls(mod, fn, fid, cls, local_names, instances, nodes=body_nodes)
 
     def _scan_calls(self, mod: _Module, root: ast.AST, caller: str, cls: str | None,
-                    local_names: set[str]) -> None:
-        for node in ast.walk(root):
+                    local_names: set[str], instances: dict[str, str] | None = None,
+                    nodes: list[ast.AST] | None = None) -> None:
+        instances = instances or {}
+        for node in (nodes if nodes is not None else ast.walk(root)):
             if not isinstance(node, ast.Call):
                 continue
             func = node.func
             target: str | None = None
+            inferred: str | None = None  # вид вывода типа получателя для рёбер с confidence=inferred
             dotted = _dotted(func)
             if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) \
                     and func.value.id in ("self", "cls") and cls:
                 target = mod.class_methods.get(cls, {}).get(func.attr)
                 if not target:
                     target = self._inherited_method(mod, cls, func.attr)
+            elif isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) \
+                    and func.value.id in instances:
+                target, inferred = self._method_of(instances[func.value.id], func.attr), "instance"
+            elif isinstance(func, ast.Attribute) and isinstance(func.value, ast.Call):
+                inner = func.value
+                if cls and isinstance(inner.func, ast.Name) and inner.func.id == "super" \
+                        and not inner.args and "super" not in local_names:
+                    target, inferred = self._super_method(mod, cls, func.attr), "super"
+                else:
+                    cid = self._class_of_call(mod, inner, local_names)
+                    if cid:
+                        target, inferred = self._method_of(cid, func.attr), "instance"
             elif dotted and dotted.split(".")[0] not in local_names:
                 target = self._resolve_symbol(mod, dotted, kinds=("function", "class"))
+                if target in self._patched_funcs and "." in dotted:
+                    target = None
             if target:
                 kind_attr = "instantiation" if target.startswith("class:") else "call"
+                attrs: dict[str, Any] = {"call_kind": kind_attr}
+                if inferred:
+                    attrs["receiver"] = inferred
                 self._edge(EdgeKind.CALLS, caller, target, node, mod.path,
-                           discriminator=f"{node.lineno}:{node.col_offset}", attrs={"call_kind": kind_attr})
+                           discriminator=f"{node.lineno}:{node.col_offset}", attrs=attrs,
+                           confidence=Confidence.INFERRED if inferred else Confidence.CONFIRMED)
             elif dotted and not _is_builtin(dotted):
                 self.unresolved.append(UnresolvedCall(file=mod.path, line=node.lineno, caller=caller,
                                                       expr=dotted))

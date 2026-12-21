@@ -92,3 +92,53 @@ def test_graph_isolation(client):
     edge = client.get(f"{V2}/projects/{a}/graph").json()["graph"]["edges"][0]
     r = client.post(f"{V2}/projects/{b}/graph/edges/{edge['id']}/review", json={"decision": "reject"})
     assert r.status_code == 404
+
+
+def test_get_graph_raw_json_matches_model_and_migrates_legacy(client):
+    """GET graph отдаёт сохранённый JSON без моделей (OPE-005): тело совпадает с сериализацией модели."""
+    import json as _json
+
+    from blockcode.storage import projects as store
+    from blockcode.storage.db import transaction
+
+    pid = _project(client)
+    empty = client.get(f"{V2}/projects/{pid}/graph")
+    assert empty.headers["content-type"].startswith("application/json")
+    client.post(f"{V2}/projects/{pid}/analyze")
+    body = client.get(f"{V2}/projects/{pid}/graph").json()
+    graph, analyzed = store.get_graph_state(pid)
+    assert body["graph"] == graph.model_dump(mode="json")
+    assert body["stale"] == store.graph_stale(pid, graph) and body["analyzed_revision"] == analyzed
+    # граф прежней схемы (upg/0.1) проходит migrate_graph
+    legacy = {"project_id": pid, "nodes": [{"id": "n1", "type": "module", "label": "m"}], "edges": []}
+    with transaction() as conn:
+        conn.execute("UPDATE project_graphs SET graph=? WHERE project_id=?", (_json.dumps(legacy), pid))
+    migrated = client.get(f"{V2}/projects/{pid}/graph").json()
+    assert migrated["graph"]["schema_version"] == "upg/1.1"
+    assert [n["id"] for n in migrated["graph"]["nodes"]] == ["n1"]
+    assert set(migrated["stale"].values()) == {"not_analyzed"}
+
+
+def test_repeated_analysis_of_unchanged_project_reuses_result(client, monkeypatch):
+    """Повторный POST analyze без изменений файлов не повторяет разбор (OPE-005); правка — повторяет."""
+    from blockcode.core import analyzer
+    from blockcode.storage import projects as store
+
+    store.clear_analysis_cache()
+    calls = []
+    real = analyzer.analyze_project
+
+    def counting(files, project_id="default"):
+        calls.append(project_id)
+        return real(files, project_id)
+
+    monkeypatch.setattr(analyzer, "analyze_project", counting)
+    pid = _project(client)
+    first = client.post(f"{V2}/projects/{pid}/analyze").json()
+    second = client.post(f"{V2}/projects/{pid}/analyze").json()
+    assert len(calls) == 1
+    assert first["graph"]["nodes"] == second["graph"]["nodes"] and first["diagnostics"] == second["diagnostics"]
+    client.put(f"{V2}/projects/{pid}/files/content", json={"path": "extra.py", "content": "def z():\n    return 1\n"})
+    third = client.post(f"{V2}/projects/{pid}/analyze").json()
+    assert len(calls) == 2 and "extra.z" in {n["qualname"] for n in third["graph"]["nodes"]}
+    assert client.get(f"{V2}/projects/{pid}/graph").json()["stale"] == {}

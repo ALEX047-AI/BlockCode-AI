@@ -1,0 +1,534 @@
+{
+  "baseline_commit": "c8956f8",
+  "timings_s": {
+    "exp1_2_codegen_mapping": 1.8,
+    "exp3_graphs": 0.5,
+    "exp3_graphs_baseline": 0.3,
+    "exp4_static_limits": 0.8,
+    "exp5_upg": 20.6,
+    "exp6_repro": 84.1,
+    "exp7_perf": 106.4,
+    "exp7_perf_baseline": 805.4,
+    "exp8_ai_context": 0.6,
+    "exp8_ai_smoke": 0.2,
+    "defects": 17.6
+  },
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "python": "3.13.18",
+    "cpu_count_os": 4,
+    "ram_total_mib": 16087,
+    "git_head": "3b77daf"
+  },
+  "exp1_2_codegen_mapping": {
+    "codegen": {
+      "files": 84,
+      "lines": 2211,
+      "roundtrip_ast": 84,
+      "identical_text": 68,
+      "statements": 1581,
+      "statements_in_blocks": 1524,
+      "coverage": 0.9639,
+      "statement_blocks": 1560,
+      "raw_blocks": 44,
+      "raw_share": 0.0282
+    },
+    "execution": {
+      "programs": 42,
+      "equivalent": 42,
+      "informative": 29,
+      "informative_equivalent": 29,
+      "status_counts": {
+        "unsupported": 8,
+        "ok": 32,
+        "error": 2
+      },
+      "error_line_shifted": 1,
+      "cpython_compared": 28,
+      "interp_equals_cpython": 28
+    },
+    "mapping": {
+      "truth_statements": 1573,
+      "predicted_blocks": 1560,
+      "pairs_correct": 1559,
+      "statements_nested_in_raw": 13,
+      "src_lines_in_statements": 1684,
+      "src_line_correct": 1671,
+      "gen_lines_in_statements": 1656,
+      "gen_line_correct": 1642,
+      "upg_ids": 386,
+      "upg_ids_correct": 386,
+      "upg_nodes_expected": 391,
+      "upg_nodes_with_block": 386,
+      "same_start_line": 1283,
+      "elif_merged": 8,
+      "files": 84,
+      "precision": 0.9994,
+      "recall": 0.9911,
+      "recall_excluding_raw_nested": 0.9994,
+      "code_to_block_src_accuracy": 0.9923,
+      "code_to_block_gen_accuracy": 0.9915,
+      "upg_id_precision": 1.0,
+      "upg_id_recall": 0.9872,
+      "same_start_line_ratio": 0.823
+    }
+  },
+  "exp3_graphs": {
+    "projects": 11,
+    "totals": {
+      "entities": {
+        "Module": {
+          "tp": 52,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Class": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Function": {
+          "tp": 55,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Method": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "edges": {
+        "IMPORTS": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEPENDS_ON": {
+          "tp": 49,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INHERITS": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CALLS": {
+          "tp": 103,
+          "fp": 0,
+          "fn": 32,
+          "precision": 1.0,
+          "recall": 0.763,
+          "f1": 0.8655
+        }
+      },
+      "calls_recall_by_kind": {
+        "direct": {
+          "found": 60,
+          "total": 60,
+          "recall": 1.0
+        },
+        "instance": {
+          "found": 16,
+          "total": 33,
+          "recall": 0.4848
+        },
+        "module_attr": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "polymorphic": {
+          "found": 0,
+          "total": 2,
+          "recall": 0.0
+        },
+        "reexport": {
+          "found": 0,
+          "total": 2,
+          "recall": 0.0
+        },
+        "self": {
+          "found": 16,
+          "total": 16,
+          "recall": 1.0
+        },
+        "super": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "value": {
+          "found": 0,
+          "total": 11,
+          "recall": 0.0
+        }
+      },
+      "cycles": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "calls_supported_kinds_recall": {
+        "kinds": [
+          "direct",
+          "module_attr",
+          "self"
+        ],
+        "found": 84,
+        "total": 84,
+        "recall": 1.0
+      },
+      "truth_validation": {
+        "projects": 9,
+        "all_ok": true,
+        "observed_edges": 109,
+        "observed_not_in_truth": 0,
+        "truth_edges_not_observed": 15
+      }
+    }
+  },
+  "exp3_graphs_baseline": {
+    "returncode": 0,
+    "wall_s": 0.3,
+    "stderr_tail": ""
+  },
+  "exp4_static_limits": {
+    "cases": 18,
+    "totals": {
+      "expected": 63,
+      "found": 35,
+      "absent": 5,
+      "absent_reported": 1,
+      "other_fp": 0,
+      "dynamic_edges": 56,
+      "dynamic_not_in_expected": 0,
+      "recall": 0.5556
+    }
+  },
+  "exp5_upg": {
+    "experiment": "5. Согласованность UPG",
+    "incremental_summary": {
+      "A/M1": {
+        "cases": 51,
+        "identical": 21,
+        "dangling_after_update": 0
+      },
+      "A/M3": {
+        "cases": 7,
+        "identical": 2,
+        "dangling_after_update": 0
+      },
+      "A/M4": {
+        "cases": 7,
+        "identical": 0,
+        "dangling_after_update": 0
+      },
+      "B/M1": {
+        "cases": 51,
+        "identical": 51,
+        "dangling_after_update": 0
+      },
+      "B/M3": {
+        "cases": 7,
+        "identical": 7,
+        "dangling_after_update": 0
+      },
+      "B/M4": {
+        "cases": 7,
+        "identical": 0,
+        "dangling_after_update": 0
+      }
+    },
+    "validate_full_graphs": {
+      "graphs": 12,
+      "issues": {}
+    },
+    "stale_correct": "44/44",
+    "repeat_all_identical": true
+  },
+  "exp6_repro": {
+    "summary": {
+      "programs": 34,
+      "runs_per_program": 20,
+      "identical_in_process": 34,
+      "identical_across_hashseeds": 33,
+      "identical_in_sandbox": 34,
+      "sandbox_stdout_equals_in_process": 34,
+      "total_events_compared": 324420,
+      "pause_programs": 30,
+      "pause_in_process_identical": 30,
+      "pause_in_process_paused": 29,
+      "pause_sandbox_identical": 30,
+      "pause_sandbox_paused": 26,
+      "pause_ms": 30
+    },
+    "probes": [
+      {
+        "program": "probe/set_iteration_order",
+        "distinct_fingerprints_in_process": 1,
+        "distinct_fingerprints_hashseed": 3,
+        "distinct_fingerprints_sandbox": 1,
+        "stdout_seed42": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
+        "stdout_seed7": "слива\nяблоко\nабрикос\nбанан\nвишня\nгруша\n",
+        "hashseed_stdouts": [
+          "абрикос\nгруша\nбанан\nслива\nяблоко\nвишня\n",
+          "абрикос\nяблоко\nгруша\nвишня\nбанан\nслива\n",
+          "груша\nслива\nбанан\nабрикос\nяблоко\nвишня\n"
+        ]
+      },
+      {
+        "program": "probe/random_default_seed",
+        "distinct_fingerprints_in_process": 1,
+        "distinct_fingerprints_hashseed": 1,
+        "distinct_fingerprints_sandbox": 1,
+        "stdout_seed42": "[82, 15, 4, 95, 36]\n0.24489185380347622\n",
+        "stdout_seed7": "[42, 20, 51, 84, 7]\n0.07243628666754276\n",
+        "hashseed_stdouts": [
+          "[82, 15, 4, 95, 36]\n0.24489185380347622\n"
+        ]
+      }
+    ]
+  },
+  "exp7_perf": {
+    "analyzer": 48.5,
+    "blocks": 38.6,
+    "interpreter": 16.9,
+    "sandbox": 2.3
+  },
+  "exp7_perf_baseline": {
+    "returncode": 0,
+    "wall_s": 805.4,
+    "stderr_tail": ""
+  },
+  "exp8_ai_context": {
+    "by_variant_input_tokens": {
+      "minimal": {
+        "n": 14,
+        "median": 259.5,
+        "q1": 249.75,
+        "q3": 261.5,
+        "iqr": 11.75,
+        "min": 242,
+        "max": 279
+      },
+      "case": {
+        "n": 14,
+        "median": 342.0,
+        "q1": 328.25,
+        "q3": 514.75,
+        "iqr": 186.5,
+        "min": 282,
+        "max": 5262
+      },
+      "maximal": {
+        "n": 14,
+        "median": 455.5,
+        "q1": 415.75,
+        "q3": 548.75,
+        "iqr": 133.0,
+        "min": 377,
+        "max": 5335
+      }
+    },
+    "relevance_by_variant": {
+      "minimal": {
+        "cases": 14,
+        "file_recall": "14/15",
+        "line_recall_micro": 0.963,
+        "line_precision_micro": 0.3562,
+        "cases_all_relevant_lines_sent": 13,
+        "extra_files_sent": 0,
+        "run_sent": 0,
+        "error_line_in_run": 0
+      },
+      "case": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3462,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
+      },
+      "maximal": {
+        "cases": 14,
+        "file_recall": "15/15",
+        "line_recall_micro": 1.0,
+        "line_precision_micro": 0.3375,
+        "cases_all_relevant_lines_sent": 14,
+        "extra_files_sent": 0,
+        "run_sent": 14,
+        "error_line_in_run": 11
+      }
+    },
+    "by_variant_build_ms": {
+      "minimal": {
+        "n": 14,
+        "median": 0.1006,
+        "q1": 0.0887,
+        "q3": 0.1051,
+        "iqr": 0.0164,
+        "min": 0.0718,
+        "max": 0.1591
+      },
+      "case": {
+        "n": 14,
+        "median": 0.2605,
+        "q1": 0.1922,
+        "q3": 0.5134,
+        "iqr": 0.3212,
+        "min": 0.166,
+        "max": 2.654
+      },
+      "maximal": {
+        "n": 14,
+        "median": 0.8436,
+        "q1": 0.6774,
+        "q3": 0.971,
+        "iqr": 0.2936,
+        "min": 0.5752,
+        "max": 3.2029
+      }
+    },
+    "dataset_ok": "14/14",
+    "scorer_reference_full": 14,
+    "scorer_cases": 14,
+    "secrets": {
+      "write_errors": {},
+      "files_correct": 10,
+      "files_total": 11,
+      "file_exclusion": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412
+      },
+      "excluded_share_of_secret_files": 0.8889,
+      "by_never_send": 3,
+      "by_detector": 5,
+      "message_masking": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "secret_values_found_in_final_context": [
+        "RESEARCHFAKE",
+        "hunter2"
+      ]
+    }
+  },
+  "exp8_ai_smoke": {
+    "mode": "smoke_test_provider",
+    "quality_measured": false,
+    "note": "Тестовый провайдер возвращает эхо запроса; оценка не отражает качество модели.",
+    "cases": 14,
+    "errors": 0,
+    "mean_score": 0.0,
+    "median_score": 0.0
+  },
+  "defects": {
+    "baseline": {
+      "blockcode_path": "/tmp/bc-research-baseline-c8956f8/backend/blockcode",
+      "D1": {
+        "statement_blocks": [
+          "variables_set",
+          "text"
+        ],
+        "expected": [
+          "variables_set"
+        ],
+        "ok": false
+      },
+      "D2": {
+        "child_sorted_first": [],
+        "base_sorted_first": [
+          "z_child.Child.run→a_base.Base.base_method"
+        ],
+        "ok": false
+      },
+      "D3": {
+        "files_100_s": 2.598,
+        "files_200_s": 10.815,
+        "ratio_200_to_100": 4.16
+      },
+      "D4": {
+        "file": "email/_header_value_parser.py",
+        "lines": 3165,
+        "seconds": 2.094
+      },
+      "D5": {
+        "detected": [],
+        "ok": false
+      }
+    },
+    "current": {
+      "blockcode_path": "/home/user/wt-perf/backend/blockcode",
+      "D1": {
+        "statement_blocks": [
+          "variables_set"
+        ],
+        "expected": [
+          "variables_set"
+        ],
+        "ok": true
+      },
+      "D2": {
+        "child_sorted_first": [
+          "a_child.Child.run→z_base.Base.base_method"
+        ],
+        "base_sorted_first": [
+          "z_child.Child.run→a_base.Base.base_method"
+        ],
+        "ok": true
+      },
+      "D3": {
+        "files_100_s": 0.514,
+        "files_200_s": 0.919,
+        "ratio_200_to_100": 1.79
+      },
+      "D4": {
+        "file": "email/_header_value_parser.py",
+        "lines": 3165,
+        "seconds": 0.335
+      },
+      "D5": {
+        "detected": [
+          "пароль в URL подключения"
+        ],
+        "ok": true
+      }
+    }
+  }
+}

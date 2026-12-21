@@ -42,8 +42,8 @@ def test_graph_comparison_on_ground_truth() -> None:
     res = exp_graphs.compare(truth, exp_graphs.predicted(files))
     assert all(v["recall"] == 1.0 and v["precision"] == 1.0 for v in res["entities"].values())
     assert res["edges"]["IMPORTS"]["f1"] == 1.0 and res["edges"]["CALLS"]["precision"] == 1.0
-    # вызовы методов экземпляров (parser.parse_expr()) анализатор не разрешает — это ожидаемое расхождение
-    assert res["calls_recall_by_kind"]["instance"]["found"] == 0
+    # методы экземпляров с однозначным классом (parser = Parser(...); parser.parse_expr()) разрешаются (OPE-005)
+    assert res["calls_recall_by_kind"]["instance"] == {"found": 2, "total": 2}
     val = exp_graphs.validate_truth(truth, files)
     assert val["ok"] and val["observed_not_in_truth"] == []
 

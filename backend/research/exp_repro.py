@@ -9,6 +9,11 @@
 * 3 отдельных процесса с разными ``PYTHONHASHSEED`` (``run_program`` без песочницы) — проверка зависимости
   от рандомизации хешей строк;
 * 5 запусков через песочницу ``run_isolated`` (отдельный процесс, ``PYTHONHASHSEED=0``) для всех программ;
+* пауза (OPE-005): запуск с паузой в середине трассы (событие ``len(events) // 2``) и продолжением через
+  ``PAUSE_MS`` — в процессе (``PauseControl``) и в песочнице (``RunControl``); отпечаток сравнивается
+  с запуском без паузы в той же среде (в процессе / в песочнице). В песочнице команда паузы идёт из
+  родителя по событию, полученному асинхронно: короткая программа может завершиться раньше, тогда пауза
+  не наступает (``pause_sandbox_pauses = 0``);
 * пробы: порядок обхода множества строк; ``random`` без явного seed (seed интерпретатора по умолчанию 42)
   и с другим seed запуска.
 """
@@ -20,16 +25,18 @@ import json
 import os
 import subprocess
 import sys
+import threading
 from typing import Any
 
-from blockcode.core.interpreter import Limits, RunResult, run_program
-from blockcode.core.sandbox import run_isolated
+from blockcode.core.interpreter import Limits, PauseControl, RunResult, run_program
+from blockcode.core.sandbox import RunControl, run_isolated
 
 from .common import BACKEND, all_programs, save_csv, save_json
 
 N_RUNS = 20
 N_SANDBOX = 5
 HASHSEEDS = (1, 2, 3)
+PAUSE_MS = 30
 LIMITS = Limits(timeout_s=30, max_steps=5_000_000, max_events=5000)
 
 PROBES = {
@@ -61,6 +68,38 @@ def _subprocess_fingerprint(files: dict[str, str], entry: str, hashseed: int, se
     return cp.stdout.strip() or "ERR:" + cp.stderr[-200:]
 
 
+def paused_in_process(files: dict[str, str], entry: str, at: int) -> RunResult:
+    """Пауза из обработчика события ``at`` (поток интерпретатора), продолжение — из таймера."""
+    pause = PauseControl()
+    seen = [0]
+
+    def on_event(_ev: dict[str, Any]) -> None:
+        seen[0] += 1
+        if seen[0] == at:
+            pause.request_pause()
+            threading.Timer(PAUSE_MS / 1000, pause.resume).start()
+
+    return run_program(files, entry, limits=LIMITS, on_event=on_event, pause=pause)
+
+
+def paused_in_sandbox(files: dict[str, str], entry: str, at: int) -> RunResult:
+    """То же в песочнице: команды pause/resume идут в дочерний процесс через ``RunControl``."""
+    control = RunControl()
+    seen = [0]
+
+    def on_event(_ev: dict[str, Any]) -> None:
+        seen[0] += 1
+        if seen[0] == at:
+            control.pause()
+
+    def on_control(msg: dict[str, Any]) -> None:
+        if msg.get("state") == "paused":
+            threading.Timer(PAUSE_MS / 1000, control.resume).start()
+
+    return run_isolated(files, entry, limits=LIMITS, on_event=on_event, mode="recorded", control=control,
+                        on_control=on_control)
+
+
 def check_program(pid: str, files: dict[str, str], entry: str, sandbox: bool = True) -> dict[str, Any] | None:
     first = run_program(files, entry, limits=LIMITS)
     if first.status not in ("ok", "error"):
@@ -82,6 +121,16 @@ def check_program(pid: str, files: dict[str, str], entry: str, sandbox: bool = T
         row["sandbox_runs"] = N_SANDBOX
         row["distinct_fingerprints_sandbox"] = len(sfp)
         row["sandbox_stdout_equals_in_process"] = all(r.stdout == first.stdout for r in sb)
+    if len(first.events) >= 4 and not first.events_truncated:
+        at = len(first.events) // 2
+        pr = paused_in_process(files, entry, at)
+        row["pause_in_process_pauses"] = pr.pauses
+        row["pause_in_process_matches"] = fingerprint(pr) == fps[0]
+        if sandbox:
+            ps = paused_in_sandbox(files, entry, at)
+            row["pause_sandbox_pauses"] = ps.pauses
+            # эталон — запуск в песочнице без паузы (там PYTHONHASHSEED=0, как и у запуска с паузой)
+            row["pause_sandbox_matches"] = fingerprint(ps) == fingerprint(sb[0])
     return row
 
 
@@ -111,6 +160,12 @@ def run() -> dict[str, Any]:
         "identical_in_sandbox": sum(r.get("distinct_fingerprints_sandbox") == 1 for r in rows),
         "sandbox_stdout_equals_in_process": sum(bool(r.get("sandbox_stdout_equals_in_process")) for r in rows),
         "total_events_compared": sum(r["events"] * N_RUNS for r in rows),
+        "pause_programs": sum("pause_in_process_matches" in r for r in rows),
+        "pause_in_process_identical": sum(bool(r.get("pause_in_process_matches")) for r in rows),
+        "pause_in_process_paused": sum(r.get("pause_in_process_pauses", 0) >= 1 for r in rows),
+        "pause_sandbox_identical": sum(bool(r.get("pause_sandbox_matches")) for r in rows),
+        "pause_sandbox_paused": sum(r.get("pause_sandbox_pauses", 0) >= 1 for r in rows),
+        "pause_ms": PAUSE_MS,
     }
     data = {"experiment": "6. Воспроизводимость исполнения", "summary": summary, "probes": probes, "rows": rows,
             "limits": LIMITS.model_dump()}
