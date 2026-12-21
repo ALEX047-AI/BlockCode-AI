@@ -239,7 +239,9 @@ def test_operation_limits() -> None:
 
 def test_cancel_and_history(client: TestClient, make_project: Any) -> None:
     pid = make_project()["id"]
-    body = single("Restricted Code", {"code": "i = 0\nwhile i < 10000000:\n    i = i + 1\nprint(i)",
+    # Каждый шаг цикла дорогой (сортировка 60 000 элементов), поэтому узел работает десятки секунд,
+    # не достигая лимита шагов интерпретатора (200 000): отмена гарантированно приходит раньше.
+    body = single("Restricted Code", {"code": "i = 0\nwhile i < 20000:\n    s = sorted([5, 3, 1] * 20000)\n    i = i + 1\nprint(i)",
                                       "timeout_s": 20}, limits={"timeout_s": 60}).model_dump(mode="json")
     body["id"] = "wf_cancel"
     assert client.post(f"{V2}/projects/{pid}/workflows", json=body).status_code == 200
@@ -251,7 +253,7 @@ def test_cancel_and_history(client: TestClient, make_project: Any) -> None:
     while cancelled["status"] == "running" and time.monotonic() < deadline:
         time.sleep(0.2)
         cancelled = client.get(f"{V2}/workflow-runs/{run['id']}").json()
-    assert cancelled["status"] == "cancelled"
+    assert cancelled["status"] == "cancelled", cancelled.get("error")
     history = client.get(f"{V2}/projects/{pid}/workflows/wf_cancel/runs").json()
     assert [r["id"] for r in history] == [run["id"]] and history[0]["status"] == "cancelled"
 

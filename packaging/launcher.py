@@ -216,6 +216,13 @@ def kill_children_on_exit_windows() -> bool:
     job_object_limit_kill_on_job_close = 0x2000
     kernel32.CreateJobObjectW.restype = wintypes.HANDLE
     kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    # Без argtypes ctypes передаёт дескрипторы как int: псевдодескриптор текущего процесса (-1 как
+    # 0xFFFFFFFFFFFFFFFF) не помещается в C int и даёт OverflowError на 64-битной Windows.
+    kernel32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.POINTER(ExtendedLimit),
+                                                wintypes.DWORD]
+    kernel32.SetInformationJobObject.restype = wintypes.BOOL
+    kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    kernel32.AssignProcessToJobObject.restype = wintypes.BOOL
     job = kernel32.CreateJobObjectW(None, None)
     if not job:
         return False
