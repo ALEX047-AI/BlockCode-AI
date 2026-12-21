@@ -1,0 +1,4612 @@
+{
+ "meta": {
+  "protocol": "docs/RESEARCH/UPG_SYNC_PROTOCOL.md",
+  "seed": 20261221,
+  "cycles": 3,
+  "programs": 92,
+  "limits": {
+   "timeout_s": 30.0,
+   "max_steps": 5000000,
+   "max_events": 200,
+   "max_output_chars": 65536,
+   "max_depth": 64,
+   "max_collection": 100000,
+   "memory_mb": 512,
+   "max_pause_s": 120
+  },
+  "cpython_timeout_s": 30.0,
+  "wall_s": 116.3,
+  "environment": {
+   "captured_at": "2026-12-21T18:48:02+00:00",
+   "cpu": {
+    "Architecture": "x86_64",
+    "CPU(s)": "4",
+    "Model name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "Thread(s) per core": "1",
+    "Core(s) per socket": "4",
+    "Socket(s)": "1",
+    "BogoMIPS": "4600.00",
+    "Hypervisor vendor": "KVM",
+    "L1d cache": "192 KiB (4 instances)",
+    "L2 cache": "8 MiB (4 instances)",
+    "L3 cache": "504 MiB (1 instance)"
+   },
+   "cpu_count_os": 4,
+   "ram_total_mib": 16087,
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "6.18.44-fc-v3140",
+   "python": "3.13.18",
+   "python_impl": "CPython",
+   "packages": {
+    "pydantic": "2.14.4",
+    "fastapi": "0.166.0",
+    "starlette": "1.10.0",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0"
+   },
+   "git_head": "fa840df",
+   "product_code_modified_vs_head": false
+  }
+ },
+ "by_cycle": {
+  "all": {
+   "0": {
+    "programs": 92,
+    "conversion_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "exec_interp_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "raw_share": 0.0172,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_recall": {
+     "value": 0.9975,
+     "lo": 0.9915,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "upg_id_recall": {
+     "value": 0.9918,
+     "lo": 0.9824,
+     "hi": 0.9982,
+     "programs": 92
+    },
+    "maps_to": 1981,
+    "maps_to_exact": 482,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 92,
+    "conversion_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "ast_e2e": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "idempotent": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "sync_after_block_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "upg_edges_equal": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "exec_conv_equal": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "exec_e2e_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "exec_interp_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "raw_share": 0.0172,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_recall": {
+     "value": 0.9975,
+     "lo": 0.9915,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "upg_id_recall": {
+     "value": 0.9918,
+     "lo": 0.9824,
+     "hi": 0.9982,
+     "programs": 92
+    },
+    "maps_to": 1981,
+    "maps_to_exact": 482,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.174,
+    "ast_diff_lines_max": 12
+   },
+   "2": {
+    "programs": 92,
+    "conversion_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "ast_e2e": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "idempotent": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "sync_after_block_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "upg_edges_equal": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "exec_conv_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "exec_interp_equal": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "raw_share": 0.0161,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_recall": {
+     "value": 0.9975,
+     "lo": 0.9915,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "upg_id_recall": {
+     "value": 0.9918,
+     "lo": 0.9824,
+     "hi": 0.9982,
+     "programs": 92
+    },
+    "maps_to": 1986,
+    "maps_to_exact": 482,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.087,
+    "ast_diff_lines_max": 4
+   },
+   "3": {
+    "programs": 92,
+    "conversion_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 87,
+     "n": 92,
+     "p": 0.9457,
+     "lo": 0.879,
+     "hi": 0.9766
+    },
+    "ast_e2e": {
+     "k": 87,
+     "n": 92,
+     "p": 0.9457,
+     "lo": 0.879,
+     "hi": 0.9766
+    },
+    "idempotent": {
+     "k": 91,
+     "n": 92,
+     "p": 0.9891,
+     "lo": 0.941,
+     "hi": 0.9981
+    },
+    "sync_after_block_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "upg_edges_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    },
+    "exec_conv_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "exec_interp_equal": {
+     "k": 89,
+     "n": 92,
+     "p": 0.9674,
+     "lo": 0.9085,
+     "hi": 0.9888
+    },
+    "raw_share": 0.0155,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_recall": {
+     "value": 0.9975,
+     "lo": 0.9916,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 92
+    },
+    "upg_id_recall": {
+     "value": 0.9918,
+     "lo": 0.9824,
+     "hi": 0.9982,
+     "programs": 92
+    },
+    "maps_to": 2004,
+    "maps_to_exact": 482,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.152,
+    "ast_diff_lines_max": 6
+   }
+  },
+  "L1": {
+   "0": {
+    "programs": 32,
+    "conversion_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_interp_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "raw_share": 0.0479,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_recall": {
+     "value": 0.9741,
+     "lo": 0.9215,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "upg_id_recall": {
+     "value": 0.9714,
+     "lo": 0.931,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "maps_to": 188,
+    "maps_to_exact": 68,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 32,
+    "conversion_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "idempotent": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "upg_edges_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_conv_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_e2e_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_interp_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "raw_share": 0.0479,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_recall": {
+     "value": 0.9741,
+     "lo": 0.9215,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "upg_id_recall": {
+     "value": 0.9714,
+     "lo": 0.931,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "maps_to": 188,
+    "maps_to_exact": 68,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.438,
+    "ast_diff_lines_max": 12
+   },
+   "2": {
+    "programs": 32,
+    "conversion_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "idempotent": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "upg_edges_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_conv_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_interp_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "raw_share": 0.0421,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_recall": {
+     "value": 0.9744,
+     "lo": 0.9215,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "upg_id_recall": {
+     "value": 0.9714,
+     "lo": 0.931,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "maps_to": 190,
+    "maps_to_exact": 68,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.188,
+    "ast_diff_lines_max": 4
+   },
+   "3": {
+    "programs": 32,
+    "conversion_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 29,
+     "n": 32,
+     "p": 0.9062,
+     "lo": 0.7578,
+     "hi": 0.9676
+    },
+    "ast_e2e": {
+     "k": 29,
+     "n": 32,
+     "p": 0.9062,
+     "lo": 0.7578,
+     "hi": 0.9676
+    },
+    "idempotent": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 32,
+     "p": 0.9375,
+     "lo": 0.7985,
+     "hi": 0.9827
+    },
+    "exec_conv_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "exec_interp_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    },
+    "raw_share": 0.0419,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_recall": {
+     "value": 0.9745,
+     "lo": 0.9215,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "upg_id_recall": {
+     "value": 0.9714,
+     "lo": 0.931,
+     "hi": 1.0,
+     "programs": 32
+    },
+    "maps_to": 191,
+    "maps_to_exact": 68,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.312,
+    "ast_diff_lines_max": 6
+   }
+  },
+  "L2": {
+   "0": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_interp_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "raw_share": 0.0235,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 0.9806,
+     "lo": 0.9519,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 595,
+    "maps_to_exact": 101,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_interp_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "raw_share": 0.0235,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 0.9806,
+     "lo": 0.9519,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 595,
+    "maps_to_exact": 101,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "2": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0218,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 0.9806,
+     "lo": 0.9519,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 597,
+    "maps_to_exact": 101,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "3": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0198,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 0.9806,
+     "lo": 0.9519,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 607,
+    "maps_to_exact": 101,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   }
+  },
+  "L3": {
+   "0": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0092,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 1198,
+    "maps_to_exact": 313,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "ast_e2e": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "idempotent": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0092,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 1198,
+    "maps_to_exact": 313,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.067,
+    "ast_diff_lines_max": 2
+   },
+   "2": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "ast_e2e": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "idempotent": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0092,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 1199,
+    "maps_to_exact": 313,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.067,
+    "ast_diff_lines_max": 2
+   },
+   "3": {
+    "programs": 30,
+    "conversion_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 28,
+     "n": 30,
+     "p": 0.9333,
+     "lo": 0.7868,
+     "hi": 0.9815
+    },
+    "ast_e2e": {
+     "k": 28,
+     "n": 30,
+     "p": 0.9333,
+     "lo": 0.7868,
+     "hi": 0.9815
+    },
+    "idempotent": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_interp_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "raw_share": 0.0091,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "upg_id_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 30
+    },
+    "maps_to": 1206,
+    "maps_to_exact": 313,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.133,
+    "ast_diff_lines_max": 2
+   }
+  },
+  "raw": {
+   "0": {
+    "programs": 19,
+    "conversion_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "exec_interp_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "raw_share": 0.0825,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_recall": {
+     "value": 0.988,
+     "lo": 0.9545,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "upg_id_recall": {
+     "value": 0.9904,
+     "lo": 0.9677,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "maps_to": 412,
+    "maps_to_exact": 103,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 19,
+    "conversion_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 16,
+     "n": 19,
+     "p": 0.8421,
+     "lo": 0.6243,
+     "hi": 0.9448
+    },
+    "ast_e2e": {
+     "k": 16,
+     "n": 19,
+     "p": 0.8421,
+     "lo": 0.6243,
+     "hi": 0.9448
+    },
+    "idempotent": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "upg_edges_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "exec_conv_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "exec_e2e_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "exec_interp_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "raw_share": 0.0825,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_recall": {
+     "value": 0.988,
+     "lo": 0.9545,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "upg_id_recall": {
+     "value": 0.9904,
+     "lo": 0.9677,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "maps_to": 412,
+    "maps_to_exact": 103,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.842,
+    "ast_diff_lines_max": 12
+   },
+   "2": {
+    "programs": 19,
+    "conversion_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 16,
+     "n": 19,
+     "p": 0.8421,
+     "lo": 0.6243,
+     "hi": 0.9448
+    },
+    "ast_e2e": {
+     "k": 16,
+     "n": 19,
+     "p": 0.8421,
+     "lo": 0.6243,
+     "hi": 0.9448
+    },
+    "idempotent": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "upg_edges_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    },
+    "exec_conv_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "exec_interp_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "raw_share": 0.078,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_recall": {
+     "value": 0.988,
+     "lo": 0.9544,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "upg_id_recall": {
+     "value": 0.9904,
+     "lo": 0.9677,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "maps_to": 410,
+    "maps_to_exact": 103,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.421,
+    "ast_diff_lines_max": 4
+   },
+   "3": {
+    "programs": 19,
+    "conversion_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 14,
+     "n": 19,
+     "p": 0.7368,
+     "lo": 0.5121,
+     "hi": 0.8819
+    },
+    "ast_e2e": {
+     "k": 14,
+     "n": 19,
+     "p": 0.7368,
+     "lo": 0.5121,
+     "hi": 0.8819
+    },
+    "idempotent": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_block_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "upg_edges_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "exec_conv_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "exec_interp_equal": {
+     "k": 17,
+     "n": 19,
+     "p": 0.8947,
+     "lo": 0.6861,
+     "hi": 0.9706
+    },
+    "raw_share": 0.0749,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_recall": {
+     "value": 0.9881,
+     "lo": 0.9551,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "upg_id_recall": {
+     "value": 0.9904,
+     "lo": 0.9677,
+     "hi": 1.0,
+     "programs": 19
+    },
+    "maps_to": 414,
+    "maps_to_exact": 103,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0.737,
+    "ast_diff_lines_max": 6
+   }
+  },
+  "blocks_only": {
+   "0": {
+    "programs": 73,
+    "conversion_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_block_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "sync_after_text_edit_ok": {
+     "k": 0,
+     "n": 0,
+     "p": null,
+     "lo": null,
+     "hi": null
+    },
+    "upg_nodes_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "exec_interp_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "raw_share": 0.0,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "upg_id_recall": {
+     "value": 0.9921,
+     "lo": 0.9822,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "maps_to": 1569,
+    "maps_to_exact": 379,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "1": {
+    "programs": 73,
+    "conversion_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "sync_after_block_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "exec_interp_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "raw_share": 0.0,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "upg_id_recall": {
+     "value": 0.9921,
+     "lo": 0.9822,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "maps_to": 1569,
+    "maps_to_exact": 379,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "2": {
+    "programs": 73,
+    "conversion_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "sync_after_block_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "exec_interp_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "raw_share": 0.0,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "upg_id_recall": {
+     "value": 0.9921,
+     "lo": 0.9822,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "maps_to": 1576,
+    "maps_to_exact": 379,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   },
+   "3": {
+    "programs": 73,
+    "conversion_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_roundtrip": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "after_block_edit_ast": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "idempotent": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "sync_after_block_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "sync_after_text_edit_ok": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_nodes_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "upg_edges_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "exec_interp_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    },
+    "raw_share": 0.0,
+    "mapping_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_recall": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "mapping_not_computed": 0,
+    "upg_id_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "upg_id_recall": {
+     "value": 0.9921,
+     "lo": 0.9822,
+     "hi": 1.0,
+     "programs": 73
+    },
+    "maps_to": 1590,
+    "maps_to_exact": 379,
+    "maps_to_dangling": 0,
+    "upg_issues": 0,
+    "ast_diff_lines_mean": 0,
+    "ast_diff_lines_max": 0
+   }
+  }
+ },
+ "by_cycle_edits_applied": {
+  "all": {
+   "0": {
+    "programs": 92,
+    "ast_e2e": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 92,
+     "n": 92,
+     "p": 1.0,
+     "lo": 0.9599,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 90,
+     "n": 92,
+     "p": 0.9783,
+     "lo": 0.9242,
+     "hi": 0.994
+    }
+   },
+   "1": {
+    "programs": 90,
+    "ast_e2e": {
+     "k": 89,
+     "n": 90,
+     "p": 0.9889,
+     "lo": 0.9397,
+     "hi": 0.998
+    },
+    "exec_conv_equal": {
+     "k": 89,
+     "n": 90,
+     "p": 0.9889,
+     "lo": 0.9397,
+     "hi": 0.998
+    },
+    "exec_e2e_equal": {
+     "k": 88,
+     "n": 90,
+     "p": 0.9778,
+     "lo": 0.9226,
+     "hi": 0.9939
+    }
+   },
+   "2": {
+    "programs": 90,
+    "ast_e2e": {
+     "k": 89,
+     "n": 90,
+     "p": 0.9889,
+     "lo": 0.9397,
+     "hi": 0.998
+    },
+    "exec_conv_equal": {
+     "k": 90,
+     "n": 90,
+     "p": 1.0,
+     "lo": 0.9591,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 87,
+     "n": 90,
+     "p": 0.9667,
+     "lo": 0.9065,
+     "hi": 0.9886
+    }
+   },
+   "3": {
+    "programs": 88,
+    "ast_e2e": {
+     "k": 87,
+     "n": 88,
+     "p": 0.9886,
+     "lo": 0.9384,
+     "hi": 0.998
+    },
+    "exec_conv_equal": {
+     "k": 88,
+     "n": 88,
+     "p": 1.0,
+     "lo": 0.9582,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 85,
+     "n": 88,
+     "p": 0.9659,
+     "lo": 0.9045,
+     "hi": 0.9883
+    }
+   }
+  },
+  "L1": {
+   "0": {
+    "programs": 32,
+    "ast_e2e": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 32,
+     "n": 32,
+     "p": 1.0,
+     "lo": 0.8928,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 31,
+     "n": 32,
+     "p": 0.9688,
+     "lo": 0.8426,
+     "hi": 0.9945
+    }
+   },
+   "1": {
+    "programs": 31,
+    "ast_e2e": {
+     "k": 30,
+     "n": 31,
+     "p": 0.9677,
+     "lo": 0.8381,
+     "hi": 0.9943
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 31,
+     "p": 0.9677,
+     "lo": 0.8381,
+     "hi": 0.9943
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 31,
+     "p": 0.9677,
+     "lo": 0.8381,
+     "hi": 0.9943
+    }
+   },
+   "2": {
+    "programs": 31,
+    "ast_e2e": {
+     "k": 30,
+     "n": 31,
+     "p": 0.9677,
+     "lo": 0.8381,
+     "hi": 0.9943
+    },
+    "exec_conv_equal": {
+     "k": 31,
+     "n": 31,
+     "p": 1.0,
+     "lo": 0.8897,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 31,
+     "p": 0.9677,
+     "lo": 0.8381,
+     "hi": 0.9943
+    }
+   },
+   "3": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    }
+   }
+  },
+  "L2": {
+   "0": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    }
+   },
+   "1": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    }
+   },
+   "2": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    }
+   },
+   "3": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    }
+   }
+  },
+  "L3": {
+   "0": {
+    "programs": 30,
+    "ast_e2e": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "lo": 0.8865,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 29,
+     "n": 30,
+     "p": 0.9667,
+     "lo": 0.8333,
+     "hi": 0.9941
+    }
+   },
+   "1": {
+    "programs": 29,
+    "ast_e2e": {
+     "k": 29,
+     "n": 29,
+     "p": 1.0,
+     "lo": 0.883,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 29,
+     "n": 29,
+     "p": 1.0,
+     "lo": 0.883,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 28,
+     "n": 29,
+     "p": 0.9655,
+     "lo": 0.8282,
+     "hi": 0.9939
+    }
+   },
+   "2": {
+    "programs": 29,
+    "ast_e2e": {
+     "k": 29,
+     "n": 29,
+     "p": 1.0,
+     "lo": 0.883,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 29,
+     "n": 29,
+     "p": 1.0,
+     "lo": 0.883,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 28,
+     "n": 29,
+     "p": 0.9655,
+     "lo": 0.8282,
+     "hi": 0.9939
+    }
+   },
+   "3": {
+    "programs": 28,
+    "ast_e2e": {
+     "k": 28,
+     "n": 28,
+     "p": 1.0,
+     "lo": 0.8794,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 28,
+     "n": 28,
+     "p": 1.0,
+     "lo": 0.8794,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 27,
+     "n": 28,
+     "p": 0.9643,
+     "lo": 0.8229,
+     "hi": 0.9937
+    }
+   }
+  },
+  "raw": {
+   "0": {
+    "programs": 19,
+    "ast_e2e": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 19,
+     "n": 19,
+     "p": 1.0,
+     "lo": 0.8318,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 18,
+     "n": 19,
+     "p": 0.9474,
+     "lo": 0.7536,
+     "hi": 0.9906
+    }
+   },
+   "1": {
+    "programs": 17,
+    "ast_e2e": {
+     "k": 16,
+     "n": 17,
+     "p": 0.9412,
+     "lo": 0.7302,
+     "hi": 0.9895
+    },
+    "exec_conv_equal": {
+     "k": 16,
+     "n": 17,
+     "p": 0.9412,
+     "lo": 0.7302,
+     "hi": 0.9895
+    },
+    "exec_e2e_equal": {
+     "k": 16,
+     "n": 17,
+     "p": 0.9412,
+     "lo": 0.7302,
+     "hi": 0.9895
+    }
+   },
+   "2": {
+    "programs": 17,
+    "ast_e2e": {
+     "k": 16,
+     "n": 17,
+     "p": 0.9412,
+     "lo": 0.7302,
+     "hi": 0.9895
+    },
+    "exec_conv_equal": {
+     "k": 17,
+     "n": 17,
+     "p": 1.0,
+     "lo": 0.8157,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 15,
+     "n": 17,
+     "p": 0.8824,
+     "lo": 0.6566,
+     "hi": 0.9671
+    }
+   },
+   "3": {
+    "programs": 15,
+    "ast_e2e": {
+     "k": 14,
+     "n": 15,
+     "p": 0.9333,
+     "lo": 0.7018,
+     "hi": 0.9881
+    },
+    "exec_conv_equal": {
+     "k": 15,
+     "n": 15,
+     "p": 1.0,
+     "lo": 0.7961,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 13,
+     "n": 15,
+     "p": 0.8667,
+     "lo": 0.6212,
+     "hi": 0.9626
+    }
+   }
+  },
+  "blocks_only": {
+   "0": {
+    "programs": 73,
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    }
+   },
+   "1": {
+    "programs": 73,
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    }
+   },
+   "2": {
+    "programs": 73,
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    }
+   },
+   "3": {
+    "programs": 73,
+    "ast_e2e": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_conv_equal": {
+     "k": 73,
+     "n": 73,
+     "p": 1.0,
+     "lo": 0.95,
+     "hi": 1.0
+    },
+    "exec_e2e_equal": {
+     "k": 72,
+     "n": 73,
+     "p": 0.9863,
+     "lo": 0.9264,
+     "hi": 0.9976
+    }
+   }
+  }
+ },
+ "drift": [
+  {
+   "program": "own/p01_gcd_lcm",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p02_primes_sieve",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p03_fibonacci_memo",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p04_quicksort",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p05_binary_search_tree",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p06_stack_queue",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p07_bank_account",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p08_matrix",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p09_text_stats",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p10_roman_numerals",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p11_shapes_polymorphism",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p12_random_walk",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p13_exceptions_chain",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p14_graph_bfs_dfs",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p15_bisection_newton",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p16_vending_state_machine",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p17_statistics_report",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "own/p18_hanoi",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "project/mm_cycles",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "project/mm_geometry",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "project/mm_library",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "project/mm_pipeline",
+   "level": "L3",
+   "first_divergence_cycle": 1,
+   "divergent_cycles": [
+    1,
+    2,
+    3
+   ],
+   "persistent": true
+  },
+  {
+   "program": "template/ai_agent",
+   "level": "L3",
+   "first_divergence_cycle": 3,
+   "divergent_cycles": [
+    3
+   ],
+   "persistent": true
+  },
+  {
+   "program": "template/algorithm",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "template/empty_python",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "template/multi_file",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "template/python_calculator",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_01_sum_range",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_02_even_odd",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_03_temperature",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_05_countdown",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_06_string_ops",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_07_list_ops",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_08_dict_count",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_09_multiplication",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_10_max_search",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_12_tuple_swap",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_13_try_except",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_14_squares_listcomp",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_15_digits_sum",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_16_bool_logic",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_17_break_continue",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_18_nested_lists",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_19_string_join",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_20_float_format",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_21_set_unique",
+   "level": "L1",
+   "first_divergence_cycle": 3,
+   "divergent_cycles": [
+    3
+   ],
+   "persistent": true
+  },
+  {
+   "program": "upg/L1/l1_22_lambda_sort",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_23_while_else",
+   "level": "L1",
+   "first_divergence_cycle": 1,
+   "divergent_cycles": [
+    1,
+    2,
+    3
+   ],
+   "persistent": true
+  },
+  {
+   "program": "upg/L1/l1_24_chained_assign",
+   "level": "L1",
+   "first_divergence_cycle": 1,
+   "divergent_cycles": [
+    1,
+    2,
+    3
+   ],
+   "persistent": true
+  },
+  {
+   "program": "upg/L1/l1_25_power_table",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_26_char_codes",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_27_average",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_28_leap_years",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_29_dict_update",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_30_string_methods",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_31_running_max",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_32_dictcomp",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_33_while_sum",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L1/l1_34_enumerate_zip",
+   "level": "L1",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_01_factorial",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_02_palindromes",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_03_bubble_sort",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_04_caesar",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_05_collatz",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_06_word_freq",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_07_matrix_mult",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_08_safe_divide",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_09_primes_gen",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_10_counter_global",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_11_grade",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_12_fizzbuzz",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_13_gcd_table",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_14_run_length",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_15_binary_convert",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L2/l2_16_shopping_cart",
+   "level": "L2",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_01_inventory",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_02_linked_list",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_03_animals",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_04_queue_sim",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_05_matrix_class",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_06_bank_errors",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_07_state_machine",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_08_deep_nesting",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_09_shapes_registry",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_10_tokenizer",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_11_library_dataclass",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_12_game_of_life",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_13_event_bus",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_14_stack_calc",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_15_temperature_log",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_16_priority_tasks",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  },
+  {
+   "program": "upg/L3/l3_17_text_adventure",
+   "level": "L3",
+   "first_divergence_cycle": null,
+   "divergent_cycles": [],
+   "persistent": false
+  }
+ ],
+ "edits": {
+  "blocks": {
+   "by_kind": {
+    "insert": 62,
+    "delete": 46,
+    "literal": 48,
+    "rename": 68,
+    "move": 52
+   },
+   "by_status": {
+    "applied": 270,
+    "edit_in_raw": 5,
+    "edit_not_located": 1
+   },
+   "by_kind_status": {
+    "insert:applied": 62,
+    "delete:applied": 46,
+    "literal:applied": 45,
+    "rename:applied": 67,
+    "move:applied": 50,
+    "literal:edit_in_raw": 2,
+    "literal:edit_not_located": 1,
+    "rename:edit_in_raw": 1,
+    "move:edit_in_raw": 2
+   }
+  },
+  "text": {
+   "by_kind": {
+    "move": 59,
+    "delete": 47,
+    "rename": 55,
+    "literal": 60,
+    "insert": 55
+   },
+   "by_status": {
+    "applied": 274,
+    "edit_not_located": 2
+   },
+   "by_kind_status": {
+    "move:applied": 58,
+    "delete:applied": 47,
+    "rename:applied": 55,
+    "literal:applied": 59,
+    "insert:applied": 55,
+    "literal:edit_not_located": 1,
+    "move:edit_not_located": 1
+   }
+  }
+ },
+ "control": {
+  "all": {
+   "ast_equal_c1": {
+    "k": 92,
+    "n": 92,
+    "p": 1.0,
+    "lo": 0.9599,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 92,
+    "n": 92,
+    "p": 1.0,
+    "lo": 0.9599,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 92,
+    "n": 92,
+    "p": 1.0,
+    "lo": 0.9599,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 80,
+    "n": 92,
+    "p": 0.8696,
+    "lo": 0.7857,
+    "hi": 0.9238
+   },
+   "exec_conv_equal_c3": {
+    "k": 92,
+    "n": 92,
+    "p": 1.0,
+    "lo": 0.9599,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 90,
+    "n": 92,
+    "p": 0.9783,
+    "lo": 0.9242,
+    "hi": 0.994
+   }
+  },
+  "L1": {
+   "ast_equal_c1": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "lo": 0.8928,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "lo": 0.8928,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "lo": 0.8928,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 30,
+    "n": 32,
+    "p": 0.9375,
+    "lo": 0.7985,
+    "hi": 0.9827
+   },
+   "exec_conv_equal_c3": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "lo": 0.8928,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 31,
+    "n": 32,
+    "p": 0.9688,
+    "lo": 0.8426,
+    "hi": 0.9945
+   }
+  },
+  "L2": {
+   "ast_equal_c1": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 26,
+    "n": 30,
+    "p": 0.8667,
+    "lo": 0.7032,
+    "hi": 0.9469
+   },
+   "exec_conv_equal_c3": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   }
+  },
+  "L3": {
+   "ast_equal_c1": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 24,
+    "n": 30,
+    "p": 0.8,
+    "lo": 0.6269,
+    "hi": 0.9049
+   },
+   "exec_conv_equal_c3": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 29,
+    "n": 30,
+    "p": 0.9667,
+    "lo": 0.8333,
+    "hi": 0.9941
+   }
+  },
+  "raw": {
+   "ast_equal_c1": {
+    "k": 19,
+    "n": 19,
+    "p": 1.0,
+    "lo": 0.8318,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 19,
+    "n": 19,
+    "p": 1.0,
+    "lo": 0.8318,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 19,
+    "n": 19,
+    "p": 1.0,
+    "lo": 0.8318,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 16,
+    "n": 19,
+    "p": 0.8421,
+    "lo": 0.6243,
+    "hi": 0.9448
+   },
+   "exec_conv_equal_c3": {
+    "k": 19,
+    "n": 19,
+    "p": 1.0,
+    "lo": 0.8318,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 18,
+    "n": 19,
+    "p": 0.9474,
+    "lo": 0.7536,
+    "hi": 0.9906
+   }
+  },
+  "blocks_only": {
+   "ast_equal_c1": {
+    "k": 73,
+    "n": 73,
+    "p": 1.0,
+    "lo": 0.95,
+    "hi": 1.0
+   },
+   "ast_equal_c3": {
+    "k": 73,
+    "n": 73,
+    "p": 1.0,
+    "lo": 0.95,
+    "hi": 1.0
+   },
+   "text_fixpoint_from_c1": {
+    "k": 73,
+    "n": 73,
+    "p": 1.0,
+    "lo": 0.95,
+    "hi": 1.0
+   },
+   "identical_to_source_c3": {
+    "k": 64,
+    "n": 73,
+    "p": 0.8767,
+    "lo": 0.782,
+    "hi": 0.9338
+   },
+   "exec_conv_equal_c3": {
+    "k": 73,
+    "n": 73,
+    "p": 1.0,
+    "lo": 0.95,
+    "hi": 1.0
+   },
+   "exec_e2e_equal_c3": {
+    "k": 72,
+    "n": 73,
+    "p": 0.9863,
+    "lo": 0.9264,
+    "hi": 0.9976
+   }
+  }
+ },
+ "performance": {
+  "python_to_blocks": {
+   "all": {
+    "n": 480,
+    "median_ms": 0.758,
+    "p95_ms": 2.49,
+    "max_ms": 4.564
+   },
+   "L1": {
+    "n": 128,
+    "median_ms": 0.445,
+    "p95_ms": 0.77,
+    "max_ms": 1.264
+   },
+   "L2": {
+    "n": 120,
+    "median_ms": 1.05,
+    "p95_ms": 2.201,
+    "max_ms": 3.25
+   },
+   "L3": {
+    "n": 232,
+    "median_ms": 1.211,
+    "p95_ms": 2.775,
+    "max_ms": 4.564
+   }
+  },
+  "blocks_to_python": {
+   "all": {
+    "n": 840,
+    "median_ms": 0.163,
+    "p95_ms": 0.476,
+    "max_ms": 2.497
+   },
+   "L1": {
+    "n": 224,
+    "median_ms": 0.103,
+    "p95_ms": 0.18,
+    "max_ms": 0.422
+   },
+   "L2": {
+    "n": 210,
+    "median_ms": 0.238,
+    "p95_ms": 0.454,
+    "max_ms": 0.764
+   },
+   "L3": {
+    "n": 406,
+    "median_ms": 0.218,
+    "p95_ms": 0.507,
+    "max_ms": 2.497
+   }
+  },
+  "sandbox_run_ms": {
+   "n": 368,
+   "median_ms": 180.9,
+   "p95_ms": 223.6
+  }
+ },
+ "boundaries": {
+  "listcomp": {
+   "programs": 9,
+   "cycles_ast_e2e_fail": 4,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 2,
+   "cycles": 27
+  },
+  "generatorexp": {
+   "programs": 7,
+   "cycles_ast_e2e_fail": 1,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 0,
+   "cycles": 21
+  },
+  "lambda": {
+   "programs": 3,
+   "cycles_ast_e2e_fail": 0,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 0,
+   "cycles": 9
+  },
+  "global": {
+   "programs": 2,
+   "cycles_ast_e2e_fail": 0,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 2,
+   "cycles": 6
+  },
+  "set": {
+   "programs": 1,
+   "cycles_ast_e2e_fail": 1,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 0,
+   "cycles": 3
+  },
+  "while_else": {
+   "programs": 1,
+   "cycles_ast_e2e_fail": 3,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 0,
+   "cycles": 3
+  },
+  "chained_assignment": {
+   "programs": 1,
+   "cycles_ast_e2e_fail": 3,
+   "cycles_exec_conv_fail": 1,
+   "cycles_exec_e2e_fail": 3,
+   "cycles": 3
+  },
+  "delete": {
+   "programs": 1,
+   "cycles_ast_e2e_fail": 3,
+   "cycles_exec_conv_fail": 1,
+   "cycles_exec_e2e_fail": 3,
+   "cycles": 3
+  },
+  "dictcomp": {
+   "programs": 1,
+   "cycles_ast_e2e_fail": 0,
+   "cycles_exec_conv_fail": 0,
+   "cycles_exec_e2e_fail": 0,
+   "cycles": 3
+  }
+ }
+}
