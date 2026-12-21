@@ -1106,7 +1106,7 @@ def _save_csv(path: Path, rows: list[dict[str, Any]]) -> None:
             if k not in fields:
                 fields.append(k)
     with path.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields)
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")  # LF, как в git (контрольные суммы)
         w.writeheader()
         for r in rows:
             w.writerow({k: (json.dumps(v, ensure_ascii=False) if isinstance(v, list | dict) else v)
