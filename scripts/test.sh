@@ -44,7 +44,7 @@ run_e2e() {
   [ -f "$ROOT/frontend/dist/index.html" ] || (cd "$ROOT/frontend" && npx vite build)
   local port="${E2E_PORT:-8781}" failed=0
   for script in foundation-smoke studios-code-blocks studios-map-exec studios-agents-app ai mobile-tablet full-scenario visual-qa \
-      cloud-accounts appbuilder-apps aicm-providers code-audit exec-pause raw-rename; do
+      cloud-accounts appbuilder-apps aicm-providers code-audit exec-pause raw-rename defense-demo; do
     local data; data="$(mktemp -d)"
     # cloud-accounts — облачный режим (вход обязателен, тестовый провайдер в облаке недоступен)
     local mode=local; [ "$script" = cloud-accounts ] && mode=cloud
