@@ -1,0 +1,4001 @@
+{
+ "protocol": "docs/RESEARCH/UPG_SYNC_PROTOCOL.md",
+ "levels": {
+  "L1": "M=1, C=0, F=0, D<=2, S<=25",
+  "L2": "M=1, C=0, не L1, D<=4, S<=60",
+  "L3": "M>=2 или C>=1 или D>=5 или S>60"
+ },
+ "counts": {
+  "candidates": 109,
+  "included": 92,
+  "by_level": {
+   "L1": 32,
+   "L2": 30,
+   "L3": 30
+  },
+  "raw_python_by_level": {
+   "L1": 6,
+   "L2": 8,
+   "L3": 5
+  }
+ },
+ "programs": [
+  {
+   "id": "fixture/calc_evaluator",
+   "source": "fixture",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:ModuleNotFoundError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 13,
+   "D": 3,
+   "F": 1,
+   "C": 1,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "If",
+    "ImportFrom",
+    "Name",
+    "Raise",
+    "Return"
+   ],
+   "files": {
+    "main.py": "46ab10647454ecf4d5da6f78d251c2d330cb137a56ab915961b4e420bf8ef933"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/calc_evaluator.json"
+   }
+  },
+  {
+   "id": "fixture/classes",
+   "source": "fixture",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 13,
+   "D": 2,
+   "F": 3,
+   "C": 2,
+   "constructs": [
+    "AnnAssign",
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "c94ea23288c6bb3f81f4236e65f71bce1468d66fe880abc40d370a64e0b18a39"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/classes.json"
+   }
+  },
+  {
+   "id": "fixture/collections_demo",
+   "source": "fixture",
+   "level": "L1",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:NameError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 17,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Constant",
+    "Dict",
+    "Expr",
+    "List",
+    "Name",
+    "Slice",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "3d65945bf8dab2f412ace30f34ed07a3aa7b4792e6d81baf635e774e3e3f171f"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/collections_demo.json"
+   }
+  },
+  {
+   "id": "fixture/exceptions",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 8,
+   "D": 2,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assert",
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Name",
+    "Raise",
+    "Return",
+    "Try",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "143ac30d7a528d436f4fba7ce721c60a858ba47103dd1e7cf9b9206e76e15378"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/exceptions.json"
+   }
+  },
+  {
+   "id": "fixture/functions",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:NameError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 15,
+   "D": 2,
+   "F": 5,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "6a01926318e9839f3326b26b01e8468b896dc74b34995b50b49dc8dc9d636b18"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/functions.json"
+   }
+  },
+  {
+   "id": "fixture/generator_only",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:ConnectError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 12,
+   "D": 1,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "FunctionDef",
+    "Import",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "UnaryOp",
+    "While"
+   ],
+   "files": {
+    "main.py": "ee531f12fc3bae451388875c0c0d4e1ce2c4fbd6b569e6c9e7a14d61b08a24c5"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/generator_only.json"
+   }
+  },
+  {
+   "id": "fixture/logic_conditions",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 17,
+   "D": 4,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "Name",
+    "Pass",
+    "Return",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "5ace97c87a706ba3c185f38de0adf84f62b2fa80dd1daa162a2ac8d6e07435a3"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/logic_conditions.json"
+   }
+  },
+  {
+   "id": "fixture/loops",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 19,
+   "D": 3,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Continue",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Name",
+    "Pass",
+    "Return",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "9704d421453f795840c257008b42d88cae97afae8893b28e9f3cd61132973bb6"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/loops.json"
+   }
+  },
+  {
+   "id": "fixture/modules",
+   "source": "fixture",
+   "level": "L1",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:ImportError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Constant",
+    "Import",
+    "ImportFrom",
+    "List",
+    "Name"
+   ],
+   "files": {
+    "main.py": "30910ee1638d7740f2b929bba472453a928661b5b7367a2d42dc77f95df7bd8d"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/modules.json"
+   }
+  },
+  {
+   "id": "fixture/text_io",
+   "source": "fixture",
+   "level": "L1",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:EOFError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 9,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Constant",
+    "Expr",
+    "FormattedValue",
+    "JoinedStr",
+    "Name"
+   ],
+   "files": {
+    "main.py": "05cc3d7e6ee8182f2b530cdbbfc08664ebf776a702c64b9010a0881b0c9828f5"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/text_io.json"
+   }
+  },
+  {
+   "id": "fixture/unsupported",
+   "source": "fixture",
+   "level": "L2",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": true,
+   "raw_constructs": [
+    "asyncfunctiondef",
+    "chained_assignment",
+    "comment_inside_statement",
+    "lambda",
+    "listcomp",
+    "setcomp",
+    "starred",
+    "with"
+   ],
+   "M": 1,
+   "S": 12,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AsyncFunctionDef",
+    "Attribute",
+    "Await",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "FunctionDef",
+    "Lambda",
+    "ListComp",
+    "Name",
+    "Return",
+    "SetComp",
+    "Starred",
+    "Subscript",
+    "Tuple",
+    "With"
+   ],
+   "files": {
+    "main.py": "7791ed54f03802b5ad303524c49500950d4728122f2a55495ea46e63ac814d1c"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/unsupported.json"
+   }
+  },
+  {
+   "id": "fixture/variables_math",
+   "source": "fixture",
+   "level": "L1",
+   "included": false,
+   "exclude_reason": "CPython: пустой stdout",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 19,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Constant",
+    "Expr",
+    "Name",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "97814190e6f5bcf873c743064d5ea9145f1ff66e34a2ad60a1206b0c40315620"
+   },
+   "meta": {
+    "reference_blocks": "tests/fixtures/blocks/variables_math.json"
+   }
+  },
+  {
+   "id": "fixture_control/comments_and_raw",
+   "source": "fixture_control",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:NameError)",
+   "raw_python": true,
+   "raw_constructs": [
+    "asyncfunctiondef",
+    "comment_inside_statement",
+    "fstring_nested_format",
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 17,
+   "D": 3,
+   "F": 2,
+   "C": 1,
+   "constructs": [
+    "AnnAssign",
+    "Assign",
+    "AsyncFunctionDef",
+    "Await",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "FormattedValue",
+    "FunctionDef",
+    "If",
+    "JoinedStr",
+    "ListComp",
+    "Name",
+    "Pass",
+    "Return",
+    "With"
+   ],
+   "files": {
+    "main.py": "37d64905546737324b239f73ee2df7585d3de38730a8200f686689f7e3d99547"
+   }
+  },
+  {
+   "id": "fixture_control/mixed_features",
+   "source": "fixture_control",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:ImportError)",
+   "raw_python": true,
+   "raw_constructs": [
+    "chained_assignment",
+    "class_keywords",
+    "comment_inside_statement",
+    "delete",
+    "dict_unpack",
+    "for_else",
+    "global",
+    "lambda",
+    "listcomp",
+    "set",
+    "with"
+   ],
+   "M": 1,
+   "S": 88,
+   "D": 4,
+   "F": 7,
+   "C": 2,
+   "constructs": [
+    "AnnAssign",
+    "Assert",
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Break",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Continue",
+    "Delete",
+    "Dict",
+    "Expr",
+    "For",
+    "FormattedValue",
+    "FunctionDef",
+    "Global",
+    "If",
+    "IfExp",
+    "Import",
+    "ImportFrom",
+    "JoinedStr",
+    "Lambda",
+    "List",
+    "ListComp",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Set",
+    "Slice",
+    "Subscript",
+    "Try",
+    "Tuple",
+    "UnaryOp",
+    "While",
+    "With"
+   ],
+   "files": {
+    "main.py": "b4f30cf7cd5b38f0028cf1ef7ae6f006f32bcf908deb1cfee071235d19a81d53"
+   }
+  },
+  {
+   "id": "template/empty_python",
+   "source": "template",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 4,
+   "D": 1,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Call",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Name"
+   ],
+   "files": {
+    "main.py": "a8396c3c6c67a71dab2565f78d6961fb43a9359c332506c7b7d8043043ea6ac2"
+   },
+   "meta": {
+    "template_id": "empty_python"
+   }
+  },
+  {
+   "id": "template/python_calculator",
+   "source": "template",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 23,
+   "D": 3,
+   "F": 6,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Try",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "a292b4d5968d46352a54571bf45cff33e05fe60be10202984d88ec6174a54138"
+   },
+   "meta": {
+    "template_id": "python_calculator"
+   }
+  },
+  {
+   "id": "template/algorithm",
+   "source": "template",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 4,
+   "S": 85,
+   "D": 4,
+   "F": 7,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Import",
+    "ImportFrom",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "Tuple",
+    "UnaryOp",
+    "While"
+   ],
+   "files": {
+    "algorithms/__init__.py": "80248b1bc913481109611fabef75b584b2dcb387359ebb35a401c2accf4110ad",
+    "algorithms/search.py": "e677915c9d69e8a260d79de516abc0f54beebf6ffcacbd0c71900688200348f8",
+    "algorithms/sorting.py": "554aefe8f87a4380088e3425a6adf66358994fc7777046056870e32731a90c66",
+    "main.py": "94073eb3e7f69a367e023ae2bd6deee21cb35e5d5530da255894c447e8113813"
+   },
+   "meta": {
+    "template_id": "algorithm"
+   }
+  },
+  {
+   "id": "template/multi_file",
+   "source": "template",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp",
+    "listcomp"
+   ],
+   "M": 5,
+   "S": 63,
+   "D": 3,
+   "F": 11,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "ImportFrom",
+    "List",
+    "ListComp",
+    "Name",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Try",
+    "Tuple"
+   ],
+   "files": {
+    "inventory/__init__.py": "929eca0d4a9a76ab5c5d08cb5cd4274c5f4263538bc3b529bbc628ef9ed919a8",
+    "inventory/models.py": "24bf81517940bacc2b688404e560988752b86904e65f96dac6749a40c5f6c795",
+    "inventory/report.py": "30d53594fb0f809a1aaef1638ef8182ae52b574cba5a423a3849503c45347974",
+    "inventory/storage.py": "95652f35b846653d9e865198ca3201b82d978e34b4a63b4d08f84a771bec55ae",
+    "main.py": "bbacb06ab236a1e938fd5119238f2caf7277f30243d5b1fbcc32ea55293a911a"
+   },
+   "meta": {
+    "template_id": "multi_file"
+   }
+  },
+  {
+   "id": "template/ai_agent",
+   "source": "template",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp",
+    "listcomp"
+   ],
+   "M": 4,
+   "S": 49,
+   "D": 4,
+   "F": 8,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "IfExp",
+    "ImportFrom",
+    "List",
+    "ListComp",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "helper/__init__.py": "280deee56ff9ab32cb60a9f9fcaa17eddd4305019d059b1017495bebae270b61",
+    "helper/agent.py": "69431adebbcade2a7787ececbfb7f85ecfd74e7cd80d3bdf48c8325e008e9bab",
+    "helper/rules.py": "5e2ce3732927feb4a48498e8d5dc29e029f2337a0f1bcfba244767ca39e7bd63",
+    "main.py": "08fd427b24300c7dfe444818e1ead1a6cfd4fceb01a7edf92c5119dfb5b31852"
+   },
+   "meta": {
+    "template_id": "ai_agent"
+   }
+  },
+  {
+   "id": "template/web_app",
+   "source": "template",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "нет точки входа main.py (только анализ)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 4,
+   "S": 47,
+   "D": 3,
+   "F": 7,
+   "C": 3,
+   "constructs": [
+    "AnnAssign",
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "FunctionDef",
+    "If",
+    "ImportFrom",
+    "Name",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "app/__init__.py": "c19c37322543ace780a2d7d14b028d58b7acec19627e15ae9157a85fe37ba65d",
+    "app/main.py": "2163a590ce62bd31ef48f6d4ec08f8c145d22b8943090b932a6493581a04fe4d",
+    "app/models.py": "b87ef7c235685b07174f36a2b4e499cfe638a31763c11c691261157419d0aabf",
+    "app/store.py": "25a2636589918f0819e8510db73c09dc5f9e0bf0fb4790f236df9636733f9d24"
+   },
+   "meta": {
+    "template_id": "web_app"
+   }
+  },
+  {
+   "id": "template/api_service",
+   "source": "template",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "нет точки входа main.py (только анализ)",
+   "raw_python": true,
+   "raw_constructs": [
+    "kwargs_unpack",
+    "listcomp"
+   ],
+   "M": 4,
+   "S": 47,
+   "D": 2,
+   "F": 10,
+   "C": 3,
+   "constructs": [
+    "AnnAssign",
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "ImportFrom",
+    "List",
+    "ListComp",
+    "Name",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "service/__init__.py": "cb6cdc74fdf3afc151d1f7a4733f397790695ef24c97ab4338d9ac3921418f60",
+    "service/main.py": "563257858481039c99daf165be43e7a2f701c400d56dd97724a28ce002acb755",
+    "service/repository.py": "a9c83b6456576e232ab8fb8e9f434df4b51e6fa1366f29a5ca0a0e6a530fcc46",
+    "service/schemas.py": "ce31a10318024737ea63d4b3f31617271516d97d9c64ed588eb25655e09bf06a"
+   },
+   "meta": {
+    "template_id": "api_service"
+   }
+  },
+  {
+   "id": "template/calc_engine",
+   "source": "template",
+   "level": "L3",
+   "included": false,
+   "exclude_reason": "CPython: код возврата 1 (error:ZeroDivisionError)",
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 8,
+   "S": 136,
+   "D": 5,
+   "F": 16,
+   "C": 4,
+   "constructs": [
+    "Assert",
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "ImportFrom",
+    "List",
+    "Name",
+    "Raise",
+    "Return",
+    "Slice",
+    "Subscript",
+    "Try",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "calculator/__init__.py": "8a1ba05824d13f9b6430832a61c3651e194662bb0208797a0b7de986c379ce40",
+    "calculator/errors.py": "7378862a2b009446e21b43a72af46a07eef2f8c7323296c2f33937af7e431d95",
+    "calculator/evaluator.py": "46ab10647454ecf4d5da6f78d251c2d330cb137a56ab915961b4e420bf8ef933",
+    "calculator/ops.py": "55d9c3d5ec3a05078b82fcf26aa9f9e5b40e3a897e555fdc32b514f8766aca77",
+    "calculator/parser.py": "918a32f34a4d66775a77288ed1f58724c8b891cb56c41846fc55b283408c545d",
+    "calculator/tokenizer.py": "e6d4cfcc348e85eb2a91d7882e62d877bf628642283a1e1f377ce57fc578b12a",
+    "main.py": "133fc78a150cdb15febeffa7629f758e8359bb3f6493382059ca743c095d4a0f",
+    "tests/test_evaluator.py": "18ee48ca74e137caa6b6451aa2ba6784eb9050dcd0be04d23c128d626cd1995f"
+   },
+   "meta": {
+    "template_id": "calc_engine"
+   }
+  },
+  {
+   "id": "own/p01_gcd_lcm",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 14,
+   "D": 2,
+   "F": 3,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "List",
+    "Name",
+    "Return",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "3cf8b0b81068d12052f8185bc48e52ff46f4777cf324b291f3b7e918812fc05b"
+   }
+  },
+  {
+   "id": "own/p02_primes_sieve",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp"
+   ],
+   "M": 1,
+   "S": 30,
+   "D": 4,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "While"
+   ],
+   "files": {
+    "main.py": "7d3024026b0f1fcee3b80cd9145634e84b74993e4ae06cb84aca607ccde6f0b2"
+   }
+  },
+  {
+   "id": "own/p03_fibonacci_memo",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "global",
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 25,
+   "D": 2,
+   "F": 3,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "Global",
+    "If",
+    "ListComp",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "173689170736d6e36850be2f4c789d2f14dddc8915265108ed6b93aaba3e3ed0"
+   }
+  },
+  {
+   "id": "own/p04_quicksort",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp",
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 30,
+   "D": 3,
+   "F": 4,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "List",
+    "ListComp",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "cf7935a48d0247f45a1eca2f922054e188aed7c7acb4179d1b3c117d35803d36"
+   }
+  },
+  {
+   "id": "own/p05_binary_search_tree",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 51,
+   "D": 4,
+   "F": 9,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "List",
+    "Name",
+    "Return",
+    "While"
+   ],
+   "files": {
+    "main.py": "53e14a81f97399f49b95399a49e746e61bf0689fd00dc98562c31f902bfdf5ec"
+   }
+  },
+  {
+   "id": "own/p06_stack_queue",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 48,
+   "D": 6,
+   "F": 9,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Try",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "e39095aff1b1526c642867bf2fd4f0fe1f893384d8b0d0dd415e626353ce5cfd"
+   }
+  },
+  {
+   "id": "own/p07_bank_account",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 50,
+   "D": 3,
+   "F": 8,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Try",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "7fe07cffe2ca8984990d9a19d359ce6fdf96661396fe1d96f7b9bc9c7946dabe"
+   }
+  },
+  {
+   "id": "own/p08_matrix",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 43,
+   "D": 4,
+   "F": 4,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "759fceccc64fa2f330bc84f6ff6cfc34b906dd0fe6eb99ba3af52d790c0d01f6"
+   }
+  },
+  {
+   "id": "own/p09_text_stats",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "lambda"
+   ],
+   "M": 1,
+   "S": 27,
+   "D": 3,
+   "F": 4,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Lambda",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "427eeb92e6741d4a6e09c127071d0d73b2b0a0ea32f6eef7c7f1847228f83548"
+   }
+  },
+  {
+   "id": "own/p10_roman_numerals",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 28,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assert",
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Try",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "06028d7f61cec512905469fedacac856722e0015097cee81121cd951341c95fb"
+   }
+  },
+  {
+   "id": "own/p11_shapes_polymorphism",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 41,
+   "D": 2,
+   "F": 11,
+   "C": 4,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "For",
+    "FormattedValue",
+    "FunctionDef",
+    "If",
+    "Import",
+    "JoinedStr",
+    "List",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "a0394fd30353bb774d0934d4dc4c0f9d0c4090cbda9ae0c28918573febddadd0"
+   }
+  },
+  {
+   "id": "own/p12_random_walk",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp",
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 24,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "GeneratorExp",
+    "Import",
+    "List",
+    "ListComp",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "f3f4868eddfd9a25d05c6bb45ea4def0e4bc04c2eba1345086dee40aec73de04"
+   }
+  },
+  {
+   "id": "own/p13_exceptions_chain",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 40,
+   "D": 2,
+   "F": 3,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Try",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "6072a54ab42fd2f8d6ec6eb2569bbce02ff85312a9a66ca27a81c765c8e9b325"
+   }
+  },
+  {
+   "id": "own/p14_graph_bfs_dfs",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 52,
+   "D": 4,
+   "F": 4,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "While"
+   ],
+   "files": {
+    "main.py": "f9128af87275b466721fb293b3f4216f6cac35c33743d34b7a10c565c6695ef2"
+   }
+  },
+  {
+   "id": "own/p15_bisection_newton",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 29,
+   "D": 3,
+   "F": 3,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "Import",
+    "List",
+    "Name",
+    "Return",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "27593438fc01d182cc261e44d3537623dbaeec08312c9e25c0dba3c8f2c7cc99"
+   }
+  },
+  {
+   "id": "own/p16_vending_state_machine",
+   "source": "own_program",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 34,
+   "D": 5,
+   "F": 3,
+   "C": 1,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "7e305d5758a7a435f02566ce69c19ef9a4e955021eb499f1e635e7ae10824824"
+   }
+  },
+  {
+   "id": "own/p17_statistics_report",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 25,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Import",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "022d453fc3cbf8cc50b8d02092a3d60fa86ebac8ec74ee41fc8b14d631e9917d"
+   }
+  },
+  {
+   "id": "own/p18_hanoi",
+   "source": "own_program",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 16,
+   "D": 2,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "b2ba04dfd02f846f4c6220156772909a17f360b0cfd1b034f36c643716bf4a05"
+   }
+  },
+  {
+   "id": "project/mm_cycles",
+   "source": "own_project",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 7,
+   "S": 33,
+   "D": 2,
+   "F": 7,
+   "C": 3,
+   "constructs": [
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Import",
+    "ImportFrom",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "a_child.py": "c90c07add2da9f4357d22eec30a21530b1c5b2b441403abdc01bdb9f513eb7e5",
+    "alpha.py": "b2295ca80276bcbdf52b80f16d229697e7eaad07efb30aee24ad6b04bc244e32",
+    "beta.py": "9b8bacf7c2317e5bcafa08e09b56adc57c8925269987a7a271ed7e27e971132f",
+    "gamma.py": "3f0fb9f2fbe37a1d430cdfb4b5a04ca477f1b500fc153ae3cd4aab75e8cf3748",
+    "m_mid.py": "703c569c14f733f28b1cf110349dac15c312b1b1ef925c2b508de08402ab0127",
+    "main.py": "1b9706fb53391b26a80b5c40b052123a2fad9eeea321fd3fbfe7bd7b5f283685",
+    "z_base.py": "3b7fab9b51dee71ef44e94e501e7049d01f8ddfff0899ade9a9721389ee3ef66"
+   }
+  },
+  {
+   "id": "project/mm_geometry",
+   "source": "own_project",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 5,
+   "S": 72,
+   "D": 4,
+   "F": 14,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Import",
+    "ImportFrom",
+    "List",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "geometry/__init__.py": "5aa065cb517aa38de335aa5cc203ecb0d42fd9a74e83e98f1b88e1909b65d850",
+    "geometry/shapes.py": "b5f8adee71378e27f95e5774c5001d94a4d1be702376f88ee36be9f267499806",
+    "geometry/utils.py": "2b3a44e94349620e171b618db3b2541e8c5ed711e3250b05d75ffa385e29d933",
+    "geometry/vector.py": "b6bf25b2c1a7eb45e3a83ad93eacce5cc26fbc822a327f3f4f99792f193fb79b",
+    "main.py": "65666c5640bc13babf9a7e1b5d05ec4b8e923a9c3e823463be77d5ed61173e7f"
+   }
+  },
+  {
+   "id": "project/mm_library",
+   "source": "own_project",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 6,
+   "S": 121,
+   "D": 4,
+   "F": 21,
+   "C": 7,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "ImportFrom",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Subscript",
+    "Try",
+    "UnaryOp"
+   ],
+   "files": {
+    "library/__init__.py": "9e972e5d6ba90e99237e09a1afacb31062d63f8da934f4e3636ece67489cc06c",
+    "library/catalog.py": "c02cfdbb57e0f3ce29169bb64cb68e12fcdc741eba92c2fdac1a39ccfe9a63d4",
+    "library/errors.py": "5a5e41359b1f8fcdf77e5b23b4bb30af97cf154e3cbec1725418849c7300e24f",
+    "library/models.py": "95bbcdca222a1acfe6dc8f147f22f7d1c2e91598551039593011d16c4e077c15",
+    "library/report.py": "2ddadd9e935f2171d187f81ddc572bde5beff4630474c35a41cf955156edfe79",
+    "main.py": "4f48b888d63ccdb2785f4975449b26c8418cf663a581c572d9b86aeb6e7ef40f"
+   }
+  },
+  {
+   "id": "project/mm_pipeline",
+   "source": "own_project",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "listcomp"
+   ],
+   "M": 4,
+   "S": 41,
+   "D": 3,
+   "F": 6,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Import",
+    "ImportFrom",
+    "List",
+    "ListComp",
+    "Name",
+    "Return",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "950ac28929af9c0ba3e29aed107e27b1e7a23cf89757efab8a9187025f35b5b6",
+    "pipeline/__init__.py": "03aeac9f82e7b3dc42ed600661c9fb9bc27a2601ce13d829f350d7121a444e68",
+    "pipeline/runner.py": "25d211ef526d45de5dd1fb2849fbd2a5a6d731e1e0cccf5fe57448e99f9c425c",
+    "pipeline/stages.py": "e6db5285fd1017a04266005cee1dc2ec09144090d85251a05fda2d6e2150dda5"
+   }
+  },
+  {
+   "id": "upg/L1/l1_01_sum_range",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "Name"
+   ],
+   "files": {
+    "main.py": "f5e524ae53cfed9c01e382c376902e55fe02257aacf5904e434eb5617c9c6cd5"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_01_sum_range.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_02_even_odd",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "If",
+    "List",
+    "Name"
+   ],
+   "files": {
+    "main.py": "51b769ab8e98bdfaa28f4c7b4e7267d1d5a3dfb13db9bc969b8b04d25b5bd104"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_02_even_odd.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_03_temperature",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "FormattedValue",
+    "JoinedStr",
+    "Name"
+   ],
+   "files": {
+    "main.py": "a63e9ff5169a0854061e713c6c5acaa6ab298e1ee950567663340933c6fd40e2"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_03_temperature.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_05_countdown",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "Name",
+    "While"
+   ],
+   "files": {
+    "main.py": "3f996694866559f992bf1c58e5673464fb9dc794d7bb53ecbcab51ce6be1e0b8"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_05_countdown.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_06_string_ops",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Constant",
+    "Expr",
+    "Name",
+    "Slice",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "a3a49bceadf7bd607ce76bb21202f2f0d154e0f0f2e1462ac904416516941346"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_06_string_ops.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_07_list_ops",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Constant",
+    "Expr",
+    "List",
+    "Name",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "b96488923764a8990ffcad0af4854f82ee1a4456d1af38a43c2207551fd22231"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_07_list_ops.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_08_dict_count",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 8,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "If",
+    "Name",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "6d173f26292ba752ad16b3bdf9a15da5858520222fb5f4b8f645ba358e071d14"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_08_dict_count.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_09_multiplication",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "Name"
+   ],
+   "files": {
+    "main.py": "ac3425352493fe739a14a732daf4b962db126d4b2a55b5f3f0a1f4b4fe27d228"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_09_multiplication.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_10_max_search",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 8,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "If",
+    "List",
+    "Name",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "c27dfbacbfd2721a1cea065b1f15b04f51f67fedc81d5bcf129064f1ab32d5e7"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_10_max_search.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_12_tuple_swap",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "Name",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "60beb23d393af05ee52220719d7e20d585dde0be9617e86aaca7742c054f2003"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_12_tuple_swap.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_13_try_except",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "List",
+    "Name",
+    "Try"
+   ],
+   "files": {
+    "main.py": "d4f5352be09bbd297cd1c3cc8359d757774cc790193a983131488ef7fea0907f"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_13_try_except.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_14_squares_listcomp",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 4,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "ListComp",
+    "Name"
+   ],
+   "files": {
+    "main.py": "1e92589540b7f3992e4706dfdb8dd1372154d4c7ea678cbdd34c61680ee4b310"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_14_squares_listcomp.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_15_digits_sum",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "Name",
+    "While"
+   ],
+   "files": {
+    "main.py": "9eae9231c402acf82e3ae20766a8c5656d0694de029974cd23e869b48fa0e98b"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_15_digits_sum.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_16_bool_logic",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "Name",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "ba65a93fbfd17f6f17f96055cbdf623bd9f3e989c1c0c3e1b0c478c6a11cf12d"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_16_bool_logic.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_17_break_continue",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "BinOp",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Continue",
+    "Expr",
+    "For",
+    "If",
+    "Name"
+   ],
+   "files": {
+    "main.py": "20f9846e4428d2db113753ea78b41991b5715c09b34e05baddf56d9e9f06644d"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_17_break_continue.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_18_nested_lists",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "List",
+    "Name",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "568a2cd00add6fa57a4a6e1e55dd3fcbffb77121c27dd2b7e34e4801ccb524e5"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_18_nested_lists.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_19_string_join",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "List",
+    "Name",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "697993cd9a726c525e66c8aff34a89f5df406ba58ebe37e0b19f235b04639e39"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_19_string_join.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_20_float_format",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "FormattedValue",
+    "JoinedStr",
+    "Name"
+   ],
+   "files": {
+    "main.py": "c30cc953e97f54a6853bd23db145682c9636da455d5b5f6025a775b337bbeb6c"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_20_float_format.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_21_set_unique",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "set"
+   ],
+   "M": 1,
+   "S": 5,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "List",
+    "Name",
+    "Set"
+   ],
+   "files": {
+    "main.py": "a90de1e548bd1685a5ca4210eeb27c1e900205247bbddf24545514f0b3ba47f1"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_21_set_unique.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_22_lambda_sort",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "lambda"
+   ],
+   "M": 1,
+   "S": 4,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Constant",
+    "Expr",
+    "Lambda",
+    "List",
+    "Name",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "961fb17557814ecd40fec6bdad9f609f4c3be925edec7df72e761ed0cb60cee4"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_22_lambda_sort.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_23_while_else",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "while_else"
+   ],
+   "M": 1,
+   "S": 8,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Break",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "If",
+    "Name",
+    "While"
+   ],
+   "files": {
+    "main.py": "cac27a4dbbe839ce7cf45d39fac557330d135af3fa7ce65026dc2648a178a638"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_23_while_else.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_24_chained_assign",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "chained_assignment",
+    "delete"
+   ],
+   "M": 1,
+   "S": 5,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Delete",
+    "Expr",
+    "Name"
+   ],
+   "files": {
+    "main.py": "1e10f319f8c2e9b0c39423f473e1462238fabe4bff2c5d8aa267a85f3dc009e0"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_24_chained_assign.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_25_power_table",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "Name"
+   ],
+   "files": {
+    "main.py": "0a08d49ce53507107080800a8392d2ba7fc0f15f63202087594cf7c0a7ee770a"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_25_power_table.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_26_char_codes",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "List",
+    "Name",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "899a3b0f7b2244f3c0d7d6183bccb68e818adbd8e5169569253ca557702d85a1"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_26_char_codes.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_27_average",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "List",
+    "Name"
+   ],
+   "files": {
+    "main.py": "d6f29952a4cbfcd5791a0a3f2f5d104a645ef4bd02474342ee784915dfbe496a"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_27_average.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_28_leap_years",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 4,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "IfExp",
+    "List",
+    "Name"
+   ],
+   "files": {
+    "main.py": "576af0942ed2b46f44cc17573bec2a7fc9ae07e0bf00da2aa56c20641889b5d0"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_28_leap_years.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_29_dict_update",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Call",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "Name",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "1c566fc2c97c846822025e3fe0b7d11a247235c1fd0b6976095038f27127f8c9"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_29_dict_update.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_30_string_methods",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 6,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "Name"
+   ],
+   "files": {
+    "main.py": "25a729be4ad33f9275c373fe71bb22867f74282876f663ddb3d56eb7c04f9931"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_30_string_methods.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_31_running_max",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 8,
+   "D": 2,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "If",
+    "List",
+    "Name",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "de96506de14d19d870298ee4d692244018527a49b52f68df1761675a9a65c281"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_31_running_max.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_32_dictcomp",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "dictcomp"
+   ],
+   "M": 1,
+   "S": 5,
+   "D": 0,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Constant",
+    "DictComp",
+    "Expr",
+    "List",
+    "Name"
+   ],
+   "files": {
+    "main.py": "b2ee23994598bef871747a5a494a5f4a1edece153684590c38b4ac9a15fbb017"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_32_dictcomp.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_33_while_sum",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 7,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "Name",
+    "While"
+   ],
+   "files": {
+    "main.py": "bc9168beb95dd723cfe40f3ef387f28e9402d9bf14802ec80a2998f65520cdfa"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_33_while_sum.py"
+   }
+  },
+  {
+   "id": "upg/L1/l1_34_enumerate_zip",
+   "source": "upg_sync_new",
+   "level": "L1",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 5,
+   "D": 1,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "List",
+    "Name",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "dbcfb797240198fccd38bf7718abc0c7bce258dce30c1d9ff2691b0a92e0974c"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L1/l1_34_enumerate_zip.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_01_factorial",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 11,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "785d7a1cfd003d51d83b2d5fc7a97fd210232b376fd636dc72048fb97a130909"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_01_factorial.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_02_palindromes",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 12,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "5b157d7ce70cfd48e363992610b74b55b2dd920775cd74b6b380fc6cb92dac1b"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_02_palindromes.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_03_bubble_sort",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 13,
+   "D": 4,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "8ab8e72509eeb68279c47779aa2fb4a6f3dee98c690cac9923e1d56931425ca1"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_03_bubble_sort.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_04_caesar",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp"
+   ],
+   "M": 1,
+   "S": 11,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "Name",
+    "Return",
+    "Subscript",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "171be26add6688ea86ae6d9e31e14a65a3e023ab21940197036c62cd2c370dfa"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_04_caesar.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_05_collatz",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 17,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "Name",
+    "Return",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "bf3783fba8bb89524123fe089fd188c678d4de55df49ced1279cc7ff63b375e3"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_05_collatz.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_06_word_freq",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "lambda"
+   ],
+   "M": 1,
+   "S": 17,
+   "D": 3,
+   "F": 3,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "Lambda",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "65316bcd4e82784486c75c18a48528d83e1f9e8f4874a491d097d501abe06a3f"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_06_word_freq.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_07_matrix_mult",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 16,
+   "D": 4,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "List",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "ef9fc3489f321d64a67b71cf186dd1b106a7eebbcd0b05128d3a873700cd2abd"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_07_matrix_mult.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_08_safe_divide",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 13,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Try",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "7a728a90975c5ae8c760ef7f14339d7917726f56c3c2471bd90364f451702064"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_08_safe_divide.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_09_primes_gen",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 20,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "While"
+   ],
+   "files": {
+    "main.py": "5023198dfba8458784b21600d364516d9d2943ee290677548ae2cad7d4f37430"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_09_primes_gen.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_10_counter_global",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "global",
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 10,
+   "D": 1,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "FunctionDef",
+    "Global",
+    "List",
+    "ListComp",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "ada382259b4154d3b13a2ebf3738bc29ae40a7799e9a18670cf03f949510f527"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_10_counter_global.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_11_grade",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 9,
+   "D": 3,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "If",
+    "Name"
+   ],
+   "files": {
+    "main.py": "8b5661062e60144e3adeabc366bdf306e90da482feb966fe20246de27545b566"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_11_grade.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_12_fizzbuzz",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 8,
+   "D": 4,
+   "F": 0,
+   "C": 0,
+   "constructs": [
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "If",
+    "Name"
+   ],
+   "files": {
+    "main.py": "3d28ce5e3c8e5b2f515a5ea68edbc7cd4f62ae1ef86ac25dae0f340e47a963b3"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_12_fizzbuzz.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_13_gcd_table",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 11,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "List",
+    "Name",
+    "Return",
+    "Tuple",
+    "While"
+   ],
+   "files": {
+    "main.py": "faf8056abb7acb074eebcb039f517df2b502061e979153fb23f45cec24670108"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_13_gcd_table.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_14_run_length",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 28,
+   "D": 3,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "UnaryOp",
+    "While"
+   ],
+   "files": {
+    "main.py": "6e55995a486b79fca8a566a6077b3c0ee0250c685706428cfb8bbd97d9a9fcf3"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_14_run_length.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_15_binary_convert",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 16,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "While"
+   ],
+   "files": {
+    "main.py": "0e4b07039ed7bebd223cf68ac342121f97dc0dc186d94526668bb866fde021b2"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_15_binary_convert.py"
+   }
+  },
+  {
+   "id": "upg/L2/l2_16_shopping_cart",
+   "source": "upg_sync_new",
+   "level": "L2",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 17,
+   "D": 2,
+   "F": 2,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "bb55f7408dbf667617b99761fe7244246fe277075d775fc17a804bf3ed96c0f1"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L2/l2_16_shopping_cart.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_01_inventory",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 29,
+   "D": 4,
+   "F": 6,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "01687f5d3dbb7f7496e59ef2205149c2f56ef1abf35853d666055356be847bc2"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_01_inventory.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_02_linked_list",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 33,
+   "D": 3,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "List",
+    "Name",
+    "Return",
+    "While"
+   ],
+   "files": {
+    "main.py": "495bc118bdd86245f339740ad3e27f242db49462121ff93adfb492b56a9f5e4d"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_02_linked_list.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_03_animals",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 17,
+   "D": 2,
+   "F": 3,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "For",
+    "FormattedValue",
+    "FunctionDef",
+    "JoinedStr",
+    "List",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "6b6c15b88cf52c9afbb58c5abdd2fe8df2c379327a41dc9373b9658e0f0d6ea7"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_03_animals.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_04_queue_sim",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 24,
+   "D": 2,
+   "F": 3,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "Import",
+    "List",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "02a6c4f2159f1c8bd7ee565c96b604f24b4b7e1a8728465ef121c8ac44d73947"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_04_queue_sim.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_05_matrix_class",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 28,
+   "D": 4,
+   "F": 5,
+   "C": 1,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "3446aba63fd0583e5c8c3ac25f690ee833b42acff14d793ad2ab246b9f2f636f"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_05_matrix_class.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_06_bank_errors",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 31,
+   "D": 3,
+   "F": 4,
+   "C": 3,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Try",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "9bd098a4e51d53bb81cfe8821083494066e4d0c12a2635de48378e169207e38d"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_06_bank_errors.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_07_state_machine",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 22,
+   "D": 3,
+   "F": 3,
+   "C": 1,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple"
+   ],
+   "files": {
+    "main.py": "6ef0a190b4943ba79c6b97521084dda9140a598a9d87f8e352896e8df75bf81d"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_07_state_machine.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_08_deep_nesting",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 15,
+   "D": 6,
+   "F": 1,
+   "C": 0,
+   "constructs": [
+    "Assign",
+    "BinOp",
+    "Call",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "9214f10f65468a0bf334cdde0e81925bd2a57831f782617ac43d3bd301c7e628"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_08_deep_nesting.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_09_shapes_registry",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 31,
+   "D": 2,
+   "F": 7,
+   "C": 4,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Expr",
+    "For",
+    "FormattedValue",
+    "FunctionDef",
+    "Import",
+    "JoinedStr",
+    "List",
+    "Name",
+    "Raise",
+    "Return"
+   ],
+   "files": {
+    "main.py": "dda6c48571d37427a8c3b602248b9da6a5c1734aeef8ef2a659b79d0d8331180"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_09_shapes_registry.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_10_tokenizer",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 41,
+   "D": 6,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Slice",
+    "Subscript",
+    "UnaryOp",
+    "While"
+   ],
+   "files": {
+    "main.py": "57890a54a26bad0d15e388c153c7ea1329051f3ceff27bf31a5f65c48d2bc532"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_10_tokenizer.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_11_library_dataclass",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "generatorexp"
+   ],
+   "M": 1,
+   "S": 26,
+   "D": 3,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "FunctionDef",
+    "GeneratorExp",
+    "If",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "1cc0b84b540c21fad95f0cec9a0d010db2a6b2e715efcd234c5a0baa40fab62e"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_11_library_dataclass.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_12_game_of_life",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 35,
+   "D": 6,
+   "F": 4,
+   "C": 1,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "BinOp",
+    "BoolOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Continue",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "IfExp",
+    "List",
+    "Name",
+    "Return",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "bfe01cd1d68c529a2b3d6658fc33a36e75efee25500b9c124bb1cfd76d36115f"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_12_game_of_life.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_13_event_bus",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 27,
+   "D": 3,
+   "F": 6,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "List",
+    "Name",
+    "Return"
+   ],
+   "files": {
+    "main.py": "a96a085ac1b0446ed1755ae53954b981ae7588442a0c31eb06eca2cfd3120d1e"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_13_event_bus.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_14_stack_calc",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 30,
+   "D": 5,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Pass",
+    "Raise",
+    "Return",
+    "Try",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "3cb2a8d56f1d4a02b47a623ebd21489ceec501eb4505ac3ffde272191614189a"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_14_stack_calc.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_15_temperature_log",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 23,
+   "D": 3,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FormattedValue",
+    "FunctionDef",
+    "IfExp",
+    "JoinedStr",
+    "List",
+    "Name",
+    "Return",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "171bdfa49fce67920750896e150146c1f24b5659f6036f0c6e413d4d21e43a4c"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_15_temperature_log.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_16_priority_tasks",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": true,
+   "raw_constructs": [
+    "listcomp"
+   ],
+   "M": 1,
+   "S": 33,
+   "D": 4,
+   "F": 6,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "AugAssign",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "ListComp",
+    "Name",
+    "Return",
+    "Tuple",
+    "UnaryOp"
+   ],
+   "files": {
+    "main.py": "24fba4f333dc9128ae2b3463587cb93a8851add1f120a09de8651b537504b807"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_16_priority_tasks.py"
+   }
+  },
+  {
+   "id": "upg/L3/l3_17_text_adventure",
+   "source": "upg_sync_new",
+   "level": "L3",
+   "included": true,
+   "exclude_reason": null,
+   "raw_python": false,
+   "raw_constructs": [],
+   "M": 1,
+   "S": 34,
+   "D": 3,
+   "F": 5,
+   "C": 2,
+   "constructs": [
+    "Assign",
+    "Attribute",
+    "BinOp",
+    "Call",
+    "ClassDef",
+    "Compare",
+    "Constant",
+    "Dict",
+    "Expr",
+    "For",
+    "FunctionDef",
+    "If",
+    "List",
+    "Name",
+    "Return",
+    "Subscript"
+   ],
+   "files": {
+    "main.py": "141e71af4de998cfc7b5d36b693ad34d185daa580aae0332148f4c38b63cef4c"
+   },
+   "meta": {
+    "path": "datasets/upg_sync/programs/L3/l3_17_text_adventure.py"
+   }
+  }
+ ]
+}

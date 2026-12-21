@@ -5,6 +5,7 @@
     /path/to/venv/bin/python -m research.run_all              # все эксперименты (≈ 20 мин, из них ≈ 15 мин — замер исходного кода)
     /path/to/venv/bin/python -m research.run_all --only 1,3,5 # выбранные эксперименты
     /path/to/venv/bin/python -m research.run_all --skip-baseline
+    /path/to/venv/bin/python -m research.run_all --only 10    # UPG-Sync (docs/RESEARCH/UPG_SYNC_PROTOCOL.md)
 
 Результаты — ``docs/RESEARCH/results/*.json`` и ``*.csv``; сводка — ``summary.json``; среда — ``environment.json``.
 Сравнение с исходным кодом (до исправлений D1–D4) выполняется отдельными процессами против пакета
@@ -37,6 +38,7 @@ from research import (  # noqa: E402
     exp_repro,
     exp_static_limits,
     exp_upg,
+    exp_upg_sync,
 )
 from research.common import BASELINE_COMMIT, RESULTS, environment, save_json  # noqa: E402
 
@@ -52,10 +54,10 @@ def _baseline(module: str, *args: str) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", help="номера экспериментов через запятую (1–8; 9 — дефекты)")
+    ap.add_argument("--only", help="номера экспериментов через запятую (1–8; 9 — дефекты; 10 — UPG-Sync)")
     ap.add_argument("--skip-baseline", action="store_true", help="не запускать сравнение с коммитом до исправлений")
     args = ap.parse_args(argv)
-    only = {int(x) for x in args.only.split(",")} if args.only else set(range(1, 10))
+    only = {int(x) for x in args.only.split(",")} if args.only else set(range(1, 11))
 
     summary: dict[str, Any] = {"baseline_commit": BASELINE_COMMIT, "timings_s": {}}
     env = environment()
@@ -92,9 +94,11 @@ def main(argv: list[str] | None = None) -> int:
         step("exp8_ai_smoke", lambda: {k: v for k, v in ai_eval.smoke_test(save=True).items() if k != "rows"})
     if 9 in only and not args.skip_baseline:
         step("defects", lambda: {k: v for k, v in defects.run().items() if k != "baseline_commit"})
+    if 10 in only:
+        step("exp10_upg_sync", exp_upg_sync.run)
 
     prev = RESULTS / "summary.json"
-    if prev.exists() and only != set(range(1, 10)):
+    if prev.exists() and only != set(range(1, 11)):
         old = json.loads(prev.read_text(encoding="utf-8"))
         timings = {**old.get("timings_s", {}), **summary["timings_s"]}
         old.update(summary)
