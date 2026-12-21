@@ -240,7 +240,7 @@ jobs:
         run: |
           dest="$RUNNER_TEMP/Портативная версия/BlockCode AI"
           mkdir -p "$dest"
-          python -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/BlockCode-AI-2.0.0-rc.1-${{ matrix.target }}-x64.zip "$dest"
+          python -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/BlockCode-AI-2.0.0-rc.2-${{ matrix.target }}-x64.zip "$dest"
           exe="$dest/BlockCode-AI/BlockCode-AI"; [ -f "$exe.exe" ] && exe="$exe.exe"
           chmod +x "$exe" || true
           "$exe" --self-test --persist-check --port 8796
@@ -310,7 +310,7 @@ jobs:
           merge-multiple: true
       - name: Исходный код, SHA256SUMS
         run: |
-          git archive --format=zip --prefix=blockcode-ai-2.0.0-rc.1/ -o release/blockcode-ai-2.0.0-rc.1-source.zip HEAD
+          git archive --format=zip --prefix=blockcode-ai-2.0.0-rc.2/ -o release/blockcode-ai-2.0.0-rc.2-source.zip HEAD
           cd release
           rm -f SHA256SUMS-*.txt
           sha256sum *.zip *.exe > SHA256SUMS

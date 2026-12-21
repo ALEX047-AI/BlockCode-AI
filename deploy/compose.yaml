@@ -47,7 +47,7 @@ services:
         SITE_DOWNLOAD_WINDOWS_INSTALLER: ${SITE_DOWNLOAD_WINDOWS_INSTALLER:-}
         SITE_DOWNLOAD_WINDOWS_PORTABLE: ${SITE_DOWNLOAD_WINDOWS_PORTABLE:-}
         SITE_DOWNLOAD_LINUX: ${SITE_DOWNLOAD_LINUX:-}
-    image: blockcode-ai-proxy:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    image: blockcode-ai-proxy:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.2}
     <<: *hardening
     environment:
       BLOCKCODE_LAYOUT: ${BLOCKCODE_LAYOUT:-single}
@@ -95,7 +95,7 @@ services:
       target: backend
       args:
         BASE_REGISTRY: ${BASE_REGISTRY:-docker.io/library}
-    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.2}
     <<: *hardening
     user: "10001:10001"
     # Один процесс backend (SQLite, ADR-016). --proxy-headers: адрес клиента и схема берутся из X-Forwarded-*
@@ -173,7 +173,7 @@ services:
     restart: unless-stopped
 
   backup:
-    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.2}
     <<: *hardening
     user: "10001:10001"
     command: ["sh", "/opt/blockcode/backup-loop.sh"]

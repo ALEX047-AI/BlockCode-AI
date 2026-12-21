@@ -6,9 +6,11 @@
 
 ## 1. Исходное положение
 
-- Репозиторий `github.com/ALEX047-AI/blockcode-ai`, ветка `development/blockcode-2.0` (в `origin`), `main` = `a6f5c3a`.
-- Версия `2.0.0-rc.1`. Этапы INIT…REL выполнены. CI зелёный на Linux и Windows, exe и установщик собираются в CI.
-  Релизные архивы — вне Git (см. [docs/RELEASE/RELEASE_CHECK.md](docs/RELEASE/RELEASE_CHECK.md)).
+- Репозиторий `github.com/ALEX047-AI/BlockCode-AI`, ветка `development/blockcode-2.0` (в `origin`), `main` = `a6f5c3a`.
+- Версия `2.0.0-rc.2` (2026-12-21). Этапы INIT…REL, OPE-005 и финальная итерация выполнены. CI зелёный на Linux
+  и Windows, включая сборку и тихую установку exe. Итоговый комплект `BlockCode_AI_2_0_FINAL` (исходники, сборки,
+  документация DOCX/PDF, презентация, исследование, материалы защиты, SHA256SUMS) — вне Git, см.
+  [docs/FINAL/FINAL_ENGINEERING_REPORT.md](docs/FINAL/FINAL_ENGINEERING_REPORT.md).
 - Владелец проекта — Александр Сухарев. Решения владельца имеют высший приоритет (раздел 6 задания). Пример —
   обязательная сборка exe (ADR-014).
 
@@ -38,35 +40,30 @@ BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATI
 
 ## 3. Открытые проблемы
 
-Из [docs/QA/QA_REPORT.md](docs/QA/QA_REPORT.md) §6, обновлено на 2026-12-10:
+Полный перечень — [docs/FINAL/KNOWN_LIMITATIONS.md](docs/FINAL/KNOWN_LIMITATIONS.md). Кратко (2026-12-21):
 
-| № | Серьёзность | Состояние | Описание |
-|---|---|---|---|
-| D-O1 | средняя | **закрыт** | BC-TC-067: README переписан, шаги проверены в чистом клоне ([docs/QA/INSTALL_CHECK.md](docs/QA/INSTALL_CHECK.md)) |
-| D-O2 | высокая (релиз) | **закрыт** | CI на Windows исправлен (`7cd546a`, `dd291c6`): кодировки в тестах, `-X utf8` у эталонного CPython, права ключа только на POSIX, путь к `.exe`. Прогон `48607696693` — все задания зелёные |
-| D-O3 | низкая | открыт | баннер «Backend недоступен» появляется только после серии повторов (до ~30 с) |
-| D-O4 | низкая | открыт (не дефект кода) | русский текст в пользовательских данных шаблонов в en-интерфейсе |
-| D-O5 | низкая | открыт | ключ Fernet лежит рядом с `ai_secrets.enc` (на POSIX оба 0600; на Windows защищены только ACL профиля пользователя) |
-| D-O6 | инфо | документирован | `str.format`/`format()` недоступны в песочнице (EXECUTION_ENGINE.md) |
-| D-O7 | инфо | открыт | BC-TC-030…033, 089, 090 проверены только на имитации HTTP; живые тесты (`BLOCKCODE_LIVE_TESTS=1`) не запускались |
+| № | Состояние | Описание |
+|---|---|---|
+| L-01/L-02 | блокер (внешний) | реальная AI-генерация не проверена: ключ Mistral — 402; адаптеры проверены на имитации HTTP |
+| L-03/L-04 | блокер (внешний) | нет ручной проверки на Windows 10/11 и `scripts/*.ps1` (CI проверяет сборку и тихую установку) |
+| L-06 | блокер (внешний) | сайт и облако не опубликованы: домен, сервер, TLS, решение владельца |
+| U2 | открыт, низкая | перенос строки документации меняет текст генератора |
+| D-O3 | открыт, низкая | баннер «Backend недоступен» появляется только после серии повторов |
+| SEC-11 | принят | нет контейнерной изоляции исполнения для каждого пользователя в облаке |
 
-Реестр технического долга (TD-1…TD-20) — в [docs/DEVELOPER_GUIDE/README.md](docs/DEVELOPER_GUIDE/README.md) §10.
+Реестр технического долга — [docs/DEVELOPER_GUIDE/README.md](docs/DEVELOPER_GUIDE/README.md) §10, план — [ROADMAP.md](ROADMAP.md).
 
 ## 4. Следующие шаги (по порядку)
 
-1. **Windows вручную:** установить `BlockCode-AI-2.0.0-rc.1-windows-x64-setup.exe` (артефакт CI
-   `blockcode-ai-windows` или `binaries/` в Release-архиве), запуск, `--self-test`, Live Execution
-   (на Windows песочница без `rlimit`), `scripts/*.ps1`. Записать результат в `docs/QA/`.
-2. **Живые AI-проверки** — только при наличии разрешённых ключей и согласия владельца на расходы:
-   `BLOCKCODE_LIVE_TESTS=1 pytest tests/test_ai_live.py -m live` (только бесплатные списки моделей), затем
-   ручная проверка чата через AICM. Ollama — на машине backend.
-3. **Сравнение с артбордами** (RQ-042-03, RQ-047-04): скриншоты `visual-qa.mjs` против `docs/DESIGN/artboards/`.
-4. **Сопровождение:** D-O3 (быстрее показывать «Backend недоступен»), D-O5 (ключ Fernet отдельно от секретов
-   или через ОС-хранилище), RQ-022-02 (пауза Live Execution), RQ-033-03 (workflows и App Builder в
-   `.bcproj.zip`), `npm audit` (RQ-035-06), CALLS recall (RQ-021-02).
-5. Повторить RCM ([REQUIREMENTS_MATRIX.csv](REQUIREMENTS_MATRIX.csv)) и решить вопрос о версии 2.0.0
-   ([docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md](docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md) §4). Слияние в `main` —
-   только через PR и с решения владельца.
+1. **Windows вручную:** установщик `BlockCode-AI-2.0.0-rc.2-windows-x64-setup.exe` из комплекта (`WINDOWS/installer/`)
+   на Windows 11 и 10: установка, первый и повторный запуск, путь с пробелами и кириллицей, занятый порт,
+   демонстрационная цепочка, удаление, работа без интернета. Результат — в `docs/QA/`.
+2. **Живые AI-проверки** — только с ключом, разрешённым владельцем, и с его согласием на расходы:
+   `backend/research/live_ai_acceptance.py` (бюджет запросов), затем Ollama на машине backend.
+3. **Публикация** (решение владельца): `deploy/` и [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
+4. **Заполнить авторские места** «[заполняется авторами]» в документации и выступлении (вклад участников,
+   образовательная организация, руководитель).
+5. Решение владельца о версии 2.0.0, лицензии и слиянии в `main` (только через PR).
 
 ## 5. Где что лежит
 

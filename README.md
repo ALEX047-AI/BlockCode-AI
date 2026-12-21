@@ -5,8 +5,9 @@
 Автор и ведущий разработчик — Александр Сухарев. Участники школьной проектной команды — Михаил Перчиков и
 Антон Можаровский. Куратор — Мария Андреевна.
 
-**Статус: 2.0.0-rc.1 (release candidate).** Это не стабильный выпуск 2.0.0. Почему — см. раздел
-[«Статус релиза»](#статус-релиза) и [docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md](docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md).
+**Статус: 2.0.0-rc.2 (release candidate).** Это не стабильный выпуск 2.0.0: стабильную версию утверждает
+владелец проекта после ручных проверок. Почему — см. раздел [«Статус релиза»](#статус-релиза) и
+[docs/FINAL/KNOWN_LIMITATIONS.md](docs/FINAL/KNOWN_LIMITATIONS.md).
 
 ## Что это
 
@@ -24,7 +25,9 @@ BlockCode AI объединяет в одной среде шесть студи
 Системные компоненты: Project Hub (шаблоны, импорт/экспорт `.bcproj.zip`, восстановление ревизий), Onboarding
 (7 шагов), глобальные и проектные настройки, AI Connection Manager (6 типов провайдеров: OpenRouter, Mistral,
 OpenAI, OpenAI-compatible, Ollama, Custom), AI Assistant с выбором контекста, ревью AI-изменений через changeset
-(частичное принятие, атомарный откат), мобильная (< 768 px) и планшетная (768–1023 px) оболочки.
+(частичное принятие, атомарный откат), мобильная (< 768 px) и планшетная (768–1023 px) оболочки,
+локальный и облачный режимы (аккаунты, изоляция данных пользователей, квоты), публичный сайт продукта (`/site/`),
+PWA, пакет развёртывания [deploy/](deploy/) ([docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)).
 
 Основные функции работают без AI. AI подключается по желанию; API-ключ при первом запуске не нужен.
 
@@ -34,15 +37,15 @@ OpenAI, OpenAI-compatible, Ollama, Custom), AI Assistant с выбором ко�
 |---|---|---|
 | Python | 3.12+ | проверено на 3.13.18 (Linux); CI — 3.12 (Ubuntu и Windows) |
 | Node.js | 22+ (npm 10+) | проверено на 22.23.5 / npm 10.9.9 |
-| ОС | Linux — проверено; Windows — только CI (см. «Статус релиза») | macOS не проверялась |
+| ОС | Linux — проверено; Windows — автоматически в CI (`windows-latest`), вручную не проверялась | macOS не проверялась |
 | Браузер | современный Chromium/Chrome | e2e-испытания — Chrome for Testing 158 |
 | Docker | не обязателен | есть `Dockerfile` и `docker-compose.yml` |
 
 ## Быстрый старт — Linux
 
 ```bash
-git clone https://github.com/ALEX047-AI/blockcode-ai.git
-cd blockcode-ai
+git clone https://github.com/ALEX047-AI/BlockCode-AI.git
+cd BlockCode-AI
 git checkout development/blockcode-2.0      # рабочая ветка; main пока содержит только README
 
 scripts/install.sh --prod     # venv .venv + зависимости из lock-файлов, npm ci, сборка frontend/dist
@@ -68,12 +71,12 @@ BLOCKCODE_STATIC_DIR="$PWD/frontend/dist" .venv/bin/python -m uvicorn blockcode.
 
 ## Быстрый старт — Windows (PowerShell)
 
-> Скрипты для Windows написаны, но **на Windows не запускались** (в среде разработки Windows нет).
-> Backend-тесты в CI на `windows-latest` сейчас падают — см. «Статус релиза».
+> Скрипты `scripts/*.ps1` вручную на Windows не запускались. Backend-тесты, сборка exe и установщика, тихая
+> установка и удаление проверяются в CI на `windows-latest`. Для пользователей проще установщик (раздел ниже).
 
 ```powershell
-git clone https://github.com/ALEX047-AI/blockcode-ai.git
-cd blockcode-ai
+git clone https://github.com/ALEX047-AI/BlockCode-AI.git
+cd BlockCode-AI
 git checkout development/blockcode-2.0
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Prod
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1 prod      # http://127.0.0.1:8765/
@@ -99,23 +102,25 @@ backend отдаёт интерфейс сам, а неизвестные пут
 читают `.env` из корня автоматически. Данные (SQLite, проекты, зашифрованные ключи) лежат в `~/.blockcode`
 (или `BLOCKCODE_DATA_DIR`), каталог создаётся с правами 0700.
 
-По умолчанию backend слушает только `127.0.0.1`. Аутентификации пользователей нет, поэтому не открывайте его
-в сеть (см. [SECURITY.md](SECURITY.md)).
+По умолчанию backend слушает только `127.0.0.1` и работает в локальном режиме без входа. Не открывайте локальный
+режим в сеть: для сетевого доступа есть облачный режим (`BLOCKCODE_MODE=cloud`, вход, изоляция пользователей)
+за HTTPS-прокси — см. [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) и [SECURITY.md](SECURITY.md).
 
 ## Настольный пакет и установщик Windows
 
 Сборка настроена в CI GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml), задание «Пакет»):
 PyInstaller собирает `BlockCode-AI` (onedir) для Linux и Windows, Inno Setup собирает установщик
-`BlockCode-AI-2.0.0-rc.1-windows-x64-setup.exe`, а для архивов считаются SHA-256. Артефакты публикуются как
+`BlockCode-AI-2.0.0-rc.2-windows-x64-setup.exe`, а для архивов считаются SHA-256. Артефакты публикуются как
 `blockcode-ai-windows` и `blockcode-ai-linux` на странице прогона (Actions → «CI и сборка» → Artifacts).
 
-Задание «Пакет» запускается, только если прошли задания backend на обеих ОС и frontend. **На 2026-12-10 оно не
-выполнялось ни разу**: падали тесты backend (подробности — в [STATUS.md](STATUS.md)). Поэтому `.exe` и установщик
-пока не собраны и не проверены. Локально (Linux) пакет собирается так:
+Задание «Пакет» запускается, только если прошли задания backend на обеих ОС и frontend. На Windows оно
+собирает exe и установщик, выполняет самопроверку, тихую установку в каталог с пробелами и кириллицей,
+повторную установку с сохранением данных и тихое удаление (последний зелёный прогон — в [STATUS.md](STATUS.md)).
+Ручная проверка на реальной Windows 10/11 ещё не проводилась. Локально (Linux) пакет собирается так:
 
 ```bash
 scripts/install.sh --prod && .venv/bin/pip install pyinstaller
-.venv/bin/python packaging/build.py --version 2.0.0-rc.1      # dist/BlockCode-AI/ и dist/BlockCode-AI-2.0.0-rc.1-linux-x64.zip
+.venv/bin/python packaging/build.py --version 2.0.0-rc.2      # dist/BlockCode-AI/ и dist/BlockCode-AI-2.0.0-rc.2-linux-x64.zip
 dist/BlockCode-AI/BlockCode-AI --self-test --port 8799         # самопроверка: /api/health и index.html
 ```
 
@@ -127,11 +132,11 @@ dist/BlockCode-AI/BlockCode-AI --self-test --port 8799         # самопро�
 scripts/test.sh             # ruff, mypy, pytest; tsc, vitest, проверка токенов, vite build (как в CI)
 scripts/test.sh backend     # только backend
 scripts/test.sh frontend    # только frontend
-scripts/test.sh e2e         # 8 e2e-сценариев Playwright на production-сборке (нужен Chrome: CHROME=/путь)
+scripts/test.sh e2e         # 15 e2e-сценариев Playwright на production-сборке (нужен Chrome: CHROME=/путь)
 ```
 
-Результаты последнего прогона (Linux, 2026-12-10): pytest — 489 passed, 2 skipped (живые тесты провайдеров);
-vitest — 34 файла, 379 тестов; 8 e2e-скриптов без ошибок. Подробно — [docs/QA/QA_REPORT.md](docs/QA/QA_REPORT.md).
+Результаты последнего прогона (Linux, 2026-12-21): pytest — 1050 passed, 3 skipped; vitest — 44 файла,
+513 тестов; e2e-сценарии без ошибок. Подробно — [docs/FINAL/FINAL_QA_REPORT.md](docs/FINAL/FINAL_QA_REPORT.md).
 
 ## Документация
 
@@ -152,17 +157,17 @@ vitest — 34 файла, 379 тестов; 8 e2e-скриптов без оши
 
 ## Статус релиза
 
-Версия **2.0.0-rc.1**. Реализованы все подсистемы задания. На Linux проходят 106 из 110 сценариев BC-TC
-(6 из них — только на имитации HTTP провайдеров). Стабильной версией 2.0.0 этот выпуск не назван, потому что:
+Версия **2.0.0-rc.2** (release candidate). Реализованы все подсистемы задания; матрица требований —
+[REQUIREMENTS_MATRIX.csv](REQUIREMENTS_MATRIX.csv), итоговая проверка — [docs/FINAL/FINAL_QA_REPORT.md](docs/FINAL/FINAL_QA_REPORT.md).
+CI зелёный на Linux и Windows, включая сборку и тихую установку exe. Стабильной версией 2.0.0 выпуск не назван, потому что:
 
-- CI на ветке не зелёный: на `windows-latest` backend-тесты не собираются (тесты читают файлы без явной кодировки,
-  `UnicodeDecodeError`). Поэтому задание «Пакет» не запускалось, а `.exe` и установщик не собраны и не проверены;
-- реальные AI-генерации не выполнялись: ключей нет, адаптеры проверены на имитации HTTP, реальный Ollama не
-  проверен;
-- мобильная и планшетная версии проверены только эмуляцией в Chrome, без реальных устройств;
-- релизные архивы (FULL/PATCH/Release) и контрольные суммы ещё не подготовлены.
+- реальная AI-генерация не выполнялась: адаптеры 6 типов провайдеров проверены на имитации HTTP, у доступного
+  ключа Mistral нет оплаченного бюджета (ответ 402), реальный Ollama не проверялся;
+- ручная проверка установщика на реальной Windows 10/11 и проверка на реальных мобильных устройствах не проводились;
+- сайт и облачный режим не опубликованы в интернете (нужны домен, сервер, TLS и решение владельца);
+- стабильный выпуск утверждает владелец проекта.
 
-Полный список — в [docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md](docs/RELEASE/RELEASE_NOTES_2.0.0-rc.1.md) и [STATUS.md](STATUS.md).
+Полный список — [docs/FINAL/KNOWN_LIMITATIONS.md](docs/FINAL/KNOWN_LIMITATIONS.md).
 
 ## Лицензия
 
