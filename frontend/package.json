@@ -1,7 +1,7 @@
 {
   "name": "blockcode-frontend",
   "private": true,
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0-rc.2",
   "description": "BlockCode AI — веб-интерфейс IDE (Sukharev Engineering Lab)",
   "author": "Александр Сухарев (Sukharev Engineering Lab)",
   "homepage": "https://github.com/ALEX047-AI/BlockCode-AI",

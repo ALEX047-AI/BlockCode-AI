@@ -1,6 +1,6 @@
 ; Установщик Windows для BlockCode AI 2.0 (Inno Setup 6). Собирается в CI после PyInstaller.
 #ifndef AppVersion
-  #define AppVersion "2.0.0-rc.1"
+  #define AppVersion "2.0.0-rc.2"
 #endif
 
 [Setup]

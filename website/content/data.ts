@@ -1,4 +1,4 @@
-/** Общие данные страниц: шесть студий (по фактическому продукту 2.0.0-rc.1). */
+/** Общие данные страниц: шесть студий (по фактическому продукту 2.0.0-rc.2). */
 import type { Lang } from './types.ts';
 
 export interface Studio {
@@ -214,8 +214,8 @@ export const STUDIOS: Studio[] = [
       ],
     },
     limits: {
-      ru: ['Модель App Builder пока не входит в архив проекта .bcproj.zip версии 2.0.0-rc.1.'],
-      en: ['The App Builder model is not included in the .bcproj.zip project archive in version 2.0.0-rc.1.'],
+      ru: ['Экспортированное приложение запускается отдельно в пределах сгенерированного стека (FastAPI + SQLite + HTML/CSS/JS); логика сервисов задаётся ограниченным языком шагов LogicSpec, а не произвольным Python.'],
+      en: ['An exported app runs on its own within the generated stack (FastAPI + SQLite + HTML/CSS/JS); service logic uses the restricted LogicSpec step language, not arbitrary Python.'],
     },
     alt: { ru: 'App Builder: интерфейс приложения calc_web, созданного из шаблона', en: 'App Builder: the interface of the calc_web app created from the template' },
   },

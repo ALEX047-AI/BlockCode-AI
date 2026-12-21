@@ -25,7 +25,7 @@ export interface SiteConfig {
 }
 
 export const DEFAULT_REPO = 'https://github.com/ALEX047-AI/BlockCode-AI';
-export const VERSION = '2.0.0-rc.1';
+export const VERSION = '2.0.0-rc.2';
 export const BRANCH = 'development/blockcode-2.0';
 
 /** Разбор файла .env: KEY=value, комментарии #, кавычки снимаются. */
