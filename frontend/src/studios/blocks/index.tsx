@@ -49,6 +49,7 @@ import { registerCodePanels } from '../code/panels';
 import { Blocks } from 'lucide-react';
 import './blocks.css';
 import { publicUrl } from '../../basePath';
+import { renameInRawBlocks } from './blockly/rawRename';
 
 registerBlocksI18n();
 registerCodePanels();
@@ -295,6 +296,9 @@ function BlocksStudioInner({ pid }: StudioProps) {
       const saved = await syncApi.putState(pid, path, nextBlockState(prev, json as JsonValue));
       bsRef.current = saved;
       qc.setQueryData(['project', pid, 'blocks', path], saved);
+      // Собственное сохранение не перезагружает холст: иначе стек отмены Blockly очищался бы после
+      // каждого автосохранения и «Отменить» работало бы только первые 0,8 с после правки.
+      loadedKey.current = `${path}@${qc.getQueryState(['project', pid, 'blocks', path])?.dataUpdatedAt ?? 0}`;
       setSaveState('saved');
       schedule('check', 400, () => void runCheck());
       return true;
@@ -400,6 +404,12 @@ function BlocksStudioInner({ pid }: StudioProps) {
         return;
       }
       if (e.isUiEvent) return;
+      if (e.type === Blockly.Events.VAR_RENAME && e.recordUndo) {
+        // Blockly меняет только модель переменных: текст код-блоков переименовываем сами (дефект U1).
+        // При отмене/повторе (recordUndo = false) поля код-блоков восстанавливаются своими событиями.
+        const { oldName, newName } = e as Blockly.Events.VarRename;
+        if (oldName && newName) renameInRawBlocks(ws, oldName, newName, e.group);
+      }
       schedule('gen', 300, () => {
         regenerate();
         const sel = useBlocksStudio.getState().selected;
@@ -442,6 +452,7 @@ function BlocksStudioInner({ pid }: StudioProps) {
     const saved = await syncApi.putState(pid, path, nextBlockState(bsRef.current as BlockState, json as JsonValue, { ...marks, source_map: sourceMap }));
     bsRef.current = saved;
     qc.setQueryData(['project', pid, 'blocks', path], saved);
+    loadedKey.current = `${path}@${qc.getQueryState(['project', pid, 'blocks', path])?.dataUpdatedAt ?? 0}`; // холст не перезагружать
     syncCodeModel(code, meta.version);
     invalidateFile();
     void runCheck();
