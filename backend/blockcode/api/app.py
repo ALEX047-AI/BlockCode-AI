@@ -183,6 +183,52 @@ class GuardMiddleware:
             await self._reply(send, 413, "limit_exceeded", "Тело запроса превышает допустимый размер")
 
 
+def readiness_checks() -> dict[str, str]:
+    """Проверки готовности: каталог данных, база данных, собранная статика (если задана).
+
+    Значение каждой проверки — ``"ok"`` или ``"failed: <причина>"``. Проверка базы — дешёвый запрос
+    к ``schema_meta`` через общее соединение (оно же применяет зарегистрированные схемы при первом
+    обращении), без полного сканирования: проба выполняется каждые несколько секунд.
+    """
+    import sqlite3
+    from pathlib import Path
+
+    from ..storage.db import reading
+
+    settings = get_settings()
+    checks: dict[str, str] = {}
+    try:
+        probe = settings.data_dir / f".ready-{os.getpid()}"
+        probe.write_text("ok")
+        probe.unlink()
+        checks["data_dir"] = "ok"
+    except OSError as exc:
+        checks["data_dir"] = f"failed: каталог данных недоступен для записи ({exc.strerror or exc})"
+    try:
+        with reading() as conn:
+            conn.execute("SELECT count(*) FROM schema_meta").fetchone()
+        checks["database"] = "ok"
+    except (sqlite3.Error, OSError) as exc:
+        checks["database"] = f"failed: {exc}"
+    static_failures = [
+        var for var in ("BLOCKCODE_STATIC_DIR", "BLOCKCODE_SITE_DIR")
+        if os.environ.get(var) and not (Path(os.environ[var]) / "index.html").is_file()
+    ]
+    if any(os.environ.get(v) for v in ("BLOCKCODE_STATIC_DIR", "BLOCKCODE_SITE_DIR")):
+        checks["static"] = ("ok" if not static_failures
+                            else "failed: нет index.html в " + ", ".join(static_failures))
+    return checks
+
+
+def readiness_response() -> JSONResponse:
+    """200 ``{status: ready, …}`` или 503 ``{status: not_ready, …}`` (CONTRACT §0)."""
+    checks = readiness_checks()
+    ok = all(v == "ok" for v in checks.values())
+    body = {"status": "ready" if ok else "not_ready", "mode": get_settings().mode,
+            "version": __version__, "checks": checks}
+    return JSONResponse(status_code=200 if ok else 503, content=body)
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="BlockCode AI 2.0 API", version=__version__,
@@ -224,6 +270,16 @@ def create_app() -> FastAPI:
     @app.get(f"{V2}/health", tags=["Health"])
     def health() -> dict[str, Any]:
         return health_payload()
+
+    # Готовность (readiness): оркестратор (Docker healthcheck, балансировщик) направляет запросы только
+    # готовому экземпляру. Живость (health) отвечает, пока процесс жив; готовность проверяет зависимости.
+    @app.get("/api/ready", tags=["Health"], summary="Готовность принимать запросы")
+    def legacy_ready() -> JSONResponse:
+        return readiness_response()
+
+    @app.get(f"{V2}/ready", tags=["Health"], summary="Готовность принимать запросы")
+    def ready() -> JSONResponse:
+        return readiness_response()
 
     # ---------------------------------------------------------------- legacy
     @app.post("/api/analyze", tags=["Analysis"], summary="Совместимый анализ одного файла")

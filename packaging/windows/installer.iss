@@ -23,6 +23,14 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed=x64compatible
+UninstallDisplayIcon={app}\BlockCode-AI.exe
+; Обновление поверх: тот же AppId, прежний каталог установки; запущенная программа закрывается (Restart Manager)
+UsePreviousAppDir=yes
+CloseApplications=yes
+; Данные пользователя (%USERPROFILE%\.blockcode или BLOCKCODE_DATA_DIR) находятся вне {app}: ни обновление,
+; ни удаление их не затрагивают (docs/DEPLOYMENT_GUIDE.md §10). Удаляются только файлы программы и ярлыки.
+; Подпись кода не выполняется: установщик и exe не подписаны (docs/DEPLOYMENT_GUIDE.md §10).
 
 [Languages]
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"

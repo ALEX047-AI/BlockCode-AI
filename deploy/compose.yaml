@@ -1,0 +1,230 @@
+# BlockCode AI 2.0 — production-развёртывание облачного режима (BLOCKCODE_MODE=cloud).
+# Руководство: docs/DEPLOYMENT_GUIDE.md. Решения по изоляции исполнения: docs/DECISIONS/ADR-017.
+#
+#   cp deploy/.env.example deploy/.env   # заполнить адреса, TLS, лимиты (секретов в файле примера нет)
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
+#   deploy/smoke.sh                       # смоук: сайт, IDE, регистрация, вход, проект, запуск, бэкап и восстановление
+#
+# Сервисы:
+#   proxy   — Caddy: TLS (свои сертификаты, ACME или внутренний CA), сайт, сборка IDE, /api/ → backend
+#   backend — FastAPI в режиме cloud, без root, rootfs только для чтения, лимиты CPU/памяти/процессов;
+#             код пользователей исполняется в дочернем процессе песочницы (spawn + rlimit) внутри этого контейнера
+#   backup  — резервные копии по расписанию через `python -m blockcode.admin backup` с проверкой и ротацией
+#
+# Сети: edge — только прокси (публикуемые порты); internal — прокси ↔ backend, без выхода наружу;
+#       egress — выход backend в интернет к AI-провайдерам (отключается файлом compose.no-egress.yaml).
+
+name: ${COMPOSE_PROJECT_NAME:-blockcode}
+
+x-logging: &logging
+  # Журналы — stdout/stderr контейнеров; ротация средствами Docker (json-file)
+  driver: json-file
+  options:
+    max-size: ${LOG_MAX_SIZE:-10m}
+    max-file: "${LOG_MAX_FILE:-5}"
+
+x-hardening: &hardening
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  proxy:
+    build:
+      context: ..
+      dockerfile: deploy/proxy/Dockerfile
+      args:
+        BASE_REGISTRY: ${BASE_REGISTRY:-docker.io/library}
+        IDE_BASE: ${IDE_BASE:-/app/}
+        IDE_DOCS_URL: ${IDE_DOCS_URL:-/docs/}
+        IDE_DOCS_URL_EN: ${IDE_DOCS_URL_EN:-/en/docs/}
+        SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:-}
+        SITE_APP_URL: ${SITE_APP_URL:-/app/}
+        SITE_API_URL: ${SITE_API_URL:-/api/}
+        SITE_REPO_URL: ${SITE_REPO_URL:-}
+        SITE_DOWNLOAD_WINDOWS_INSTALLER: ${SITE_DOWNLOAD_WINDOWS_INSTALLER:-}
+        SITE_DOWNLOAD_WINDOWS_PORTABLE: ${SITE_DOWNLOAD_WINDOWS_PORTABLE:-}
+        SITE_DOWNLOAD_LINUX: ${SITE_DOWNLOAD_LINUX:-}
+    image: blockcode-ai-proxy:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    <<: *hardening
+    environment:
+      BLOCKCODE_LAYOUT: ${BLOCKCODE_LAYOUT:-single}
+      BLOCKCODE_DOMAIN: ${BLOCKCODE_DOMAIN:?задайте BLOCKCODE_DOMAIN в deploy/.env}
+      SITE_HOST: ${SITE_HOST:-}
+      APP_HOST: ${APP_HOST:-}
+      API_HOST: ${API_HOST:-}
+      DOCS_HOST: ${DOCS_HOST:-}
+      BLOCKCODE_TLS: ${BLOCKCODE_TLS:?задайте BLOCKCODE_TLS в deploy/.env}
+      BLOCKCODE_BACKEND_UPSTREAM: backend:8765
+    ports:
+      - "${PROXY_BIND:-0.0.0.0}:${PROXY_HTTP_PORT:-80}:8080"
+      - "${PROXY_BIND:-0.0.0.0}:${PROXY_HTTPS_PORT:-443}:8443"
+    volumes:
+      - proxy-data:/data
+      - proxy-config:/config
+      - ${CERTS_DIR:-./certs}:/certs:ro
+      - ${DOWNLOADS_DIR:-./downloads}:/srv/downloads:ro
+    tmpfs:
+      - /tmp:size=16m
+    networks: [edge, internal]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/proxy-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+      start_interval: 2s
+    deploy:
+      resources:
+        limits:
+          cpus: "${PROXY_CPUS:-1}"
+          memory: ${PROXY_MEMORY:-256m}
+          pids: 128
+    logging: *logging
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        BASE_REGISTRY: ${BASE_REGISTRY:-docker.io/library}
+    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    <<: *hardening
+    user: "10001:10001"
+    # Один процесс backend (SQLite, ADR-016). --proxy-headers: адрес клиента и схема берутся из X-Forwarded-*
+    # от прокси; доверие «*» допустимо, потому что порт backend не публикуется и в сети internal только прокси.
+    command:
+      - python
+      - -m
+      - uvicorn
+      - blockcode.api.app:app
+      - --host=0.0.0.0
+      - --port=8765
+      - --proxy-headers
+      - --forwarded-allow-ips=*
+      - --no-server-header
+      - --timeout-graceful-shutdown=20
+    environment:
+      BLOCKCODE_MODE: cloud
+      BLOCKCODE_DATA_DIR: /data
+      # Статику раздаёт прокси; backend обслуживает только /api/*
+      BLOCKCODE_STATIC_DIR: ""
+      BLOCKCODE_SITE_DIR: ""
+      BLOCKCODE_ALLOWED_HOSTS: "${BLOCKCODE_PUBLIC_HOSTS:?задайте BLOCKCODE_PUBLIC_HOSTS в deploy/.env},127.0.0.1,localhost"
+      # IDE и API — один источник (тот же домен или APP_HOST с /api/): CORS не нужен
+      BLOCKCODE_CORS_ORIGINS: ""
+      BLOCKCODE_COOKIE_SECURE: "1"
+      BLOCKCODE_PUBLIC_URL: ${BLOCKCODE_PUBLIC_URL:-}
+      BLOCKCODE_REGISTRATION: ${BLOCKCODE_REGISTRATION:-closed}
+      BLOCKCODE_SESSION_IDLE_HOURS: ${BLOCKCODE_SESSION_IDLE_HOURS:-168}
+      BLOCKCODE_SESSION_ABSOLUTE_DAYS: ${BLOCKCODE_SESSION_ABSOLUTE_DAYS:-30}
+      BLOCKCODE_RESET_TTL_MINUTES: ${BLOCKCODE_RESET_TTL_MINUTES:-60}
+      BLOCKCODE_QUOTA_PROJECTS: ${BLOCKCODE_QUOTA_PROJECTS:-50}
+      BLOCKCODE_QUOTA_PROJECT_BYTES: ${BLOCKCODE_QUOTA_PROJECT_BYTES:-20971520}
+      BLOCKCODE_QUOTA_FILE_BYTES: ${BLOCKCODE_QUOTA_FILE_BYTES:-1048576}
+      BLOCKCODE_QUOTA_RUNS_PER_MINUTE: ${BLOCKCODE_QUOTA_RUNS_PER_MINUTE:-30}
+      BLOCKCODE_QUOTA_CONCURRENT_RUNS: ${BLOCKCODE_QUOTA_CONCURRENT_RUNS:-2}
+      BLOCKCODE_LOGIN_MAX_PER_ACCOUNT: ${BLOCKCODE_LOGIN_MAX_PER_ACCOUNT:-5}
+      BLOCKCODE_LOGIN_MAX_PER_IP: ${BLOCKCODE_LOGIN_MAX_PER_IP:-20}
+      BLOCKCODE_REGISTER_MAX_PER_IP: ${BLOCKCODE_REGISTER_MAX_PER_IP:-5}
+      BLOCKCODE_SMTP_HOST: ${BLOCKCODE_SMTP_HOST:-}
+      BLOCKCODE_SMTP_PORT: ${BLOCKCODE_SMTP_PORT:-587}
+      BLOCKCODE_SMTP_USER: ${BLOCKCODE_SMTP_USER:-}
+      BLOCKCODE_SMTP_PASSWORD: ${BLOCKCODE_SMTP_PASSWORD:-}
+      BLOCKCODE_SMTP_FROM: ${BLOCKCODE_SMTP_FROM:-}
+      BLOCKCODE_SMTP_STARTTLS: ${BLOCKCODE_SMTP_STARTTLS:-1}
+      # Ключ шифрования секретов AI — вне каталога данных (SEC-08): файл-секрет, не входит в тома и бэкапы
+      BLOCKCODE_SECRETS_KEY_FILE: /run/secrets/blockcode_secrets_key
+    secrets:
+      - blockcode_secrets_key
+    volumes:
+      - data:/data
+    tmpfs:
+      # Временные файлы (импорт архивов, экспорт); rootfs только для чтения
+      - /tmp:size=${BACKEND_TMP_SIZE:-256m},mode=1777
+    networks: [internal, egress]
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/api/ready', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+    deploy:
+      resources:
+        limits:
+          cpus: "${BACKEND_CPUS:-2}"
+          memory: ${BACKEND_MEMORY:-2g}
+          # Процессы и потоки: сервер, пул потоков, дочерние процессы песочницы (по одному на запуск)
+          pids: ${BACKEND_PIDS:-256}
+    ulimits:
+      nofile:
+        soft: 4096
+        hard: 8192
+    logging: *logging
+    restart: unless-stopped
+
+  backup:
+    image: blockcode-ai-backend:${BLOCKCODE_IMAGE_TAG:-2.0.0-rc.1}
+    <<: *hardening
+    user: "10001:10001"
+    command: ["sh", "/opt/blockcode/backup-loop.sh"]
+    environment:
+      BLOCKCODE_MODE: cloud
+      BLOCKCODE_DATA_DIR: /data
+      BACKUP_DIR: /backups
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    volumes:
+      # База в режиме WAL: копия через SQLite backup API требует доступа на запись к файлам -wal/-shm
+      - data:/data
+      - backups:/backups
+      - ./backup/backup-loop.sh:/opt/blockcode/backup-loop.sh:ro
+    tmpfs:
+      - /tmp:size=${BACKUP_TMP_SIZE:-512m},mode=1777
+    # Сеть не нужна: доступ только к томам
+    network_mode: none
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "sh", "/opt/blockcode/backup-loop.sh", "--check"]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 10m
+      start_interval: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+          pids: 64
+    logging: *logging
+    restart: unless-stopped
+
+secrets:
+  # Файл создаётся при установке (docs/DEPLOYMENT_GUIDE.md §3): ключ Fernet, владелец uid 10001, права 0400.
+  # Хранится вне тома data и вне резервных копий; потеря ключа = потеря сохранённых AI-ключей (не проектов).
+  blockcode_secrets_key:
+    file: ${SECRETS_KEY_PATH:-./secrets/secrets.key}
+
+networks:
+  edge: {}
+  internal:
+    internal: true
+  egress: {}
+
+volumes:
+  data: {}
+  backups: {}
+  proxy-data: {}
+  proxy-config: {}
