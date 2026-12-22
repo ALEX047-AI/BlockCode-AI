@@ -389,7 +389,8 @@ if (want('i18n')) {
       const lang = await page.evaluate(() => document.documentElement.lang);
       const found = await page.evaluate((roots) => {
         // Пользовательское содержимое (код, блоки, граф, имена файлов и проектов) не проверяем.
-        const SKIP = '.monaco-editor, .blocklySvg, .blocklyToolboxDiv, .blocklyFlyout, .react-flow__node, .bc-tree, [data-testid="file-tree"], .bc-topbar__project, .bc-exec-src, .bc-exec-out, [data-testid="traceback"], pre, code, iframe, .bc-hub-cell-name, .ab-canvas, [data-testid="ab-ui-canvas"], .m-code, .bc-mono';
+        // [lang] — текст, помеченный своим языком (например, название «Русский» в выборе языка); .ub-block — код в блоках.
+        const SKIP = '[lang]:not(html), .ub-block, .monaco-editor, .blocklySvg, .blocklyToolboxDiv, .blocklyFlyout, .react-flow__node, .bc-tree, [data-testid="file-tree"], .bc-topbar__project, .bc-exec-src, .bc-exec-out, [data-testid="traceback"], pre, code, iframe, .bc-hub-cell-name, .ab-canvas, [data-testid="ab-ui-canvas"], .m-code, .bc-mono';
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const keyRe = new RegExp(`(^|[^\\w./-])((?:${roots})(?::[a-zA-Z]\\w*)?(?:\\.[a-zA-Z_]\\w*){1,})(?![\\w(])`, 'g');
         const nsRe = /\b(ai|bcCode|bcBlocks|bctablet):[a-zA-Z]+(\.[a-zA-Z_]+)+/g;

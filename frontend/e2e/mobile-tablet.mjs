@@ -294,7 +294,7 @@ try {
       if (shell === 'tablet') {
         if (w > h) {
           await tp.getByTestId('t-landscape').waitFor();
-          // Все 6 вкладок студий целиком видны в шапке (без обрезки «Приложение»).
+          // Все вкладки разделов (основные + «Ещё») целиком видны в шапке.
           const clipped = await tp.evaluate(() => {
             const nav = document.querySelector('[data-testid="t-topbar"] .bc-studio-tabs');
             if (!nav) return ['нет вкладок'];
@@ -305,7 +305,8 @@ try {
           });
           if (clipped.length) problems.push(`[tabs] ${w}×${h}: обрезаны вкладки ${clipped.join(', ')}`);
           else results.push(`ok  ${w}×${h}: все вкладки студий видны`);
-          await tp.locator('[data-testid="t-topbar"] .bc-studio-tab', { hasText: 'Приложение' }).click();
+          await tp.locator('[data-testid="t-topbar"] .bc-studio-tab--more').click();
+          await tp.getByRole('menuitem', { name: 'Приложение' }).click();
           await tp.waitForURL(/\/app$/);
           await tp.goBack();
           await tp.getByTestId('t-landscape').waitFor();

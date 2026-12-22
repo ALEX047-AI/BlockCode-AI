@@ -20,6 +20,11 @@ const py = (id: string, group: AiGroup, name: string, template: string, defaults
   id: `ai.${id}`, group, name, lang: 'python', template, defaults, description,
 });
 
+/** Ключ перевода названия блока набора (bcUb:ai.blocks.*) или null, если блок не из набора. */
+export function packNameKey(defId: string): string | null {
+  return defId.startsWith('ai.') ? `bcUb:ai.blocks.${defId.slice(3).replace(/\./g, '_')}` : null;
+}
+
 export const AI_PACK: PackBlock[] = [
   // Данные
   py('sk.import', 'data', 'Подключить scikit-learn и pandas',

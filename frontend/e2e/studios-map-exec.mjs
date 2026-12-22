@@ -49,7 +49,11 @@ const expect = (cond, msg) => {
 };
 // Режимы карты идут в фиксированном порядке: overview, modules, classes, calls, exec, canvas.
 const MODES = ['overview', 'modules', 'classes', 'calls', 'exec', 'canvas'];
-const modeTab = (m) => page.locator('.bc-arch__modes [role="tab"]').nth(MODES.indexOf(m));
+const pickMode = async (m) => {
+  await page.getByTestId('arch-mode').locator('.bc-select__trigger').click();
+  await page.locator(`.bc-option[data-value="${m}"]`).click();
+  await page.locator(`.bc-arch[data-mode="${m}"]`).waitFor({ timeout: 5_000 });
+};
 const nodes = () => page.locator('.react-flow__node');
 
 try {
@@ -73,9 +77,7 @@ try {
 
   for (const m of ['modules', 'classes', 'calls']) {
     await step(`карта: режим ${m}`, async () => {
-      await modeTab(m).click();
-      await page.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-selected') === 'true',
-        `.bc-arch__modes [role="tab"]:nth-child(${MODES.indexOf(m) + 1})`);
+      await pickMode(m);
       await nodes().first().waitFor({ timeout: 15_000 });
       await page.waitForTimeout(900); // ELK + fitView
       const n = await nodes().count();
@@ -93,7 +95,7 @@ try {
     await page.goto(`${BASE}/p/${encodeURIComponent(pid)}/exec`);
     await page.getByTestId('exec-studio').waitFor();
     await page.getByTestId('mode-recorded').click();
-    await page.getByTestId('run-start').click();
+    await page.getByTestId('run-start').or(page.getByTestId('run-first')).first().click();
     await page.getByTestId('badge-recorded').waitFor({ timeout: 20_000 });
     await page.getByTestId('replay-step').waitFor({ timeout: 20_000 });
     await page.getByTestId('to-error').click();
@@ -129,7 +131,7 @@ try {
     await page.goto(`${BASE}/p/${encodeURIComponent(pid)}/exec`);
     await page.getByTestId('exec-studio').waitFor();
     await page.getByTestId('mode-live').click();
-    await page.getByTestId('run-start').click();
+    await page.getByTestId('run-start').or(page.getByTestId('run-first')).first().click();
     await page.getByTestId('badge-live').waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('exec-live') });
     await page.getByTestId('replay-step').waitFor({ timeout: 20_000 });
@@ -141,7 +143,7 @@ try {
 
   await step('карта: режим «Исполнение» после запусков', async () => {
     await page.goto(`${BASE}/p/${encodeURIComponent(pid)}/map`);
-    await modeTab('exec').click();
+    await pickMode('exec');
     await nodes().first().waitFor({ timeout: 15_000 });
     await page.waitForTimeout(900);
     await page.screenshot({ path: shot('map-exec') });

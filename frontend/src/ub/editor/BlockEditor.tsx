@@ -5,6 +5,7 @@
  */
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { packNameKey } from '../packs/ai';
 import { ChevronDown, ChevronRight, GripHorizontal, GripVertical, TriangleAlert } from 'lucide-react';
 import { bodiesOf, headline, walk, type UBlock, type UBody, type UDocument } from '../model';
 import { tokenize } from '../highlight';
@@ -829,7 +830,9 @@ function CustomFields({ block, readOnly, onCommit }: { block: UBlock; readOnly?:
   };
   return (
     <div className="ub-custom" data-testid="ub-custom">
-      <span className="ub-custom-name" title={t('bcUb:custom.badge')}>{use.name}</span>
+      <span className="ub-custom-name" title={t('bcUb:custom.badge')}>
+        {packNameKey(use.defId) ? t(packNameKey(use.defId)!, { defaultValue: use.name }) : use.name}
+      </span>
       {Object.keys(use.values).map((name) => (
         <label key={name} className="ub-custom-field">
           <span className="ub-custom-label">{name}</span>

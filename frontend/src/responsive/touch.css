@@ -70,3 +70,18 @@ html[data-touch] .bc-tab {
   min-width: 44px;
   justify-content: center;
 }
+
+/* Блоки (универсальный редактор): строка блока, кнопка свернуть/развернуть и поиск палитры. */
+html[data-touch] .ub-block {
+  min-height: 40px;
+}
+html[data-touch] .ub-chev:not(.ub-chev--none) {
+  min-width: 40px;
+  min-height: 40px;
+}
+html[data-touch] .ubs-search {
+  height: auto;
+}
+html[data-touch] .ubs-search input {
+  height: 40px;
+}

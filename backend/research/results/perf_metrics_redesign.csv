@@ -1,0 +1,17 @@
+part,metric,project,n,unit,median,p95,min,max,note,run_at
+ui,open_project_ui,small,10,ms,408.14,875.24,294.77,1045.06,,2026-12-22T23:34:04
+ui,graph_render_ui,small,10,ms,723.11,993.79,453.32,1000.46,,2026-12-22T23:34:04
+ui,js_heap_used,small,3,MiB,8.53,8.67,8.53,8.69,,2026-12-22T23:34:04
+ui,open_project_ui,medium,10,ms,502.4,977.56,415.71,977.97,,2026-12-22T23:34:04
+ui,graph_render_ui,medium,10,ms,982.73,1291.74,950.17,1516.61,,2026-12-22T23:34:04
+ui,js_heap_used,medium,3,MiB,13.23,13.23,13.14,13.23,,2026-12-22T23:34:04
+ui,open_project_ui,large,10,ms,3810.45,7586.92,1406.44,8241.85,,2026-12-22T23:34:04
+ui,graph_render_ui,large,10,ms,3736.79,3847.31,3567.5,3885.24,,2026-12-22T23:34:04
+ui,js_heap_used,large,3,MiB,38.81,38.9,38.76,38.91,,2026-12-22T23:34:04
+ui,monaco_input_latency,small,140,ms,21.35,28.6,16.2,45,,2026-12-22T23:34:04
+ui,studio_switch_blocks,small,10,ms,179.39,242.74,164.71,259.48,,2026-12-22T23:34:04
+ui,studio_switch_map,small,10,ms,226.74,305.02,173.53,321,,2026-12-22T23:34:04
+ui,studio_switch_exec,small,10,ms,108.79,138.93,100.28,139.69,,2026-12-22T23:34:04
+ui,studio_switch_agents,small,10,ms,159.62,166.54,147.37,167.06,,2026-12-22T23:34:04
+ui,studio_switch_app,small,10,ms,157.82,175.13,142.3,180.64,,2026-12-22T23:34:04
+ui,studio_switch_code,small,10,ms,164.03,187.52,141.92,189.95,,2026-12-22T23:34:04

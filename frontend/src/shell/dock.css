@@ -122,6 +122,10 @@
 .bc-dockview-theme .dv-sash {
   background: transparent;
 }
+/* Неактивная ручка (у края без соседней панели) не должна перехватывать щелчки по содержимому. */
+.bc-dockview-theme .dv-sash.dv-disabled {
+  pointer-events: none;
+}
 .bc-dockview-theme .dv-split-view-container > .dv-view-container > .dv-view:not(:first-child)::before {
   background-color: var(--line);
 }

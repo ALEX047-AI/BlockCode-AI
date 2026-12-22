@@ -22,6 +22,8 @@ export interface UbDocumentState {
   error: string | null;
   /** Записать новую версию документа в файл (через модель). */
   write: (next: UDocument) => void;
+  /** Записать готовый текст файла (одно действие отмены). */
+  writeText: (text: string) => void;
   undo: () => void;
   redo: () => void;
   retry: () => void;
@@ -118,6 +120,14 @@ export function useUbDocument(pid: string, path: string | null, customDefs: Cust
     [pid, path],
   );
 
+  const writeText = useCallback(
+    (text: string) => {
+      const model = path ? getModel(pid, path) : null;
+      if (model) replaceModelText(model, text);
+    },
+    [pid, path],
+  );
+
   const undo = useCallback(() => {
     if (path) void getModel(pid, path)?.undo();
   }, [pid, path]);
@@ -130,5 +140,5 @@ export function useUbDocument(pid: string, path: string | null, customDefs: Cust
   const doc = state.docPath === path ? state.doc : null;
   const { docPath: _docPath, ...rest } = state;
   void _docPath;
-  return { ...rest, doc, spec, write, undo, redo, retry };
+  return { ...rest, doc, spec, write, writeText, undo, redo, retry };
 }

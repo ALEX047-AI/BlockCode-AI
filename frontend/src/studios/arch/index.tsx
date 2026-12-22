@@ -244,10 +244,10 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
   const legendEdges = (['confirmed', 'heuristic', 'aiInferred', 'dynamic', 'focus', 'bundle'] as const).map((variant) => ({ variant, label: tr(`arch.edgeVariant.${variant}`) }));
 
   return (
-    <div className="bc-arch">
+    <div className="bc-arch" data-mode={s.mode}>
       {/* -------------------------------------------- панель режимов */}
       <div className="bc-arch__bar" role="toolbar" aria-label={tr('arch.modes.label')}>
-        <div style={{ width: 210 }}>
+        <div style={{ width: 210 }} data-testid="arch-mode">
           <Select
             aria-label={tr('arch.modes.label')}
             value={s.mode}

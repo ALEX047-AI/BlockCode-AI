@@ -3,9 +3,9 @@
  * Нужны backend и `vite`: BC_URL (по умолчанию http://127.0.0.1:5181) проксирует /api на backend.
  *   node e2e/studios-code-blocks.mjs
  * Сценарий: проект из шаблона calc_engine (через API) → Code Studio: правка main.py (●), Ctrl+S (PUT с
- * base_version), F12 на calculate → peek-карточка → Block Studio: импорт calculator/evaluator.py в блоки,
- * вставка блока через «/», генерация с предпросмотром → ручная правка файла в Code Studio → баннер и диалог
- * расхождения → «Импортировать в блоки». Скриншоты: e2e/screens/code-*.png, blocks-*.png.
+ * base_version), F12 на calculate → peek-карточка → Block Studio: calculator/evaluator.py сразу открыт блоками,
+ * вставка блока из палитры, сохранение → ручная правка файла в Code Studio → правка сразу видна блоками
+ * (код — источник истины, импорта и расхождений нет). Скриншоты: e2e/screens/code-*.png, blocks-*.png.
  */
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
@@ -108,83 +108,56 @@ try {
     await editorA().locator('.view-line', { hasText: 'class Evaluator' }).waitFor({ timeout: 15_000 });
   });
 
-  await step('Block Studio: импорт evaluator.py в блоки', async () => {
+  await step('Block Studio: evaluator.py сразу открыт блоками (без импорта)', async () => {
     await gotoStudio(/^Блоки$/);
-    await page.getByTestId('blocks-studio').waitFor({ timeout: 20_000 });
-    await page.getByTestId('blockly-host').locator('.blocklySvg').waitFor({ timeout: 20_000 });
-    const imp = waitApi(/\/blocks\/import$/, 'POST');
-    await page.getByTestId('blocks-import').click();
-    const res = await imp;
-    expect(res.ok(), `POST /blocks/import → ${res.status()}`);
-    await page.locator('.blocklyBlockCanvas .blocklyDraggable').first().waitFor({ timeout: 10_000 });
-    const n = await page.locator('.blocklyBlockCanvas .blocklyDraggable').count();
-    expect(n > 5, `на холсте ${n} блоков`);
-    await page.waitForTimeout(500);
+    await page.getByTestId('ub-studio').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block[aria-label="class Evaluator:"]').waitFor({ timeout: 20_000 });
+    const n = await page.locator('.ub-block').count();
+    expect(n > 5, `блоков ${n}`);
+    expect((await page.locator('.ub-block.is-error').count()) === 0, 'ошибки разбора');
+    await page.waitForTimeout(300);
     await page.screenshot({ path: shot('blocks-imported') });
   });
 
-  await step('Block Studio: разделённый режим Blockly | Python', async () => {
-    const split = page.getByTestId('blocks-split');
-    if ((await page.getByTestId('python-pane').count()) === 0) await split.click();
-    await page.getByTestId('python-pane').locator('.view-line', { hasText: 'class Evaluator' }).waitFor({ timeout: 10_000 });
+  await step('Block Studio: блоки и код рядом', async () => {
+    if ((await page.getByTestId('ub-code').count()) === 0) await page.getByRole('radio', { name: /Блоки и код/ }).click();
+    await page.getByTestId('ub-code').locator('.view-line', { hasText: 'class Evaluator' }).waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('blocks-split') });
   });
 
-  await step('Block Studio: «/» → вставить print', async () => {
-    await page.getByTestId('blockly-host').click({ position: { x: 40, y: 400 } });
-    await page.keyboard.press('/');
-    const search = page.getByTestId('block-search');
-    await search.waitFor({ timeout: 5_000 });
-    await page.keyboard.type('print');
+  await step('Block Studio: поиск в палитре → вставить print', async () => {
+    await page.locator('.ub-block[aria-label="class Evaluator:"] > .ub-head').click();
+    await page.getByRole('searchbox', { name: /Найти блок/ }).fill('Вывести');
     await page.waitForTimeout(200);
     await page.screenshot({ path: shot('blocks-search') });
-    await page.keyboard.press('Enter');
-    await search.waitFor({ state: 'detached', timeout: 5_000 });
-    await page.getByTestId('python-pane').locator('.view-line', { hasText: 'print(' }).first().waitFor({ timeout: 5_000 });
+    await page.locator('.ubs-pal-item', { hasText: 'Вывести' }).first().click();
+    await page.getByTestId('ub-code').locator('.view-line', { hasText: 'print(' }).first().waitFor({ timeout: 5_000 });
+    await page.keyboard.press('Escape');
   });
 
-  await step('Block Studio: генерация в файл с предпросмотром', async () => {
-    await page.getByTestId('blocks-generate').click();
-    const confirm = page.getByTestId('preview-confirm');
-    await confirm.waitFor({ timeout: 10_000 });
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: shot('blocks-preview') });
+  await step('Block Studio: сохранение файла', async () => {
     const put = waitApi(/\/files\/content$/, 'PUT');
-    await confirm.click();
+    await page.getByTestId('ub-save').click();
     const res = await put;
     expect(res.ok(), `PUT /files/content → ${res.status()}`);
-    const body = JSON.parse(res.request().postData() ?? '{}');
-    expect(body.source === 'blocks', `source=${body.source}`);
-    await page.waitForTimeout(800);
+    await page.getByTestId('ub-save').filter({ hasText: /Сохранено/ }).waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('blocks-generated') });
   });
 
-  await step('ручная правка evaluator.py в Code Studio (✎)', async () => {
+  await step('ручная правка evaluator.py в Code Studio', async () => {
     await gotoStudio(/^Код$/);
     await editorA().locator('.view-line', { hasText: 'class Evaluator' }).waitFor({ timeout: 15_000 });
     await typeAtEnd('\nRESULT_CACHE = {}\n');
     const put = waitApi(/\/files\/content$/, 'PUT');
     await page.keyboard.press('Control+s');
     expect((await put).ok(), 'сохранение правки');
-    await page.locator('.bc-glyph--manual').first().waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('code-manual-marks') });
   });
 
-  await step('Block Studio: баннер и диалог расхождения', async () => {
+  await step('Block Studio: ручная правка кода сразу видна блоками (расхождений нет)', async () => {
     await gotoStudio(/^Блоки$/);
-    const banner = page.getByTestId('divergence-banner');
-    await banner.waitFor({ timeout: 20_000 });
-    await page.screenshot({ path: shot('blocks-divergence-banner') });
-    await banner.getByRole('button').first().click();
-    const apply = page.getByTestId('diverge-apply');
-    await apply.waitFor({ timeout: 5_000 });
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: shot('blocks-divergence-dialog') });
-    const imp = waitApi(/\/blocks\/import$/, 'POST');
-    await apply.click();
-    expect((await imp).ok(), 'импорт из диалога');
-    await banner.waitFor({ state: 'detached', timeout: 10_000 });
-    await page.waitForTimeout(500);
+    await page.locator('.ub-block[aria-label="RESULT_CACHE = {}"]').waitFor({ timeout: 20_000 });
+    expect((await page.getByTestId('divergence-banner').count()) === 0, 'баннер расхождения не нужен');
     await page.screenshot({ path: shot('blocks-resolved') });
   });
 

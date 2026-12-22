@@ -212,7 +212,7 @@ async function step(page, vp, screen, fn) {
 const settings = await api('GET', '/settings');
 await api('PUT', '/settings', { ...settings, onboarding_done: true, theme: 'dark', language: 'ru' });
 if (!(await api('GET', '/projects')).some((p) => p.id === PID))
-  await api('POST', '/projects', { id: PID, name: 'Python Calculator', template: 'calc_engine' });
+  await api('POST', '/projects', { id: PID, name: 'Python Calculator', template_id: 'calc_engine' });
 
 // AI-состояния — только тестовый провайдер-эхо (BLOCKCODE_ENABLE_TEST_PROVIDER=1), не реальная модель.
 const profiles = await api('GET', '/ai/profiles');
@@ -325,7 +325,8 @@ async function openAssistant(page) {
   // Планшет: вкладка «AI» в боковой панели или листе.
   const tab = page.getByRole('tab', { name: /^AI/ }).or(page.getByRole('button', { name: /^AI$/ })).first();
   if (await tab.isVisible().catch(() => false)) {
-    await tab.click();
+    // Вкладка dockview может перерисовываться (подсказка, активация) — не ждём её дольше 3 с, есть команда Ctrl K.
+    await tab.click({ timeout: 3_000 }).catch(() => {});
     if (await page.locator('[data-testid="chat-input"]:visible, [data-testid="m-ai-input"]:visible').first().waitFor({ timeout: 3_000 }).then(() => true, () => false)) return;
   }
   await page.keyboard.press('Control+k');

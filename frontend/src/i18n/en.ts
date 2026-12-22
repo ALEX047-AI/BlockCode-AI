@@ -461,6 +461,8 @@ export const en = {
     },
     language: {
       title: 'Choose a language',
+      ruDesc: 'Interface, hints and analyzer messages in Russian',
+      enDesc: 'Interface, hints and analyzer messages',
       note: 'The AI answer language is configured separately in the connection profile.',
     },
     theme: {

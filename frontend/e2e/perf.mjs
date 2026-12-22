@@ -136,13 +136,19 @@ result.global.monaco_input_latency.note = 'keydown → кадр после из�
 
 // Переключение студий (малый проект); правки в редакторе не сохраняются: перезагрузка сбрасывает их
 await openProject(small);
-const STUDIOS = [['blocks', 'blocks-studio'], ['map', null], ['exec', 'exec-studio'], ['agents', 'agents-studio'],
+const STUDIOS = [['blocks', 'ub-studio'], ['map', null], ['exec', 'exec-studio'], ['agents', 'agents-studio'],
   ['app', 'app-studio'], ['code', 'code-studio']];
 const switchTimes = Object.fromEntries(STUDIOS.map(([id]) => [id, []]));
 for (let i = 0; i < WARMUP + REPEATS; i++) {
   for (const [id, testid] of STUDIOS) {
     const t0 = performance.now();
-    await page.locator(`.bc-studio-tab[data-studio="${id}"]`).first().click();
+    // Редкие разделы (Агенты, Приложение) открываются через меню «Ещё».
+    const tab = page.locator(`.bc-studio-tab[data-studio="${id}"]`).first();
+    if (await tab.isVisible().catch(() => false)) await tab.click();
+    else {
+      await page.locator('.bc-studio-tab--more').first().click();
+      await page.getByRole('menuitem').nth(['agents', 'app'].indexOf(id)).click();
+    }
     const root = testid ? page.getByTestId(testid) : page.locator('.bc-arch .react-flow__node').first();
     await root.waitFor({ timeout: 60_000 });
     if (i >= WARMUP) switchTimes[id].push(performance.now() - t0);

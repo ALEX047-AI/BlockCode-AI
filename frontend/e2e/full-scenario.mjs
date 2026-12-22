@@ -120,7 +120,15 @@ const shot = async (name) => {
 const tid = (id) => page.getByTestId(id);
 const waitApi = (re, method, timeout = 30_000) =>
   page.waitForResponse((r) => re.test(new URL(r.url()).pathname) && r.request().method() === method, { timeout });
-const gotoStudio = (name) => page.locator('.bc-topbar .bc-studio-tab', { hasText: name }).first().click();
+/** Основные разделы — вкладки; редкие (Агенты, Приложение) — в меню «Ещё». */
+const gotoStudio = async (name) => {
+  const tab = page.locator('.bc-topbar .bc-studio-tab', { hasText: name }).first();
+  if (await tab.isVisible().catch(() => false)) return tab.click();
+  await page.locator('.bc-topbar .bc-studio-tab--more').click();
+  // В пункте меню рядом с названием — подсказка клавиши («Alt 5»), поэтому без якорей ^…$.
+  const loose = name instanceof RegExp ? new RegExp(name.source.replace(/^\^|\$$/g, '')) : name;
+  await page.getByRole('menuitem').filter({ hasText: loose }).first().click();
+};
 const editorA = () => tid('code-editor-A');
 const openTree = async (p) => {
   const parts = p.split('/');
@@ -150,28 +158,12 @@ try {
     await shot('onboarding-welcome');
   });
 
-  await step('онбординг: язык, тема, «Новый проект»', async () => {
-    await tid('onb-next').click(); // → язык
+  // Онбординг из трёх шагов: приветствие (язык), тема, проект. AI подключается позже, в настройках.
+  await step('онбординг: тема, «Новый проект»', async () => {
     await tid('onb-next').click(); // → тема
     await tid('onb-next').click(); // → проект
     await page.getByRole('radio', { name: /Новый проект/ }).click();
     await shot('onboarding-project');
-    await tid('onb-next').click(); // → AI
-  });
-
-  await step('онбординг: «Облачный провайдер» → окно AI Connection Manager открывается', async () => {
-    await page.getByRole('radio', { name: /Облачный провайдер/ }).click();
-    await tid('onb-open-aicm').click();
-    await tid('aicm').waitFor({ timeout: 10_000 });
-    expect((await tid('aicm').count()) === 1, 'окно AICM смонтировано дважды');
-    await shot('onboarding-aicm');
-    await tid('aicm-close').click();
-    // Черновик нового профиля не сохранён — окно спрашивает, отбросить ли изменения.
-    if (await tid('aicm-discard').waitFor({ timeout: 2_000 }).then(() => true, () => false)) await tid('aicm-discard').click();
-    await tid('aicm').waitFor({ state: 'detached' });
-    await page.getByRole('radio', { name: /Позже/ }).click();
-    await tid('onb-next').click(); // → инструменты
-    await tid('onb-next').click(); // → готово
     await shot('onboarding-done');
     await tid('onb-finish').click();
   });
@@ -228,42 +220,34 @@ try {
     await shot('code-saved');
   });
 
-  await step('Block Studio: импорт calculator/evaluator.py в блоки', async () => {
+  await step('Block Studio: calculator/evaluator.py сразу открыт блоками', async () => {
     await openTree('calculator/evaluator.py');
     await editorA().locator('.view-line', { hasText: 'class Evaluator' }).waitFor({ timeout: 15_000 });
     await gotoStudio(/^Блоки$/);
-    await tid('blocks-studio').waitFor({ timeout: 20_000 });
-    await tid('blockly-host').locator('.blocklySvg').waitFor({ timeout: 20_000 });
-    const imp = waitApi(/\/blocks\/import$/, 'POST');
-    await tid('blocks-import').click();
-    expect((await imp).ok(), 'POST /blocks/import');
-    await page.locator('.blocklyBlockCanvas .blocklyDraggable').first().waitFor({ timeout: 10_000 });
-    const n = await page.locator('.blocklyBlockCanvas .blocklyDraggable').count();
-    expect(n > 5, `на холсте ${n} блоков`);
+    await tid('ub-studio').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block[aria-label="class Evaluator:"]').waitFor({ timeout: 20_000 });
+    const n = await page.locator('.ub-block').count();
+    expect(n > 5, `блоков ${n}`);
+    expect((await page.locator('.ub-block.is-error').count()) === 0, 'ошибки разбора');
     await page.waitForTimeout(500);
     await shot('blocks-imported');
   });
 
-  await step('Block Studio: правка блоков («/» → print) и генерация кода с предпросмотром', async () => {
-    // Сразу после импорта генерация ничего не меняет (текст совпадает) — добавляем блок print.
-    await tid('blockly-host').click({ position: { x: 40, y: 400 } });
-    await page.keyboard.press('/');
-    await tid('block-search').waitFor({ timeout: 5_000 });
-    await page.keyboard.type('print');
-    await page.waitForTimeout(200);
+  await step('Block Studio: вставка блока «Вывести» из палитры и сохранение', async () => {
+    if ((await tid('ub-code').count()) === 0) await page.getByRole('radio', { name: /Блоки и код/ }).click();
+    await page.locator('.ub-block[aria-label="class Evaluator:"] > .ub-head').click();
+    await page.getByRole('searchbox', { name: /Найти блок/ }).fill('Вывести');
+    await page.locator('.ubs-pal-item', { hasText: 'Вывести' }).first().click();
+    await page.locator('.ub-input').waitFor({ timeout: 5_000 });
     await page.keyboard.press('Enter');
-    await tid('block-search').waitFor({ state: 'detached', timeout: 5_000 });
-    await tid('blocks-generate').click();
-    const confirm = tid('preview-confirm');
-    await confirm.waitFor({ timeout: 10_000 });
+    await tid('ub-code').locator('.view-line', { hasText: 'print(' }).first().waitFor({ timeout: 5_000 });
     await shot('blocks-preview');
     const put = waitApi(/\/files\/content$/, 'PUT');
-    await confirm.click();
+    await tid('ub-save').click();
     const res = await put;
     expect(res.ok(), `PUT → ${res.status()}`);
-    expect(JSON.parse(res.request().postData() ?? '{}').source === 'blocks', 'source != blocks');
     const f = await api('GET', `/projects/${pid}/files/content?path=calculator/evaluator.py`);
-    expect(f.content.includes('class Evaluator') && f.content.includes('print('), 'после генерации нет class Evaluator/print(');
+    expect(f.content.includes('class Evaluator') && f.content.includes('print('), 'после сохранения нет class Evaluator/print(');
     await page.waitForTimeout(500);
   });
 
@@ -278,7 +262,8 @@ try {
     const done = waitApi(/\/projects\/[^/]+\/analyze$/, 'POST');
     await btn.click();
     expect((await done).ok(), 'POST /analyze');
-    await page.locator('.bc-arch__modes [role="tab"]').nth(1).click(); // «Модули»
+    await page.getByTestId('arch-mode').locator('.bc-select__trigger').click(); // «Модули»
+    await page.locator('.bc-option[data-value="modules"]').click();
     await nodes.first().waitFor({ timeout: 20_000 });
     await page.waitForTimeout(1000);
     expect((await nodes.count()) >= 3, 'в графе меньше 3 узлов');

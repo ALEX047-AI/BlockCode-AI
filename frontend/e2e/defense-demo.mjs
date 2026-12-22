@@ -1,6 +1,6 @@
 /**
  * Демонстрационная цепочка защиты в реальном продукте (production-сборка, backend раздаёт frontend/dist):
- * Block Studio (программа из блоков) → генерация в Code Studio → правка кода → обновление блоков →
+ * Block Studio (программа из блоков) → сохранение → правка кода в Code Studio → блоки сразу обновлены →
  * Architecture Map → запуск → анализ результата в Live Execution.
  *   BC_URL=http://127.0.0.1:8781 node e2e/defense-demo.mjs
  * Скриншоты (deviceScaleFactor 2): e2e/screens/demo-*.png. Ошибки консоли и pageerror — дефект.
@@ -51,45 +51,35 @@ const gotoStudio = async (name) => page.locator('.bc-studio-tab', { hasText: nam
 const waitApi = (re, method, timeout = 20_000) =>
   page.waitForResponse((r) => re.test(new URL(r.url()).pathname) && r.request().method() === method, { timeout });
 const editor = () => tid('code-editor-A');
-const insertBlock = async (query) => {
-  await page.keyboard.press('/');
-  await tid('block-search').waitFor({ timeout: 5_000 });
-  await page.keyboard.type(query);
-  await page.waitForTimeout(250);
+const insertBlock = async (label) => {
+  // Палитра: щелчок вставляет блок и сразу открывает правку текста; Enter — готово.
+  await page.locator('.ubs-pal-item', { hasText: label }).first().click();
+  await page.locator('.ub-input').waitFor({ timeout: 5_000 });
   await page.keyboard.press('Enter');
-  await tid('block-search').waitFor({ state: 'detached', timeout: 5_000 });
 };
 
 try {
-  await step('1. Block Studio: программа из блоков (вставка через «/»)', async () => {
+  await step('1. Block Studio: программа из блоков (палитра)', async () => {
     await page.goto(`${BASE}/p/${pid}/code`);
     await tid('file-tree').waitFor({ timeout: 15_000 });
     await page.locator('[role="treeitem"][data-path="main.py"]').dblclick();
     await gotoStudio(/^Блоки$/);
-    await tid('blockly-host').locator('.blocklySvg').waitFor({ timeout: 20_000 });
-    if ((await tid('python-pane').count()) === 0) await tid('blocks-split').click();
-    // Пустой файл: «Импортировать в блоки» создаёт пустой холст, дальше блоки добавляются вручную.
-    if (await tid('blocks-empty').isVisible()) {
-      const imp = waitApi(/\/blocks\/import$/, 'POST');
-      await tid('blocks-empty').getByRole('button').first().click();
-      expect((await imp).ok(), 'пустой импорт');
-      await tid('blocks-empty').waitFor({ state: 'detached', timeout: 10_000 });
-    }
-    await tid('blockly-host').click({ position: { x: 300, y: 300 } });
-    await insertBlock('print');
-    await tid('python-pane').locator('.view-line', { hasText: 'print(' }).first().waitFor({ timeout: 5_000 });
+    await tid('ub-studio').waitFor({ timeout: 20_000 });
+    if ((await tid('ub-code').count()) === 0) await page.getByRole('radio', { name: /Блоки и код/ }).click();
+    await tid('ub-code').waitFor({ timeout: 20_000 });
+    await insertBlock('Вывести');
+    await tid('ub-code').locator('.view-line', { hasText: 'print(' }).first().waitFor({ timeout: 5_000 });
     await shot('1-blocks');
   });
 
-  await step('2. Генерация кода с предпросмотром → файл main.py', async () => {
-    await tid('blocks-generate').click();
-    const confirm = tid('preview-confirm');
-    await confirm.waitFor({ timeout: 10_000 });
-    await shot('2-preview');
+  await step('2. Сохранение из блоков → файл main.py', async () => {
     const put = waitApi(/\/files\/content$/, 'PUT');
-    await confirm.click();
+    await tid('ub-save').click();
     const res = await put;
-    expect(res.ok() && JSON.parse(res.request().postData() ?? '{}').source === 'blocks', 'запись из блоков');
+    expect(res.ok(), 'запись файла');
+    const file = await api('GET', `/projects/${pid}/files/content?path=main.py`);
+    expect(file.content.includes('print('), `в файле нет print:\n${file.content}`);
+    await shot('2-saved');
   });
 
   await step('3. Code Studio: правка кода (функция и вызов) → Ctrl+S', async () => {
@@ -126,24 +116,13 @@ try {
     await shot('3-code');
   });
 
-  await step('4. Block Studio: расхождение → «Импортировать в блоки» → блоки обновлены', async () => {
+  await step('4. Block Studio: правка кода сразу видна блоками', async () => {
     await gotoStudio(/^Блоки$/);
-    const banner = tid('divergence-banner');
-    await banner.waitFor({ timeout: 20_000 });
-    await shot('4a-divergence');
-    await banner.getByRole('button').first().click();
-    const apply = tid('diverge-apply');
-    await apply.waitFor({ timeout: 5_000 });
-    const imp = waitApi(/\/blocks\/import$/, 'POST');
-    await apply.click();
-    const res = await imp;
-    expect(res.ok(), 'импорт');
-    const body = await res.json();
-    expect((body.unsupported ?? []).length === 0, `неподдерживаемые конструкции: ${JSON.stringify(body.unsupported)}`);
-    await banner.waitFor({ state: 'detached', timeout: 10_000 });
-    await tid('python-pane').locator('.view-line', { hasText: 'def average' }).waitFor({ timeout: 10_000 });
-    await page.locator('.blocklyBlockCanvas .blocklyText', { hasText: 'average' }).first().waitFor({ timeout: 10_000 });
-    await shot('4b-blocks-updated');
+    await page.locator('.ub-block[aria-label="def average(scores):"]').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block[aria-label="def average(scores):"] .ub-block[aria-label="for s in scores:"]').waitFor();
+    expect((await page.locator('.ub-block.is-error').count()) === 0, 'ошибки разбора');
+    expect((await tid('divergence-banner').count()) === 0, 'расхождений нет');
+    await shot('4-blocks-updated');
   });
 
   await step('5. Architecture Map: анализ, функция average и вызов', async () => {
@@ -159,7 +138,8 @@ try {
     const graph = await api('GET', `/projects/${pid}/graph`);
     const names = ((graph.graph ?? graph).nodes ?? []).map((n) => n.name ?? n.label ?? '');
     expect(names.includes('average'), `в UPG нет функции average: ${names.slice(0, 20).join(', ')}`);
-    await page.locator('.bc-arch__modes [role="tab"]', { hasText: /Вызовы функций/ }).first().click();
+    await page.getByTestId('arch-mode').locator('.bc-select__trigger').click();
+    await page.locator('.bc-option[data-value="calls"]').click();
     await page.locator('.react-flow__node', { hasText: 'average' }).first().waitFor({ timeout: 15_000 });
     await page.waitForTimeout(800);
     await shot('5-map');

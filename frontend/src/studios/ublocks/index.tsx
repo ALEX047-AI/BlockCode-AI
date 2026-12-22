@@ -31,7 +31,8 @@ import { useUbStudio, type UbView } from './store';
 import { Palette } from './Palette';
 import { ProjectSearch, useProjectIndex } from './ProjectSearch';
 import { findDefinitions } from '../../ub/project';
-import { MakeBlockDialog } from './CustomBlocks';
+import { MakeBlockDialog, RenameDialog } from './CustomBlocks';
+import { identifiersIn, renameInCode } from '../../ub/rename';
 import { useCustomBlocks } from '../../ub/customStore';
 import { AI_PACK } from '../../ub/packs/ai';
 import { agentSchemeFromDoc, hasAgentScheme } from '../../ub/packs/agentScheme';
@@ -41,6 +42,9 @@ import { CodePane } from './CodePane';
 import './studio.css';
 
 registerUbI18n();
+
+/** Последний активный файл проекта, который уже открывался в блоках (живёт дольше самой студии). */
+let seenActive: string | null = null;
 
 export default function UbStudio({ pid }: StudioProps) {
   const { t } = useTranslation();
@@ -68,6 +72,12 @@ export default function UbStudio({ pid }: StudioProps) {
     if (fromUrl && fromUrl !== appliedUrl.current && codeFiles.includes(fromUrl)) {
       appliedUrl.current = fromUrl;
       setPath(fromUrl);
+      return;
+    }
+    // Файл, открытый в другом разделе (Код, дерево проекта), открывается и здесь: код и блоки — об одном файле.
+    if (activeFile && activeFile !== seenActive && codeFiles.includes(activeFile)) {
+      seenActive = activeFile;
+      if (activeFile !== path) setPath(activeFile);
       return;
     }
     if (path && codeFiles.includes(path)) return;
@@ -191,6 +201,13 @@ export default function UbStudio({ pid }: StudioProps) {
   /* ---------------------------------------------------------- свои блоки */
 
   const [makeFrom, setMakeFrom] = useState<string | null>(null);
+  const [renameNames, setRenameNames] = useState<string[] | null>(null);
+  const renameAll = (from: string, to: string) => {
+    if (!doc) return;
+    const r = renameInCode(doc.source, doc.lang, from, to);
+    if (r.count) ub.writeText(r.code);
+    else toast.info(t('bcUb:rename.none', { name: from }));
+  };
   const codeOfBlock = (b: UBlock): string => {
     if (!doc || !b.origin) return b.parts.filter((x): x is string => typeof x === 'string').join('\n');
     const ind = b.origin.indent;
@@ -239,6 +256,7 @@ export default function UbStudio({ pid }: StudioProps) {
           if (node) void reveal(node.id, 'map');
         }, disabled: !graph },
         { id: 'explain', label: t('bcUb:menu.explain'), onSelect: () => askAi(headline(menuBlock)) },
+        { id: 'rename', label: t('bcUb:menu.rename'), onSelect: () => setRenameNames(doc ? identifiersIn(headline(menuBlock), doc.lang) : []) },
         { id: 'make', label: t('bcUb:menu.makeBlock'), onSelect: () => setMakeFrom(codeOfBlock(menuBlock)) },
         { separator: true, id: 's2' },
         { id: 'del', label: t('bcUb:menu.delete'), kbd: 'Delete', danger: true, onSelect: act((d, id) => removeBlock(d, id).doc) },
@@ -439,6 +457,7 @@ export default function UbStudio({ pid }: StudioProps) {
       {body}
       <ContextMenu state={menu.state} items={menuItems} onClose={menu.close} label={t('bcUb:menu.label')} />
       {doc && <MakeBlockDialog code={makeFrom} lang={doc.lang} onClose={() => setMakeFrom(null)} />}
+      <RenameDialog names={renameNames} onClose={() => setRenameNames(null)} onRename={renameAll} />
     </div>
   );
 }

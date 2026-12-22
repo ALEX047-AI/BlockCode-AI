@@ -39,7 +39,7 @@ try {
     await page.goto(`${BASE}/p/${enc(pid)}/exec`);
     await page.getByTestId('exec-studio').waitFor({ timeout: 20_000 });
     await page.getByTestId('mode-live').click();
-    await page.getByTestId('run-start').click();
+    await page.getByTestId('run-start').or(page.getByTestId('run-first')).first().click();
     const pause = page.getByTestId('live-pause');
     await pause.waitFor({ timeout: 20_000 });
     await page.waitForFunction(() => !document.querySelector('[data-testid="live-pause"]')?.getAttribute('aria-disabled'), null, { timeout: 20_000 });

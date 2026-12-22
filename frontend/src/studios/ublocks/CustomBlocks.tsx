@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Download, Trash2, Upload } from 'lucide-react';
 import { Button, Dialog, IconButton, Input, TextArea } from '../../ds';
 import { insertCode, makePack, parsePack, placeholders, suggestTemplate, type CustomBlockDef } from '../../ub/custom';
-import { AI_GROUPS, AI_PACK } from '../../ub/packs/ai';
+import { AI_GROUPS, AI_PACK, packNameKey } from '../../ub/packs/ai';
+import { isIdentifier } from '../../ub/rename';
 import { useCustomBlocks } from '../../ub/customStore';
 import { DND_SNIPPET } from '../../ub/editor/BlockEditor';
 
@@ -162,7 +163,7 @@ function PackItem({ def, onInsert }: { def: CustomBlockDef; onInsert: (code: str
       }}
       onClick={() => onInsert(insertCode(def))}
     >
-      <span className="ubs-pal-label">{def.name}</span>
+      <span className="ubs-pal-label">{packNameKey(def.id) ? t(packNameKey(def.id)!, { defaultValue: def.name }) : def.name}</span>
       <code className="ubs-pal-code">{insertCode(def).split('\n')[0]}</code>
     </button>
   );
@@ -172,7 +173,9 @@ function PackItem({ def, onInsert }: { def: CustomBlockDef; onInsert: (code: str
 export function AiPalette({ lang, needle, onInsert }: { lang: string; needle: string; onInsert: (code: string) => void }) {
   const { t } = useTranslation();
   if (lang !== 'python') return null;
-  const match = (d: CustomBlockDef) => !needle || d.name.toLowerCase().includes(needle) || d.template.toLowerCase().includes(needle);
+  const label = (d: CustomBlockDef) => t(packNameKey(d.id)!, { defaultValue: d.name });
+  const match = (d: CustomBlockDef) =>
+    !needle || label(d).toLowerCase().includes(needle) || d.name.toLowerCase().includes(needle) || d.template.toLowerCase().includes(needle);
   const groups = AI_GROUPS.map((g) => ({ g, items: AI_PACK.filter((d) => d.group === g && match(d)) })).filter((x) => x.items.length);
   if (!groups.length) return null;
   return (
@@ -190,5 +193,52 @@ export function AiPalette({ lang, needle, onInsert }: { lang: string; needle: st
       ))}
       <div className="ubs-pal-none">{t('bcUb:ai.note')}</div>
     </section>
+  );
+}
+
+/** Окно «Переименовать»: имя меняется во всём файле (не в строках и комментариях), одно действие отмены. */
+export function RenameDialog({ names, onClose, onRename }: { names: string[] | null; onClose: () => void; onRename: (from: string, to: string) => void }) {
+  const { t } = useTranslation();
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  useEffect(() => {
+    if (names) {
+      setFrom(names[0] ?? '');
+      setTo(names[0] ?? '');
+    }
+  }, [names]);
+  const valid = isIdentifier(from) && isIdentifier(to) && from !== to;
+  const submit = () => {
+    if (!valid) return;
+    onRename(from, to);
+    onClose();
+  };
+  return (
+    <Dialog
+      open={names !== null}
+      onClose={onClose}
+      title={t('bcUb:rename.title')}
+      description={t('bcUb:rename.desc')}
+      footer={
+        <>
+          <Button onClick={onClose}>{t('bcUb:custom.cancel')}</Button>
+          <Button variant="primary" onClick={submit} disabled={!valid} data-testid="ub-rename-ok">
+            {t('bcUb:rename.ok')}
+          </Button>
+        </>
+      }
+    >
+      <Input label={t('bcUb:rename.from')} value={from} onChange={(e) => setFrom(e.target.value)} list="ub-rename-names" data-testid="ub-rename-from" />
+      <datalist id="ub-rename-names">{names?.map((n) => <option key={n} value={n} />)}</datalist>
+      <Input
+        label={t('bcUb:rename.to')}
+        value={to}
+        autoFocus
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setTo(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && submit()}
+        data-testid="ub-rename-to"
+      />
+    </Dialog>
   );
 }

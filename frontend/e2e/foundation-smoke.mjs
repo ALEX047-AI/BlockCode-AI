@@ -54,7 +54,7 @@ try {
     await page.getByTestId('create-name').waitFor();
     await page.getByTestId('create-submit').click();
     await page.waitForURL('**/p/calc_engine/blocks', { timeout: 15_000 });
-    await page.getByTestId('blocks-studio').waitFor();
+    await page.getByTestId('ub-studio').waitFor();
     await page.waitForTimeout(600);
     await page.screenshot({ path: shot('workspace') });
   });
@@ -62,6 +62,8 @@ try {
   await step('вернуться в Hub и открыть проект из инспектора', async () => {
     await page.getByRole('link', { name: /BlockCode/ }).first().click();
     await page.waitForURL(BASE + '/');
+    // Инспектор открывается выбором проекта в таблице.
+    await page.getByRole('table').getByRole('row').nth(1).click();
     await page.getByTestId('project-inspector').waitFor();
     await page.getByTestId('upg-summary').waitFor({ timeout: 10_000 });
     await page.screenshot({ path: shot('hub') });

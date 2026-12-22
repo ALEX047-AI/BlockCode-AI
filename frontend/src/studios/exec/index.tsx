@@ -181,7 +181,7 @@ export default function ExecutionStudio({ pid }: StudioProps) {
               title={hasRuns ? tr('exec.empty.pickTitle') : tr('exec.empty.title')}
               description={hasRuns ? tr('exec.empty.pickDesc') : tr('exec.empty.desc')}
               actions={
-                <Button variant="primary" icon={Play} onClick={() => void startRun(pid, { mode: useExecStore.getState().modeChoice, entry })}>
+                <Button variant="primary" icon={Play} data-testid="run-first" onClick={() => void startRun(pid, { mode: useExecStore.getState().modeChoice, entry })}>
                   {tr('exec.empty.run', { entry })}
                 </Button>
               }

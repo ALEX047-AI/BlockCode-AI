@@ -51,6 +51,12 @@ export const ubRu = {
     title: 'ИИ и агенты', toScheme: 'Собрать схему агента', schemeFailed: 'Не удалось создать схему агента',
     note: 'Код моделей запускается в вашем окружении (нужны scikit-learn, PyTorch). Блоки «agent.…» — описание агента: кнопка «Собрать схему агента» переносит его в Agent Studio.',
     groups: { data: 'Данные', model: 'Модели', train: 'Обучение', eval: 'Оценка', llm: 'Языковые модели', agent: 'Схема агента' },
+    // Названия блоков набора (ключ — id блока без «ai.», точки заменены на «_»).
+    blocks: { sk_import: 'Подключить scikit-learn и pandas', data_csv: 'Загрузить таблицу', data_xy: 'Признаки и ответ', data_split: 'Разделить на обучение и проверку', model_forest: 'Модель: случайный лес', model_logreg: 'Модель: логистическая регрессия', model_linreg: 'Модель: линейная регрессия', torch_import: 'Подключить PyTorch', torch_mlp: 'Нейросеть из слоёв', train_fit: 'Обучить модель', torch_optim: 'Оптимизатор Adam', torch_loss: 'Функция потерь', torch_loop: 'Цикл обучения нейросети', torch_save: 'Сохранить нейросеть', eval_predict: 'Предсказать', eval_accuracy: 'Точность', llm_client: 'Подключить языковую модель', llm_ask: 'Спросить модель', agent_new: 'Агент', agent_input: 'Вход агента', agent_prompt: 'Подсказка модели', agent_llm: 'Языковая модель', agent_tool: 'Инструмент', agent_remember: 'Запомнить', agent_recall: 'Вспомнить', agent_transform: 'Преобразовать текст', agent_approve: 'Подтверждение человеком', agent_output: 'Результат агента' },
+  },
+  rename: {
+    title: 'Переименовать во всём файле', desc: 'Меняются только имена в коде, строки и комментарии остаются как есть. Отмена — Ctrl+Z.',
+    from: 'Имя', to: 'Новое имя', ok: 'Переименовать', none: 'Имя «{{name}}» в коде файла не найдено',
   },
   canvas: { move: 'Перетащите, чтобы переставить карточку (код не меняется)', reset: 'Разложить карточки заново' },
   project: {
@@ -65,7 +71,7 @@ export const ubRu = {
   },
   menu: {
     label: 'Действия с блоком', edit: 'Править текст', duplicate: 'Копия', delete: 'Удалить', moveUp: 'Выше', moveDown: 'Ниже',
-    indent: 'Вложить в блок выше', outdent: 'Вынести из блока', showCode: 'Показать в коде', showMap: 'Показать на карте', explain: 'Объяснить (AI)', makeBlock: 'Сделать блоком…',
+    indent: 'Вложить в блок выше', outdent: 'Вынести из блока', showCode: 'Показать в коде', showMap: 'Показать на карте', explain: 'Объяснить (AI)', makeBlock: 'Сделать блоком…', rename: 'Переименовать…',
   },
 };
 
@@ -115,6 +121,11 @@ export const ubEn: typeof ubRu = {
     title: 'AI and agents', toScheme: 'Build agent scheme', schemeFailed: 'Could not create the agent scheme',
     note: 'Model code runs in your environment (scikit-learn, PyTorch required). “agent.…” blocks describe an agent: “Build agent scheme” moves it to Agent Studio.',
     groups: { data: 'Data', model: 'Models', train: 'Training', eval: 'Evaluation', llm: 'Language models', agent: 'Agent scheme' },
+    blocks: { sk_import: 'Import scikit-learn and pandas', data_csv: 'Load a table', data_xy: 'Features and target', data_split: 'Split into train and test', model_forest: 'Model: random forest', model_logreg: 'Model: logistic regression', model_linreg: 'Model: linear regression', torch_import: 'Import PyTorch', torch_mlp: 'Neural network of layers', train_fit: 'Train the model', torch_optim: 'Adam optimizer', torch_loss: 'Loss function', torch_loop: 'Neural network training loop', torch_save: 'Save the neural network', eval_predict: 'Predict', eval_accuracy: 'Accuracy', llm_client: 'Connect a language model', llm_ask: 'Ask the model', agent_new: 'Agent', agent_input: 'Agent input', agent_prompt: 'Model prompt', agent_llm: 'Language model', agent_tool: 'Tool', agent_remember: 'Remember', agent_recall: 'Recall', agent_transform: 'Transform text', agent_approve: 'Human approval', agent_output: 'Agent result' },
+  },
+  rename: {
+    title: 'Rename in the whole file', desc: 'Only names in code change; strings and comments stay as they are. Undo with Ctrl+Z.',
+    from: 'Name', to: 'New name', ok: 'Rename', none: 'Name “{{name}}” not found in the file code',
   },
   canvas: { move: 'Drag to move the card (the code does not change)', reset: 'Lay out cards again' },
   project: {
@@ -129,7 +140,7 @@ export const ubEn: typeof ubRu = {
   },
   menu: {
     label: 'Block actions', edit: 'Edit text', duplicate: 'Duplicate', delete: 'Delete', moveUp: 'Move up', moveDown: 'Move down',
-    indent: 'Nest into block above', outdent: 'Move out of block', showCode: 'Show in code', showMap: 'Show on map', explain: 'Explain (AI)', makeBlock: 'Make a block…',
+    indent: 'Nest into block above', outdent: 'Move out of block', showCode: 'Show in code', showMap: 'Show on map', explain: 'Explain (AI)', makeBlock: 'Make a block…', rename: 'Rename…',
   },
 };
 

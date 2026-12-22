@@ -167,6 +167,7 @@ export function Select<V extends string = string>({
                 key={o.value}
                 id={`${listId}-${i}`}
                 role="option"
+                data-value={o.value}
                 className="bc-option"
                 aria-selected={o.value === value}
                 aria-disabled={o.disabled || undefined}

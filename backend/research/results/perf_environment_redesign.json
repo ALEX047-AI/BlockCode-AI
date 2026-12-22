@@ -1,0 +1,61 @@
+{
+ "captured_at": "2026-12-22T23:34:04+00:00",
+ "cpu": {
+  "Architecture": "x86_64",
+  "CPU(s)": "4",
+  "Model name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "Thread(s) per core": "1",
+  "Core(s) per socket": "4",
+  "Socket(s)": "1",
+  "BogoMIPS": "4200.00",
+  "Hypervisor vendor": "KVM",
+  "L1d cache": "192 KiB (4 instances)",
+  "L2 cache": "8 MiB (4 instances)",
+  "L3 cache": "260 MiB (1 instance)"
+ },
+ "cpu_count_os": 4,
+ "ram_total_mib": 16087,
+ "os": "Ubuntu 24.04.5 LTS",
+ "kernel": "6.18.44-fc-v4990",
+ "python": "3.13.18",
+ "python_impl": "CPython",
+ "packages": {
+  "pydantic": "2.14.4",
+  "fastapi": "0.166.0",
+  "starlette": "1.10.0",
+  "httpx": "0.29.0",
+  "pytest": "9.2.0"
+ },
+ "git_head": "549deef",
+ "product_code_modified_vs_head": false,
+ "node": "v22.23.5",
+ "chromium": "158.0.8127.88",
+ "playwright": "1.65.2",
+ "run_at": "2026-12-22T23:34:04",
+ "repeats": 10,
+ "warmup": 1,
+ "seed": 20261211,
+ "projects": {
+  "small": {
+   "files": 10,
+   "py_files": 8,
+   "lines": 221,
+   "bytes": 7583,
+   "largest_file": "calculator/parser.py"
+  },
+  "medium": {
+   "files": 56,
+   "py_files": 56,
+   "lines": 5158,
+   "bytes": 127121,
+   "largest_file": "pkg03/mod037.py"
+  },
+  "large": {
+   "files": 551,
+   "py_files": 551,
+   "lines": 51847,
+   "bytes": 1294746,
+   "largest_file": "pkg24/mod244.py"
+  }
+ }
+}

@@ -163,13 +163,29 @@ async function cap(page, id, artboard, state, fn, extra = {}) {
     console.log(m.overflow ? `ПЕРЕПОЛНЕНИЕ ${m.overflow}px` : 'ok');
   } catch (e) {
     report.failed.push({ id, artboard, state, error: String(e.message ?? e).split('\n')[0] });
+    await page.screenshot({ path: path.join(prodDir, `dc-FAIL-${id}.png`) }).catch(() => {});
     console.log(`НЕ ВОСПРОИЗВЕДЕНО: ${String(e.message ?? e).split('\n')[0]}`);
     await page.keyboard.press('Escape').catch(() => {});
   }
 }
 
 const tid = (page, id) => page.getByTestId(id);
-const gotoStudio = (page, name) => page.locator('.bc-topbar .bc-studio-tab', { hasText: name }).first().click();
+/** Режим карты выбирается списком (раньше — вкладками). */
+const modeOf = (page, m) => ({
+  click: async () => {
+    await page.getByTestId('arch-mode').locator('.bc-select__trigger').click();
+    await page.locator(`.bc-option[data-value="${m}"]`).click();
+    await page.locator(`.bc-arch[data-mode="${m}"]`).waitFor({ timeout: 5_000 });
+  },
+});
+const gotoStudio = async (page, name) => {
+  const tab = page.locator('.bc-topbar .bc-studio-tab', { hasText: name }).first();
+  if (await tab.isVisible().catch(() => false)) return tab.click();
+  await page.locator('.bc-topbar .bc-studio-tab--more').click();
+  // В пункте меню рядом с названием — подсказка клавиши («Alt 5»), поэтому без якорей ^…$.
+  const loose = name instanceof RegExp ? new RegExp(name.source.replace(/^\^|\$$/g, '')) : name;
+  await page.getByRole('menuitem').filter({ hasText: loose }).first().click();
+};
 const editorA = (page) => tid(page, 'code-editor-A');
 async function openTree(page, p) {
   const parts = p.split('/');
@@ -240,19 +256,18 @@ if (want('desktop')) {
         await page.waitForURL('**/onboarding', { timeout: 15_000 });
         await tid(page, 'onboarding').waitFor();
       });
-      await cap(page, 'Onboarding-3', 'Onboarding', 'шаг 3 «Тема»', async () => {
-        await tid(page, 'onb-next').click();
-        await tid(page, 'onb-next').click();
-      });
-      await cap(page, 'Onboarding-5', 'Onboarding', 'шаг 5 «AI» (необязательный)', async () => {
-        await tid(page, 'onb-next').click();
-        await page.getByRole('radio', { name: /Открыть демо|Демо/ }).first().click().catch(() => {});
+      // Онбординг сокращён до трёх шагов (приветствие с языком, тема, проект): шаги артбордов «AI» и «Готово»
+      // соответствуют заметке «AI можно подключить позже» и кнопке «Начать» на шаге проекта.
+      await cap(page, 'Onboarding-3', 'Onboarding', 'шаг «Тема» (2 из 3)', async () => {
         await tid(page, 'onb-next').click();
       });
-      await cap(page, 'Onboarding-7', 'Onboarding', 'шаг 7 «Готово»', async () => {
-        await page.getByRole('radio', { name: /Позже/ }).click().catch(() => {});
+      await cap(page, 'Onboarding-5', 'Onboarding', 'шаг «Проект» (3 из 3) с заметкой про AI', async () => {
         await tid(page, 'onb-next').click();
-        await tid(page, 'onb-next').click();
+        await tid(page, 'onb-finish').waitFor({ timeout: 5_000 });
+      });
+      await cap(page, 'Onboarding-7', 'Onboarding', 'шаг «Проект»: выбран демо-проект, кнопка «Начать»', async () => {
+        await page.getByRole('radio', { name: /демо|Демо/ }).first().click();
+        await tid(page, 'onb-finish').waitFor({ timeout: 5_000 });
       });
       // Пропустить онбординг без проекта → Hub «первый запуск».
       await capi('PUT', '/settings', { ...(await capi('GET', '/settings')), onboarding_done: true });
@@ -331,58 +346,32 @@ if (want('desktop')) {
   });
   await page.keyboard.press('Escape');
 
-  /* ---- Block Studio */
-  await cap(page, 'Block-States-empty', 'Block-States', 'файл без блоков: импорт в блоки', async () => {
+  /* ---- Block Studio (ADR-018: свой редактор блоков вместо Blockly; код — единственный источник, поэтому
+   артборд Block-Diverge «расхождение блоков и кода» больше не воспроизводится: расхождений нет) */
+  await cap(page, 'Block-States-empty', 'Block-States', 'файл открыт блоками сразу, без импорта', async () => {
     await openTree(page, 'main.py');
     await gotoStudio(page, /^Блоки$/);
-    await tid(page, 'blocks-studio').waitFor({ timeout: 20_000 });
-    await tid(page, 'blockly-host').locator('.blocklySvg').waitFor({ timeout: 20_000 });
+    await tid(page, 'ub-studio').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block').first().waitFor({ timeout: 20_000 });
   }, { wait: 900 });
-  await cap(page, 'Block-Main', 'Block-Main', 'evaluator.py: блоки ⇄ Python (split), инспектор блока', async () => {
+  await cap(page, 'Block-Main', 'Block-Main', 'evaluator.py: блоки ⇄ код рядом, выделенный блок подсвечен в коде', async () => {
     await gotoStudio(page, /^Код$/);
     await tid(page, 'code-studio').waitFor();
     await openTree(page, 'calculator/evaluator.py');
     await gotoStudio(page, /^Блоки$/);
-    await tid(page, 'blockly-host').locator('.blocklySvg').waitFor({ timeout: 20_000 });
-    if (await tid(page, 'blocks-import').isVisible().catch(() => false)) await tid(page, 'blocks-import').click();
-    await page.locator('.blocklyBlockCanvas .blocklyDraggable').first().waitFor({ timeout: 15_000 });
-    if ((await tid(page, 'python-pane').count()) === 0) await tid(page, 'blocks-split').click();
-    await tid(page, 'python-pane').waitFor({ timeout: 10_000 });
-    await page.locator('.blocklyBlockCanvas .blocklyDraggable').nth(2).click({ force: true }).catch(() => {});
+    await page.locator('.ub-block[aria-label="class Evaluator:"]').waitFor({ timeout: 20_000 });
+    if ((await tid(page, 'ub-code').count()) === 0) await page.getByRole('radio', { name: /Блоки и код/ }).click();
+    await tid(page, 'ub-code').waitFor({ timeout: 10_000 });
+    await page.locator('.ub-block > .ub-head').nth(3).click();
   }, { wait: 900 });
-  await cap(page, 'Block-States-search', 'Block-States', 'поиск блока «/»', async () => {
-    await tid(page, 'blockly-host').click({ position: { x: 40, y: 420 } });
-    await page.keyboard.press('/');
-    await tid(page, 'block-search').waitFor({ timeout: 5_000 });
-    await page.keyboard.type('round');
+  await cap(page, 'Block-States-search', 'Block-States', 'поиск блока в палитре', async () => {
+    await page.getByRole('searchbox', { name: /Найти блок/ }).fill('Если');
   });
-  await page.keyboard.press('Escape');
-  await cap(page, 'Block-Diverge-banner', 'Block-Diverge', 'баннер «Расхождение» после ручной правки кода', async () => {
-    // Блоки становятся источником файла (генерация), затем код правится вручную (source=code).
-    await tid(page, 'blocks-generate').click();
-    const confirm = tid(page, 'preview-confirm');
-    if (await confirm.waitFor({ timeout: 6_000 }).then(() => true, () => false)) await confirm.click();
-    await page.waitForTimeout(800);
-    const cur = await api('GET', `/projects/${PID}/files/content?path=calculator/evaluator.py`);
-    await api('PUT', `/projects/${PID}/files/content`, {
-      path: 'calculator/evaluator.py',
-      content: cur.content.replace('class Evaluator', 'GLOBAL_LIMIT = [x for x in range(3)]  # ручная правка\n\n\nclass Evaluator'),
-      base_version: cur.version, source: 'code',
-    });
-    await gotoStudio(page, /^Код$/);
-    await tid(page, 'code-studio').waitFor();
-    await gotoStudio(page, /^Блоки$/);
-    await tid(page, 'divergence-banner').waitFor({ timeout: 20_000 });
-  }, { wait: 900 });
-  await cap(page, 'Block-Diverge-dialog', 'Block-Diverge', 'диалог разрешения расхождения', async () => {
-    await tid(page, 'divergence-banner').getByRole('button').first().click();
-    await tid(page, 'diverge-apply').waitFor({ timeout: 5_000 });
-  }, { wait: 900 });
-  await page.keyboard.press('Escape');
+  await page.getByRole('searchbox', { name: /Найти блок/ }).fill('').catch(() => {});
 
   /* ---- Architecture Map */
   const MODES = ['overview', 'modules', 'classes', 'calls', 'exec', 'canvas'];
-  const modeTab = (m) => page.locator('.bc-arch__modes [role="tab"]').nth(MODES.indexOf(m));
+  const modeTab = (m) => modeOf(page, m);
   await cap(page, 'Arch-Main', 'Arch-Main', 'режим «Зависимости модулей», выбран calculator.evaluator', async () => {
     await gotoStudio(page, /^Карта$/);
     await page.locator('.react-flow__node, .bc-arch button').first().waitFor({ timeout: 20_000 });
@@ -402,7 +391,7 @@ if (want('desktop')) {
   }
   await cap(page, 'UPG-Nav-reveal', 'UPG-Nav', 'карта → «Показать в коде»: строка «из: Карта ← назад»', async () => {
     await page.goto(`${BASE}/p/${PID}/map`);
-    await modeTab('modules').click();
+    await modeOf(page, 'modules').click();
     const node = page.locator('.react-flow__node[data-id$="calculator.evaluator"]').first();
     await node.waitFor({ timeout: 20_000 });
     await node.click();
@@ -419,7 +408,7 @@ if (want('desktop')) {
     await page.goto(`${BASE}/p/${PID}/exec`);
     await tid(page, 'exec-studio').waitFor({ timeout: 20_000 });
     await tid(page, 'mode-recorded').click();
-    await tid(page, 'run-start').click();
+    await tid(page, 'run-start').or(tid(page, 'run-first')).first().click();
     await tid(page, 'replay-step').waitFor({ timeout: 30_000 });
     await tid(page, 'to-error').click();
     await tid(page, 'step-prev').click();
@@ -442,7 +431,7 @@ if (want('desktop')) {
     await page.goto(`${BASE}/p/${LONG_PID}/exec`);
     await tid(page, 'exec-studio').waitFor({ timeout: 20_000 });
     await tid(page, 'mode-live').click();
-    await tid(page, 'run-start').click();
+    await tid(page, 'run-start').or(tid(page, 'run-first')).first().click();
     const pause = tid(page, 'live-pause');
     await pause.waitFor({ timeout: 20_000 });
     await page.waitForFunction(() => !document.querySelector('[data-testid="live-pause"]')?.getAttribute('aria-disabled'), null, { timeout: 20_000 });
@@ -866,7 +855,7 @@ if (want('keys')) {
   // §2: переходы reveal и история. Выделение — модуль calculator.evaluator на карте (режим «Модули»).
   const selectOnMap = async () => {
     await page.goto(`${BASE}/p/${PID}/map`);
-    await page.locator('.bc-arch__modes [role="tab"]').nth(1).click();
+    await modeOf(page, 'modules').click();
     const node = page.locator('.react-flow__node[data-id$="calculator.evaluator"]').first();
     await node.waitFor({ timeout: 20_000 });
     await node.click();

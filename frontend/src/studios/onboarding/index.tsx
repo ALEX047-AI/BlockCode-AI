@@ -136,8 +136,9 @@ export default function OnboardingPage() {
                 value={language}
                 onChange={setLanguage}
                 options={[
-                  { value: 'ru', icon: Languages, title: 'Русский', description: 'Интерфейс, подсказки, сообщения об ошибках анализатора' },
-                  { value: 'en', icon: Languages, title: 'English', description: 'Interface, hints and analyzer messages' },
+                  // Названия языков — на самих языках (так их узнают), описание — на языке интерфейса.
+                  { value: 'ru', icon: Languages, title: <span lang="ru">Русский</span>, description: t('onboarding.language.ruDesc') },
+                  { value: 'en', icon: Languages, title: <span lang="en">English</span>, description: t('onboarding.language.enDesc') },
                 ]}
               />
             </>
