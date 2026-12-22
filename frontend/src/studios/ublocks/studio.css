@@ -96,3 +96,22 @@
 .ubs-mono { font-family: var(--font-mono); }
 .ubs-pack-group { display: flex; flex-direction: column; gap: var(--space-2); }
 .ubs-pack-kicker { font-size: var(--type-small-size); color: var(--fg3); margin-top: var(--space-1); }
+
+/* Поиск по проекту */
+.ubs-hit {
+  display: flex; align-items: center; gap: var(--space-2); width: 100%; text-align: left; cursor: pointer;
+  padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg);
+  font-size: var(--type-ui-size);
+}
+.ubs-hit:hover { background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.ubs-hit:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ubs-hit-name { font-family: var(--font-mono); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ubs-hit-owner { color: var(--fg3); }
+.ubs-hit-loc { color: var(--fg3); font-size: var(--type-small-size); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+.ubs-hit--text { flex-direction: column; align-items: flex-start; gap: 0; }
+.ubs-hit--text .ubs-hit-loc { max-width: 100%; }
+.ubs-hit-text { font-family: var(--font-mono); font-size: var(--type-small-size); color: var(--fg2); white-space: pre; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ubs-blocks.is-canvas {
+  background-image: radial-gradient(color-mix(in srgb, var(--fg3) 28%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

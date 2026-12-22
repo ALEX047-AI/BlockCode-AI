@@ -31,7 +31,7 @@ export interface UbDocumentState {
 
 export function useUbDocument(pid: string, path: string | null, customDefs: CustomBlockDef[] = []): UbDocumentState {
   const spec = path ? langForPath(path) : null;
-  const [state, setState] = useState<{ status: DocStatus; doc: UDocument | null; error: string | null; revision: number }>({
+  const [state, setState] = useState<{ status: DocStatus; doc: UDocument | null; error: string | null; revision: number; docPath?: string }>({
     status: 'idle', doc: null, error: null, revision: 0,
   });
   const [attempt, setAttempt] = useState(0);
@@ -63,7 +63,7 @@ export function useUbDocument(pid: string, path: string | null, customDefs: Cust
         // Свои блоки распознаются после разбора: совпавшие инструкции показываются одним блоком.
         const doc = applyCustomBlocks(parsed, await compileDefs(defsRef.current, spec.id));
         if (disposed || my !== seq.current) return;
-        setState((s) => ({ status: 'ready', doc, error: null, revision: s.revision + 1 }));
+        setState((s) => ({ status: 'ready', doc, error: null, revision: s.revision + 1, docPath: path }));
       } catch (e) {
         if (disposed || my !== seq.current) return;
         setState((s) => ({ ...s, status: 'error', error: e instanceof Error ? e.message : String(e) }));
@@ -126,5 +126,9 @@ export function useUbDocument(pid: string, path: string | null, customDefs: Cust
   }, [pid, path]);
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
-  return { ...state, spec, write, undo, redo, retry };
+  // Документ отдаётся только для своего файла: сразу после смены файла старый документ не виден.
+  const doc = state.docPath === path ? state.doc : null;
+  const { docPath: _docPath, ...rest } = state;
+  void _docPath;
+  return { ...rest, doc, spec, write, undo, redo, retry };
 }

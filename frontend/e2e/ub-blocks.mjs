@@ -41,6 +41,8 @@ await put('main.py', PY);
 await put('app.js', JS);
 await put('train_iris.py', readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', 'train_iris.py'), 'utf8'));
 await put('agent.py', 'agent = Agent("Справка")\nagent.prompt("Ответь кратко: {{input}}")\nagent.transform("trim")\nagent.output("answer")\n');
+await put('geo/shapes.py', 'class Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return 3.14 * self.r ** 2\n');
+await put('use.py', 'from geo.shapes import Circle\n\nc = Circle(2)\nprint(c.area())\n');
 await put('log.py', 'a = 1\nprint("[INFO]", a)\nif a:\n    print("[INFO]",  "готово")\n');
 // Языки первой волны: реальные программы из тестов ядра.
 const WAVE1 = [['shapes.ts', 'shapes.ts.txt'], ['geometry.cpp', 'geometry.cpp'], ['Library.java', 'Library.java'], ['Inventory.cs', 'Inventory.cs'], ['server.go', 'server.go']];
@@ -175,6 +177,51 @@ try {
     expect(types.join('|') === 'Запуск|Подсказка модели|Преобразование|Результат', `узлы: ${types.join('|')}`);
     await page.waitForTimeout(500);
     await page.screenshot({ path: shot('ub-07-agent-scheme') });
+  });
+
+  await step('Проект: Ctrl+щелчок по имени ведёт к определению в другом файле, поиск по проекту', async () => {
+    await page.goto(`${BASE}/p/${pid}/blocks?f=use.py`);
+    const target = page.locator('.ub-block[aria-label="c = Circle(2)"] .ub-text').first();
+    await target.waitFor({ timeout: 20_000 });
+    const box = await target.boundingBox();
+    // Щелчок по слову Circle: «c = » — 4 знака, слово начинается дальше.
+    const text = await target.innerText();
+    const charW = box.width / Math.max(text.length, 1);
+    await page.keyboard.down('Control');
+    await page.mouse.click(box.x + charW * 6.5, box.y + box.height / 2);
+    await page.keyboard.up('Control');
+    await page.locator('.ub-block.is-sel[aria-label="class Circle:"]').waitFor({ timeout: 20_000 });
+    await page.getByTestId('ub-project-search-toggle').click();
+    await page.getByTestId('ub-project-search').fill('area');
+    await page.getByTestId('ub-search-symbol').first().waitFor({ timeout: 20_000 });
+    await page.screenshot({ path: shot('ub-08-project-search') });
+    await page.getByTestId('ub-search-symbol').first().click();
+    await page.locator('.ub-block.is-sel[aria-label="def area(self):"]').waitFor({ timeout: 10_000 });
+    await page.getByTestId('ub-project-search-toggle').click();
+  });
+
+  await step('Холст: карточки переставляются свободно, код не меняется, место запоминается', async () => {
+    await page.goto(`${BASE}/p/${pid}/blocks?f=train_iris.py`);
+    await page.locator('.ub-block').first().waitFor({ timeout: 20_000 });
+    await page.getByRole('radio', { name: /Холст|Canvas/ }).click();
+    const card = page.locator('.ub-card').nth(2);
+    await card.waitFor();
+    const before = await card.getAttribute('style');
+    const bar = card.locator('.ub-card-bar');
+    const b = await bar.boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + 300, b.y + 200, { steps: 8 });
+    await page.mouse.up();
+    const after = await card.getAttribute('style');
+    expect(before !== after, 'карточка сдвинулась');
+    const server = await api('GET', `/projects/${pid}/files/content?path=train_iris.py`);
+    expect(server.content === readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', 'train_iris.py'), 'utf8'), 'код не изменился');
+    await page.reload();
+    await page.locator('.ub-card').nth(2).waitFor({ timeout: 20_000 });
+    expect((await page.locator('.ub-card').nth(2).getAttribute('style')) === after, 'место карточки запомнилось');
+    await page.screenshot({ path: shot('ub-09-canvas') });
+    await page.getByRole('radio', { name: /Блоки и код|Blocks and code/ }).click();
   });
 
   await step('TypeScript, C++, Java, C#, Go: файлы открываются блоками без ошибок разбора', async () => {

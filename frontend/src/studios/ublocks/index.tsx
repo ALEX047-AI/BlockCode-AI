@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  Bot, ChevronsDownUp, ChevronsUpDown, Code2, PanelLeftClose, PanelLeftOpen, Redo2, Save, Undo2, Blocks as BlocksIcon,
+  Bot, ChevronsDownUp, LayoutGrid, Search, ChevronsUpDown, Code2, PanelLeftClose, PanelLeftOpen, Redo2, Save, Undo2, Blocks as BlocksIcon,
 } from 'lucide-react';
 import { Banner, Button, ContextMenu, EmptyState, IconButton, SegmentedControl, Select, SkeletonRows, useContextMenu, type MenuEntry } from '../../ds';
 import type { StudioProps } from '../../shell/StudioWorkspace';
@@ -29,6 +29,8 @@ import { expandSnippet, type Snippet } from '../../ub/snippets';
 import { saveFile } from '../code/fileOps';
 import { useUbStudio, type UbView } from './store';
 import { Palette } from './Palette';
+import { ProjectSearch, useProjectIndex } from './ProjectSearch';
+import { findDefinitions } from '../../ub/project';
 import { MakeBlockDialog } from './CustomBlocks';
 import { useCustomBlocks } from '../../ub/customStore';
 import { AI_PACK } from '../../ub/packs/ai';
@@ -78,6 +80,46 @@ export default function UbStudio({ pid }: StudioProps) {
   const customDefs = useMemo(() => [...AI_PACK, ...userDefs], [userDefs]);
   const ub = useUbDocument(pid, path, customDefs);
   const doc = ub.doc;
+
+  /* ------------------------------------------------------ проект целиком */
+
+  const ix = useProjectIndex(pid, files.data);
+  const positions = useUbStudio((st) => st.positions);
+  const setCardPos = useUbStudio((st) => st.setCardPos);
+  const resetCards = useUbStudio((st) => st.resetCards);
+  const cardsKey = path ? `${pid}/${path}` : null;
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  // Переход к строке файла: выполняется, когда документ нужного файла разобран.
+  const [jump, setJump] = useState<{ path: string; line: number } | null>(null);
+  const openAt = useCallback(
+    (file: string, line: number) => {
+      setJump({ path: file, line });
+      if (file !== path) setPath(file);
+    },
+    [path, setPath],
+  );
+  useEffect(() => {
+    if (!jump || !doc || jump.path !== path) return;
+    const b = blockAtLine(doc, jump.line);
+    setSelPath(b ? pathOf(doc, b.id) : null);
+    setJump(null);
+  }, [jump, doc, path]);
+  const gotoDefinition = useCallback(
+    async (name: string) => {
+      const idx = await ix.ready();
+      const all = findDefinitions(idx, name);
+      // Сначала определения на языке текущего файла.
+      const same = all.filter((d) => langForPath(d.file)?.id === doc?.lang);
+      const defs = same.length ? same : all;
+      if (defs.length === 1) openAt(defs[0].file, defs[0].line);
+      else if (defs.length > 1) {
+        setSearchQuery(name);
+        setSearchOpen(true);
+      } else toast.info(t('bcUb:project.notFound', { name }));
+    },
+    [ix, openAt, t, doc?.lang],
+  );
 
   /* --------------------------------------------------------- выделение */
 
@@ -206,6 +248,10 @@ export default function UbStudio({ pid }: StudioProps) {
   /* ------------------------------------------------------------ команды */
 
   useCommand({
+    id: 'blocks.searchProject', title: 'bcUb:project.title', titleKey: true, category: 'Blocks', keybinding: 'Ctrl+Shift+F',
+    run: () => setSearchOpen(true),
+  });
+  useCommand({
     id: 'blocks.save', title: 'bcUb:studio.save', titleKey: true, category: 'Blocks', keybinding: 'Ctrl+S',
     when: () => !!path, run: () => { if (path) void saveFile(pid, path, qc); },
   });
@@ -245,6 +291,7 @@ export default function UbStudio({ pid }: StudioProps) {
   const viewOptions: { value: UbView; label: string }[] = [
     { value: 'blocks', label: t('bcUb:studio.viewBlocks') },
     { value: 'split', label: t('bcUb:studio.viewSplit') },
+    { value: 'canvas', label: t('bcUb:studio.viewCanvas') },
   ];
 
   let body: ReactNode;
@@ -265,8 +312,10 @@ export default function UbStudio({ pid }: StudioProps) {
   else
     body = (
       <div className={`ubs-main${view === 'split' ? ' is-split' : ''}`}>
-        {palette && <Palette lang={doc.lang} indentUnit={doc.indentUnit} onInsert={insertSnippet} onInsertCode={(code) => insertText(code, 'custom')} />}
-        <div className="ubs-blocks" data-testid="ub-blocks">
+        {searchOpen ? (
+          <ProjectSearch ix={ix} query={searchQuery} onQuery={setSearchQuery} onOpen={openAt} />
+        ) : palette && <Palette lang={doc.lang} indentUnit={doc.indentUnit} onInsert={insertSnippet} onInsertCode={(code) => insertText(code, 'custom')} />}
+        <div className={`ubs-blocks${view === 'canvas' ? ' is-canvas' : ''}`} data-testid="ub-blocks">
           <BlockEditor
             doc={doc}
             selected={selected?.id ?? null}
@@ -280,6 +329,10 @@ export default function UbStudio({ pid }: StudioProps) {
             onContextMenu={(e: MouseEvent, id: string) => menu.openAt(e, id)}
             editRequest={editRequest}
             onEditRequestDone={() => setEditRequest(null)}
+            onGotoDefinition={(name) => void gotoDefinition(name)}
+            layout={view === 'canvas' ? 'canvas' : 'document'}
+            positions={cardsKey ? positions[cardsKey] : undefined}
+            onMoveCard={(key, pos) => cardsKey && setCardPos(cardsKey, key, pos)}
           />
         </div>
         {view === 'split' && path && (
@@ -301,9 +354,21 @@ export default function UbStudio({ pid }: StudioProps) {
     <div className="ubs" data-testid="ub-studio">
       <div className="ubs-bar" role="toolbar" aria-label={t('bcUb:studio.convert')}>
         <IconButton
-          icon={palette ? PanelLeftClose : PanelLeftOpen}
-          label={palette ? t('bcUb:palette.hide') : t('bcUb:palette.show')}
-          onClick={() => setPalette(!palette)}
+          icon={palette && !searchOpen ? PanelLeftClose : PanelLeftOpen}
+          label={palette && !searchOpen ? t('bcUb:palette.hide') : t('bcUb:palette.show')}
+          onClick={() => {
+            if (searchOpen) {
+              setSearchOpen(false);
+              setPalette(true);
+            } else setPalette(!palette);
+          }}
+        />
+        <IconButton
+          icon={Search}
+          label={`${t('bcUb:project.title')} (Ctrl+Shift+F)`}
+          aria-pressed={searchOpen}
+          onClick={() => setSearchOpen(!searchOpen)}
+          data-testid="ub-project-search-toggle"
         />
         {codeFiles.length > 0 && (
           <div className="ubs-file">
@@ -352,6 +417,9 @@ export default function UbStudio({ pid }: StudioProps) {
             {t('bcUb:studio.stats', { blocks: stats.blocks, lines: stats.lines })}
             {stats.errors > 0 && <span className="ubs-err"> · {t('bcUb:studio.errors', { count: stats.errors })}</span>}
           </span>
+        )}
+        {view === 'canvas' && (
+          <IconButton icon={LayoutGrid} label={t('bcUb:canvas.reset')} onClick={() => cardsKey && resetCards(cardsKey)} disabled={!doc} />
         )}
         <IconButton icon={ChevronsDownUp} label={t('bcUb:studio.collapseAll')} onClick={() => collapseAll(true)} disabled={!doc} />
         <IconButton icon={ChevronsUpDown} label={t('bcUb:studio.expandAll')} onClick={() => collapseAll(false)} disabled={!doc} />

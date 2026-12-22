@@ -183,3 +183,18 @@
   min-width: 3ch; max-width: 40ch;
 }
 .ub-custom-input:focus { outline: 2px solid var(--acc); outline-offset: 0; border-color: transparent; }
+
+/* Длинные файлы: блоки верхнего уровня вне экрана не раскладываются и не рисуются. */
+.ub-block.is-top { content-visibility: auto; contain-intrinsic-size: auto 2.25rem; }
+
+/* Холст: блоки верхнего уровня карточками в свободных местах */
+.ub-canvas { position: relative; min-width: 100%; min-height: 100%; }
+.ub-card { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 2px; overflow-x: auto; }
+.ub-card.is-moving { opacity: 0.85; z-index: 2; }
+.ub-card-bar {
+  display: flex; align-items: center; justify-content: center; height: 14px; cursor: grab; color: var(--fg3);
+  border-radius: var(--radius-sm); touch-action: none;
+}
+.ub-card-bar:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--fg2); }
+.ub-card.is-moving .ub-card-bar { cursor: grabbing; }
+.ub-card > .ub-block.is-top { content-visibility: visible; }
