@@ -433,12 +433,12 @@ def main(argv: list[str] | None = None) -> int:
     if has_site:
         os.environ.setdefault("BLOCKCODE_SITE_DIR", str(site))
 
-    if args.self_test:
-        choice: PortChoice | str = PortChoice(args.port if port_is_free(args.port) else free_port())
-    else:
-        choice = choose_port(args.port, strict=args.strict_port, reuse_existing=True)
+    # Самопроверка не подключается к уже запущенному экземпляру, но соблюдает --strict-port
+    choice = choose_port(args.port, strict=args.strict_port, reuse_existing=not args.self_test)
     if isinstance(choice, str):
         print(choice, file=sys.stderr)
+        if temp_data is not None:
+            shutil.rmtree(temp_data, ignore_errors=True)
         return EXIT_PORT_BUSY
     if choice.message:
         print(choice.message, flush=True)

@@ -157,6 +157,16 @@ def test_self_test_temp_data_dir_removed(tmp_path: Path) -> None:
     assert not list(tmp_path.glob("blockcode-selftest-*"))
 
 
+def test_self_test_strict_port_busy(busy_port: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Замечание проверки на Windows 11: --self-test игнорировал --strict-port и возвращал 0
+    for name in ("BLOCKCODE_DATA_DIR", "BLOCKCODE_MODE", "BLOCKCODE_STATIC_DIR", "BLOCKCODE_SITE_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(launcher.tempfile, "tempdir", str(tmp_path))
+    code = launcher.main(["--self-test", "--strict-port", "--port", str(busy_port)])
+    assert code == launcher.EXIT_PORT_BUSY
+    assert not list(tmp_path.glob("blockcode-selftest-*"))
+
+
 def test_persist_check_requires_self_test() -> None:
     assert launcher.main(["--persist-check"]) == launcher.EXIT_SELF_TEST_FAILED
 
