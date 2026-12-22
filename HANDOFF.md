@@ -11,6 +11,9 @@
   и Windows, включая сборку и тихую установку exe. Итоговый комплект `BlockCode_AI_2_0_FINAL` (исходники, сборки,
   документация DOCX/PDF, презентация, исследование, материалы защиты, SHA256SUMS) — вне Git, см.
   [docs/FINAL/FINAL_ENGINEERING_REPORT.md](docs/FINAL/FINAL_ENGINEERING_REPORT.md).
+- 2026-12-22…23: переработка интерфейса по плану из 11 этапов (коммиты `92e5cd5` … `d209dbe` и далее), только
+  локально: push отвечает 403. Состояние и проверки — [STATUS.md](STATUS.md), [docs/QA/REDESIGN_QA.md](docs/QA/REDESIGN_QA.md).
+  Block Studio теперь — `frontend/src/studios/ublocks` на модели `frontend/src/ub` (ADR-018).
 - Владелец проекта — Александр Сухарев. Решения владельца имеют высший приоритет (раздел 6 задания). Пример —
   обязательная сборка exe (ADR-014).
 
@@ -28,6 +31,7 @@ scripts/run.sh prod                # http://127.0.0.1:8765/
 E2E (Linux, нужен Chrome; путь задаётся `CHROME`, по умолчанию `/usr/bin/google-chrome`):
 
 ```bash
+# Полный список сценариев и порядок запуска после переработки — docs/QA/REDESIGN_QA.md.
 scripts/test.sh e2e                # 8 скриптов, каждый на своём чистом каталоге данных и тестовом AI-провайдере
 # или один скрипт вручную:
 BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATIC_DIR=$PWD/frontend/dist \
@@ -50,11 +54,16 @@ BLOCKCODE_DATA_DIR=$(mktemp -d) BLOCKCODE_ENABLE_TEST_PROVIDER=1 BLOCKCODE_STATI
 | U2 | открыт, низкая | перенос строки документации меняет текст генератора |
 | D-O3 | открыт, низкая | баннер «Backend недоступен» появляется только после серии повторов |
 | SEC-11 | принят | нет контейнерной изоляции исполнения для каждого пользователя в облаке |
+| R-01 | открыт | мобильный экран блоков (`frontend/src/mobile/screens/Blocks.tsx`, `mobile/lib/blocks.ts`) ещё на блоках Blockly из backend |
+| R-02 | открыт | старый код `frontend/src/studios/blocks` (Blockly) не удалён: на него опираются `sync/keepCodeBlock.ts` и тесты `sync.test.ts`, `code.test.ts` |
+| R-03 | открыт | переработанный интерфейс не проверен вручную на Windows и реальных устройствах; CI на новых коммитах не запускался (push 403) |
 
 Реестр технического долга — [docs/DEVELOPER_GUIDE/README.md](docs/DEVELOPER_GUIDE/README.md) §10, план — [ROADMAP.md](ROADMAP.md).
 
 ## 4. Следующие шаги (по порядку)
 
+0. **Переработка интерфейса:** push `development/blockcode-2.0` (или `git fetch` из bundle), CI; приёмка
+   владельцем; R-01 и R-02 из §3; затем сборка `rc.3` и повтор проверки установщика на Windows.
 1. **Windows вручную:** установщик `BlockCode-AI-2.0.0-rc.2-windows-x64-setup.exe` из комплекта (`WINDOWS/installer/`)
    на Windows 11 и 10: установка, первый и повторный запуск, путь с пробелами и кириллицей, занятый порт,
    демонстрационная цепочка, удаление, работа без интернета. Результат — в `docs/QA/`.
