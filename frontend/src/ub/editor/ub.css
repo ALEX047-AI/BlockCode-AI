@@ -1,0 +1,173 @@
+/* Редактор универсальных блоков: блок — строка кода; только токены дизайн-системы. */
+
+.ub-editor {
+  --ub-k: var(--fg3);
+  --ub-pad-y: 3px;
+  --ub-pad-x: var(--space-2);
+  --ub-gap: 3px;
+  --ub-indent: var(--space-5);
+  position: relative;
+  padding: var(--space-4) var(--space-5) var(--space-9);
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-lh);
+  color: var(--fg);
+  outline: none;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.ub-editor:focus-visible { box-shadow: inset 0 0 0 1px var(--acc); }
+
+.ub-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ub-gap);
+  transition: gap var(--motion-base) var(--easing), padding var(--motion-base) var(--easing);
+}
+
+.ub-block .ub-body {
+  margin: var(--ub-gap) 0 var(--ub-gap) var(--ub-indent);
+  padding-left: var(--space-2);
+  border-left: 1px dashed color-mix(in srgb, var(--ub-k) 45%, transparent);
+  transition: margin var(--motion-base) var(--easing), padding var(--motion-base) var(--easing), border-color var(--motion-base) var(--easing);
+}
+
+/* ------------------------------------------------------------------ блок */
+
+.ub-block {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ub-k) 9%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--ub-k) 22%, transparent);
+  border-left: 3px solid var(--ub-k);
+  padding: var(--ub-pad-y) var(--ub-pad-x) var(--ub-pad-y) 0;
+  cursor: default;
+  /* Блок по ширине своего кода: короткие строки — короткие блоки. */
+  width: fit-content;
+  min-width: min(100%, 240px);
+  max-width: 100%;
+  box-sizing: border-box;
+  transition:
+    background-color var(--motion-base) var(--easing),
+    border-color var(--motion-base) var(--easing),
+    padding var(--motion-base) var(--easing),
+    box-shadow var(--motion-fast) var(--easing);
+}
+
+.ub-block.has-gap { margin-top: var(--space-3); }
+.ub-block:hover { border-color: color-mix(in srgb, var(--ub-k) 45%, transparent); border-left-color: var(--ub-k); }
+.ub-block.is-sel { box-shadow: 0 0 0 2px var(--acc); }
+.ub-block.is-hl { background: color-mix(in srgb, var(--acc) 14%, var(--panel)); }
+.ub-block.is-error { border-style: dashed; border-color: var(--err); border-left: 3px solid var(--err); }
+
+.ub-k-function { --ub-k: var(--b-fn); }
+.ub-k-type { --ub-k: var(--b-cls); }
+.ub-k-branch { --ub-k: var(--b-logic); }
+.ub-k-loop { --ub-k: var(--b-loop); }
+.ub-k-try { --ub-k: var(--b-exc); }
+.ub-k-import { --ub-k: var(--n-mod); }
+.ub-k-jump { --ub-k: var(--b-logic); }
+.ub-k-assign { --ub-k: var(--b-var); }
+.ub-k-call { --ub-k: var(--b-io); }
+.ub-k-comment { --ub-k: var(--cm); }
+.ub-k-statement { --ub-k: var(--fg3); }
+.ub-k-raw { --ub-k: var(--err); }
+.ub-k-custom { --ub-k: var(--ai); }
+
+.ub-k-comment { background: transparent; border-color: transparent; border-left-color: color-mix(in srgb, var(--cm) 60%, transparent); }
+
+.ub-head { display: flex; align-items: flex-start; gap: 2px; min-width: 0; }
+
+.ub-grip, .ub-chev {
+  flex: none;
+  width: 16px;
+  height: calc(var(--type-code-size) * var(--type-code-lh));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg3);
+  transition: opacity var(--motion-fast) var(--easing), width var(--motion-base) var(--easing);
+}
+.ub-grip { opacity: 0; cursor: grab; }
+.ub-block:hover > .ub-head > .ub-grip, .ub-block.is-sel > .ub-head > .ub-grip { opacity: 1; }
+.ub-chev { background: none; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius-xs); }
+.ub-chev:hover { color: var(--fg); background: var(--sunken); }
+.ub-chev--none { cursor: default; }
+.ub-chev--none:hover { background: none; }
+
+.ub-text { min-width: 0; white-space: pre; overflow-x: auto; scrollbar-width: none; }
+.ub-text::-webkit-scrollbar { display: none; }
+.ub-joint { padding-left: 34px; }
+.ub-tail { padding-left: 34px; color: var(--fg3); }
+
+.ub-code { font: inherit; background: none; padding: 0; color: inherit; }
+.ub-t-kw { color: var(--kw); font-weight: 600; }
+.ub-t-str { color: var(--st); }
+.ub-t-num { color: var(--nu); }
+.ub-t-com { color: var(--cm); font-style: italic; }
+.ub-t-fn { color: var(--fn); }
+.ub-t-ty { color: var(--ty); }
+.ub-t-punct { color: var(--fg2); }
+
+.ub-errmark { color: var(--err); display: inline-flex; align-items: center; margin-left: var(--space-1); }
+.ub-more {
+  margin-left: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--type-small-size);
+  color: var(--fg3);
+  background: var(--sunken);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-2);
+  align-self: center;
+}
+
+.ub-empty {
+  margin: 2px 0;
+  padding: 2px var(--space-2);
+  color: var(--fg3);
+  font-family: var(--font-sans);
+  font-size: var(--type-small-size);
+  border: 1px dashed var(--line2);
+  border-radius: var(--radius-sm);
+}
+.ub-empty.is-drop { border-color: var(--acc); color: var(--acc); }
+
+.ub-drop { height: 2px; margin: -2px 0; background: var(--acc); border-radius: var(--radius-pill); }
+.ub-drop--end { margin-top: 0; }
+
+.ub-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--fg);
+  background: var(--sunken);
+  border: 1px solid var(--acc);
+  border-radius: var(--radius-xs);
+  padding: 0 var(--space-1);
+  resize: none;
+  outline: none;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* --------------------------------------------- «как код»: оформление исчезает */
+
+.ub-as-code { --ub-gap: 0px; }
+.ub-as-code .ub-block {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.ub-as-code .ub-block .ub-body { margin-left: 0; padding-left: calc(var(--ub-indent) + var(--space-2)); border-left-color: transparent; }
+.ub-as-code .ub-grip, .ub-as-code .ub-chev { width: 0; opacity: 0; overflow: hidden; }
+.ub-as-code .ub-joint, .ub-as-code .ub-tail { padding-left: 0; color: inherit; }
+.ub-as-code .ub-block.has-gap { margin-top: calc(var(--type-code-size) * var(--type-code-lh)); }
+.ub-as-code .ub-block.gap-2 { margin-top: calc(2 * var(--type-code-size) * var(--type-code-lh)); }
+.ub-as-code .ub-block { min-width: 0; }
+.ub-as-code .ub-block.is-sel { background: var(--sel); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ub-block, .ub-body, .ub-block .ub-body, .ub-grip, .ub-chev { transition: none; }
+}

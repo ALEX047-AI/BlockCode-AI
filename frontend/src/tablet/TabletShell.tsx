@@ -37,7 +37,7 @@ const InboxPanel = lazy(() => import('../mobile/screens/Inbox'));
 
 /** Студии десктопа — те же модули, что у StudioWorkspace (ленивая загрузка). */
 const STUDIO_MODULES: Record<Projection, LazyExoticComponent<ComponentType<StudioProps>>> = {
-  blocks: lazy(() => import('../studios/blocks')),
+  blocks: lazy(() => import('../studios/ublocks')),
   code: lazy(() => import('../studios/code')),
   map: lazy(() => import('../studios/arch')),
   exec: lazy(() => import('../studios/exec')),

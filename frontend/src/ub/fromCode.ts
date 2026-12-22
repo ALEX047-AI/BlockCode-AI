@@ -188,6 +188,8 @@ function kindOf(node: Node, ctx: Ctx): BlockKind {
     const inner: Node | null = n.namedChildren.find((c) => !!c && !/decorator|comment/.test(c.type)) ?? null;
     if (!inner) break;
     if (n.type === 'expression_statement' && /assign/.test(inner.type)) return 'assign';
+    // Строка-инструкция (docstring Python, 'use strict') — пояснение, а не действие.
+    if (n.type === 'expression_statement' && /^(string|template_string)$/.test(inner.type)) return 'comment';
     n = inner;
   }
   return kindOfType(n?.type ?? node.type);
@@ -231,7 +233,7 @@ function makeBlock(u: Unit, ctx: Ctx, sepBefore: string, prevId: string | null):
     nodeType: u.node.type,
     parts,
     gapBefore: Math.max(0, Math.min(2, newlines - 1)),
-    origin: { raw, indent, sepBefore, prevId },
+    origin: { raw, indent, sepBefore, prevId, start: u.start, end: u.end },
     error: u.node.type === 'ERROR' || u.node.hasError,
   };
 }

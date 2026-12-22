@@ -20,7 +20,7 @@ export interface StudioProps {
 }
 
 const STUDIO_MODULES: Record<Projection, LazyExoticComponent<ComponentType<StudioProps>>> = {
-  blocks: lazy(() => import('../studios/blocks')),
+  blocks: lazy(() => import('../studios/ublocks')),
   code: lazy(() => import('../studios/code')),
   map: lazy(() => import('../studios/arch')),
   exec: lazy(() => import('../studios/exec')),

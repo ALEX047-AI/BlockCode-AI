@@ -44,6 +44,9 @@ export interface UOrigin {
   sepBefore: string;
   /** id предыдущего соседа в исходнике (null — первый в теле). */
   prevId: string | null;
+  /** Смещения начала и конца блока в исходнике (переводы строк — `\n`). */
+  start: number;
+  end: number;
 }
 
 export interface UBlock {
@@ -130,4 +133,27 @@ export function bodyUnchanged(body: UBody): boolean {
   const orig = body.origIds;
   if (!orig || orig.length !== body.blocks.length) return false;
   return body.blocks.every((b, i) => b.id === orig[i]);
+}
+
+/** Номер строки (с 1) для смещения в тексте. */
+export function lineAt(source: string, offset: number): number {
+  let n = 1;
+  for (let i = 0; i < offset && i < source.length; i++) if (source.charCodeAt(i) === 10) n++;
+  return n;
+}
+
+/** Строки блока в исходнике документа (с 1, включительно); null — блок создан в редакторе. */
+export function blockLines(doc: UDocument, block: UBlock): { line: number; endLine: number } | null {
+  if (!block.origin) return null;
+  return { line: lineAt(doc.source, block.origin.start), endLine: lineAt(doc.source, Math.max(block.origin.start, block.origin.end - 1)) };
+}
+
+/** Самый глубокий блок, содержащий строку (с 1). */
+export function blockAtLine(doc: UDocument, line: number): UBlock | null {
+  let best: UBlock | null = null;
+  for (const { block } of walk(doc.root)) {
+    const r = blockLines(doc, block);
+    if (r && r.line <= line && line <= r.endLine) best = block;
+  }
+  return best;
 }
