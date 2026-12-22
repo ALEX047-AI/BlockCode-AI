@@ -132,3 +132,6 @@
 .bc-exec-tab__body { flex: 1; min-height: 0; display: flex; }
 .bc-exec-tab--split { flex-direction: row; }
 .bc-exec-tab--split > section { flex: 1 1 0; min-width: 0; overflow: auto; border-right: 1px solid var(--line); }
+
+/* До первого запуска — только пустое состояние по центру. */
+.bc-exec__body.is-first, .bc-exec__body.is-first { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }

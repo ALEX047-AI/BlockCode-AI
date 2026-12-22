@@ -81,13 +81,14 @@ export const ru = {
     },
   },
   studio: {
-    hub: 'Hub',
+    hub: 'Проекты',
     blocks: 'Блоки',
     code: 'Код',
     map: 'Карта',
-    exec: 'Исполнение',
+    exec: 'Запуск',
     agents: 'Агенты',
     app: 'Приложение',
+    more: 'Ещё',
   },
   workspace: {
     notFound: 'Проект не найден',

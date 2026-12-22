@@ -51,11 +51,11 @@ export const codeRu = {
     },
   },
   outline: {
-    title: 'Outline', noFile: 'Откройте файл Python', notPython: 'Outline строится для файлов Python',
+    title: 'Структура', noFile: 'Откройте файл Python', notPython: 'Структура строится для файлов Python',
     notAnalyzed: 'Файл ещё не проанализирован', failed: 'Не удалось получить outline', empty: 'Нет функций и классов',
   },
   history: {
-    title: 'История файла', noFile: 'Откройте файл', failed: 'Не удалось загрузить историю', empty: 'Снимков пока нет',
+    title: 'История', noFile: 'Откройте файл', failed: 'Не удалось загрузить историю', empty: 'Снимков пока нет',
     emptyDesc: 'Снимок предыдущей версии создаётся при каждом сохранении.',
     source: { code: 'правка в коде', blocks: 'из блоков', ai: 'AI changeset', app_builder: 'App Builder', mobile: 'мобильная версия', restore: 'восстановление', other: 'изменение' },
     dialogTitle: 'История: {{path}}', dialogDesc: 'Снимок от {{at}} ({{source}}) слева, текущий текст справа.',
@@ -143,7 +143,7 @@ export const codeEn: typeof codeRu = {
     notAnalyzed: 'The file is not analyzed yet', failed: 'Could not load the outline', empty: 'No functions or classes',
   },
   history: {
-    title: 'File history', noFile: 'Open a file', failed: 'Could not load the history', empty: 'No snapshots yet',
+    title: 'History', noFile: 'Open a file', failed: 'Could not load the history', empty: 'No snapshots yet',
     emptyDesc: 'A snapshot of the previous version is created on every save.',
     source: { code: 'code edit', blocks: 'from blocks', ai: 'AI changeset', app_builder: 'App Builder', mobile: 'mobile', restore: 'restore', other: 'change' },
     dialogTitle: 'History: {{path}}', dialogDesc: 'Snapshot from {{at}} ({{source}}) on the left, current text on the right.',

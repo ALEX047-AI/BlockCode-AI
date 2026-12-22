@@ -95,7 +95,8 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
   const canvasApi = useRef<GraphCanvasApi | null>(null);
   const highlight = useRevealHighlight();
   const globalSel = useSelection();
-  const [showFilters, setShowFilters] = useState(true);
+  // Фильтры и раскладка — по кнопке «Настроить вид»; по умолчанию вся ширина отдана карте.
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => s.setPid(pid), [pid]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -238,7 +239,6 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
   const stale = Object.entries(graphQ.data?.stale ?? {});
   const layout = layoutState.layout;
   const v = view!;
-  const engineLabel = layout ? tr(`arch.layout.${layout.engine}`) : '';
   const flashId = highlight?.projection === 'map' ? highlight.entityId : null;
 
   const legendEdges = (['confirmed', 'heuristic', 'aiInferred', 'dynamic', 'focus', 'bundle'] as const).map((variant) => ({ variant, label: tr(`arch.edgeVariant.${variant}`) }));
@@ -247,36 +247,29 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
     <div className="bc-arch">
       {/* -------------------------------------------- панель режимов */}
       <div className="bc-arch__bar" role="toolbar" aria-label={tr('arch.modes.label')}>
-        <div className="bc-arch__modes" role="tablist" aria-label={tr('arch.modes.label')}>
-          {MAP_MODES.map((m) => (
-            <button key={m} type="button" role="tab" aria-selected={s.mode === m} className={`bc-arch__mode${s.mode === m ? ' is-on' : ''}`} onClick={() => s.setMode(m as MapMode)}>
-              {tr(`arch.modes.${m}`)}
-            </button>
-          ))}
+        <div style={{ width: 210 }}>
+          <Select
+            aria-label={tr('arch.modes.label')}
+            value={s.mode}
+            onChange={(m) => s.setMode(m as MapMode)}
+            options={MAP_MODES.map((m) => ({ value: m, label: tr(`arch.modes.${m}`) }))}
+          />
         </div>
+        <div className="bc-arch__search">
+            <Input size="sm" search sans placeholder={tr('arch.search.placeholder')} aria-label={tr('arch.search.label')} value={s.query} onChange={(e) => s.setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && v.matches[0]) {
+                  selectNode(v.matches[0]);
+                  canvasApi.current?.centerOn(v.matches[0]);
+                }
+              }}
+            />
+        </div>
+        {s.query && <span className="bc-faint bc-arch__hint">{v.matches.length ? tr('arch.search.matches', { count: v.matches.length }) : tr('arch.search.none')}</span>}
         <div className="bc-arch__spacer" />
         <Button size="sm" variant="ghost" icon={SlidersHorizontal} pressed={showFilters} onClick={() => setShowFilters((v) => !v)}>
           {tr('arch.filters.title')}
         </Button>
-        <div style={{ width: 150 }}>
-          <Select
-            aria-label={tr('arch.layout.label')}
-            value={s.direction}
-            onChange={(d) => s.setDirection(d)}
-            options={[
-              { value: 'RIGHT', label: `${tr('arch.layout.label')}: ${tr('arch.layout.right')}` },
-              { value: 'DOWN', label: `${tr('arch.layout.label')}: ${tr('arch.layout.down')}` },
-            ]}
-          />
-        </div>
-        <div style={{ width: 150 }}>
-          <Select
-            aria-label={tr('arch.group.label')}
-            value={s.groupBy}
-            onChange={(g) => s.setGroupBy(g as GroupBy)}
-            options={(['package', 'file', 'none'] as const).map((g) => ({ value: g, label: `${tr('arch.group.label')}: ${tr(`arch.group.${g}`)}` }))}
-          />
-        </div>
         <Button ref={exportMenu.ref as RefObject<HTMLButtonElement>} size="sm" icon={Download} onClick={exportMenu.toggle} aria-haspopup="menu" aria-expanded={exportMenu.open}>
           {tr('arch.export.label')}
         </Button>
@@ -300,15 +293,26 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
       <div className={`bc-arch__body${showFilters ? '' : ' no-side'}`}>
         {/* ------------------------------------------------ фильтры */}
         {showFilters && <aside className="bc-arch__side" aria-label={tr('arch.filters.title')}>
-          <Input size="sm" search sans placeholder={tr('arch.search.placeholder')} aria-label={tr('arch.search.label')} value={s.query} onChange={(e) => s.setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && v.matches[0]) {
-                selectNode(v.matches[0]);
-                canvasApi.current?.centerOn(v.matches[0]);
-              }
-            }}
+          <div className="bc-label">{tr('arch.layout.label')}</div>
+          <div className="bc-arch__frow">
+            <Select
+            aria-label={tr('arch.layout.label')}
+            value={s.direction}
+            onChange={(d) => s.setDirection(d)}
+            options={[
+              { value: 'RIGHT', label: `${tr('arch.layout.label')}: ${tr('arch.layout.right')}` },
+              { value: 'DOWN', label: `${tr('arch.layout.label')}: ${tr('arch.layout.down')}` },
+            ]}
           />
-          {s.query && <div className="bc-faint bc-arch__hint">{v.matches.length ? tr('arch.search.matches', { count: v.matches.length }) : tr('arch.search.none')}</div>}
+          </div>
+          <div className="bc-arch__frow">
+            <Select
+            aria-label={tr('arch.group.label')}
+            value={s.groupBy}
+            onChange={(g) => s.setGroupBy(g as GroupBy)}
+            options={(['package', 'file', 'none'] as const).map((g) => ({ value: g, label: `${tr('arch.group.label')}: ${tr(`arch.group.${g}`)}` }))}
+          />
+          </div>
 
           <div className="bc-label">{tr('arch.filters.nodes')}</div>
           {ALL_NODE_KINDS.filter((k) => (counts?.nodes[k] ?? 0) > 0 || s.hiddenNodeKinds.includes(k)).map((k) => (
@@ -446,7 +450,7 @@ export default function ArchitectureStudio({ pid }: StudioProps) {
               ) : layoutState.error ? (
                 <span className="bc-err-text">{tr('arch.layout.failed')}: {layoutState.error}</span>
               ) : (
-                <span>{engineLabel}{layout ? ` · ${layout.ms} ms` : ''}</span>
+                null
               )}
               <span>{tr('arch.stats', { nodes: v.model.nodes.length, edges: v.model.edges.length })}</span>
               {v.cycles.length > 0 && <Chip dot="err">{tr('arch.cycles', { count: v.cycles.length })}</Chip>}

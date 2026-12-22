@@ -78,13 +78,14 @@ export const en = {
     },
   },
   studio: {
-    hub: 'Hub',
+    hub: 'Projects',
     blocks: 'Blocks',
     code: 'Code',
     map: 'Map',
-    exec: 'Execution',
+    exec: 'Run',
     agents: 'Agents',
     app: 'App',
+    more: 'More',
   },
   workspace: {
     notFound: 'Project not found',

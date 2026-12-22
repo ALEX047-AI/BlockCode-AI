@@ -83,7 +83,7 @@ export function RunStatusLine({ run }: { run: RunState }) {
 
 /* ------------------------------------------------------ RunControls */
 
-export function RunControls({ pid }: { pid: string }) {
+export function RunControls({ pid, hideRun = false }: { pid: string; hideRun?: boolean }) {
   const { t: tr } = useTranslation();
   const project = useProject(pid);
   const files = useFiles(pid);
@@ -122,13 +122,13 @@ export function RunControls({ pid }: { pid: string }) {
           />
         </div>
         <Button size="sm" variant={showStdin || s.stdin ? 'secondary' : 'ghost'} onClick={() => setShowStdin((v) => !v)} pressed={showStdin}>
-          stdin{s.stdin ? ` · ${s.stdin.split('\n').length}` : ''}
+          {tr('exec.controls.input')}{s.stdin ? ` · ${s.stdin.split('\n').length}` : ''}
         </Button>
         {running ? (
           <Button size="sm" variant="danger" icon={Square} onClick={() => void cancelRun()} data-testid="run-cancel">
             {tr('exec.controls.cancel')}
           </Button>
-        ) : (
+        ) : hideRun ? null : (
           <Button size="sm" variant="primary" icon={Play} onClick={run} data-testid="run-start">
             {tr('exec.controls.run')}
           </Button>

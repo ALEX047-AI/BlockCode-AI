@@ -4,7 +4,6 @@
  * не перерисовывала интерфейс на каждое событие.
  * Здесь же — публикация активной строки для Code Studio / Block Studio ('exec:line' и bc:exec-line).
  */
-import { useUiStore } from '../../state/ui';
 import './i18n';
 import type { QueryClient } from '@tanstack/react-query';
 import { api } from '../../api/api';
@@ -129,9 +128,6 @@ export function isRunning(): boolean {
 }
 
 export async function startRun(pid: string, opts: StartOptions): Promise<void> {
-  // Консоль (нижняя панель «Запуска») открывается при запуске, если пользователь её явно не закрывал.
-  const ui = useUiStore.getState();
-  if (ui.collapsed.exec?.bottom === undefined) ui.setCollapsed('exec', 'bottom', false);
   const store = useExecStore.getState();
   if (isRunning()) {
     toast.info(tx('exec.controls.busy'));

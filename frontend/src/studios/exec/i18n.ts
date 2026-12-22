@@ -9,9 +9,10 @@ export const execRu = {
   mode: { label: 'Режим запуска', live: 'Живое исполнение', recorded: 'Записанная трасса', liveHint: 'События приходят по мере исполнения (SSE); шага назад нет', recordedHint: 'Запуск целиком, затем воспроизведение записи: шаги назад/вперёд, переход к ошибке' },
   badge: { live: 'LIVE', recorded: 'ЗАПИСЬ', version: 'версия', liveTitle: 'Живое исполнение: данные приходят в реальном времени', recordedTitle: 'Записанная трасса: только чтение', versionTitle: 'Трасса записана на другой версии кода — строки сопоставлены через UPG' },
   controls: {
+    input: 'Ввод',
     entry: 'Файл запуска',
     entryDefault: '{{entry}} (из настроек проекта)',
-    stdin: 'Ввод (stdin), по строке на input()',
+    stdin: 'Ввод для программы: по строке на каждый input()',
     stdinPlaceholder: 'каждая строка — один вызов input()',
     run: 'Запустить',
     running: 'Выполняется…',
@@ -121,9 +122,10 @@ export const execEn: typeof execRu = {
   mode: { label: 'Run mode', live: 'Live execution', recorded: 'Recorded trace', liveHint: 'Events arrive as the program runs (SSE); no stepping back', recordedHint: 'Run to completion, then replay the record: step back/forward, jump to error' },
   badge: { live: 'LIVE', recorded: 'RECORD', version: 'version', liveTitle: 'Live execution: data arrives in real time', recordedTitle: 'Recorded trace: read only', versionTitle: 'The trace was recorded on another code version — lines are mapped via UPG' },
   controls: {
+    input: 'Input',
     entry: 'Entry file',
     entryDefault: '{{entry}} (from project settings)',
-    stdin: 'Input (stdin), one line per input()',
+    stdin: 'Program input: one line per input()',
     stdinPlaceholder: 'each line is one input() call',
     run: 'Run',
     running: 'Running…',

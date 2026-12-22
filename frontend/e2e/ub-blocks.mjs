@@ -140,5 +140,5 @@ try {
   console.log('Итог: универсальные блоки работают в браузере');
 } finally {
   await browser.close();
-  await api('DELETE', `/projects/${pid}`).catch(() => {});
+  await api('DELETE', `/projects/${pid}?confirm=${pid}`).catch(() => {});
 }

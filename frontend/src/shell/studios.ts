@@ -10,16 +10,18 @@ export interface StudioMeta {
   icon: LucideIcon;
   /** Alt+N (для Hub — нет). */
   hotkey: number | null;
+  /** Основной раздел (виден в шапке); остальные — в меню «Ещё». */
+  primary: boolean;
 }
 
 export const STUDIOS: readonly StudioMeta[] = [
-  { id: 'hub', labelKey: 'studio.hub', icon: House, hotkey: null },
-  { id: 'blocks', labelKey: 'studio.blocks', icon: Blocks, hotkey: 1 },
-  { id: 'code', labelKey: 'studio.code', icon: Code, hotkey: 2 },
-  { id: 'map', labelKey: 'studio.map', icon: MapIcon, hotkey: 3 },
-  { id: 'exec', labelKey: 'studio.exec', icon: Activity, hotkey: 4 },
-  { id: 'agents', labelKey: 'studio.agents', icon: Bot, hotkey: 5 },
-  { id: 'app', labelKey: 'studio.app', icon: AppWindow, hotkey: 6 },
+  { id: 'hub', primary: false, labelKey: 'studio.hub', icon: House, hotkey: null },
+  { id: 'blocks', primary: true, labelKey: 'studio.blocks', icon: Blocks, hotkey: 1 },
+  { id: 'code', primary: true, labelKey: 'studio.code', icon: Code, hotkey: 2 },
+  { id: 'map', primary: true, labelKey: 'studio.map', icon: MapIcon, hotkey: 3 },
+  { id: 'exec', primary: true, labelKey: 'studio.exec', icon: Activity, hotkey: 4 },
+  { id: 'agents', primary: false, labelKey: 'studio.agents', icon: Bot, hotkey: 5 },
+  { id: 'app', primary: false, labelKey: 'studio.app', icon: AppWindow, hotkey: 6 },
 ];
 
 export function studioMeta(id: StudioId): StudioMeta {

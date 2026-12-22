@@ -9,13 +9,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { Columns2, History, PanelLeftClose, Save, Search, WandSparkles } from 'lucide-react';
-import { Button, IconButton } from '../../ds';
+import { IconButton } from '../../ds';
 import type { StudioProps } from '../../shell/StudioWorkspace';
 import { qk, useFiles, useProject } from '../../api/hooks';
 import { useProjectStore } from '../../state/project';
 import { useCommand } from '../../shell/commands';
 import { useRevealTarget, findNode, useProjectGraph } from '../../upg';
-import { ensureMonaco, languageOf } from '../../editor/monaco';
+import { ensureMonaco } from '../../editor/monaco';
 import { getModel, getSaved, disposeProjectModels } from '../../editor/models';
 import { dirtyPaths, reconcileModels } from '../../editor/unsaved';
 import { api } from '../../api/api';
@@ -281,7 +281,6 @@ export default function CodeStudio({ pid }: StudioProps) {
   }
 
   /* --------------------------------------------------------- статус */
-  const lang = activeFile ? languageOf(activeFile) : null;
   const symbol = useMemo(() => (activeFile && cursorLine ? enclosingNode(graph, activeFile, cursorLine) : null), [graph, activeFile, cursorLine]);
   const crumbs = activeFile ? activeFile.split('/') : [];
 
@@ -323,16 +322,12 @@ export default function CodeStudio({ pid }: StudioProps) {
         <EditorPane pid={pid} group="A" onRequestClose={requestClose} />
         {split && <EditorPane pid={pid} group="B" onRequestClose={requestClose} />}
       </div>
-      <div className="bc-code-status" role="status">
-        <span title={t('bcCode:status.lspTitle')}>
-          {lang === 'python' ? t('bcCode:status.python') : lang ? t('bcCode:status.lang', { lang }) : ''}
-        </span>
-        {lang === 'python' && <span className="bc-faint" title={t('bcCode:status.formatNote')}>{t('bcCode:status.formatNote')}</span>}
-        {split && <span className="bc-faint">{t('bcCode:status.focus', { group: focused === 'A' ? 1 : 2, file: (focused === 'A' ? activeFile : groupB.active) ?? '—' })}</span>}
-        <span style={{ flex: 1 }} />
-        {activeFile && getSaved(pid, activeFile) && <span className="bc-faint bc-mono">{getSaved(pid, activeFile)?.version}</span>}
-        <Button size="sm" variant="ghost" onClick={() => void analyzeNow(pid, qc)}>{t('bcCode:cmd.analyze')}</Button>
-      </div>
+      {/* Служебные подробности (анализатор, форматирование, хеш версии) не показываются; при разделении — какая группа активна. */}
+      {split && (
+        <div className="bc-code-status" role="status">
+          <span className="bc-faint">{t('bcCode:status.focus', { group: focused === 'A' ? 1 : 2, file: (focused === 'A' ? activeFile : groupB.active) ?? '—' })}</span>
+        </div>
+      )}
       <ConflictDialog pid={pid} />
       <HistoryDialog pid={pid} />
       <PeekCard pid={pid} />

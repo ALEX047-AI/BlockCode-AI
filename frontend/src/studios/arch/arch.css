@@ -132,3 +132,7 @@
 
 .bc-codeframe__plain { margin: 0; padding: 0 8px; font: var(--type-codeSm-size)/18px var(--font-mono); color: var(--fg); overflow: hidden; }
 .bc-codeframe__ln { display: inline-block; width: 28px; color: var(--gut); text-align: right; margin-right: 10px; user-select: none; }
+
+/* Поиск по карте — в панели инструментов (фильтры скрыты по умолчанию). */
+.bc-arch__search { width: 240px; }
+.bc-arch__bar .bc-arch__hint { font-size: var(--type-small-size); white-space: nowrap; }

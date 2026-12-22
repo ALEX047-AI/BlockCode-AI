@@ -140,16 +140,19 @@ export default function ExecutionStudio({ pid }: StudioProps) {
   const entry = useExecStore((s) => s.entry) ?? project.data?.settings?.execution?.entry ?? 'main.py';
   const errorLine = run.error && ev && ev.file === run.error.file && (cursor === errorIndex(run.events)) ? (fileChanged ? currentLine : run.error.line) : null;
 
+  // До первого запуска — одно пустое состояние с кнопкой запуска, без пустых боковых колонок.
+  const firstRun = run.phase === 'idle' && !hasRuns;
+
   return (
     <div className="bc-exec" data-testid="exec-studio">
       <div className="bc-exec__bar">
-        <RunControls pid={pid} />
-        <div className="bc-exec__state">
+        <RunControls pid={pid} hideRun={firstRun} />
+        {!firstRun && <div className="bc-exec__state">
           <RunBadge run={run} />
           <VersionBadge files={changed} />
           <RunStatusLine run={run} />
           <ExportButton pid={pid} />
-        </div>
+        </div>}
       </div>
       {!live && run.events.length > 0 && <Timeline />}
       {run.phase === 'failed' && (
@@ -159,8 +162,8 @@ export default function ExecutionStudio({ pid }: StudioProps) {
           </Banner>
         </div>
       )}
-      <div className="bc-exec__body">
-        <aside className="bc-exec__left">
+      <div className={`bc-exec__body${firstRun ? ' is-first' : ''}`}>
+        {!firstRun && <aside className="bc-exec__left">
           <div className="bc-label bc-exec-h">{tr('exec.history.title')}</div>
           <div className="bc-exec__history">
             <RunHistory pid={pid} />
@@ -170,7 +173,7 @@ export default function ExecutionStudio({ pid }: StudioProps) {
             {live && <span className="bc-exec-live-dot"> ● </span>}
           </div>
           <EventList />
-        </aside>
+        </aside>}
         <section className="bc-exec__center">
           {run.phase === 'idle' ? (
             <EmptyState
@@ -202,7 +205,7 @@ export default function ExecutionStudio({ pid }: StudioProps) {
             </>
           )}
         </section>
-        <aside className="bc-exec__right">
+        {!firstRun && <aside className="bc-exec__right">
           <section>
             <div className="bc-label bc-exec-h">{tr('exec.vars.title')}</div>
             <VarsTable />
@@ -215,7 +218,7 @@ export default function ExecutionStudio({ pid }: StudioProps) {
             <div className="bc-label bc-exec-h">{tr('exec.inspector.title')}</div>
             <EventInspector pid={pid} currentLine={currentLine} />
           </section>
-        </aside>
+        </aside>}
       </div>
     </div>
   );
