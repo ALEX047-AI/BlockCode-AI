@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router-dom';
 import {
   Background,
   BackgroundVariant,
@@ -173,11 +174,22 @@ function AgentStudioInner({ pid }: StudioProps) {
     [pid],
   );
 
-  // Открыть первый workflow после загрузки списка.
+  // Открыть workflow из адреса (?w=, например схему, собранную из блоков), иначе первый после загрузки списка.
+  const [params, setParams] = useSearchParams();
+  const wanted = params.get('w');
   useEffect(() => {
     const st = useAgents.getState();
-    if (st.pid === pid && !st.activeId && listQ.data?.length) openWorkflow(listQ.data[0]);
-  }, [listQ.data, pid, openWorkflow]);
+    if (st.pid !== pid || !listQ.data?.length) return;
+    const fromUrl = wanted ? listQ.data.find((w) => w.id === wanted) : undefined;
+    if (fromUrl) {
+      if (st.activeId !== fromUrl.id) openWorkflow(fromUrl);
+      const next = new URLSearchParams(params);
+      next.delete('w');
+      setParams(next, { replace: true });
+      return;
+    }
+    if (!st.activeId) openWorkflow(listQ.data[0]);
+  }, [listQ.data, pid, openWorkflow, wanted, params, setParams]);
 
   /* ------------------------------------------------------ валидация */
   useEffect(() => {

@@ -8,7 +8,7 @@ import { Search } from 'lucide-react';
 import { snippetsFor, expandSnippet, type Snippet } from '../../ub/snippets';
 import { DND_SNIPPET } from '../../ub/editor/BlockEditor';
 import { tokenize } from '../../ub/highlight';
-import { CustomPalette } from './CustomBlocks';
+import { AiPalette, CustomPalette } from './CustomBlocks';
 
 export interface PaletteProps {
   lang: string;
@@ -72,6 +72,7 @@ export function Palette({ lang, indentUnit, onInsert, onInsertCode }: PalettePro
             </button>
           );
         })}
+        <AiPalette lang={lang} needle={q.trim().toLowerCase()} onInsert={onInsertCode} />
         <CustomPalette lang={lang} needle={q.trim().toLowerCase()} onInsert={onInsertCode} />
       </div>
     </aside>

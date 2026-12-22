@@ -6,9 +6,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  ChevronsDownUp, ChevronsUpDown, Code2, PanelLeftClose, PanelLeftOpen, Redo2, Save, Undo2, Blocks as BlocksIcon,
+  Bot, ChevronsDownUp, ChevronsUpDown, Code2, PanelLeftClose, PanelLeftOpen, Redo2, Save, Undo2, Blocks as BlocksIcon,
 } from 'lucide-react';
 import { Banner, Button, ContextMenu, EmptyState, IconButton, SegmentedControl, Select, SkeletonRows, useContextMenu, type MenuEntry } from '../../ds';
 import type { StudioProps } from '../../shell/StudioWorkspace';
@@ -31,6 +31,10 @@ import { useUbStudio, type UbView } from './store';
 import { Palette } from './Palette';
 import { MakeBlockDialog } from './CustomBlocks';
 import { useCustomBlocks } from '../../ub/customStore';
+import { AI_PACK } from '../../ub/packs/ai';
+import { agentSchemeFromDoc, hasAgentScheme } from '../../ub/packs/agentScheme';
+import { wfApi } from '../agents/api';
+import { toast } from '../../state/notifications';
 import { CodePane } from './CodePane';
 import './studio.css';
 
@@ -69,7 +73,9 @@ export default function UbStudio({ pid }: StudioProps) {
     setPath(preferred ?? codeFiles.find((p) => /(^|\/)main\.\w+$/.test(p)) ?? codeFiles[0] ?? null);
   }, [files.data, codeFiles, path, activeFile, setPath, fromUrl]);
 
-  const customDefs = useCustomBlocks((st) => st.defs);
+  const navigate = useNavigate();
+  const userDefs = useCustomBlocks((st) => st.defs);
+  const customDefs = useMemo(() => [...AI_PACK, ...userDefs], [userDefs]);
   const ub = useUbDocument(pid, path, customDefs);
   const doc = ub.doc;
 
@@ -323,6 +329,24 @@ export default function UbStudio({ pid }: StudioProps) {
         </Button>
         <SegmentedControl<UbView> label={t('bcUb:studio.view')} value={view} options={viewOptions} onChange={setView} />
         <span className="ubs-grow" />
+        {doc && path && hasAgentScheme(doc) && (
+          <Button
+            size="sm"
+            icon={Bot}
+            data-testid="ub-agent-scheme"
+            onClick={async () => {
+              try {
+                const wf = await wfApi.importJson(pid, agentSchemeFromDoc(doc, path));
+                await qc.invalidateQueries({ queryKey: ['agents', pid, 'workflows'] });
+                navigate(`/p/${encodeURIComponent(pid)}/agents?w=${encodeURIComponent(wf.id)}`);
+              } catch (e) {
+                toast.err(t('bcUb:ai.schemeFailed'), { message: e instanceof Error ? e.message : String(e) });
+              }
+            }}
+          >
+            {t('bcUb:ai.toScheme')}
+          </Button>
+        )}
         {stats && (
           <span className="ubs-stats">
             {t('bcUb:studio.stats', { blocks: stats.blocks, lines: stats.lines })}

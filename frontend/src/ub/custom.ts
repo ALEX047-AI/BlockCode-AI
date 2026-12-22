@@ -18,6 +18,8 @@ export interface CustomBlockDef {
   /** Код с местами подстановки `{{имя}}`. */
   template: string;
   description?: string;
+  /** Значения полей при вставке из палитры (по умолчанию — имена полей). */
+  defaults?: Record<string, string>;
 }
 
 export interface BlockPack {
@@ -36,6 +38,11 @@ export function placeholders(template: string): string[] {
   return out;
 }
 
+/** Код для вставки из палитры: поля заполнены значениями по умолчанию или своими именами. */
+export function insertCode(def: CustomBlockDef): string {
+  return fillTemplate(def.template, Object.fromEntries(placeholders(def.template).map((n) => [n, def.defaults?.[n] ?? n])));
+}
+
 /** Код по шаблону и значениям. */
 export function fillTemplate(template: string, values: Record<string, string>): string {
   return template.replace(PLACEHOLDER, (_, name: string) => values[name] ?? '');
@@ -51,7 +58,12 @@ export function templateRegex(template: string): RegExp {
   const names: string[] = [];
   let re = '';
   let last = 0;
-  const lit = (s: string) => s.split(/(\s+)/).map((p) => (/^\s+$/.test(p) ? '\\s*' : escape(p))).join('');
+  // Пробел между двумя словами обязателен (`import x`), остальные пробелы — любые, в том числе отсутствующие.
+  const lit = (s: string) =>
+    s
+      .split(/(\s+)/)
+      .map((p, i, all) => (/^\s+$/.test(p) ? (/\w$/u.test(all[i - 1] ?? '') && /^\w/u.test(all[i + 1] ?? '') ? '\\s+' : '\\s*') : escape(p)))
+      .join('');
   for (const m of template.trim().matchAll(PLACEHOLDER)) {
     re += lit(template.trim().slice(last, m.index));
     const i = names.indexOf(m[1]);
@@ -75,23 +87,37 @@ export interface CompiledDef {
   names: string[];
 }
 
-/** Подготовить шаблоны языка: число инструкций определяется разбором самого шаблона. */
+type Compiled = Omit<CompiledDef, 'def'>;
+const compiledCache = new Map<string, Promise<Compiled | null>>();
+
+async function compileOne(template: string, spec: NonNullable<ReturnType<typeof langById>>): Promise<Compiled | null> {
+  const names = placeholders(template);
+  // Места подстановки заменяются простыми именами, чтобы шаблон разобрался как код.
+  const probe = fillTemplate(template, Object.fromEntries(names.map((n, i) => [n, `bc_p${i}`])));
+  try {
+    const doc = await fromCode(probe, spec);
+    const size = doc.root.blocks.length;
+    return size > 0 ? { size, re: templateRegex(template), names } : null;
+  } catch {
+    return null; // шаблон не разбирается — пропускается
+  }
+}
+
+/** Подготовить шаблоны языка: число инструкций определяется разбором самого шаблона (результат кэшируется). */
 export async function compileDefs(defs: CustomBlockDef[], lang: string): Promise<CompiledDef[]> {
   const spec = langById(lang);
   if (!spec) return [];
   const out: CompiledDef[] = [];
   for (const def of defs) {
     if (def.lang !== lang || !def.template.trim()) continue;
-    const names = placeholders(def.template);
-    // Места подстановки заменяются простыми именами, чтобы шаблон разобрался как код.
-    const probe = fillTemplate(def.template, Object.fromEntries(names.map((n, i) => [n, `bc_p${i}`])));
-    try {
-      const doc = await fromCode(probe, spec);
-      const size = doc.root.blocks.length;
-      if (size > 0) out.push({ def, size, re: templateRegex(def.template), names });
-    } catch {
-      /* шаблон не разбирается — пропускается */
+    const key = `${lang}\u0000${def.template}`;
+    let p = compiledCache.get(key);
+    if (!p) {
+      p = compileOne(def.template, spec);
+      compiledCache.set(key, p);
     }
+    const c = await p;
+    if (c) out.push({ ...c, def });
   }
   // Сначала длинные шаблоны: они точнее.
   return out.sort((a, b) => b.size - a.size);
@@ -100,7 +126,7 @@ export async function compileDefs(defs: CustomBlockDef[], lang: string): Promise
 /** Сопоставить текст с шаблоном; значения — по именам мест подстановки. */
 export function matchTemplate(c: CompiledDef, text: string): Record<string, string> | null {
   const m = c.re.exec(text);
-  if (!m?.groups) return null;
+  if (!m) return null;
   const values: Record<string, string> = {};
   c.names.forEach((n, i) => {
     values[n] = m.groups?.[`p${i}`] ?? '';

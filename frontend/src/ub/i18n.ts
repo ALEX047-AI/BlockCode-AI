@@ -47,6 +47,11 @@ export const ubRu = {
     imported_one: 'Загружен {{count}} блок', imported_few: 'Загружено {{count}} блока', imported_many: 'Загружено {{count}} блоков', imported_other: 'Загружено {{count}} блока',
     importFailed: 'Файл не похож на набор блоков BlockCode',
   },
+  ai: {
+    title: 'ИИ и агенты', toScheme: 'Собрать схему агента', schemeFailed: 'Не удалось создать схему агента',
+    note: 'Код моделей запускается в вашем окружении (нужны scikit-learn, PyTorch). Блоки «agent.…» — описание агента: кнопка «Собрать схему агента» переносит его в Agent Studio.',
+    groups: { data: 'Данные', model: 'Модели', train: 'Обучение', eval: 'Оценка', llm: 'Языковые модели', agent: 'Схема агента' },
+  },
   menu: {
     label: 'Действия с блоком', edit: 'Править текст', duplicate: 'Копия', delete: 'Удалить', moveUp: 'Выше', moveDown: 'Ниже',
     indent: 'Вложить в блок выше', outdent: 'Вынести из блока', showCode: 'Показать в коде', showMap: 'Показать на карте', explain: 'Объяснить (AI)', makeBlock: 'Сделать блоком…',
@@ -94,6 +99,11 @@ export const ubEn: typeof ubRu = {
     save: 'Create block', cancel: 'Cancel', remove: 'Delete custom block', export: 'Save the set to a file', import: 'Load a set from a file',
     imported_one: '{{count}} block loaded', imported_few: '{{count}} blocks loaded', imported_many: '{{count}} blocks loaded', imported_other: '{{count}} blocks loaded',
     importFailed: 'The file is not a BlockCode block set',
+  },
+  ai: {
+    title: 'AI and agents', toScheme: 'Build agent scheme', schemeFailed: 'Could not create the agent scheme',
+    note: 'Model code runs in your environment (scikit-learn, PyTorch required). “agent.…” blocks describe an agent: “Build agent scheme” moves it to Agent Studio.',
+    groups: { data: 'Data', model: 'Models', train: 'Training', eval: 'Evaluation', llm: 'Language models', agent: 'Agent scheme' },
   },
   menu: {
     label: 'Block actions', edit: 'Edit text', duplicate: 'Duplicate', delete: 'Delete', moveUp: 'Move up', moveDown: 'Move down',

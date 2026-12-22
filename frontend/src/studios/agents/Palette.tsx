@@ -4,7 +4,7 @@ import { FilePlus, FileUp, Sparkles, Trash2, Workflow as WorkflowIcon } from 'lu
 import { Button, EmptyState, IconButton, Input, SkeletonRows } from '../../ds';
 import type { NodeTypeSpec, Workflow } from './types';
 import { PALETTE_GROUPS, categoryColor } from './model';
-import { useAT } from './i18n';
+import { typeLabel, useAT } from './i18n';
 
 export const DND_MIME = 'application/x-bc-node-type';
 
@@ -32,7 +32,7 @@ export function NodePalette({
     items: g.types
       .map((t) => byType[t])
       .filter((s): s is NodeTypeSpec => !!s)
-      .filter((s) => !query || s.type.toLowerCase().includes(query) || s.title.toLowerCase().includes(query)),
+      .filter((s) => !query || s.type.toLowerCase().includes(query) || s.title.toLowerCase().includes(query) || typeLabel(at, s.type).toLowerCase().includes(query)),
   }));
   // Типы, которых нет в группах (на случай расширения backend), — в конец «Логики».
   const known = new Set(PALETTE_GROUPS.flatMap((g) => g.types));
@@ -69,7 +69,7 @@ export function NodePalette({
                 data-testid={`ag-palette-${s.type}`}
               >
                 <span className="ag-palette__swatch" style={{ background: categoryColor(s.category) }} />
-                <span className="ag-palette__name">{s.type}</span>
+                <span className="ag-palette__name">{typeLabel(at, s.type)}</span>
                 {s.requires.includes('llm') && !aiReady && <span className="ag-palette__req ag-tone--warn">{at('palette.needsAi')}</span>}
               </button>
             ))}

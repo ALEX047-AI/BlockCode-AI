@@ -39,6 +39,8 @@ const put = async (file, content) => {
 };
 await put('main.py', PY);
 await put('app.js', JS);
+await put('train_iris.py', readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', 'train_iris.py'), 'utf8'));
+await put('agent.py', 'agent = Agent("Справка")\nagent.prompt("Ответь кратко: {{input}}")\nagent.transform("trim")\nagent.output("answer")\n');
 await put('log.py', 'a = 1\nprint("[INFO]", a)\nif a:\n    print("[INFO]",  "готово")\n');
 // Языки первой волны: реальные программы из тестов ядра.
 const WAVE1 = [['shapes.ts', 'shapes.ts.txt'], ['geometry.cpp', 'geometry.cpp'], ['Library.java', 'Library.java'], ['Inventory.cs', 'Inventory.cs'], ['server.go', 'server.go']];
@@ -157,6 +159,22 @@ try {
     await waitCode('print("[INFO]", a + 1)');
     await page.getByTestId('ub-custom-Журнал').waitFor();
     await page.screenshot({ path: shot('ub-05-custom') });
+  });
+
+  await step('ИИ и агенты: скрипт обучения узнаётся блоками набора, схема агента уходит в Agent Studio', async () => {
+    await page.goto(`${BASE}/p/${pid}/blocks?f=train_iris.py`);
+    await page.getByTestId('ub-ai-pack').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block[data-ub-kind="custom"]').nth(12).waitFor({ timeout: 20_000 });
+    expect((await page.locator('.ub-block.is-error').count()) === 0, 'ошибок разбора нет');
+    await page.screenshot({ path: shot('ub-06-ai') });
+    await page.goto(`${BASE}/p/${pid}/blocks?f=agent.py`);
+    await page.getByTestId('ub-agent-scheme').click({ timeout: 20_000 });
+    await page.waitForURL(/\/agents/, { timeout: 10_000 });
+    await page.getByTestId('ag-node-n3').waitFor({ timeout: 15_000 });
+    const types = await page.locator('.ag-node__title').allInnerTexts();
+    expect(types.join('|') === 'Запуск|Подсказка модели|Преобразование|Результат', `узлы: ${types.join('|')}`);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: shot('ub-07-agent-scheme') });
   });
 
   await step('TypeScript, C++, Java, C#, Go: файлы открываются блоками без ошибок разбора', async () => {

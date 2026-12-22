@@ -8,7 +8,7 @@ import type { AiProfile } from '../../api/types';
 import { openAiConnectionManager } from '../../shell/events';
 import type { AiAvailability, Issue, JsonSchema, NodeState, NodeTypeSpec, Port, WfNode, Workflow } from './types';
 import { NODE_TONE, unavailableRequirement, type SpecMap } from './model';
-import { useAT } from './i18n';
+import { typeLabel, useAT } from './i18n';
 
 /* -------------------------------------------------------------- JSON-поле */
 
@@ -223,7 +223,7 @@ export function NodeInspector({
   return (
     <div className="ag-inspector ag-stack" data-testid="ag-inspector">
       <div className="ag-inspector__head">
-        <span className="ag-node__type">{node.type}</span>
+        <span className="ag-node__type" title={node.type}>{typeLabel(at, node.type)}</span>
         {state && (
           <StatusDot status={NODE_TONE[state.status]}>{at(`status.${state.status}`)}</StatusDot>
         )}

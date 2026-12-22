@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import type { Issue, NodeStatus, NodeTypeSpec, Port, WfNode } from './types';
 import { NODE_GLYPH, NODE_TONE, categoryColor, nodeSummary } from './model';
-import { useAT } from './i18n';
+import { typeLabel, useAT } from './i18n';
 
 export interface AgentNodeData extends Record<string, unknown> {
   node: WfNode;
@@ -45,7 +45,7 @@ function AgentNodeImpl({ data, selected }: NodeProps<AgentFlowNode>) {
     <div className={cls} data-testid={`ag-node-${node.id}`} data-status={status ?? ''} data-type={node.type}>
       <div className="ag-node__strip" style={{ background: categoryColor(spec?.category ?? '') }} />
       <div className="ag-node__head">
-        <span className="ag-node__type">{node.type}</span>
+        <span className="ag-node__type" title={node.type}>{node.title ? typeLabel(at, node.type) : ''}</span>
         {status && glyph && (
           <span className={`ag-node__glyph ag-tone--${tone}`} title={at(`status.${status}`)} aria-label={at(`status.${status}`)}>
             {glyph}
@@ -53,7 +53,7 @@ function AgentNodeImpl({ data, selected }: NodeProps<AgentFlowNode>) {
         )}
         {status === 'blocked' && <span className="ag-node__badge ag-tone--warn">{at('status.blocked')}</span>}
       </div>
-      <div className="ag-node__title">{node.title || spec?.title || node.id}</div>
+      <div className="ag-node__title">{node.title || typeLabel(at, node.type) || spec?.title || node.id}</div>
       <div className="ag-node__summary">{nodeSummary(node) || ' '}</div>
       {(data.unavailable || (status === 'blocked' && data.statusError)) && (
         <div className="ag-node__reason ag-tone--warn" title={data.statusError ?? data.unavailable ?? ''}>

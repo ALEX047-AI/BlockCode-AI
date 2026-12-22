@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Download, Trash2, Upload } from 'lucide-react';
 import { Button, Dialog, IconButton, Input, TextArea } from '../../ds';
-import { fillTemplate, makePack, parsePack, placeholders, suggestTemplate, type CustomBlockDef } from '../../ub/custom';
+import { insertCode, makePack, parsePack, placeholders, suggestTemplate, type CustomBlockDef } from '../../ub/custom';
+import { AI_GROUPS, AI_PACK } from '../../ub/packs/ai';
 import { useCustomBlocks } from '../../ub/customStore';
 import { DND_SNIPPET } from '../../ub/editor/BlockEditor';
 
@@ -84,8 +85,6 @@ export function CustomPalette({ lang, needle, onInsert }: { lang: string; needle
     () => defs.filter((d) => d.lang === lang && (!needle || d.name.toLowerCase().includes(needle) || d.template.toLowerCase().includes(needle))),
     [defs, lang, needle],
   );
-  // Вставка: места подстановки заполняются своими именами — блок сразу узнаётся и показывает поля.
-  const codeOf = (d: CustomBlockDef) => fillTemplate(d.template, Object.fromEntries(placeholders(d.template).map((n) => [n, n])));
 
   return (
     <section className="ubs-custom" aria-label={t('bcUb:custom.title')}>
@@ -131,10 +130,10 @@ export function CustomPalette({ lang, needle, onInsert }: { lang: string; needle
               title={t('bcUb:palette.hint')}
               data-testid={`ub-custom-${d.name}`}
               onDragStart={(e) => {
-                e.dataTransfer.setData(DND_SNIPPET, codeOf(d));
+                e.dataTransfer.setData(DND_SNIPPET, insertCode(d));
                 e.dataTransfer.effectAllowed = 'copy';
               }}
-              onClick={() => onInsert(codeOf(d))}
+              onClick={() => onInsert(insertCode(d))}
             >
               <span className="ubs-pal-label">{d.name}</span>
               <code className="ubs-pal-code">{d.template.split('\n')[0]}</code>
@@ -143,6 +142,53 @@ export function CustomPalette({ lang, needle, onInsert }: { lang: string; needle
           </div>
         ))
       )}
+    </section>
+  );
+}
+
+function PackItem({ def, onInsert }: { def: CustomBlockDef; onInsert: (code: string) => void }) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      role="listitem"
+      className="ubs-pal-item ub-k-custom"
+      draggable
+      title={`${def.description ? `${def.description}\n` : ''}${t('bcUb:palette.hint')}`}
+      data-testid={`ub-pack-${def.id}`}
+      onDragStart={(e) => {
+        e.dataTransfer.setData(DND_SNIPPET, insertCode(def));
+        e.dataTransfer.effectAllowed = 'copy';
+      }}
+      onClick={() => onInsert(insertCode(def))}
+    >
+      <span className="ubs-pal-label">{def.name}</span>
+      <code className="ubs-pal-code">{insertCode(def).split('\n')[0]}</code>
+    </button>
+  );
+}
+
+/** Раздел палитры «ИИ и агенты» (только для Python): данные, модели, обучение, оценка, LLM, схема агента. */
+export function AiPalette({ lang, needle, onInsert }: { lang: string; needle: string; onInsert: (code: string) => void }) {
+  const { t } = useTranslation();
+  if (lang !== 'python') return null;
+  const match = (d: CustomBlockDef) => !needle || d.name.toLowerCase().includes(needle) || d.template.toLowerCase().includes(needle);
+  const groups = AI_GROUPS.map((g) => ({ g, items: AI_PACK.filter((d) => d.group === g && match(d)) })).filter((x) => x.items.length);
+  if (!groups.length) return null;
+  return (
+    <section className="ubs-custom" aria-label={t('bcUb:ai.title')} data-testid="ub-ai-pack">
+      <div className="ubs-custom-head">
+        <span className="ubs-custom-title">{t('bcUb:ai.title')}</span>
+      </div>
+      {groups.map(({ g, items }) => (
+        <div key={g} className="ubs-pack-group">
+          <div className="ubs-pack-kicker">{t(`bcUb:ai.groups.${g}`)}</div>
+          {items.map((d) => (
+            <PackItem key={d.id} def={d} onInsert={onInsert} />
+          ))}
+        </div>
+      ))}
+      <div className="ubs-pal-none">{t('bcUb:ai.note')}</div>
     </section>
   );
 }

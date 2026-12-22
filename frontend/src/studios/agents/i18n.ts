@@ -8,6 +8,11 @@ import { i18n } from '../../i18n';
 
 const ru = {
   title: 'Agent Studio',
+  types: {
+    Trigger: 'Запуск', Input: 'Вход', Prompt: 'Подсказка модели', LLM: 'Языковая модель', Tool: 'Инструмент', Memory: 'Память',
+    Condition: 'Условие', Router: 'Развилка', Transform: 'Преобразование', 'Structured Output': 'Ответ по схеме',
+    'API Request': 'HTTP-запрос', 'Restricted Code': 'Код в песочнице', 'Human Approval': 'Подтверждение человеком', Output: 'Результат',
+  },
   palette: {
     title: 'Узлы',
     search: 'Найти узел…',
@@ -191,6 +196,11 @@ type Dict = { [k: string]: string | Dict };
 
 const en: Dict = {
   title: 'Agent Studio',
+  types: {
+    Trigger: 'Trigger', Input: 'Input', Prompt: 'Prompt', LLM: 'Language model', Tool: 'Tool', Memory: 'Memory',
+    Condition: 'Condition', Router: 'Router', Transform: 'Transform', 'Structured Output': 'Structured output',
+    'API Request': 'HTTP request', 'Restricted Code': 'Sandboxed code', 'Human Approval': 'Human approval', Output: 'Output',
+  },
   palette: {
     title: 'Nodes',
     search: 'Find node…',
@@ -315,4 +325,9 @@ export type AT = (key: string, opts?: Record<string, unknown>) => string;
 export function useAT(): AT {
   const { t } = useTranslation();
   return useCallback((key: string, opts?: Record<string, unknown>) => String(t(`agentsStudio.${key}`, opts as never)), [t]);
+}
+
+/** Название типа узла на языке интерфейса (неизвестный тип — как есть). */
+export function typeLabel(at: AT, type: string): string {
+  return at(`types.${type}`, { defaultValue: type });
 }

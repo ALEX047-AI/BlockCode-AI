@@ -94,3 +94,5 @@
 .ubs-custom-row { display: flex; align-items: flex-start; gap: var(--space-1); }
 .ubs-custom-row .ubs-pal-item { flex: 1; min-width: 0; }
 .ubs-mono { font-family: var(--font-mono); }
+.ubs-pack-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.ubs-pack-kicker { font-size: var(--type-small-size); color: var(--fg3); margin-top: var(--space-1); }
