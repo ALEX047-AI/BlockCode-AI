@@ -298,3 +298,49 @@ describe('файлы репозитория: код → блоки → код б
     }, 120_000);
   }
 });
+
+describe('языки первой волны: реальные программы', () => {
+  const cases: [string, string][] = [
+    ['typescript', 'shapes.ts.txt'],
+    ['cpp', 'geometry.cpp'],
+    ['java', 'Library.java'],
+    ['csharp', 'Inventory.cs'],
+    ['go', 'server.go'],
+  ];
+  for (const [lang, file] of cases) {
+    it(`${lang}: ${file} — без потерь, без ошибок разбора, вывод из частей совпадает`, async () => {
+      const src = readFileSync(join(__dirname, 'fixtures', file), 'utf8');
+      const doc = await fromCode(src, spec(lang));
+      expect(toCode(doc)).toBe(src);
+      expect(emitAll(doc)).toBe(src);
+      const errors = [...walk(doc.root)].filter((w) => w.block.error).map((w) => headline(w.block));
+      expect(errors).toEqual([]);
+      expect(toCode(allDirty(doc))).toBe(src);
+      // Тела интерфейсов разобраны на блоки (в Go — без узла-тела, между { и }).
+      if (lang === 'go') {
+        const runner = doc.root.blocks.find((b) => headline(b).startsWith('type Runner interface'))!;
+        expect(bodiesOf(runner)[0].blocks.map((b) => headline(b))).toEqual(['Run(t Task) error']);
+      }
+      // Есть вложенные блоки: функции/классы разобраны на инструкции.
+      expect([...walk(doc.root)].some((w) => w.depth >= 2)).toBe(true);
+    });
+  }
+});
+
+describe('тела в одну строку', () => {
+  it('Python: в однострочное тело добавлен блок — тело раскрывается по строкам', async () => {
+    const doc = await fromCode('if x: y()\nz()\n', spec('python'));
+    const body = bodiesOf(doc.root.blocks[0])[0];
+    expect(body.inline).toBe(true);
+    const z = doc.root.blocks[1];
+    expect(toCode(moveBlock(doc, z.id, body.id, 1))).toBe('if x: y()\nz()\n'.replace('if x: y()\nz()', 'if x:\n    y()\n    z()'));
+  });
+
+  it('C-подобные: пустое `{}` остаётся `{}`, вставка раскрывает тело', async () => {
+    const doc = await fromCode('class A {\n  m() {}\n}\n', spec('javascript'));
+    const m = bodiesOf(doc.root.blocks[0])[0].blocks[0];
+    expect(toCode(setText(doc, m.id, 0, 'run() {'))).toBe('class A {\n  run() {}\n}\n');
+    const body = bodiesOf(m)[0];
+    expect(toCode(insertBlock(doc, body.id, 0, newStatement('go();')))).toBe('class A {\n  m() {\n    go();\n  }\n}\n');
+  });
+});

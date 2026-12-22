@@ -29,6 +29,8 @@ export interface LangSpec {
   braceBodies?: string[];
   /** Метки case пишутся на уровне switch (gofmt). */
   flatCases?: boolean;
+  /** Инструкции, которые пишутся на уровень левее тела (`public:` в классах C++). */
+  outdentTypes?: string[];
 }
 
 const C_LIKE_WRAPPERS = ['expression_statement', 'export_statement', 'template_declaration', 'labeled_statement'];
@@ -57,7 +59,7 @@ export const LANGUAGES: LangSpec[] = [
   {
     id: 'cpp', label: 'C++', exts: ['.cpp', '.cc', '.cxx', '.hpp', '.hh', '.hxx', '.h'], grammar: 'cpp',
     bodyTypes: ['compound_statement', 'field_declaration_list', 'declaration_list'], caseTypes: ['case_statement'],
-    indentUnit: '    ', emptyBody: null, lineComment: '//', wrappers: C_LIKE_WRAPPERS,
+    indentUnit: '    ', emptyBody: null, lineComment: '//', wrappers: C_LIKE_WRAPPERS, outdentTypes: ['access_specifier'],
   },
   {
     id: 'c', label: 'C', exts: ['.c'], grammar: 'c',
@@ -78,7 +80,7 @@ export const LANGUAGES: LangSpec[] = [
     id: 'go', label: 'Go', exts: ['.go'], grammar: 'go',
     bodyTypes: ['block', 'field_declaration_list'], caseTypes: ['expression_case', 'default_case', 'type_case', 'communication_case'],
     indentUnit: '\t', emptyBody: null, lineComment: '//', wrappers: C_LIKE_WRAPPERS,
-    braceBodies: ['expression_switch_statement', 'type_switch_statement', 'select_statement'], flatCases: true,
+    braceBodies: ['expression_switch_statement', 'type_switch_statement', 'select_statement', 'interface_type'], flatCases: true,
   },
   {
     id: 'rust', label: 'Rust', exts: ['.rs'], grammar: 'rust',

@@ -175,6 +175,7 @@ describe('languageOf', () => {
     ['a/b.py', 'python'], ['x.pyi', 'python'], ['index.html', 'html'], ['s.css', 'css'], ['s.scss', 'scss'],
     ['app.js', 'javascript'], ['m.cjs', 'javascript'], ['c.tsx', 'typescript'], ['p.json', 'json'], ['README.md', 'markdown'],
     ['pyproject.toml', 'ini'], ['c.yml', 'yaml'], ['Dockerfile', 'dockerfile'], ['.env', 'ini'], ['.env.local', 'ini'], ['run.sh', 'shell'],
+    ['main.cpp', 'cpp'], ['a.h', 'cpp'], ['A.java', 'java'], ['P.cs', 'csharp'], ['m.go', 'go'], ['l.rs', 'rust'], ['x.c', 'c'],
     ['noext', 'plaintext'],
   ])('%s → %s', (p, lang) => expect(languageOf(p)).toBe(lang));
 });

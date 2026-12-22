@@ -31,6 +31,8 @@ export interface UBody {
   blocks: UBlock[];
   /** id блоков тела в исходнике: состав не менялся, если совпадает с текущим. */
   origIds?: string[];
+  /** Тело записано в одну строку с заголовком (`{}`, `{ x: number; y: number }`): так и выводится. */
+  inline?: boolean;
 }
 
 export type UPart = string | UBody;

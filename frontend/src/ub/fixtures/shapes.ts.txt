@@ -1,0 +1,58 @@
+// Фигуры и площадь: интерфейсы, обобщения, async, стрелочные функции.
+import { readFile } from 'node:fs/promises';
+
+export interface Shape {
+  name: string;
+  area(): number;
+}
+
+type Point = { x: number; y: number };
+
+enum Kind {
+  Circle = 'circle',
+  Rect = 'rect',
+}
+
+export class Circle implements Shape {
+  readonly name = Kind.Circle;
+
+  constructor(private readonly r: number) {}
+
+  area(): number {
+    return Math.PI * this.r ** 2;
+  }
+}
+
+export function largest<T extends Shape>(items: T[]): T | undefined {
+  let best: T | undefined;
+  for (const item of items) {
+    if (!best || item.area() > best.area()) {
+      best = item;
+    }
+  }
+  return best;
+}
+
+export async function load(path: string): Promise<Point[]> {
+  try {
+    const text = await readFile(path, 'utf8');
+    return JSON.parse(text) as Point[];
+  } catch (e) {
+    console.error(e);
+    return [];
+  } finally {
+    console.log('done');
+  }
+}
+
+const total = [new Circle(1), new Circle(2)]
+  .map((c) => c.area())
+  .reduce((a, b) => a + b, 0);
+
+switch (Math.round(total)) {
+  case 0:
+    console.log('zero');
+    break;
+  default:
+    console.log(total);
+}

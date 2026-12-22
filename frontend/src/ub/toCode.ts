@@ -33,6 +33,8 @@ interface EmitCtx {
   emptyBody: string | null;
   /** Типы веток case, которые пишутся без дополнительного отступа (пусто — с отступом). */
   flatCases: Set<string>;
+  /** Инструкции на уровень левее тела (`public:` в C++). */
+  outdent: Set<string>;
 }
 
 /** Отступ тела: на единицу глубже, кроме списка case в языках с «плоскими» метками. */
@@ -41,23 +43,42 @@ function bodyIndent(body: UBody, indent: string, ctx: EmitCtx): string {
   return first && ctx.flatCases.has(first.nodeType) ? indent : indent + ctx.unit;
 }
 
+/**
+ * Тело выводится в одну строку, если было так записано, его состав не менялся (или оно стало пустым там,
+ * где пустое тело допустимо) и внутри нет многострочных частей. Иначе — по строкам с отступом.
+ */
+function isInline(body: UBody, ctx: EmitCtx): boolean {
+  if (!body.inline) return false;
+  if (!bodyUnchanged(body) && !(body.blocks.length === 0 && !ctx.emptyBody)) return false;
+  return body.blocks.every((b) => b.parts.every((p) => (typeof p === 'string' ? !p.includes('\n') : isInline(p, ctx))));
+}
+
 function emitBlock(block: UBlock, indent: string, ctx: EmitCtx): string {
   if (isClean(block) && block.origin) {
     return block.origin.indent === indent ? block.origin.raw : reindent(block.origin.raw, block.origin.indent, indent);
   }
   let out = '';
+  let afterInline: UBody | null = null;
   block.parts.forEach((part, i) => {
     if (typeof part === 'string') {
       if (i === 0) out += indentText(part, indent);
-      else if (part) out += `\n${indent}${indentText(part, indent)}`;
+      else if (afterInline) {
+        // Текст после тела в одну строку: `{}`, `{ a; b }`, `{ a } else {`.
+        if (part) out += afterInline.blocks.length ? ` ${part}` : part;
+      } else if (part) out += `\n${indent}${indentText(part, indent)}`;
+      afterInline = null;
+    } else if (isInline(part, ctx)) {
+      if (part.blocks.length) out += ` ${part.blocks.map((b) => emitBlock(b, '', ctx)).join(' ')}`;
+      afterInline = part;
     } else {
-      out += emitBody(part, bodyIndent(part, indent, ctx), false, ctx);
+      out += emitBody(part, bodyIndent(part, indent, ctx), false, ctx, indent);
+      afterInline = null;
     }
   });
   return out;
 }
 
-function emitBody(body: UBody, indent: string, isRoot: boolean, ctx: EmitCtx): string {
+function emitBody(body: UBody, indent: string, isRoot: boolean, ctx: EmitCtx, parentIndent = ''): string {
   if (!body.blocks.length) {
     return !isRoot && ctx.emptyBody ? `\n${indent}${ctx.emptyBody}` : '';
   }
@@ -65,11 +86,12 @@ function emitBody(body: UBody, indent: string, isRoot: boolean, ctx: EmitCtx): s
   body.blocks.forEach((block, i) => {
     const prevId = i ? body.blocks[i - 1].id : null;
     const o = block.origin;
+    const ind = !isRoot && ctx.outdent.has(block.nodeType) ? parentIndent : indent;
     let sep: string;
-    if (o && o.prevId === prevId && o.indent === indent) sep = o.sepBefore;
+    if (o && o.prevId === prevId && o.indent === ind) sep = o.sepBefore;
     else if (isRoot && i === 0) sep = '';
-    else sep = `${'\n'.repeat(1 + block.gapBefore)}${indent}`;
-    out += sep + emitBlock(block, indent, ctx);
+    else sep = `${'\n'.repeat(1 + block.gapBefore)}${ind}`;
+    out += sep + emitBlock(block, ind, ctx);
   });
   return out;
 }
@@ -89,6 +111,7 @@ export function toCode(doc: UDocument, opts: { fast?: boolean } = {}): string {
       unit: doc.indentUnit,
       emptyBody: spec?.emptyBody ?? null,
       flatCases: new Set(spec?.flatCases ? spec.caseTypes : []),
+      outdent: new Set(spec?.outdentTypes ?? []),
     });
     text = body + doc.trailing;
   }

@@ -174,7 +174,11 @@ function findBodies(node: Node, ctx: Ctx): BodySpan[] {
   const visit = (n: Node) => {
     for (const c of kids(n)) {
       if (ctx.bodyTypes.has(c.type)) out.push(containerSpan(c, ctx));
-      else if (c.childCount) visit(c);
+      else if (ctx.braceBodies.has(c.type)) {
+        const span = braceSpan(c, ctx);
+        if (span) out.push(span);
+        else if (c.childCount) visit(c);
+      } else if (c.childCount) visit(c);
     }
   };
   visit(node);
@@ -221,7 +225,13 @@ function makeBlock(u: Unit, ctx: Ctx, sepBefore: string, prevId: string | null):
   } else {
     parts.push(dedent(src.slice(u.start, bodies[0].contentStart).trimEnd(), indent));
     bodies.forEach((b, i) => {
-      parts.push(makeBody(b, ctx));
+      const body = makeBody(b, ctx);
+      // Тело в одну строку с текстом вокруг — так и выводится после правок.
+      const before = src.slice(0, b.contentStart).trimEnd().length;
+      const nextText = src.slice(b.contentEnd, u.end).search(/\S/);
+      const after = nextText < 0 ? u.end : b.contentEnd + nextText;
+      if (!src.slice(before, after).includes('\n')) body.inline = true;
+      parts.push(body);
       const next = bodies[i + 1];
       const text = next ? src.slice(b.contentEnd, next.contentStart).trim() : src.slice(b.contentEnd, u.end).trimStart();
       parts.push(dedent(text, indent));

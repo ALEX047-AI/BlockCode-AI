@@ -9,6 +9,7 @@
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const BASE = process.env.BC_URL ?? 'http://127.0.0.1:5181';
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -38,6 +39,9 @@ const put = async (file, content) => {
 };
 await put('main.py', PY);
 await put('app.js', JS);
+// Языки первой волны: реальные программы из тестов ядра.
+const WAVE1 = [['shapes.ts', 'shapes.ts.txt'], ['geometry.cpp', 'geometry.cpp'], ['Library.java', 'Library.java'], ['Inventory.cs', 'Inventory.cs'], ['server.go', 'server.go']];
+for (const [name, fixture] of WAVE1) await put(name, readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', fixture), 'utf8'));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -134,6 +138,18 @@ try {
     await block('function sum(a, b) {').waitFor({ timeout: 20_000 });
     expect((await block('return a + b;').count()) === 1, 'тело функции — вложенный блок');
     await page.screenshot({ path: shot('ub-03-js') });
+  });
+
+  await step('TypeScript, C++, Java, C#, Go: файлы открываются блоками без ошибок разбора', async () => {
+    for (const [name] of WAVE1) {
+      await page.goto(`${BASE}/p/${pid}/blocks?f=${encodeURIComponent(name)}`);
+      await page.locator('.ub-block').first().waitFor({ timeout: 20_000 });
+      const n = await blocks().count();
+      const errors = await page.locator('.ub-block.is-error').count();
+      const nested = await page.locator('.ub-block .ub-block .ub-block').count();
+      expect(n > 10 && errors === 0 && nested > 0, `${name}: блоков ${n}, ошибок ${errors}, вложенных ${nested}`);
+    }
+    await page.screenshot({ path: shot('ub-04-go') });
   });
 
   expect(problems.length === 0, `ошибки страницы:\n${problems.join('\n')}`);
