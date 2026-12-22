@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { createDockview, type DockviewApi, type IContentRenderer } from 'dockview';
 import 'dockview/dist/styles/dockview.css';
-import { PanelBottom, PanelLeft, PanelRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { EmptyState, IconButton, Tabs } from '../ds';
 import { useUiStore } from '../state/ui';
 import type { Projection } from '../state/types';
@@ -17,6 +17,7 @@ import { CENTER_PANEL_ID, panelsFor, useDockRegistry, getDockPanel, type DockPan
 import { isLayoutCompatible, loadLayout, saveLayout } from './layout';
 import { BC_EVENTS, onBcEvent } from './events';
 import { useLayer } from '../ds/layers';
+import { regionHidden } from './regions';
 import './dock.css';
 
 export interface DockProps {
@@ -194,10 +195,13 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
     for (const g of api.groups) {
       const region = g.panels.map((p) => regionOf(p.id)).find((r) => r && r !== 'center');
       if (!region || region === 'center') continue;
-      const hide = !!collapsed?.[region] || (compact && region === 'left' && collapsed?.left !== false);
+      const hide = regionHidden(collapsed, studio, region, compact);
       if (g.api.isVisible === hide) g.api.setVisible(!hide);
     }
-  }, [collapsed, compact, targets.length]);
+    // Центр — единственная панель своей группы: служебная вкладка «Студия» не нужна.
+    const centerGroup = api.getPanel(CENTER_PANEL_ID)?.group;
+    if (centerGroup && centerGroup.panels.length === 1 && !centerGroup.header.hidden) centerGroup.header.hidden = true;
+  }, [collapsed, compact, targets.length, studio]);
 
   // Новые панели, зарегистрированные после создания дока, добавляются в свою область.
   useEffect(() => {
@@ -236,7 +240,7 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
     }
   }, [t, targets.length]);
 
-  // События оболочки: показать/скрыть область (Rail, горячие клавиши).
+  // События оболочки: показать/скрыть область (строка состояния, горячие клавиши).
   useEffect(
     () =>
       onBcEvent(BC_EVENTS.toggleRegion, ({ region, panelId }) => {
@@ -245,7 +249,7 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
           return;
         }
         const api = apiRef.current;
-        const isCollapsed = !!useUiStore.getState().collapsed[studio]?.[region] || (compact && region === 'left' && useUiStore.getState().collapsed[studio]?.left !== false);
+        const isCollapsed = regionHidden(useUiStore.getState().collapsed[studio], studio, region, compact);
         if (panelId && api?.getPanel(panelId)) {
           setCollapsed(studio, region, false);
           api.getPanel(panelId)?.api.setActive();
@@ -255,12 +259,6 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
       }),
     [studio, compact, setCollapsed],
   );
-
-  const restoreButtons = (['left', 'bottom', 'right'] as const).filter((r) => {
-    if (compact && r === 'right') return false;
-    if (compact && r === 'left') return collapsed?.left !== false;
-    return !!collapsed?.[r];
-  });
 
   const portals = useMemo(
     () =>
@@ -280,19 +278,6 @@ export function Dock({ studio, pid, center, mode = 'full' }: DockProps) {
     <div className="bc-dock">
       <div ref={host} className="bc-dock__host" />
       {portals}
-      {restoreButtons.length > 0 && (
-        <div className="bc-dock__restore" role="toolbar" aria-label={t('dock.restoreToolbar')}>
-          {restoreButtons.map((r) => (
-            <IconButton
-              key={r}
-              size="sm"
-              icon={r === 'left' ? PanelLeft : r === 'right' ? PanelRight : PanelBottom}
-              label={t(`dock.restore.${r}`)}
-              onClick={() => setCollapsed(studio, r, false)}
-            />
-          ))}
-        </div>
-      )}
       {compact && overlayOpen && <RightOverlay studio={studio} pid={pid} onClose={() => setOverlayOpen(false)} />}
     </div>
   );

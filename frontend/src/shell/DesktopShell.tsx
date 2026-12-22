@@ -1,8 +1,7 @@
-/** Десктопная оболочка IDE: TopBar · Rail · содержимое маршрута · StatusBar. */
+/** Десктопная оболочка IDE: TopBar · содержимое маршрута · StatusBar (без полосы иконок слева). */
 import { Outlet, useLocation } from 'react-router-dom';
 import { ToastViewport } from '../ds';
 import { TopBar } from './TopBar';
-import { Rail } from './Rail';
 import { StatusBar } from './StatusBar';
 import { BackendBanner } from './BackendBanner';
 import { CommandPalette } from './CommandPalette';
@@ -16,7 +15,6 @@ export function DesktopShell() {
       <TopBar />
       <BackendBanner />
       <div className="bc-shell__main">
-        <Rail />
         <main className="bc-shell__content" id="bc-main">
           <ErrorBoundary resetKey={location.pathname}>
             <Outlet />

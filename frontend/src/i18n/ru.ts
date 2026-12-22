@@ -134,6 +134,8 @@ export const ru = {
     restoreToolbar: 'Скрытые панели',
     rightOverlay: 'Правая панель',
     restore: { left: 'Показать левую панель', right: 'Показать правую панель', bottom: 'Показать нижнюю панель' },
+    toggle: { left: 'Дерево проекта', right: 'Инспектор и AI', bottom: 'Консоль и проблемы' },
+    toggles: 'Панели',
   },
   panels: {
     tree: {

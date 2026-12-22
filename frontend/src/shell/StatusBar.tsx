@@ -1,23 +1,26 @@
-/** StatusBar 22: ветка, проблемы, позиция, AI-профиль, интерпретатор, «из: … ← назад», backend. */
+/**
+ * StatusBar 22: проблемы, позиция, «из: … ← назад», интерпретатор, backend, язык и переключатели панелей.
+ * Индикатор AI один — в шапке; Git и кодировка не показываются (служебные детали).
+ */
 import { useTranslation } from 'react-i18next';
-import { CircleExclamationPoint, GitBranch, TriangleExclamationPoint, ArrowLeft } from 'lucide-react';
-import { Icon, StatusDot, Tooltip } from '../ds';
-import { useAiStatus } from '../api/hooks';
+import { CircleExclamationPoint, TriangleExclamationPoint, ArrowLeft, PanelBottom, PanelLeft, PanelRight } from 'lucide-react';
+import { Icon, StatusDot } from '../ds';
 import { useBackendStore } from '../api/health';
 import { useProjectStore } from '../state/project';
 import { useUiStore } from '../state/ui';
 import { goBack, useRevealStore } from '../upg/reveal';
 import { studioMeta } from './studios';
-import { statusTone } from './AiChip';
-import { BC_EVENTS, emitBcEvent, openAiConnectionManager } from './events';
+import { BC_EVENTS, emitBcEvent } from './events';
+import { regionHidden, type SideRegion } from './regions';
+import { useDockMode } from '../responsive/ResponsiveShell';
+import { WORKSPACE_STUDIOS } from '../state/types';
 import { useShellLocation } from './useShellLocation';
 
 export function StatusBar() {
   const { t } = useTranslation();
-  const { routePid } = useShellLocation();
+  const { routePid, studio } = useShellLocation();
   const problems = useProjectStore((s) => s.problems);
   const cursor = useProjectStore((s) => s.cursor);
-  const ai = useAiStatus();
   const backend = useBackendStore();
   const cameFrom = useRevealStore((s) => s.cameFrom);
   const canBack = useRevealStore((s) => s.back.length > 0);
@@ -25,12 +28,6 @@ export function StatusBar() {
 
   return (
     <footer className="bc-statusbar" aria-label={t('status.label')}>
-      <Tooltip content={t('status.gitUnavailable')}>
-        <span className="bc-statusbar__item" tabIndex={0}>
-          <Icon icon={GitBranch} size={12} />
-          {t('status.noGit')}
-        </span>
-      </Tooltip>
       {routePid && (
         <button
           type="button"
@@ -55,15 +52,6 @@ export function StatusBar() {
         </button>
       )}
       <span className="bc-statusbar__spacer" />
-      <button type="button" className="bc-statusbar__item" onClick={() => openAiConnectionManager()}>
-        {ai.data?.enabled && ai.data.profile ? (
-          <StatusDot status={statusTone(ai.data.status)}>
-            {ai.data.profile.name} · {ai.data.profile.default_model}
-          </StatusDot>
-        ) : (
-          <StatusDot status="fg3">{t('ai.chip.off')}</StatusDot>
-        )}
-      </button>
       <span className="bc-statusbar__item">
         {backend.payload ? t('status.python', { version: backend.payload.python }) : t('status.pythonUnknown')}
       </span>
@@ -76,8 +64,42 @@ export function StatusBar() {
           <StatusDot status="fg3">{t('status.backendChecking')}</StatusDot>
         )}
       </span>
-      <span className="bc-statusbar__item">UTF-8</span>
       <span className="bc-statusbar__item">{lang.toUpperCase()}</span>
+      {routePid && studio && (WORKSPACE_STUDIOS as readonly string[]).includes(studio) && <PanelToggles studio={studio as (typeof WORKSPACE_STUDIOS)[number]} />}
     </footer>
+  );
+}
+
+const TOGGLES: { region: SideRegion; icon: typeof PanelLeft }[] = [
+  { region: 'left', icon: PanelLeft },
+  { region: 'bottom', icon: PanelBottom },
+  { region: 'right', icon: PanelRight },
+];
+
+/** Показать/скрыть дерево проекта, нижнюю панель и инспектор (состояние запоминается по разделу). */
+function PanelToggles({ studio }: { studio: (typeof WORKSPACE_STUDIOS)[number] }) {
+  const { t } = useTranslation();
+  const collapsed = useUiStore((s) => s.collapsed[studio]);
+  const compact = useDockMode() === 'compact';
+  return (
+    <span className="bc-statusbar__toggles" role="group" aria-label={t('dock.toggles')}>
+      {TOGGLES.map(({ region, icon }) => {
+        const open = !regionHidden(collapsed, studio, region, compact);
+        return (
+          <button
+            key={region}
+            type="button"
+            className="bc-statusbar__item bc-statusbar__toggle"
+            aria-pressed={open}
+            title={t(`dock.toggle.${region}`)}
+            aria-label={t(`dock.toggle.${region}`)}
+            data-testid={`toggle-${region}`}
+            onClick={() => emitBcEvent(BC_EVENTS.toggleRegion, { region })}
+          >
+            <Icon icon={icon} size={14} />
+          </button>
+        );
+      })}
+    </span>
   );
 }

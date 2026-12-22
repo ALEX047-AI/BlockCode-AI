@@ -131,6 +131,8 @@ export const en = {
     restoreToolbar: 'Hidden panels',
     rightOverlay: 'Right panel',
     restore: { left: 'Show left panel', right: 'Show right panel', bottom: 'Show bottom panel' },
+    toggle: { left: 'Project tree', right: 'Inspector and AI', bottom: 'Console and problems' },
+    toggles: 'Panels',
   },
   panels: {
     tree: {

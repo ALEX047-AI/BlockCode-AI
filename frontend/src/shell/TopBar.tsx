@@ -8,6 +8,7 @@ import { useProject } from '../api/hooks';
 import { useBackendStore } from '../api/health';
 import { STUDIOS, studioPath } from './studios';
 import { AiChip } from './AiChip';
+import { InboxButton } from './Rail';
 import { UserMenu } from '../account/UserMenu';
 import { useShellLocation } from './useShellLocation';
 import { BC_EVENTS, emitBcEvent, openCommandPalette } from './events';
@@ -117,6 +118,7 @@ export function TopBar() {
         <Kbd>Ctrl K</Kbd>
       </button>
       <AiChip />
+      <InboxButton />
       <IconButton icon={BookOpen} label={t('shell.docs')} data-testid="topbar-docs" onClick={() => openDocs(i18n.language)} />
       <IconButton
         icon={Settings}

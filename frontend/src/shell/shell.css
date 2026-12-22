@@ -191,25 +191,7 @@
   font-family: var(--font-sans);
 }
 
-/* ----------------------------------------------------------------- Rail */
-.bc-rail {
-  width: var(--size-rail);
-  flex: none;
-  background: var(--panel);
-  border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 0;
-}
-.bc-rail__sep {
-  flex: 1;
-}
-.bc-rail .bc-btn {
-  --btn-h: 34px;
-  position: relative;
-}
+/* ------------------------------------------------- значок счётчика Входящих */
 .bc-rail__badge {
   position: absolute;
   top: 3px;
@@ -384,3 +366,8 @@ button.bc-statusbar__item:hover {
   min-width: 0;
   overflow: auto;
 }
+
+/* Переключатели панелей в строке состояния (вместо полосы иконок слева). */
+.bc-statusbar__toggles { display: inline-flex; gap: 2px; margin-left: var(--space-2); }
+.bc-statusbar__toggle[aria-pressed='true'] { color: var(--acc); }
+.bc-inbox-btn { position: relative; display: inline-flex; }
