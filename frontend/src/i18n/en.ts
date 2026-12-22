@@ -247,9 +247,16 @@ export const en = {
       label: 'Hub sections',
       all: 'All projects',
       recent: 'Recent',
-      templates: 'Templates',
+      templates: 'Examples',
       actions: 'Actions',
       selectFirst: 'Select a project in the table first',
+    },
+    home: {
+      continue: 'Continue',
+      continueHint: 'Last project: {{name}}',
+      newDesc: 'Empty project or from an example',
+      examples: 'Examples',
+      examplesDesc: 'Ready projects: calculator, algorithms, agents',
     },
     sort: {
       label: 'Sort',
@@ -447,9 +454,9 @@ export const en = {
     },
     welcome: {
       title: 'An engineering environment where blocks, code, architecture and execution are one model',
-      lead: 'In a minute we will set up language, theme and the first project. AI can be connected now or later — all core features work without it.',
-      sync: { title: 'Blocks ⇄ Python', desc: 'A change in one is visible in the other' },
-      upg: { title: 'Unified Project Graph', desc: 'Jump from a block to a map node and a trace event' },
+      lead: 'Three steps: language, theme and the first project. All core features work without AI.',
+      sync: { title: 'Blocks ⇄ code', desc: 'Python, JavaScript, TypeScript, C++, Java, C#, Go and more — lossless both ways' },
+      upg: { title: 'Project map', desc: 'Jump from a block to its module on the map and to a run step' },
       review: { title: 'AI with review', desc: 'Nothing is applied without your decision' },
     },
     language: {
@@ -465,6 +472,7 @@ export const en = {
     },
     project: {
       title: 'Where do we start?',
+      aiLater: 'AI can be connected later: the AI indicator in the header or Settings.',
       demo: 'Demo project',
       demoDesc: 'Python Calculator — every studio is filled',
       new: 'New project',

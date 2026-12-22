@@ -61,12 +61,11 @@ a:hover {
 }
 
 .bc-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--type-label-size);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-lh);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--fg3);
 }
 

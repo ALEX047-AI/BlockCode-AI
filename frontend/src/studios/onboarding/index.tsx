@@ -1,28 +1,25 @@
 /**
- * Onboarding (артборд Onboarding): 7 шагов — приветствие, язык, тема, проект,
- * необязательный AI, инструменты, готово. Далее/Назад/Пропустить на каждом шаге,
- * список шагов слева. Флаг onboarding_done сохраняется в /settings. Ключ AI не нужен.
+ * Знакомство в три шага: приветствие с выбором языка, тема, первый проект. Далее/Назад/Пропустить
+ * на каждом шаге, список шагов слева. AI подключается позже (индикатор AI в шапке, настройки).
+ * Флаг onboarding_done сохраняется в /settings.
  */
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Blocks, Calculator, Check, Cloud, Cpu, FolderOpen, FolderPlus, Languages, Clock, Rocket } from 'lucide-react';
-import { Button, Chip, Icon, Kbd, Note, OptionCardGroup } from '../../ds';
+import { ArrowLeft, ArrowRight, Blocks, Calculator, Check, FolderOpen, FolderPlus, Languages, Rocket } from 'lucide-react';
+import { Button, Icon, Note, OptionCardGroup } from '../../ds';
 import { api } from '../../api/api';
 import { useProjects } from '../../api/hooks';
 import type { ThemeSetting, UiLanguage } from '../../api/types';
 import { toGlobalSettings, useUiStore } from '../../state/ui';
-import { openAiConnectionManager } from '../../shell/events';
-import { STUDIOS } from '../../shell/studios';
 import { useOpenDemo } from '../hub';
 import { ThemePreview } from './ThemePreview';
 import './onboarding.css';
 
-export const ONBOARDING_STEPS = ['welcome', 'language', 'theme', 'project', 'ai', 'tools', 'done'] as const;
+export const ONBOARDING_STEPS = ['welcome', 'theme', 'project'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 type ProjectChoice = 'demo' | 'new' | 'open';
-type AiChoice = 'later' | 'cloud' | 'local';
 
 /** Отметить онбординг пройденным: локально и на сервере (без падения при недоступном backend). */
 export async function markOnboardingDone(): Promise<void> {
@@ -36,15 +33,6 @@ export async function markOnboardingDone(): Promise<void> {
   }
 }
 
-const STUDIO_DESC: Record<string, string> = {
-  blocks: 'onboarding.tools.blocks',
-  code: 'onboarding.tools.code',
-  map: 'onboarding.tools.map',
-  exec: 'onboarding.tools.exec',
-  agents: 'onboarding.tools.agents',
-  app: 'onboarding.tools.app',
-};
-
 export default function OnboardingPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -55,7 +43,6 @@ export default function OnboardingPage() {
   const [index, setIndex] = useState(0);
   const [visited, setVisited] = useState(0);
   const [project, setProject] = useState<ProjectChoice>('demo');
-  const [ai, setAi] = useState<AiChoice>('later');
   const [finishing, setFinishing] = useState(false);
   const projects = useProjects();
   const demo = useOpenDemo();
@@ -88,7 +75,6 @@ export default function OnboardingPage() {
     setFinishing(false);
   };
 
-  const themeLabel = t(`settings.theme.${theme}`);
   const finishLabel = project === 'demo' ? t('onboarding.done.openDemo') : project === 'new' ? t('onboarding.done.createProject') : t('onboarding.done.toHub');
 
   return (
@@ -144,13 +130,9 @@ export default function OnboardingPage() {
                   </li>
                 ))}
               </ul>
-            </>
-          )}
-
-          {step === 'language' && (
-            <>
               <OptionCardGroup<UiLanguage>
                 label={t('onboarding.language.title')}
+                columns={2}
                 value={language}
                 onChange={setLanguage}
                 options={[
@@ -158,7 +140,6 @@ export default function OnboardingPage() {
                   { value: 'en', icon: Languages, title: 'English', description: 'Interface, hints and analyzer messages' },
                 ]}
               />
-              <Note>{t('onboarding.language.note')}</Note>
             </>
           )}
 
@@ -192,67 +173,8 @@ export default function OnboardingPage() {
               ]}
             />
           )}
+          {step === 'project' && <Note>{t('onboarding.project.aiLater')}</Note>}
 
-          {step === 'ai' && (
-            <>
-              <OptionCardGroup<AiChoice>
-                label={t('onboarding.ai.title')}
-                value={ai}
-                onChange={setAi}
-                options={[
-                  { value: 'later', icon: Clock, title: t('onboarding.ai.later'), description: t('onboarding.ai.laterDesc') },
-                  { value: 'cloud', icon: Cloud, title: t('onboarding.ai.cloud'), description: t('onboarding.ai.cloudDesc') },
-                  { value: 'local', icon: Cpu, title: t('onboarding.ai.local'), description: t('onboarding.ai.localDesc') },
-                ]}
-              />
-              {ai !== 'later' && (
-                <div>
-                  <Button variant="ai" onClick={() => openAiConnectionManager()} data-testid="onb-open-aicm">
-                    {t('onboarding.ai.openManager')}
-                  </Button>
-                </div>
-              )}
-              <Note>{t('onboarding.ai.keysNote')}</Note>
-            </>
-          )}
-
-          {step === 'tools' && (
-            <ul className="bc-onb__tools">
-              {STUDIOS.filter((s) => s.hotkey !== null).map((s) => (
-                <li key={s.id}>
-                  <Kbd>Alt {s.hotkey}</Kbd>
-                  <Icon icon={s.icon} size={16} />
-                  <strong>{t(s.labelKey)}</strong>
-                  <span className="bc-muted">{t(STUDIO_DESC[s.id])}</span>
-                </li>
-              ))}
-              <li>
-                <Kbd>Ctrl K</Kbd>
-                <span />
-                <strong>{t('onboarding.tools.palette')}</strong>
-                <span className="bc-muted">{t('onboarding.tools.paletteDesc')}</span>
-              </li>
-            </ul>
-          )}
-
-          {step === 'done' && (
-            <>
-              <p className="bc-muted bc-onb__lead">
-                {project === 'demo' ? t('onboarding.done.demoLead') : project === 'new' ? t('onboarding.done.newLead') : t('onboarding.done.openLead')}
-              </p>
-              <div className="bc-onb__summary" aria-label={t('onboarding.done.summary')}>
-                <Chip dot="ok">{language.toUpperCase()}</Chip>
-                <Chip dot="ok">{themeLabel}</Chip>
-                <Chip dot="ok">{t(`onboarding.project.${project}`)}</Chip>
-                <Chip dot="fg3">{ai === 'later' ? t('onboarding.done.aiLater') : t('onboarding.done.aiManager')}</Chip>
-              </div>
-              <div>
-                <Button variant="primary" size="lg" icon={Rocket} loading={finishing || demo.pending} onClick={() => void finish()} data-testid="onb-finish">
-                  {finishLabel}
-                </Button>
-              </div>
-            </>
-          )}
         </main>
       </div>
 
@@ -265,8 +187,8 @@ export default function OnboardingPage() {
           {t('onboarding.back')}
         </Button>
         {last ? (
-          <Button variant="primary" iconRight={Check} loading={finishing} onClick={() => void finish()}>
-            {t('onboarding.finish')}
+          <Button variant="primary" icon={Rocket} loading={finishing || demo.pending} onClick={() => void finish()} data-testid="onb-finish">
+            {finishLabel}
           </Button>
         ) : (
           <Button variant="primary" iconRight={ArrowRight} onClick={() => go(index + 1)} data-testid="onb-next">

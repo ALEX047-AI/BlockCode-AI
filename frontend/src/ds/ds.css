@@ -491,8 +491,7 @@ button.bc-chip:hover {
   font-weight: 600;
   font-size: 11.5px;
   color: var(--fg2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
   user-select: none;
 }
 .bc-panel-header__title {
@@ -651,11 +650,10 @@ button.bc-chip:hover {
   font-size: var(--type-ui-size);
 }
 .bc-table th {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--type-label-size);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--fg3);
   text-align: left;
   padding: 0 10px;

@@ -7,7 +7,6 @@ import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import {
-  ArrowRight,
   Calculator,
   Clock,
   Copy,
@@ -23,6 +22,8 @@ import {
   ServerOff,
   Trash2,
   Upload,
+  Play,
+  LayoutTemplate,
 } from 'lucide-react';
 import {
   Banner,
@@ -118,7 +119,8 @@ export default function HubPage() {
   const [duplicating, setDuplicating] = useState<ProjectSummary | null>(null);
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
   const [recoverPid, setRecoverPid] = useState<string | null>(null);
-  const [inspectorHidden, setInspectorHidden] = useState(false);
+  // Инспектор открывается при выборе проекта, а не занимает место постоянно.
+  const [inspectorHidden, setInspectorHidden] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const ctx = useContextMenu();
   const openAndGo = useOpenAndGo();
@@ -147,6 +149,7 @@ export default function HubPage() {
   }, [projects.data, view, sort]);
 
   const total = allProjects.data?.length ?? projects.data?.length ?? 0;
+  const lastProject = useMemo(() => recentProjects(allProjects.data ?? [], 1)[0] ?? sortProjects(allProjects.data ?? [], 'updated', 'desc')[0] ?? null, [allProjects.data]);
   const recentCount = useMemo(() => recentProjects(allProjects.data ?? [], 20).length, [allProjects.data]);
   const selected = rows.find((r) => r.id === selectedId) ?? (selectedId ? null : rows[0] ?? null);
   const templateName = useCallback((id: string) => templates.data?.find((x) => x.id === id)?.name ?? id, [templates.data]);
@@ -221,6 +224,8 @@ export default function HubPage() {
             <OptionCard icon={Upload} title={t('hub.actions.import')} description={t('hub.firstRun.importDesc')} onClick={importFlow.pick} />
           </div>
           <Note>{t('hub.firstRun.aiNote')}</Note>
+          <h3 className="bc-hub-welcome__sub">{t('hub.home.examples')}</h3>
+          <TemplateGrid onPick={(id) => openCreate(id)} limit={4} />
         </div>
       );
     }
@@ -261,7 +266,7 @@ export default function HubPage() {
           setSelectedId(p.id);
           setInspectorHidden(false);
         }}
-        onActivate={(p) => void openAndGo(p.id, 'code', p.name)}
+        onActivate={(p) => void openAndGo(p.id, 'blocks', p.name)}
         sort={view === 'recent' ? null : sort}
         onSort={onSort}
         onRowContextMenu={(p, e) => {
@@ -384,18 +389,26 @@ export default function HubPage() {
           <TemplateGrid onPick={(id) => openCreate(id)} />
         ) : (
           <>
-            <div className="bc-hub-table">{content()}</div>
-            {view === 'all' && !projects.error && (
-              <section className="bc-hub-tpl-section" aria-labelledby="bc-hub-tpl">
-                <div className="bc-hub-tpl-section__head">
-                  <h2 id="bc-hub-tpl" className="bc-label">{t('hub.nav.templates')}</h2>
-                  <Button size="sm" variant="ghost" iconRight={ArrowRight} onClick={() => setView('templates')}>
-                    {t('hub.templates.all', { count: templates.data?.length ?? 0 })}
-                  </Button>
-                </div>
-                <TemplateGrid onPick={(id) => openCreate(id)} limit={4} />
-              </section>
+            {view === 'all' && !firstRun && !query && lastProject && (
+              <div className="bc-hub-home" data-testid="hub-home">
+                <button type="button" className="bc-hub-home__card is-main" onClick={() => void openAndGo(lastProject.id, 'blocks', lastProject.name)} data-testid="hub-continue">
+                  <Play size={18} aria-hidden />
+                  <span className="bc-hub-home__title">{t('hub.home.continue')}</span>
+                  <span className="bc-hub-home__desc">{t('hub.home.continueHint', { name: lastProject.name })}</span>
+                </button>
+                <button type="button" className="bc-hub-home__card" onClick={() => openCreate()}>
+                  <FolderPlus size={18} aria-hidden />
+                  <span className="bc-hub-home__title">{t('hub.actions.new')}</span>
+                  <span className="bc-hub-home__desc">{t('hub.home.newDesc')}</span>
+                </button>
+                <button type="button" className="bc-hub-home__card" onClick={() => setView('templates')}>
+                  <LayoutTemplate size={18} aria-hidden />
+                  <span className="bc-hub-home__title">{t('hub.home.examples')}</span>
+                  <span className="bc-hub-home__desc">{t('hub.home.examplesDesc')}</span>
+                </button>
+              </div>
             )}
+            <div className="bc-hub-table">{content()}</div>
           </>
         )}
       </section>
@@ -421,7 +434,7 @@ export default function HubPage() {
         items={
           ctxTarget
             ? [
-                { id: 'open', label: t('hub.actions.open'), icon: FolderOpen, onSelect: () => void openAndGo(ctxTarget.id, 'code', ctxTarget.name) },
+                { id: 'open', label: t('hub.actions.open'), icon: FolderOpen, onSelect: () => void openAndGo(ctxTarget.id, 'blocks', ctxTarget.name) },
                 { id: 'rename', label: t('hub.actions.rename'), icon: Pencil, onSelect: () => setRenaming(ctxTarget) },
                 { id: 'dup', label: t('hub.actions.duplicate'), icon: Copy, onSelect: () => setDuplicating(ctxTarget) },
                 { id: 'export', label: t('hub.actions.export'), icon: Download, onSelect: () => void exportProject(ctxTarget.id) },

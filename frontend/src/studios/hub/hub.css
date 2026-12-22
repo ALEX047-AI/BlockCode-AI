@@ -402,3 +402,20 @@
     overflow: visible;
   }
 }
+
+/* Стартовые действия: продолжить, новый проект, примеры */
+.bc-hub-home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.bc-hub-home__card {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-3); row-gap: 2px;
+  align-items: center; text-align: left; cursor: pointer; padding: var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit;
+}
+.bc-hub-home__card > svg { grid-row: span 2; color: var(--fg2); }
+.bc-hub-home__card:hover { border-color: color-mix(in srgb, var(--acc) 50%, var(--line)); }
+.bc-hub-home__card:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.bc-hub-home__card.is-main { background: color-mix(in srgb, var(--acc) 14%, var(--panel)); border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+.bc-hub-home__card.is-main > svg { color: var(--acc); }
+.bc-hub-home__title { font-size: var(--type-heading-size); font-weight: 600; }
+.bc-hub-home__desc { color: var(--fg2); font-size: var(--type-ui-size); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .bc-hub-home { grid-template-columns: 1fr; } }
+.bc-hub-welcome__sub { font-size: var(--type-heading-size); font-weight: 600; margin: var(--space-4) 0 var(--space-2); }

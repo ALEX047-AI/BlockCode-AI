@@ -90,7 +90,7 @@
 /* Свои блоки в палитре */
 .ubs-custom { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .ubs-custom-head { display: flex; align-items: center; gap: var(--space-1); }
-.ubs-custom-title { flex: 1; font-size: var(--type-small-size); font-weight: 600; color: var(--fg2); text-transform: uppercase; letter-spacing: 0.04em; }
+.ubs-custom-title { flex: 1; font-size: var(--type-small-size); font-weight: 600; color: var(--fg2); text-transform: none; }
 .ubs-custom-row { display: flex; align-items: flex-start; gap: var(--space-1); }
 .ubs-custom-row .ubs-pal-item { flex: 1; min-width: 0; }
 .ubs-mono { font-family: var(--font-mono); }

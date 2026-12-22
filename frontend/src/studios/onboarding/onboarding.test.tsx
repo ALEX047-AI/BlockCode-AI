@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import OnboardingPage, { ONBOARDING_STEPS } from './index';
 import { useUiStore } from '../../state/ui';
 import { jsonResponse, mockFetch } from '../../test-utils';
-import { BC_EVENTS, onBcEvent } from '../../shell/events';
 
 function renderOnboarding() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -29,29 +28,22 @@ describe('Onboarding', () => {
     });
   });
 
-  it('7 шагов: Далее/Назад, выбор языка применяется сразу, AI — через событие AICM', () => {
+  it('3 шага: язык на первом шаге применяется сразу, Далее/Назад, последний шаг открывает демо', () => {
     mockFetch({ 'GET /api/v2/projects': () => jsonResponse([]) });
     renderOnboarding();
-    expect(ONBOARDING_STEPS).toHaveLength(7);
-    expect(screen.getByText('Шаг 1 из 7')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('onb-next'));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Выберите язык');
-
+    expect(ONBOARDING_STEPS).toHaveLength(3);
+    expect(screen.getByText('Шаг 1 из 3')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: /English/ }));
     expect(useUiStore.getState().language).toBe('en');
-    expect(screen.getByText('Step 2 of 7')).toBeInTheDocument();
+    expect(screen.getByText('Step 1 of 3')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('onb-next'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('How the workspace will look');
     fireEvent.click(screen.getByRole('button', { name: /Back/ }));
-    expect(screen.getByText('Step 1 of 7')).toBeInTheDocument();
-
-    // До шага AI (5-й).
-    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByTestId('onb-next'));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Connect AI?');
-    fireEvent.click(screen.getByRole('radio', { name: /Local model/ }));
-    const opened = vi.fn();
-    const off = onBcEvent(BC_EVENTS.openAiConnectionManager, opened);
-    fireEvent.click(screen.getByTestId('onb-open-aicm'));
-    off();
-    expect(opened).toHaveBeenCalledOnce();
+    expect(screen.getByText('Step 1 of 3')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('onb-next'));
+    fireEvent.click(screen.getByTestId('onb-next'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Where do we start?');
+    expect(screen.getByTestId('onb-finish')).toHaveTextContent('Go to Block Studio');
   });
 
   it('«Пропустить» отмечает onboarding_done на сервере и ведёт в Hub', async () => {
