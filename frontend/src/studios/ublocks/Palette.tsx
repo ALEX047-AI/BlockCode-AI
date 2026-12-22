@@ -8,16 +8,19 @@ import { Search } from 'lucide-react';
 import { snippetsFor, expandSnippet, type Snippet } from '../../ub/snippets';
 import { DND_SNIPPET } from '../../ub/editor/BlockEditor';
 import { tokenize } from '../../ub/highlight';
+import { CustomPalette } from './CustomBlocks';
 
 export interface PaletteProps {
   lang: string;
   indentUnit: string;
   onInsert: (s: Snippet) => void;
+  /** Вставить готовый код (свой блок). */
+  onInsertCode: (code: string) => void;
 }
 
 const ORDER = ['function', 'type', 'branch', 'loop', 'assign', 'call', 'jump', 'try', 'import', 'comment'];
 
-export function Palette({ lang, indentUnit, onInsert }: PaletteProps) {
+export function Palette({ lang, indentUnit, onInsert, onInsertCode }: PaletteProps) {
   const { t } = useTranslation();
   const [q, setQ] = useState('');
   const items = useMemo(() => snippetsFor(lang), [lang]);
@@ -69,6 +72,7 @@ export function Palette({ lang, indentUnit, onInsert }: PaletteProps) {
             </button>
           );
         })}
+        <CustomPalette lang={lang} needle={q.trim().toLowerCase()} onInsert={onInsertCode} />
       </div>
     </aside>
   );

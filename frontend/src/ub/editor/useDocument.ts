@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fromCode } from '../fromCode';
+import { applyCustomBlocks, compileDefs, type CustomBlockDef } from '../custom';
 import { toCode } from '../toCode';
 import { langForPath, type LangSpec } from '../languages';
 import type { UDocument } from '../model';
@@ -28,13 +29,16 @@ export interface UbDocumentState {
   revision: number;
 }
 
-export function useUbDocument(pid: string, path: string | null): UbDocumentState {
+export function useUbDocument(pid: string, path: string | null, customDefs: CustomBlockDef[] = []): UbDocumentState {
   const spec = path ? langForPath(path) : null;
   const [state, setState] = useState<{ status: DocStatus; doc: UDocument | null; error: string | null; revision: number }>({
     status: 'idle', doc: null, error: null, revision: 0,
   });
   const [attempt, setAttempt] = useState(0);
   const seq = useRef(0);
+  const defsRef = useRef(customDefs);
+  defsRef.current = customDefs;
+  const defsKey = customDefs.map((d) => `${d.id}:${d.lang}:${d.template}`).join('|');
 
   useEffect(() => {
     if (!path) {
@@ -55,7 +59,9 @@ export function useUbDocument(pid: string, path: string | null): UbDocumentState
       if (!model || model.isDisposed()) return;
       const my = ++seq.current;
       try {
-        const doc = await fromCode(model.getValue(), spec);
+        const parsed = await fromCode(model.getValue(), spec);
+        // Свои блоки распознаются после разбора: совпавшие инструкции показываются одним блоком.
+        const doc = applyCustomBlocks(parsed, await compileDefs(defsRef.current, spec.id));
         if (disposed || my !== seq.current) return;
         setState((s) => ({ status: 'ready', doc, error: null, revision: s.revision + 1 }));
       } catch (e) {
@@ -100,7 +106,7 @@ export function useUbDocument(pid: string, path: string | null): UbDocumentState
     };
     // spec определяется путём
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pid, path, attempt]);
+  }, [pid, path, attempt, defsKey]);
 
   const write = useCallback(
     (next: UDocument) => {

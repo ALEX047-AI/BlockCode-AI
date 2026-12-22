@@ -39,6 +39,7 @@ const put = async (file, content) => {
 };
 await put('main.py', PY);
 await put('app.js', JS);
+await put('log.py', 'a = 1\nprint("[INFO]", a)\nif a:\n    print("[INFO]",  "готово")\n');
 // Языки первой волны: реальные программы из тестов ядра.
 const WAVE1 = [['shapes.ts', 'shapes.ts.txt'], ['geometry.cpp', 'geometry.cpp'], ['Library.java', 'Library.java'], ['Inventory.cs', 'Inventory.cs'], ['server.go', 'server.go']];
 for (const [name, fixture] of WAVE1) await put(name, readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', fixture), 'utf8'));
@@ -54,7 +55,7 @@ const step = async (name, fn) => {
   console.log('ok');
 };
 const blocks = () => page.locator('.ub-block');
-const block = (label) => page.locator(`.ub-block[aria-label="${label}"]`);
+const block = (label) => page.locator(`.ub-block[aria-label=${JSON.stringify(label)}]`);
 /** Щелчок по строке-заголовку блока (центр составного блока приходится на вложенные блоки). */
 const head = (label) => block(label).locator('> .ub-head');
 const codeText = async () => (await page.getByTestId('ub-code').locator('.view-lines').innerText()).replace(/\u00a0/g, ' ');
@@ -138,6 +139,24 @@ try {
     await block('function sum(a, b) {').waitFor({ timeout: 20_000 });
     expect((await block('return a + b;').count()) === 1, 'тело функции — вложенный блок');
     await page.screenshot({ path: shot('ub-03-js') });
+  });
+
+  await step('Свой блок: «Сделать блоком» → узнаётся в файле, поле меняет код', async () => {
+    await page.goto(`${BASE}/p/${pid}/blocks?f=log.py`);
+    await head('print("[INFO]", a)').waitFor({ timeout: 20_000 });
+    await head('print("[INFO]", a)').click({ button: 'right' });
+    await page.getByRole('menuitem', { name: /Сделать блоком|Make a block/ }).click();
+    await page.getByTestId('ub-custom-name').fill('Журнал');
+    await page.getByTestId('ub-custom-template').fill('print("[INFO]", {{сообщение}})');
+    await page.getByTestId('ub-custom-save').click();
+    await page.locator('.ub-k-custom[data-ub-kind="custom"]').nth(1).waitFor({ timeout: 10_000 });
+    expect((await page.locator('.ub-block[data-ub-kind="custom"]').count()) === 2, 'оба вызова узнаны как свой блок');
+    const field = page.getByTestId('ub-field-сообщение').first();
+    await field.fill('a + 1');
+    await field.press('Enter');
+    await waitCode('print("[INFO]", a + 1)');
+    await page.getByTestId('ub-custom-Журнал').waitFor();
+    await page.screenshot({ path: shot('ub-05-custom') });
   });
 
   await step('TypeScript, C++, Java, C#, Go: файлы открываются блоками без ошибок разбора', async () => {

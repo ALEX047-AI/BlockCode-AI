@@ -12,6 +12,7 @@ import {
   blockAtPath, bodyInside, duplicateBlock, indentBlock, insertBlock, locate, moveBlock, newStatement, outdentBlock,
   pathOf, removeBlock, setText, shiftBlock, type BlockPath,
 } from '../edit';
+import { fillTemplate } from '../custom';
 import './ub.css';
 
 export const DND_BLOCK = 'application/x-ub-block';
@@ -368,7 +369,15 @@ export function BlockEditor(props: BlockEditorProps) {
             ) : (
               <span className="ub-chev ub-chev--none" />
             )}
-            {renderText(block, 0, lines[0] ?? '', 'ub-text')}
+            {block.kind === 'custom' && block.custom && !asCode ? (
+              <CustomFields
+                block={block}
+                readOnly={readOnly}
+                onCommit={(values) => props.onChange(setText(doc, block.id, 0, fillTemplate(block.custom!.template, values)))}
+              />
+            ) : (
+              renderText(block, 0, lines[0] ?? '', 'ub-text')
+            )}
             {block.error && (
               <span className="ub-errmark" title={t('bcUb:error')}>
                 <TriangleAlert size={12} />
@@ -467,5 +476,46 @@ function InlineEditor({ value, sel, label, onChange, onCommit, onCancel }: {
         }
       }}
     />
+  );
+}
+
+/** Свой блок: имя и поля мест подстановки. Правка поля пересобирает код по шаблону. */
+function CustomFields({ block, readOnly, onCommit }: { block: UBlock; readOnly?: boolean; onCommit: (values: Record<string, string>) => void }) {
+  const { t } = useTranslation();
+  const use = block.custom!;
+  const [draft, setDraft] = useState(use.values);
+  useEffect(() => setDraft(use.values), [use.values]);
+  const commit = () => {
+    if (Object.keys(draft).some((k) => draft[k] !== use.values[k]) && Object.values(draft).every((v) => v.trim())) onCommit(draft);
+    else setDraft(use.values);
+  };
+  return (
+    <div className="ub-custom" data-testid="ub-custom">
+      <span className="ub-custom-name" title={t('bcUb:custom.badge')}>{use.name}</span>
+      {Object.keys(use.values).map((name) => (
+        <label key={name} className="ub-custom-field">
+          <span className="ub-custom-label">{name}</span>
+          <input
+            className="ub-custom-input"
+            value={draft[name] ?? ''}
+            readOnly={readOnly}
+            size={Math.max(3, Math.min(40, (draft[name] ?? '').length + 1))}
+            aria-label={name}
+            data-testid={`ub-field-${name}`}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              e.stopPropagation();
+              if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+              if (e.key === 'Escape') {
+                setDraft(use.values);
+                (e.target as HTMLInputElement).blur();
+              }
+            }}
+            onChange={(e) => setDraft({ ...draft, [name]: e.target.value })}
+            onBlur={commit}
+          />
+        </label>
+      ))}
+    </div>
   );
 }

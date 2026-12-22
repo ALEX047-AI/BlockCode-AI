@@ -21,7 +21,7 @@ import { BlockEditor } from '../../ub/editor/BlockEditor';
 import { useUbDocument } from '../../ub/editor/useDocument';
 import { registerUbI18n } from '../../ub/i18n';
 import { langForPath } from '../../ub/languages';
-import { blockAtLine, blockLines, headline, walk, type UDocument } from '../../ub/model';
+import { blockAtLine, blockLines, headline, walk, type UBlock, type UDocument } from '../../ub/model';
 import {
   blockAtPath, duplicateBlock, indentBlock, insertBlock, locate, newStatement, outdentBlock, pathOf, removeBlock, shiftBlock, type BlockPath,
 } from '../../ub/edit';
@@ -29,6 +29,8 @@ import { expandSnippet, type Snippet } from '../../ub/snippets';
 import { saveFile } from '../code/fileOps';
 import { useUbStudio, type UbView } from './store';
 import { Palette } from './Palette';
+import { MakeBlockDialog } from './CustomBlocks';
+import { useCustomBlocks } from '../../ub/customStore';
 import { CodePane } from './CodePane';
 import './studio.css';
 
@@ -67,7 +69,8 @@ export default function UbStudio({ pid }: StudioProps) {
     setPath(preferred ?? codeFiles.find((p) => /(^|\/)main\.\w+$/.test(p)) ?? codeFiles[0] ?? null);
   }, [files.data, codeFiles, path, activeFile, setPath, fromUrl]);
 
-  const ub = useUbDocument(pid, path);
+  const customDefs = useCustomBlocks((st) => st.defs);
+  const ub = useUbDocument(pid, path, customDefs);
   const doc = ub.doc;
 
   /* --------------------------------------------------------- выделение */
@@ -121,7 +124,11 @@ export default function UbStudio({ pid }: StudioProps) {
   const insertSnippet = (s: Snippet) => {
     if (!doc) return;
     const { text, start, end } = expandSnippet(s, doc.indentUnit);
-    const block = newStatement(text, s.kind);
+    insertText(text, s.kind, { start, end });
+  };
+  const insertText = (text: string, kind: Snippet['kind'], edit?: { start: number; end: number }) => {
+    if (!doc) return;
+    const block = newStatement(text, kind);
     let next: UDocument;
     if (selected) {
       const at = locate(doc, selected.id);
@@ -130,7 +137,20 @@ export default function UbStudio({ pid }: StudioProps) {
     } else next = insertBlock(doc, doc.root.id, doc.root.blocks.length, block);
     const p = pathOf(next, block.id);
     change(next, p);
-    if (p) setEditRequest({ path: p, start, end });
+    if (p && edit) setEditRequest({ path: p, ...edit });
+  };
+
+  /* ---------------------------------------------------------- свои блоки */
+
+  const [makeFrom, setMakeFrom] = useState<string | null>(null);
+  const codeOfBlock = (b: UBlock): string => {
+    if (!doc || !b.origin) return b.parts.filter((x): x is string => typeof x === 'string').join('\n');
+    const ind = b.origin.indent;
+    return doc.source
+      .slice(b.origin.start, b.origin.end)
+      .split('\n')
+      .map((l, i) => (i > 0 && l.startsWith(ind) ? l.slice(ind.length) : l))
+      .join('\n');
   };
 
   /* ------------------------------------------------------- контекстное меню */
@@ -171,6 +191,7 @@ export default function UbStudio({ pid }: StudioProps) {
           if (node) void reveal(node.id, 'map');
         }, disabled: !graph },
         { id: 'explain', label: t('bcUb:menu.explain'), onSelect: () => askAi(headline(menuBlock)) },
+        { id: 'make', label: t('bcUb:menu.makeBlock'), onSelect: () => setMakeFrom(codeOfBlock(menuBlock)) },
         { separator: true, id: 's2' },
         { id: 'del', label: t('bcUb:menu.delete'), kbd: 'Delete', danger: true, onSelect: act((d, id) => removeBlock(d, id).doc) },
       ]
@@ -238,7 +259,7 @@ export default function UbStudio({ pid }: StudioProps) {
   else
     body = (
       <div className={`ubs-main${view === 'split' ? ' is-split' : ''}`}>
-        {palette && <Palette lang={doc.lang} indentUnit={doc.indentUnit} onInsert={insertSnippet} />}
+        {palette && <Palette lang={doc.lang} indentUnit={doc.indentUnit} onInsert={insertSnippet} onInsertCode={(code) => insertText(code, 'custom')} />}
         <div className="ubs-blocks" data-testid="ub-blocks">
           <BlockEditor
             doc={doc}
@@ -325,6 +346,7 @@ export default function UbStudio({ pid }: StudioProps) {
       </div>
       {body}
       <ContextMenu state={menu.state} items={menuItems} onClose={menu.close} label={t('bcUb:menu.label')} />
+      {doc && <MakeBlockDialog code={makeFrom} lang={doc.lang} onClose={() => setMakeFrom(null)} />}
     </div>
   );
 }

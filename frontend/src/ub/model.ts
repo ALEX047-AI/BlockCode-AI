@@ -68,6 +68,17 @@ export interface UBlock {
   error?: boolean;
   /** Свёрнут в редакторе (не влияет на код). */
   collapsed?: boolean;
+  /** Свой блок (вид `custom`): шаблон и значения мест подстановки. */
+  custom?: CustomUse;
+}
+
+/** Данные своего блока в документе (см. custom.ts). */
+export interface CustomUse {
+  defId: string;
+  name: string;
+  template: string;
+  /** Значения мест подстановки по именам. */
+  values: Record<string, string>;
 }
 
 export interface UDocument {

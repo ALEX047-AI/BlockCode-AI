@@ -171,3 +171,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ub-block, .ub-body, .ub-block .ub-body, .ub-grip, .ub-chev { transition: none; }
 }
+
+/* Свой блок: имя и поля мест подстановки */
+.ub-custom { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding: 2px 0; min-width: 0; }
+.ub-custom-name { font-family: var(--font-sans); font-size: var(--type-ui-size); font-weight: 600; color: var(--ub-k); }
+.ub-custom-field { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ub-custom-label { font-family: var(--font-sans); font-size: var(--type-small-size); color: var(--fg3); }
+.ub-custom-input {
+  font-family: var(--font-mono); font-size: var(--type-code-size); color: var(--fg);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1px var(--space-1);
+  min-width: 3ch; max-width: 40ch;
+}
+.ub-custom-input:focus { outline: 2px solid var(--acc); outline-offset: 0; border-color: transparent; }

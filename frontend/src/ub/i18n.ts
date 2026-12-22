@@ -39,9 +39,17 @@ export const ubRu = {
     stats: '{{blocks}} блоков · {{lines}} строк', errors: 'ошибок разбора: {{count}}',
     keys: 'Клавиши: ↑↓ — выбор, Enter — править, Alt+↑↓ — переместить, Tab — вложить, Shift+Tab — вынести, Ctrl+D — копия, Delete — удалить',
   },
+  custom: {
+    title: 'Свои блоки', badge: 'Свой блок: поля меняют код по шаблону', empty: 'Пока нет. Выделите блок, правый щелчок → «Сделать блоком».',
+    makeTitle: 'Сделать блоком', makeDesc: 'Шаблон — это код, где {{mark}} отмечает поле. Такие места в любом файле этого языка будут показаны одним блоком с полями.',
+    name: 'Название блока', template: 'Шаблон кода', fields: 'Поля: {{list}}', noFields: 'Полей нет: добавьте {{mark}}, чтобы значение можно было менять',
+    save: 'Создать блок', cancel: 'Отмена', remove: 'Удалить свой блок', export: 'Сохранить набор в файл', import: 'Загрузить набор из файла',
+    imported_one: 'Загружен {{count}} блок', imported_few: 'Загружено {{count}} блока', imported_many: 'Загружено {{count}} блоков', imported_other: 'Загружено {{count}} блока',
+    importFailed: 'Файл не похож на набор блоков BlockCode',
+  },
   menu: {
     label: 'Действия с блоком', edit: 'Править текст', duplicate: 'Копия', delete: 'Удалить', moveUp: 'Выше', moveDown: 'Ниже',
-    indent: 'Вложить в блок выше', outdent: 'Вынести из блока', showCode: 'Показать в коде', showMap: 'Показать на карте', explain: 'Объяснить (AI)',
+    indent: 'Вложить в блок выше', outdent: 'Вынести из блока', showCode: 'Показать в коде', showMap: 'Показать на карте', explain: 'Объяснить (AI)', makeBlock: 'Сделать блоком…',
   },
 };
 
@@ -79,9 +87,17 @@ export const ubEn: typeof ubRu = {
     stats: '{{blocks}} blocks · {{lines}} lines', errors: 'parse errors: {{count}}',
     keys: 'Keys: ↑↓ select, Enter edit, Alt+↑↓ move, Tab nest, Shift+Tab unnest, Ctrl+D duplicate, Delete remove',
   },
+  custom: {
+    title: 'My blocks', badge: 'Custom block: fields change the code by its template', empty: 'None yet. Select a block, right-click → “Make a block”.',
+    makeTitle: 'Make a block', makeDesc: 'A template is code where {{mark}} marks a field. Such places in any file of this language are shown as one block with fields.',
+    name: 'Block name', template: 'Code template', fields: 'Fields: {{list}}', noFields: 'No fields: add {{mark}} to make a value editable',
+    save: 'Create block', cancel: 'Cancel', remove: 'Delete custom block', export: 'Save the set to a file', import: 'Load a set from a file',
+    imported_one: '{{count}} block loaded', imported_few: '{{count}} blocks loaded', imported_many: '{{count}} blocks loaded', imported_other: '{{count}} blocks loaded',
+    importFailed: 'The file is not a BlockCode block set',
+  },
   menu: {
     label: 'Block actions', edit: 'Edit text', duplicate: 'Duplicate', delete: 'Delete', moveUp: 'Move up', moveDown: 'Move down',
-    indent: 'Nest into block above', outdent: 'Move out of block', showCode: 'Show in code', showMap: 'Show on map', explain: 'Explain (AI)',
+    indent: 'Nest into block above', outdent: 'Move out of block', showCode: 'Show in code', showMap: 'Show on map', explain: 'Explain (AI)', makeBlock: 'Make a block…',
   },
 };
 
