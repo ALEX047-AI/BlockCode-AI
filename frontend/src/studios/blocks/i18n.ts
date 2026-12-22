@@ -12,13 +12,14 @@ export const blocksRu = {
     Exceptions: 'Исключения', Classes: 'Классы', Modules: 'Модули', AI: 'AI', API: 'API',
   },
   b: {
-    assign: 'задать', change: 'изменить', declare: 'объявить', multiline: 'Многострочный текст', docstring: 'документация',
-    forEach: 'для каждого', in: 'в', do: 'выполнить', return: 'вернуть', exprStatement: 'выполнить', input: 'ввод',
-    raise: 'вызвать ошибку', from: 'из', assert: 'проверить', aiPrompt: 'запрос к модели', model: 'модель',
-    apiRequest: 'HTTP-запрос', body: 'тело', decorators: 'Декораторы (по одному в строке)', method: 'метод',
-    function: 'функция', call: 'вызвать', try: 'попытка', except: 'кроме', as: 'как', else: 'иначе',
-    finally: 'в конце', class: 'класс', raw: 'код-блок · только чтение',
-    forRange: 'считать %1 от %2 до %3 (не включая) шаг %4',
+    // Подписи блоков — синтаксис Python (одинаково в ru и en): блок читается как строка кода.
+    assign: '', change: '', declare: '', multiline: 'Многострочный текст', docstring: '"""',
+    forEach: 'for', in: 'in', do: '', return: 'return', exprStatement: '', input: 'input(',
+    raise: 'raise', from: 'from', assert: 'assert', aiPrompt: 'ai.ask(', model: 'model=',
+    apiRequest: 'http', body: 'json=', decorators: 'Декораторы (по одному в строке)', method: 'def',
+    function: 'def', call: '', try: 'try', except: 'except', as: 'as', else: 'else',
+    finally: 'finally', class: 'class', raw: 'код-блок · только чтение',
+    forRange: 'for %1 in range( %2 , %3 , %4 )',
     forRangeTooltip: 'Цикл for … in range(от, до, шаг): верхняя граница не включается, как в Python.',
     menu: {
       add_item: 'Добавить элемент', remove_item: 'Убрать элемент', add_arg: 'Добавить аргумент', remove_arg: 'Убрать аргумент',
@@ -103,13 +104,14 @@ export const blocksEn: typeof blocksRu = {
     Exceptions: 'Exceptions', Classes: 'Classes', Modules: 'Modules', AI: 'AI', API: 'API',
   },
   b: {
-    assign: 'set', change: 'change', declare: 'declare', multiline: 'Multiline text', docstring: 'docstring',
-    forEach: 'for each', in: 'in', do: 'do', return: 'return', exprStatement: 'run', input: 'input',
-    raise: 'raise', from: 'from', assert: 'assert', aiPrompt: 'ask model', model: 'model',
-    apiRequest: 'HTTP request', body: 'body', decorators: 'Decorators (one per line)', method: 'method',
-    function: 'function', call: 'call', try: 'try', except: 'except', as: 'as', else: 'else',
+    // Подписи блоков — синтаксис Python (одинаково в ru и en): блок читается как строка кода.
+    assign: '', change: '', declare: '', multiline: 'Multiline text', docstring: '"""',
+    forEach: 'for', in: 'in', do: '', return: 'return', exprStatement: '', input: 'input(',
+    raise: 'raise', from: 'from', assert: 'assert', aiPrompt: 'ai.ask(', model: 'model=',
+    apiRequest: 'http', body: 'json=', decorators: 'Decorators (one per line)', method: 'def',
+    function: 'def', call: '', try: 'try', except: 'except', as: 'as', else: 'else',
     finally: 'finally', class: 'class', raw: 'code block · read-only',
-    forRange: 'count with %1 from %2 to %3 (exclusive) by %4',
+    forRange: 'for %1 in range( %2 , %3 , %4 )',
     forRangeTooltip: 'for … in range(from, to, step): the upper bound is excluded, as in Python.',
     menu: {
       add_item: 'Add item', remove_item: 'Remove item', add_arg: 'Add argument', remove_arg: 'Remove argument',

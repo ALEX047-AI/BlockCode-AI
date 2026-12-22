@@ -19,7 +19,11 @@ export interface BcBlock extends Blockly.Block {
   updateShape_: () => void;
 }
 
-const L = (key: string): string => i18n.t(`bcBlocks:b.${key}`);
+/** Подпись блока. Пустая строка в словаре — подписи нет (i18next вернул бы вместо неё ключ). */
+const L = (key: string): string => {
+  const value = i18n.t(`bcBlocks:b.${key}`);
+  return value === `b.${key}` || value === `bcBlocks:b.${key}` ? '' : value;
+};
 
 const CMP_LABELS: Record<string, string> = {
   EQ: '==', NEQ: '!=', LT: '<', LTE: '<=', GT: '>', GTE: '>=', IN: 'in', NOT_IN: 'not in', IS: 'is', IS_NOT: 'is not',
@@ -181,7 +185,7 @@ const SIMPLE: Record<string, Init> = {
   },
   bc_docstring() {
     base(this, 'bc_docstring');
-    this.appendDummyInput('H').appendField(L('docstring')).appendField(new FieldMultiline('', true, L('docstring')), 'TEXT');
+    this.appendDummyInput('H').appendField(L('docstring')).appendField(new FieldMultiline('', true, L('multiline')), 'TEXT').appendField(L('docstring'));
   },
   bc_comment() {
     base(this, 'bc_comment');
@@ -215,6 +219,7 @@ const SIMPLE: Record<string, Init> = {
   bc_input() {
     base(this, 'bc_input');
     this.appendValueInput('PROMPT').appendField(L('input'));
+    this.appendDummyInput('END').appendField(')');
   },
   bc_raise() {
     base(this, 'bc_raise');
@@ -249,8 +254,9 @@ const SIMPLE: Record<string, Init> = {
     this.appendDummyInput('CFG')
       .appendField(L('model'))
       .appendField(new Blockly.FieldTextInput(''), 'MODEL')
-      .appendField('URL')
-      .appendField(new Blockly.FieldTextInput('http://127.0.0.1:11434/v1'), 'BASE_URL');
+      .appendField('base_url=')
+      .appendField(new Blockly.FieldTextInput('http://127.0.0.1:11434/v1'), 'BASE_URL')
+      .appendField(')');
   },
   bc_api_request() {
     base(this, 'bc_api_request');
@@ -269,7 +275,7 @@ function functionInit(type: 'bc_function' | 'bc_method'): Init {
       .appendField(new Blockly.FieldTextInput('f'), 'NAME')
       .appendField('(')
       .appendField(new Blockly.FieldTextInput(''), 'PARAMS')
-      .appendField(') →')
+      .appendField(') ->')
       .appendField(new Blockly.FieldTextInput(''), 'RETURNS');
     this.appendStatementInput('STACK');
     this.setInputsInline(false);

@@ -25,6 +25,24 @@ const STANDARD_STYLES: Record<string, string> = {
   hat_blocks: 'b-fn',
 };
 
+/** Смешать два цвета #rrggbb: доля `a` цвета `x` (остальное — `y`). Неизвестный формат — `x` как есть. */
+export function mix(x: string, y: string, a: number): string {
+  const p = (c: string) => (/^#[0-9a-f]{6}$/i.test(c) ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : null);
+  const cx = p(x);
+  const cy = p(y);
+  if (!cx || !cy) return x;
+  return `#${cx.map((v, i) => Math.round(v * a + cy[i] * (1 - a)).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Стиль блока категории: спокойная заливка (цвет категории, слабо подмешанный к фону холста) и рамка
+ * цветом категории. Текст — цвет интерфейса (CSS), ключевые слова — цвета подсветки кода.
+ */
+function categoryStyle(colour: string): Partial<Blockly.Theme.BlockStyle> {
+  const bg = token('panel');
+  return { colourPrimary: mix(colour, bg, 0.2), colourSecondary: mix(colour, bg, 0.12), colourTertiary: mix(colour, bg, 0.7) };
+}
+
 let seq = 0;
 
 /** Тема из текущих токенов; null — токены не загружены (тесты без CSS). */
@@ -33,10 +51,10 @@ export function buildTheme(): Blockly.Theme | null {
   if (!probe) return null;
   const blockStyles: Record<string, Partial<Blockly.Theme.BlockStyle>> = {};
   const categoryStyles: Record<string, Blockly.Theme.CategoryStyle> = {};
-  for (const [name, tk] of Object.entries(STANDARD_STYLES)) blockStyles[name] = { colourPrimary: token(tk) };
+  for (const [name, tk] of Object.entries(STANDARD_STYLES)) blockStyles[name] = categoryStyle(token(tk));
   for (const cat of VOCABULARY.categories) {
     const colour = token(CATEGORY_TOKEN[cat] ?? 'b-cls');
-    blockStyles[styleOf(cat)] = { colourPrimary: colour };
+    blockStyles[styleOf(cat)] = categoryStyle(colour);
     categoryStyles[styleOf(cat)] = { colour };
   }
   // Код-блок: нейтральная заливка, пунктирная рамка --warn задаётся CSS (.bc-raw-block).
@@ -61,7 +79,7 @@ export function buildTheme(): Blockly.Theme | null {
       selectedGlowColour: token('acc'),
       markerColour: token('acc'),
     },
-    fontStyle: { family: token('font-sans') || undefined, size: 11 },
+    fontStyle: { family: token('font-mono') || undefined, size: 12 },
     startHats: false,
   });
   return theme;

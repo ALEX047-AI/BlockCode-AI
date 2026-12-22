@@ -11,6 +11,8 @@ import { registerBlocksI18n } from '../i18n';
 import { registerFields } from './fields';
 import { registerChecker, BC_CHECKER } from './checker';
 import { defineBcBlocks } from './defs';
+import { applyPythonLabels } from './pythonMsg';
+import { registerFlatRenderer } from './renderer';
 
 let lastLocale: string | null = null;
 
@@ -25,6 +27,8 @@ function applyLocale(lang: string): void {
   lastLocale = lang;
   Blockly.setLocale((lang === 'en' ? En : Ru) as unknown as Record<string, string>);
   // controls_for генерирует range(FROM, TO[, BY]) — верхняя граница не включается (семантика Python).
+  // Подписи блоков — синтаксис Python (pythonMsg.ts); пояснения на языке интерфейса — в подсказках.
+  applyPythonLabels();
   Blockly.Msg.CONTROLS_FOR_TITLE = i18n.t('bcBlocks:b.forRange');
   Blockly.Msg.CONTROLS_FOR_TOOLTIP = i18n.t('bcBlocks:b.forRangeTooltip');
 }
@@ -33,6 +37,7 @@ export function ensureBlockly(): typeof Blockly {
   registerBlocksI18n();
   registerFields();
   registerChecker();
+  registerFlatRenderer();
   extendLoopTypes();
   defineBcBlocks();
   applyLocale(i18n.language === 'en' ? 'en' : 'ru');

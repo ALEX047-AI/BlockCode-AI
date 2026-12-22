@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Blockly from 'blockly/core';
 import {
-  ArrowLeftRight, Blocks as BlocksIcon, Columns2, Download, History, LayoutGrid, Maximize, Redo2, Search, Square, Undo2, ZoomIn, ZoomOut,
+  ArrowLeftRight, Blocks as BlocksIcon, Columns2, Download, History, LayoutGrid, Map as MapIcon, Maximize, Redo2, Search, Square, Undo2, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import { Banner, Button, Dialog, EmptyState, IconButton, Select, SkeletonRows, TextArea } from '../../ds';
 import type { StudioProps } from '../../shell/StudioWorkspace';
@@ -33,6 +33,8 @@ import {
 } from '../../sync';
 import { ensureBlockly, BC_CHECKER } from './blockly/setup';
 import { buildTheme } from './blockly/theme';
+import { BC_RENDERER } from './blockly/renderer';
+import { separateTopBlocks } from './blockly/separate';
 import { blockItem, buildToolbox, registerToolboxCallbacks } from './blockly/toolbox';
 import { setMultilineEditor } from './blockly/fields';
 import { DEFAULT_EXTRA } from './blockly/toolbox';
@@ -141,6 +143,8 @@ function BlocksStudioInner({ pid }: StudioProps) {
   const [alwaysImport, setAlwaysImport] = useState(() => localStorage.getItem(ALWAYS_IMPORT_KEY) === '1');
   const [multiline, setMultiline] = useState<{ value: string; title: string; onSave: (v: string) => void } | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  // Миникарта по умолчанию скрыта (аудит 2026-12: крупный прямоугольник поверх холста мешал)
+  const [minimap, setMinimap] = useState(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
   const pyFiles = useMemo(() => (files.data ?? []).filter((f) => f.path.endsWith('.py')), [files.data]);
@@ -178,7 +182,7 @@ function BlocksStudioInner({ pid }: StudioProps) {
       media: publicUrl('blockly-media/'),
       sounds: false,
       trashcan: true,
-      renderer: 'thrasos',
+      renderer: BC_RENDERER,
       grid: { spacing: 24, length: 2, colour: token('grid') || undefined, snap: false },
       zoom: { controls: false, wheel: true, startScale: 0.9, maxScale: 2, minScale: 0.15, scaleSpeed: 1.15, pinch: true },
       move: { scrollbars: true, drag: true, wheel: false },
@@ -324,6 +328,7 @@ function BlocksStudioInner({ pid }: StudioProps) {
     try {
       w.clear();
       if (state.workspace) Blockly.serialization.workspaces.load(state.workspace as object, w);
+      separateTopBlocks(w);
     } catch (e) {
       toast.err(t('bcBlocks:toast.loadFailed'), { message: e instanceof Error ? e.message : String(e) });
     } finally {
@@ -809,10 +814,11 @@ function BlocksStudioInner({ pid }: StudioProps) {
         <IconButton icon={Maximize} size="sm" label={t('bcBlocks:cmd.fit')} onClick={() => wsRef.current?.zoomToFit()} />
         <IconButton icon={LayoutGrid} size="sm" label={t('bcBlocks:studio.cleanup')} onClick={() => wsRef.current?.cleanUp()} />
         <IconButton icon={History} size="sm" label={t('bcBlocks:history.title')} onClick={() => setHistoryOpen(true)} />
+        <IconButton icon={MapIcon} size="sm" pressed={minimap} label={t('bcBlocks:studio.minimap')} onClick={() => setMinimap((v) => !v)} />
         <span style={{ flex: 1 }} />
         <span className="bc-faint bc-blocks-save" aria-live="polite">{saveState === 'saving' ? t('bcBlocks:studio.saving') : saveState === 'saved' ? t('bcBlocks:studio.saved', { v: bsRef.current?.workspace_version ?? 0 }) : saveState === 'error' ? t('bcBlocks:studio.saveError') : ''}</span>
         <IconButton icon={view === 'split' ? Square : Columns2} size="sm" pressed={view === 'split'} label={t('bcBlocks:cmd.split')} onClick={() => setView(view === 'split' ? 'blocks' : 'split')} data-testid="blocks-split" />
-        <Button size="sm" icon={Download} loading={busy === 'import_to_blocks'} onClick={() => void doImport()} data-testid="blocks-import">{t('bcBlocks:cmd.import')}</Button>
+        {!noWorkspace && <Button size="sm" icon={Download} loading={busy === 'import_to_blocks'} onClick={() => void doImport()} data-testid="blocks-import">{t('bcBlocks:cmd.import')}</Button>}
         <Button
           size="sm"
           variant="primary"
@@ -846,11 +852,11 @@ function BlocksStudioInner({ pid }: StudioProps) {
                 icon={BlocksIcon}
                 title={t('bcBlocks:studio.emptyTitle', { path })}
                 description={t('bcBlocks:studio.emptyDesc')}
-                actions={<Button variant="primary" icon={Download} loading={busy === 'import_to_blocks'} onClick={() => void doImport()}>{t('bcBlocks:cmd.import')}</Button>}
+                actions={<Button variant="primary" icon={Download} loading={busy === 'import_to_blocks'} onClick={() => void doImport()} data-testid="blocks-import">{t('bcBlocks:cmd.import')}</Button>}
               />
             </div>
           )}
-          <Minimap workspace={ws} />
+          {minimap && <Minimap workspace={ws} />}
           {scale < LOD_SCALE && <div className="bc-blocks-lodnote">{t('bcBlocks:studio.lod')}</div>}
           <BlockSearch open={searchOpen} onClose={() => setSearchOpen(false)} onPick={insertBlock} canWrap={!!selected} />
         </div>

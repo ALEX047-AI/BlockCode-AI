@@ -18,9 +18,28 @@
 .bc-blocks-right__foot { display: flex; gap: 8px; align-items: center; padding: 2px 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--fg2); min-height: 22px; }
 .bc-python-pane { position: relative; flex: 1; min-height: 0; }
 
-/* Панель категорий Blockly: шрифт интерфейса, а не крупный шрифт по умолчанию */
-.bc-blocks-host .blocklyToolboxCategoryLabel, .bc-blocks-host .blocklyTreeLabel { font-family: var(--font-sans); font-size: 13px; }
-.bc-blocks-host .blocklyToolboxCategory { padding: 1px 0; }
+/* Панель категорий: спокойный список без цветных полос (не Scratch), выбранная — как строка дерева */
+.bc-blocks-host .blocklyToolbox { padding: 6px 4px; border-right: 1px solid var(--line); }
+.bc-blocks-host .blocklyToolboxCategoryLabel, .bc-blocks-host .blocklyTreeLabel { font-family: var(--font-sans); font-size: 13px; color: var(--fg2); }
+.bc-blocks-host .blocklyToolboxCategory { padding: 0; margin: 1px 0; border-radius: var(--radius-sm); }
+.bc-blocks-host .blocklyToolboxCategory .blocklyTreeRow, .bc-blocks-host .blocklyToolboxCategoryContainer > div { border-left: 0 !important; border-radius: var(--radius-sm); padding: 4px 10px 4px 8px; height: auto; line-height: 20px; margin: 0; }
+.bc-blocks-host .blocklyToolboxSelected, .bc-blocks-host .blocklyTreeSelected { background: var(--sel) !important; }
+.bc-blocks-host .blocklyToolboxSelected .blocklyToolboxCategoryLabel, .bc-blocks-host .blocklyTreeSelected .blocklyTreeLabel { color: var(--fg); }
+.bc-blocks-host .blocklyToolboxCategory:hover { background: var(--raised); }
+.bc-blocks-host .blocklyToolboxCategoryIcon, .bc-blocks-host .blocklyTreeIcon { display: none; }
+.bc-blocks-host .blocklyFlyoutBackground { fill: var(--raised); fill-opacity: 1; }
+
+/* Блоки как строки Python: моноширинный текст цвета интерфейса, ключевые слова — цвета подсветки кода */
+.bc-blocks-host .blocklyText { fill: var(--fg); font-family: var(--font-mono); }
+.bc-blocks-host .blocklyText.bc-kw { fill: var(--kw); font-weight: 600; }
+.bc-blocks-host .blocklyText.bc-punct { fill: var(--fg2); }
+.bc-blocks-host .blocklyText.bc-str { fill: var(--st); }
+.bc-blocks-host .blocklyEditableField > rect, .bc-blocks-host .blocklyEditableText > rect, .bc-blocks-host .blocklyFieldRect { fill: var(--sunken); fill-opacity: 0.4; stroke: none; }
+.bc-blocks-host .blocklyEditableField:hover > rect, .bc-blocks-host .blocklyEditableText:hover > rect { fill-opacity: 0.9; }
+.bc-blocks-host .blocklyEditableField .blocklyText, .bc-blocks-host .blocklyEditableText .blocklyText { fill: var(--fg); }
+.bc-blocks-host .blocklyDropdownText, .bc-blocks-host .blocklyDropdownArrow { fill: var(--fg); }
+.bc-blocks-host .blocklyPath { stroke-width: 1px; stroke-opacity: 0.55; }
+.bc-blocks-host .blocklySelected > .blocklyPath { stroke: var(--acc); stroke-width: 2px; }
 
 /* Блоки на холсте */
 .bc-raw-block > .blocklyPath { stroke: var(--warn); stroke-width: 1.5px; stroke-dasharray: 5 3; }
