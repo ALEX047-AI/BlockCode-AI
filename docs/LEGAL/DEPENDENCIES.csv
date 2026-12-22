@@ -68,8 +68,10 @@ npm,tldts,7.6.6,MIT,no,"нет (только Node.js, зависимость Blo
 npm,tldts-core,7.6.6,MIT,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson",https://github.com/remusao/tldts#readme
 npm,tough-cookie,6.1.0,BSD-3-Clause,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2015, Salesforce.com, Inc.",https://github.com/salesforce/tough-cookie
 npm,tr46,7.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Sebastian Mayr,https://github.com/jsdom/tr46
+npm,tree-sitter-wasms,0.1.13,Unlicense,yes,"да (веб-интерфейс: файлы public/ts/tree-sitter-<язык>.wasm)","грамматики tree-sitter-* — MIT, авторы проектов грамматик",https://github.com/Gregoor/tree-sitter-wasms
 npm,undici,8.14.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Matteo Collina and Undici contributors,https://undici.nodejs.org
 npm,w3c-xmlserializer,6.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Sebastian Mayr,https://github.com/jsdom/w3c-xmlserializer
+npm,web-tree-sitter,0.25.10,MIT,yes,"да (веб-интерфейс: разбор кода для блоков, public/ts/tree-sitter.wasm)",Copyright (c) 2018-2024 Max Brunsfeld,https://github.com/tree-sitter/tree-sitter
 npm,webidl-conversions,8.0.1,BSD-2-Clause,no,"нет (только Node.js, зависимость Blockly)","Copyright (c) 2014, Domenic Denicola",https://github.com/jsdom/webidl-conversions
 npm,whatwg-mimetype,5.0.0,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright © Domenic Denicola <d@domenic.me>,jsdom/whatwg-mimetype
 npm,whatwg-url,17.3.1,MIT,no,"нет (только Node.js, зависимость Blockly)",Copyright (c) Sebastian Mayr,https://github.com/jsdom/whatwg-url

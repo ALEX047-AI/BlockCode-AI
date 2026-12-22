@@ -7,6 +7,8 @@ export function setMatchMedia(query: string, matches: boolean): void {
 }
 
 export function installMatchMedia(): void {
+  if (typeof window === 'undefined') return; // тесты в среде node
+
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,
