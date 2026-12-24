@@ -268,26 +268,18 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Конфигурация (самоподписанный сертификат, ключ секретов, открытая регистрация)
+      - name: Самоподписанный сертификат для проверки
         run: |
-          cp deploy/.env.example deploy/.env
-          sed -i -e 's|^PROXY_BIND=.*|PROXY_BIND=127.0.0.1|' -e 's|^PROXY_HTTP_PORT=.*|PROXY_HTTP_PORT=8080|' \
-                 -e 's|^PROXY_HTTPS_PORT=.*|PROXY_HTTPS_PORT=8443|' -e 's|^BLOCKCODE_REGISTRATION=.*|BLOCKCODE_REGISTRATION=open|' deploy/.env
-          mkdir -p deploy/certs deploy/secrets
+          mkdir -p /tmp/bc-certs
           openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=blockcode-ai.example" \
             -addext "subjectAltName=DNS:blockcode-ai.example" \
-            -keyout deploy/certs/privkey.pem -out deploy/certs/fullchain.pem
-          openssl rand 32 | base64 | tr '+/' '-_' > deploy/secrets/secrets.key
-          # В CI владельцы файлов не совпадают с uid контейнеров (10001 backend, 10002 proxy)
-          chmod 644 deploy/certs/*.pem deploy/secrets/secrets.key
-      - name: docker compose config
-        run: docker compose -f deploy/compose.yaml --env-file deploy/.env config -q
-      - name: Сборка и запуск стека
-        run: docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build --wait --wait-timeout 300
-      - name: Смоук (deploy/smoke.sh)
+            -keyout /tmp/bc-certs/privkey.pem -out /tmp/bc-certs/fullchain.pem
+      - name: Установка одной командой и смоук (deploy/install-server.sh --smoke)
         env:
-          SMOKE_CACERT: deploy/certs/fullchain.pem
-        run: deploy/smoke.sh
+          SMOKE_CACERT: /tmp/bc-certs/fullchain.pem
+        run: |
+          deploy/install-server.sh --domain blockcode-ai.example --certs /tmp/bc-certs --registration open \
+            --bind 127.0.0.1 --http-port 8080 --https-port 8443 --smoke --yes
       - name: Журналы контейнеров
         if: always()
         run: docker compose -f deploy/compose.yaml --env-file deploy/.env logs --no-color --tail 200
