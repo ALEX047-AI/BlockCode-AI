@@ -10,7 +10,7 @@
 | Инженерный стандарт | SEL-ES-2026 (INIT → OPE-001 → OPE-002 → OPE-003 → RCM → OPE-004 → QA → REL → MAINT) |
 | Задание | «BlockCode AI 2.0 — Master Engineering Prompt — Final Development», SEL-ES-2026, 09.12.2026 |
 | Целевая версия | 2.0.0 |
-| Текущая версия | **2.0.0-rc.1** (release candidate; см. [STATUS.md](STATUS.md)) |
+| Текущая версия | **2.0.0-rc.3** (release candidate; см. [STATUS.md](STATUS.md)) |
 | Направления | Software Engineering, Visual Programming, Artificial Intelligence, Program Analysis, Developer Tools, Agent Engineering, Application Engineering, Computer Science Education |
 | Язык интерфейса | русский (основной), английский |
 | Репозиторий | `github.com/ALEX047-AI/blockcode-ai`, рабочая ветка `development/blockcode-2.0` |

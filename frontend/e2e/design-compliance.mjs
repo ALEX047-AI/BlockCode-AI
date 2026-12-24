@@ -101,7 +101,7 @@ async function newPage(w, h, opts = {}) {
     viewport: { width: w, height: h },
     hasTouch: w < 1024,
     isMobile: !!opts.mobile,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: Number(process.env.DC_DSF ?? 1),
     acceptDownloads: true,
   });
   const page = await ctx.newPage();

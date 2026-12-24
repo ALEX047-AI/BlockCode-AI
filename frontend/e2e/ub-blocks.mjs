@@ -49,7 +49,7 @@ const WAVE1 = [['shapes.ts', 'shapes.ts.txt'], ['geometry.cpp', 'geometry.cpp'],
 for (const [name, fixture] of WAVE1) await put(name, readFileSync(path.join(here, '..', 'src', 'ub', 'fixtures', fixture), 'utf8'));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true });
-const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: Number(process.env.UB_DSF ?? 1) });
 const problems = [];
 page.on('pageerror', (e) => problems.push(`[pageerror] ${e.message}`));
 page.on('console', (m) => m.type() === 'error' && problems.push(`[console] ${m.text()}`));

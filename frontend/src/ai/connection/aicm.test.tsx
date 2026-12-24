@@ -273,10 +273,10 @@ describe('AICM: модели, параметры, назначение, стои
     fireEvent.change(screen.getByTestId('models-search'), { target: { value: 'deepseek' } });
     expect(screen.getByTestId('models-count')).toHaveTextContent('Показано 1 из 4');
     fireEvent.click(screen.getByTestId('model-row-deepseek/deepseek-chat-v3'));
-    fireEvent.change(screen.getByTestId('models-manual'), { target: { value: 'anthropic/x-model' } });
+    fireEvent.change(screen.getByTestId('models-manual'), { target: { value: 'mistral/x-model' } });
     fireEvent.click(screen.getByText('Использовать'));
     fireEvent.click(screen.getByRole('tab', { name: 'Подключение' }));
-    expect(screen.getByLabelText('Модель по умолчанию')).toHaveValue('anthropic/x-model');
+    expect(screen.getByLabelText('Модель по умолчанию')).toHaveValue('mistral/x-model');
   });
 
   it('«Обновить список» — скелетон, затем refresh=1', async () => {
