@@ -26,10 +26,10 @@ const rcNote = (c: Ctx) => c.lang === 'ru'
 const home: PageDef = {
   path: '',
   section: 'home',
-  title: { ru: 'BlockCode AI 2.0 — среда разработки на Python: блоки, код, архитектура, исполнение', en: 'BlockCode AI 2.0 — a Python development environment: blocks, code, architecture, execution' },
+  title: { ru: 'BlockCode AI 2.0 — среда разработки: код и блоки на десяти языках, архитектура, исполнение', en: 'BlockCode AI 2.0 — a development environment: code and blocks in ten languages, architecture, execution' },
   description: {
-    ru: 'BlockCode AI 2.0 — веб-среда разработки на Python от Sukharev Engineering Lab. Одна программа как блоки, код, карта архитектуры и пошаговое исполнение; AI подключается по желанию.',
-    en: 'BlockCode AI 2.0 is a web-based Python development environment by Sukharev Engineering Lab. One program as blocks, code, an architecture map and step-by-step execution; AI is optional.',
+    ru: 'BlockCode AI 2.0 — среда разработки от Sukharev Engineering Lab. Код на Python, JavaScript, TypeScript, C++, Java, C#, Go и других языках — блоками и текстом без потерь; карта архитектуры и пошаговое исполнение; AI подключается по желанию.',
+    en: 'BlockCode AI 2.0 is a development environment by Sukharev Engineering Lab. Code in Python, JavaScript, TypeScript, C++, Java, C#, Go and more as blocks and as text with no loss; an architecture map and step-by-step execution; AI is optional.',
   },
   body: {
     ru: (c) => `
@@ -38,7 +38,8 @@ const home: PageDef = {
     <div>
       <p class="eyebrow">Sukharev Engineering Lab · ${c.cfg.version}</p>
       <h1>Одна программа — блоки, код, архитектура и исполнение</h1>
-      <p class="lead">BlockCode AI 2.0 — веб-среда разработки на Python. Собирайте программу из блоков, правьте код,
+      <p class="lead">BlockCode AI 2.0 — среда разработки, где любой код можно вести блоками: Python, JavaScript,
+      TypeScript, C, C++, Java, C#, Go, Rust. Собирайте программу из блоков и своих блоков, правьте код,
       смотрите граф проекта и каждый шаг выполнения. Все представления строятся из одной модели проекта и
       согласованы между собой. AI выключен по умолчанию и ничего не меняет без вашего согласия.</p>
       <div class="btn-row">
@@ -103,8 +104,8 @@ const home: PageDef = {
     <div>
       <p class="eyebrow">Sukharev Engineering Lab · ${c.cfg.version}</p>
       <h1>One program — blocks, code, architecture and execution</h1>
-      <p class="lead">BlockCode AI 2.0 is a web-based Python development environment. Build a program from blocks,
-      edit the code, explore the project graph and every execution step. All views are built from one project model
+      <p class="lead">BlockCode AI 2.0 is a development environment where any code can be worked on as blocks: Python,
+      JavaScript, TypeScript, C, C++, Java, C#, Go, Rust. Build a program from blocks and your own blocks, edit the code, explore the project graph and every execution step. All views are built from one project model
       and stay consistent. AI is off by default and changes nothing without your consent.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="${esc(c.cfg.appUrl)}">Open IDE</a>

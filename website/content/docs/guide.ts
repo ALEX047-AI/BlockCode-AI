@@ -54,10 +54,10 @@ BLOCKCODE_SITE_DIR="$PWD/website/dist" scripts/run.sh prod   # http://127.0.0.1:
 <pre><code>docker compose up --build    # http://127.0.0.1:8765/ (порт только на loopback)</code></pre>
 <h2 id="first-run">Первые минуты</h2>
 <ol>
-  <li>Пройдите знакомство (7 шагов): язык, тема, проект, AI — можно пропустить любой шаг.</li>
+  <li>Пройдите знакомство из трёх шагов: язык, тема, проект. AI подключается позже, в настройках.</li>
   <li>Откройте демо-проект <code>calc_engine</code> (помечен как демо) или создайте проект из шаблона в Project Hub.</li>
   <li>Нажмите «Запустить main.py» в шапке — откроется Live Execution с трассой.</li>
-  <li>Переключайтесь между студиями: <kbd>Alt+1</kbd>…<kbd>Alt+6</kbd>. Палитра команд — <kbd>Ctrl+K</kbd>.</li>
+  <li>Переключайтесь между разделами: <kbd>Alt+1</kbd>…<kbd>Alt+6</kbd> (Агенты и App Builder — в меню «Ещё»). Палитра команд — <kbd>Ctrl+K</kbd>.</li>
   <li>AI подключается в AI Connection Manager (<kbd>Ctrl+Alt+A</kbd>) — по желанию, см. <a href="${c.link('docs/ai/')}">«Подключение AI»</a>.</li>
 </ol>
 <h2 id="data">Где данные</h2>
@@ -81,7 +81,7 @@ BLOCKCODE_SITE_DIR="$PWD/website/dist" scripts/run.sh prod   # http://127.0.0.1:
 <pre><code>docker compose up --build    # http://127.0.0.1:8765/ (loopback only)</code></pre>
 <h2 id="first-run">First minutes</h2>
 <ol>
-  <li>Go through onboarding (7 steps): language, theme, project, AI — any step can be skipped.</li>
+  <li>Go through the three-step onboarding: language, theme, project. AI is connected later in Settings.</li>
   <li>Open the <code>calc_engine</code> demo project (labelled as demo) or create a project from a template in Project Hub.</li>
   <li>Click “Run main.py” in the header — Live Execution opens with the trace.</li>
   <li>Switch studios with <kbd>Alt+1</kbd>…<kbd>Alt+6</kbd>. Command palette — <kbd>Ctrl+K</kbd>.</li>
@@ -186,31 +186,33 @@ const requirements = doc('docs/requirements/', { ru: 'Системные тре�
 
 // ------------------------------------------------------------------ студии
 const blockStudio = doc('docs/block-studio/', { ru: 'Block Studio', en: 'Block Studio' },
-  { ru: 'Block Studio: блоки Blockly, генерация Python, импорт кода в блоки, расхождения.', en: 'Block Studio: Blockly blocks, Python generation, importing code into blocks, divergence.' },
-  (c) => `${h1('Студии · Alt+1', 'Block Studio', 'Программа из блоков с синхронным Python.')}
-${c.shot('blocks', 'Block Studio: main.py демо-проекта в блоках и сгенерированный Python')}
+  { ru: 'Block Studio: код ⇄ блоки на десяти языках, свои блоки, блоки для ИИ и агентов, весь проект блоками.', en: 'Block Studio: code ⇄ blocks in ten languages, custom blocks, AI and agent blocks, the whole project as blocks.' },
+  (c) => `${h1('Студии · Alt+1', 'Block Studio', 'Любой код — блоками, любые блоки — кодом.')}
+${c.shot('blocks', 'Block Studio: файл демо-проекта блоками и тот же код рядом')}
 <h2>Работа с блоками</h2>
 <ul>
-  <li>Палитра по категориям (15 категорий, 60 типов блоков), поиск блока, мини-карта, масштаб.</li>
-  <li>Справа — сгенерированный Python; <kbd>Ctrl+S</kbd> записывает его в файл. <kbd>F4</kbd> — показать выбранный блок в коде.</li>
-  <li>«Импортировать в блоки» превращает код файла в блоки. Конструкции, для которых нет блока, сохраняются как блок «Python-код» и не теряются; после импорта показывается покрытие (поддержано операторов N из M).</li>
+  <li>Файл на Python, JavaScript, TypeScript, C, C++, Java, C#, Go или Rust сразу открывается блоками: один блок — одна инструкция. Импорт не нужен, расхождений нет: блоки и код — один текст файла.</li>
+  <li>Виды «Блоки», «Блоки и код» и «Холст». Палитра с поиском: щелчок или перетаскивание вставляет блок; блоки переносятся мышью, текст правится прямо в блоке. <kbd>Ctrl+Z</kbd> — отмена, <kbd>Ctrl+S</kbd> — сохранить.</li>
 </ul>
-<h2>Расхождение блоков и кода</h2>
-<p>Если файл изменили после генерации, появляется сообщение о расхождении: можно оставить блоки, оставить код или посмотреть различия. Ручные правки не перезаписываются молча.</p>
-<h2>Точность</h2>
-<p>В исследовании (эксперимент 2) сопоставление блоков и строк кода дало точность 0,9994 и полноту 0,9911 на наборе программ. Поддерживаемые конструкции — ${ext('ru', c.cfg.repoFile('docs/BLOCKS_VOCABULARY.md'), 'docs/BLOCKS_VOCABULARY.md')}.</p>`,
-  (c) => `${h1('Studios · Alt+1', 'Block Studio', 'A program made of blocks, with Python in sync.')}
-${c.shot('blocks', 'Block Studio: main.py of the demo project as blocks with generated Python (Russian UI)')}
+<h2>Свои блоки</h2>
+<p>«Сделать блоком…» превращает выделенный код в шаблон с полями <code>{{имя}}</code>. Такие блоки сами узнаются в любом файле, в том числе в коде, написанном вручную. Наборы выгружаются в <code>.bcblocks.json</code>.</p>
+<h2>ИИ и агенты</h2>
+<p>Раздел палитры «ИИ и агенты» (Python): данные, модели, обучение, оценка (scikit-learn, PyTorch), языковые модели и схема агента. «Собрать схему агента» создаёт workflow в Agent Studio. Код моделей выполняется в вашем окружении.</p>
+<h2>Весь проект</h2>
+<p>Поиск по проекту (<kbd>Ctrl+Shift+F</kbd>), переход к определению (<kbd>Ctrl</kbd>+щелчок по имени), «Переименовать…» во всём файле. На проекте из 220 файлов и 60 тысяч строк поиск занимает около 0,2 с, открытие файла — около 1 с.</p>`,
+  (c) => `${h1('Studios · Alt+1', 'Block Studio', 'Any code as blocks, any blocks as code.')}
+${c.shot('blocks', 'Block Studio: a demo project file as blocks with the same code alongside (Russian UI)')}
 <h2>Working with blocks</h2>
 <ul>
-  <li>Palette by category (15 categories, 60 block types), block search, minimap, zoom.</li>
-  <li>Generated Python on the right; <kbd>Ctrl+S</kbd> writes it to the file. <kbd>F4</kbd> shows the selected block in code.</li>
-  <li>“Import into blocks” turns the file’s code into blocks. Constructs without a block are kept as a “Python code” block and are not lost; after import the coverage is shown (N of M statements supported).</li>
+  <li>A file in Python, JavaScript, TypeScript, C, C++, Java, C#, Go or Rust opens as blocks right away: one block per statement. No import and no divergence: blocks and code are the same file text.</li>
+  <li>Views “Blocks”, “Blocks and code” and “Canvas”. Palette with search: click or drag to insert; drag blocks to move them and edit text right inside a block. <kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+S</kbd> saves.</li>
 </ul>
-<h2>Block/code divergence</h2>
-<p>If the file was changed after generation, a divergence message appears: keep the blocks, keep the code, or view the diff. Manual edits are never silently overwritten.</p>
-<h2>Accuracy</h2>
-<p>In the research (experiment 2) block-to-line mapping reached precision 0.9994 and recall 0.9911 on the program set. Supported constructs — ${ext('en', c.cfg.repoFile('docs/BLOCKS_VOCABULARY.md'), 'docs/BLOCKS_VOCABULARY.md')}.</p>`);
+<h2>Custom blocks</h2>
+<p>“Make a block…” turns selected code into a template with <code>{{name}}</code> fields. Such blocks are recognized in any file, including hand-written code. Packs are exported to <code>.bcblocks.json</code>.</p>
+<h2>AI and agents</h2>
+<p>The “AI and agents” palette section (Python): data, models, training, evaluation (scikit-learn, PyTorch), language models and an agent scheme. “Build agent scheme” creates a workflow in Agent Studio. Model code runs in your own environment.</p>
+<h2>The whole project</h2>
+<p>Project search (<kbd>Ctrl+Shift+F</kbd>), go to definition (<kbd>Ctrl</kbd>+click on a name), “Rename…” across the file. On a 220-file, 60k-line project search takes about 0.2 s and opening a file about 1 s.</p>`);
 
 const codeStudio = doc('docs/code-studio/', { ru: 'Code Studio', en: 'Code Studio' },
   { ru: 'Code Studio: редактор Monaco, файлы, конфликты версий, история, отметки AI.', en: 'Code Studio: Monaco editor, files, version conflicts, history, AI marks.' },

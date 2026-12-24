@@ -1,4 +1,4 @@
-/** Общие данные страниц: шесть студий (по фактическому продукту 2.0.0-rc.2). */
+/** Общие данные страниц: шесть студий (по фактическому продукту 2.0.0-rc.3). */
 import type { Lang } from './types.ts';
 
 export interface Studio {
@@ -21,34 +21,34 @@ export const STUDIOS: Studio[] = [
     docs: 'docs/block-studio/',
     name: 'Block Studio',
     hotkey: 'Alt+1',
-    tagline: { ru: 'Программа из блоков — и сразу Python', en: 'A program made of blocks, with Python alongside' },
+    tagline: { ru: 'Любой код — блоками, любые блоки — кодом', en: 'Any code as blocks, any blocks as code' },
     intro: {
-      ru: 'Визуальный редактор на Blockly. Рядом с холстом всегда виден Python, который получится из блоков, а код из файла можно превратить обратно в блоки.',
-      en: 'A visual editor built on Blockly. The Python generated from the blocks is always visible next to the canvas, and code from a file can be turned back into blocks.',
+      ru: 'Собственный редактор блоков. Файл на Python, JavaScript, TypeScript, C, C++, Java, C#, Go или Rust сразу открывается блоками: один блок — одна инструкция, внутри — подсвеченный код. Блоки и код — один и тот же текст файла, поэтому перевод туда и обратно не теряет ни символа.',
+      en: 'Our own block editor. A file in Python, JavaScript, TypeScript, C, C++, Java, C#, Go or Rust opens as blocks right away: one block per statement with highlighted code inside. Blocks and code are the same file text, so converting back and forth loses nothing.',
     },
     points: {
       ru: [
-        '60 типов блоков в 15 категориях: переменные, логика, математика, текст, списки, циклы, функции, классы, исключения, модули и другие.',
-        'Python ↔ блоки для поддерживаемого подмножества языка; конструкции без блока сохраняются как блок «Python-код» и не теряются.',
-        'Сопоставление блоков и строк кода (Source Mapping): выделение блока подсвечивает его строки.',
-        'Если код файла изменили вручную, студия сообщает о расхождении и не перезаписывает правки молча.',
-        'Поиск по палитре, мини-карта, история состояний блоков. Ctrl+S записывает код в файл.',
+        'Десять языков: Python, JavaScript, TypeScript, C, C++, Java, C#, Go, Rust; разбор кода — tree-sitter.',
+        'Виды «Блоки», «Блоки и код» (выделенный блок подсвечен в коде) и «Холст» со свободной раскладкой карточек.',
+        'Свои блоки: «Сделать блоком…» из выделенного кода, шаблоны с полями, автоузнавание в любом файле, наборы .bcblocks.json.',
+        'Набор «ИИ и агенты»: данные, модели, обучение, оценка, языковые модели и схема агента, которая переносится в Agent Studio.',
+        'Весь проект блоками: поиск по проекту, переход к определению, переименование во всём файле; проверено на проекте из 220 файлов и 60 тысяч строк.',
       ],
       en: [
-        '60 block types in 15 categories: variables, logic, math, text, lists, loops, functions, classes, exceptions, modules and more.',
-        'Python ↔ blocks for the supported language subset; constructs without a block are kept as a “Python code” block and are not lost.',
-        'Block-to-line mapping (Source Mapping): selecting a block highlights its lines.',
-        'If the file was edited by hand, the studio reports the divergence instead of silently overwriting your edits.',
-        'Palette search, minimap, block state history. Ctrl+S writes the code to the file.',
+        'Ten languages: Python, JavaScript, TypeScript, C, C++, Java, C#, Go, Rust; parsing by tree-sitter.',
+        'Views “Blocks”, “Blocks and code” (the selected block is highlighted in code) and “Canvas” with a free card layout.',
+        'Custom blocks: “Make a block…” from selected code, templates with fields, automatic recognition in any file, .bcblocks.json packs.',
+        'The “AI and agents” pack: data, models, training, evaluation, language models and an agent scheme that moves to Agent Studio.',
+        'The whole project as blocks: project search, go to definition, rename in the whole file; tested on a 220-file, 60k-line project.',
       ],
     },
     limits: {
-      ru: ['Поддерживается подмножество Python; полный список — в docs/BLOCKS_VOCABULARY.md репозитория.'],
-      en: ['A subset of Python is supported; the full list is in docs/BLOCKS_VOCABULARY.md in the repository.'],
+      ru: ['Запуск программы в IDE — только для Python; код на других языках показывается и правится блоками, но не исполняется.'],
+      en: ['Running a program in the IDE is Python-only; code in other languages is shown and edited as blocks but not executed.'],
     },
     alt: {
-      ru: 'Block Studio: файл main.py демо-проекта импортирован в блоки, справа — сгенерированный Python',
-      en: 'Block Studio: main.py of the demo project imported into blocks, generated Python on the right',
+      ru: 'Block Studio: файл демо-проекта блоками, справа — тот же код',
+      en: 'Block Studio: a demo project file as blocks, the same code on the right',
     },
   },
   {

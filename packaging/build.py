@@ -4,7 +4,7 @@
 (`pip install -e backend pyinstaller`). Если собран публичный сайт (`website/dist`, `npm run build` в website/),
 он включается в пакет каталогом `site/` и раздаётся лаунчером по `/site/`.
 Результат: dist/BlockCode-AI/ (onedir) и архив.
-Использование: python packaging/build.py [--version 2.0.0-rc.2]
+Использование: python packaging/build.py [--version 2.0.0-rc.3]
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def identity_args(version: str) -> list[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", default="2.0.0-rc.2")
+    ap.add_argument("--version", default="2.0.0-rc.3")
     args = ap.parse_args()
     web = ROOT / "frontend" / "dist"
     if not (web / "index.html").is_file():

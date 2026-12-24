@@ -6,7 +6,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: blockcode-ai:2.0.0-rc.2
+    image: blockcode-ai:2.0.0-rc.3
     ports:
       - "127.0.0.1:8765:8765"
     environment:

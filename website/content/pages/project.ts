@@ -113,10 +113,18 @@ const changelog: PageDef = {
   path: 'changelog/',
   section: 'changelog',
   title: { ru: 'История версий', en: 'Release history' },
-  description: { ru: 'История версий BlockCode AI: 2.0.0-rc.1 и прототип 0.1.', en: 'BlockCode AI release history: 2.0.0-rc.1 and the 0.1 prototype.' },
+  description: { ru: 'История версий BlockCode AI: 2.0.0-rc.3, 2.0.0-rc.1 и прототип 0.1.', en: 'BlockCode AI release history: 2.0.0-rc.3, 2.0.0-rc.1 and the 0.1 prototype.' },
   body: {
     ru: (c) => `${head('История версий', 'История версий', 'Составлено по CHANGELOG.md репозитория. Версии — SemVer; release candidate обозначается -rc.N.')}
 <section class="section"><div class="container prose">
+  <h2 id="rc3">2.0.0-rc.3 <span class="badge badge--warn">release candidate</span></h2>
+  <p class="faint">24 декабря 2026</p>
+  <ul>
+    <li>Собственный редактор блоков: код ⇄ блоки без потерь на Python, JavaScript, TypeScript, C, C++, Java, C#, Go, Rust.</li>
+    <li>Свои блоки с автоузнаванием, набор блоков «ИИ и агенты» и сборка схемы агента для Agent Studio.</li>
+    <li>Весь проект блоками: поиск по проекту, переход к определению, холст, переименование во всём файле.</li>
+    <li>Новая оболочка: больше места, четыре основных раздела и меню «Ещё», первый запуск из трёх шагов, крупнее шрифты.</li>
+  </ul>
   <h2 id="rc1">2.0.0-rc.1 <span class="badge badge--warn">release candidate</span></h2>
   <p class="faint">10 декабря 2026 · ветка <code>${c.cfg.branch}</code></p>
   <p>Первый release candidate BlockCode AI 2.0. Backend написан заново; совместимые маршруты <code>/api/health</code>, <code>/api/analyze</code>, <code>/api/execute</code> сохранены.</p>
@@ -127,7 +135,7 @@ const changelog: PageDef = {
     <li>Исполнение: ограниченный интерпретатор Python в отдельном процессе, запись трасс.</li>
     <li>AI Gateway: 6 типов провайдеров, профили, назначение моделей 7 функциям, резерв с согласием, оценка стоимости, сетевая политика, три способа хранения ключа; changesets.</li>
     <li>Workflows (14 типов узлов) и App Builder (генерация FastAPI + SQLite + HTML/CSS/JS, OpenAPI).</li>
-    <li>Блоки: Python ↔ Blockly, 60 блоков в 15 категориях, Source Mapping.</li>
+    <li>Блоки: Python ↔ Blockly, 60 блоков в 15 категориях, Source Mapping (в версии rc.3 заменены собственным редактором блоков на десяти языках).</li>
     <li>Frontend: дизайн-система на токенах, оболочка на dockview, Project Hub, Onboarding, настройки, шесть студий, AI Connection Manager, AI Assistant, ревью changeset; мобильная и планшетная оболочки.</li>
     <li>Сборка: настольный пакет PyInstaller, установщик Windows, CI для Linux и Windows; 8 e2e-сценариев; исследование из 8 экспериментов.</li>
   </ul>
@@ -141,6 +149,14 @@ const changelog: PageDef = {
 </div></section>`,
     en: (c) => `${head('Release history', 'Release history', 'Based on CHANGELOG.md in the repository. Versions follow SemVer; release candidates are marked -rc.N.')}
 <section class="section"><div class="container prose">
+  <h2 id="rc3">2.0.0-rc.3 <span class="badge badge--warn">release candidate</span></h2>
+  <p class="faint">December 24, 2026</p>
+  <ul>
+    <li>Our own block editor: lossless code ⇄ blocks for Python, JavaScript, TypeScript, C, C++, Java, C#, Go, Rust.</li>
+    <li>Custom blocks with automatic recognition, the “AI and agents” block pack and agent scheme building for Agent Studio.</li>
+    <li>The whole project as blocks: project search, go to definition, canvas, rename across the file.</li>
+    <li>New shell: more space, four main sections plus a “More” menu, three-step onboarding, larger type.</li>
+  </ul>
   <h2 id="rc1">2.0.0-rc.1 <span class="badge badge--warn">release candidate</span></h2>
   <p class="faint">December 10, 2026 · branch <code>${c.cfg.branch}</code></p>
   <p>The first release candidate of BlockCode AI 2.0. The backend was rewritten; the compatible routes <code>/api/health</code>, <code>/api/analyze</code>, <code>/api/execute</code> were kept.</p>
@@ -151,7 +167,7 @@ const changelog: PageDef = {
     <li>Execution: a restricted Python interpreter in a separate process, trace recording.</li>
     <li>AI Gateway: 6 provider types, profiles, model assignment to 7 features, fallback with consent, cost estimate, network policy, three key storage options; changesets.</li>
     <li>Workflows (14 node types) and App Builder (FastAPI + SQLite + HTML/CSS/JS generation, OpenAPI).</li>
-    <li>Blocks: Python ↔ Blockly, 60 blocks in 15 categories, Source Mapping.</li>
+    <li>Blocks: Python ↔ Blockly, 60 blocks in 15 categories, Source Mapping (replaced in rc.3 by our own block editor for ten languages).</li>
     <li>Frontend: token-based design system, dockview shell, Project Hub, Onboarding, settings, six studios, AI Connection Manager, AI Assistant, changeset review; mobile and tablet shells.</li>
     <li>Build: PyInstaller desktop package, Windows installer, CI for Linux and Windows; 8 e2e scenarios; research with 8 experiments.</li>
   </ul>
@@ -168,10 +184,9 @@ const changelog: PageDef = {
 
 // ------------------------------------------------------------------ команда
 const PEOPLE: { name: Record<Lang, string>; role: Record<Lang, string> }[] = [
-  { name: { ru: 'Александр Сухарев', en: 'Alexander Sukharev' }, role: { ru: 'Автор проекта и ведущий разработчик; участник команды', en: 'Project author and lead developer; team member' } },
-  { name: { ru: 'Михаил Перчиков', en: 'Mikhail Perchikov' }, role: { ru: 'Участник команды', en: 'Team member' } },
-  { name: { ru: 'Антон Можаровский', en: 'Anton Mozharovsky' }, role: { ru: 'Участник команды', en: 'Team member' } },
-  { name: { ru: 'Мария Андреевна', en: 'Maria Andreevna' }, role: { ru: 'Куратор', en: 'Supervisor' } },
+  { name: { ru: 'Сухарев Александр Алексеевич', en: 'Alexander Sukharev' }, role: { ru: 'Автор проекта, ведущий разработчик и куратор', en: 'Project author, lead developer and supervisor' } },
+  { name: { ru: 'Можаровский Антон Евгеньевич', en: 'Anton Mozharovsky' }, role: { ru: 'Участник команды', en: 'Team member' } },
+  { name: { ru: 'Перчиков Михаил Сергеевич', en: 'Mikhail Perchikov' }, role: { ru: 'Участник команды', en: 'Team member' } },
 ];
 
 function teamBody(lang: Lang) {
