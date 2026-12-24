@@ -370,7 +370,6 @@ if (want('desktop')) {
   await page.getByRole('searchbox', { name: /Найти блок/ }).fill('').catch(() => {});
 
   /* ---- Architecture Map */
-  const MODES = ['overview', 'modules', 'classes', 'calls', 'exec', 'canvas'];
   const modeTab = (m) => modeOf(page, m);
   await cap(page, 'Arch-Main', 'Arch-Main', 'режим «Зависимости модулей», выбран calculator.evaluator', async () => {
     await gotoStudio(page, /^Карта$/);

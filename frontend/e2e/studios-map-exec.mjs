@@ -48,7 +48,6 @@ const expect = (cond, msg) => {
   if (!cond) throw new Error(msg);
 };
 // Режимы карты идут в фиксированном порядке: overview, modules, classes, calls, exec, canvas.
-const MODES = ['overview', 'modules', 'classes', 'calls', 'exec', 'canvas'];
 const pickMode = async (m) => {
   await page.getByTestId('arch-mode').locator('.bc-select__trigger').click();
   await page.locator(`.bc-option[data-value="${m}"]`).click();
