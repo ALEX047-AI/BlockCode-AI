@@ -16,9 +16,23 @@ function Say($msg) { Write-Host "`n==> $msg" }
 function Invoke-Checked([scriptblock]$cmd) { & $cmd; if ($LASTEXITCODE -ne 0) { throw "Команда завершилась с кодом $LASTEXITCODE" } }
 
 Say 'Проверка Python'
-$Python = if ($env:PYTHON) { $env:PYTHON } elseif (Get-Command py -ErrorAction SilentlyContinue) { 'py' } else { 'python' }
-$PyArgs = if ($Python -eq 'py') { @('-3') } else { @() }
-Invoke-Checked { & $Python @PyArgs -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 'Нужен Python 3.12+, найден ' + sys.version.split()[0])" }
+# Сначала python (у нового установщика Python для Windows команда py может не передавать аргументы
+# и открывать интерактивную консоль), затем py -3. Версия проверяется по выводу --version, без -c.
+function Get-PyVersion([string]$exe, [string[]]$extra) {
+  try { $out = (& $exe @extra --version 2>&1 | Out-String).Trim() } catch { return $null }
+  if ($LASTEXITCODE -ne 0 -or $out -notmatch '^Python (\d+)\.(\d+)') { return $null }
+  return [version]"$($Matches[1]).$($Matches[2])"
+}
+$Python = $null; $PyArgs = @()
+$candidates = @()
+if ($env:PYTHON) { $candidates += ,@($env:PYTHON, @()) }
+if (Get-Command python -ErrorAction SilentlyContinue) { $candidates += ,@('python', @()) }
+if (Get-Command py -ErrorAction SilentlyContinue) { $candidates += ,@('py', @('-3')) }
+foreach ($c in $candidates) {
+  $v = Get-PyVersion $c[0] $c[1]
+  if ($v -and $v -ge [version]'3.12') { $Python = $c[0]; $PyArgs = $c[1]; Write-Host "$($c[0]) $($c[1] -join ' '): Python $v"; break }
+}
+if (-not $Python) { throw 'Нужен Python 3.12+ (команда python или py). Можно указать путь в переменной PYTHON.' }
 
 Say 'Проверка Node.js'
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js не найден: установите Node.js 22+' }
