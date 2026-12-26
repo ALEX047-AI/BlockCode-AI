@@ -24,14 +24,22 @@ describe('относительные адреса', () => {
 });
 
 describe('конфигурация', () => {
-  it('по умолчанию — репозиторий проекта и страница Releases', () => {
+  it('по умолчанию — без репозитория и без внешних ссылок', () => {
     const cfg = makeConfig({});
-    expect(cfg.repoUrl).toBe('https://github.com/ALEX047-AI/BlockCode-AI');
+    expect(cfg.repoUrl).toBe('');
+    expect(cfg.issuesUrl).toBe('');
+    expect(cfg.repoFile('README.md')).toBe('');
     expect(cfg.appUrl).toBe('/');
     expect(cfg.apiUrl).toBe('/api/');
-    expect(cfg.downloads.linux).toBe(`${cfg.repoUrl}/releases`);
+    expect(cfg.downloads.linux).toBe('');
     expect(cfg.downloadsConfigured).toBe(false);
     expect(cfg.publicUrl).toBe('');
+  });
+  it('репозиторий из окружения — ссылки и страница Releases', () => {
+    const cfg = makeConfig({ SITE_REPO_URL: 'https://github.com/example/blockcode-ai/' });
+    expect(cfg.repoUrl).toBe('https://github.com/example/blockcode-ai');
+    expect(cfg.downloads.linux).toBe('https://github.com/example/blockcode-ai/releases');
+    expect(cfg.repoFile('README.md')).toBe(`https://github.com/example/blockcode-ai/blob/${cfg.branch}/README.md`);
   });
   it('адреса из окружения', () => {
     const cfg = makeConfig({ SITE_APP_URL: 'https://blockcode-ai.example/app/', SITE_PUBLIC_URL: 'https://blockcode-ai.example', SITE_DOWNLOAD_LINUX: 'https://blockcode-ai.example/dl/linux.zip' });

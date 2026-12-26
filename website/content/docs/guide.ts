@@ -40,7 +40,7 @@ const quickstart = doc('docs/quickstart/', { ru: 'Быстрый старт', en
 <p>Скачайте пакет для Windows или Linux на странице <a href="${c.link('download/')}">«Скачать»</a> и запустите <code>BlockCode-AI</code> (<code>BlockCode-AI.exe</code>).
 Пакет поднимает backend на <code>127.0.0.1:8765</code> (или на свободном порту) и открывает IDE в браузере. Остановить — Ctrl+C в окне терминала или закрыть окно консоли.</p>
 <h2 id="source">2. Из исходного кода (Linux)</h2>
-<pre><code>git clone ${esc(c.cfg.repoUrl)}.git
+<pre><code>git clone ${esc(c.cfg.repoUrl ? `${c.cfg.repoUrl}.git` : '<адрес репозитория>')}
 cd BlockCode-AI
 git checkout ${esc(c.cfg.branch)}
 scripts/install.sh --prod    # .venv, зависимости из lock-файлов, npm ci, сборка IDE
@@ -67,7 +67,7 @@ BLOCKCODE_SITE_DIR="$PWD/website/dist" scripts/run.sh prod   # http://127.0.0.1:
 <p>Download the package for Windows or Linux on the <a href="${c.link('download/')}">Download</a> page and run <code>BlockCode-AI</code> (<code>BlockCode-AI.exe</code>).
 The package starts the backend on <code>127.0.0.1:8765</code> (or a free port) and opens the IDE in your browser. Stop it with Ctrl+C in the terminal or by closing the console window.</p>
 <h2 id="source">2. From source (Linux)</h2>
-<pre><code>git clone ${esc(c.cfg.repoUrl)}.git
+<pre><code>git clone ${esc(c.cfg.repoUrl ? `${c.cfg.repoUrl}.git` : '<repository URL>')}
 cd BlockCode-AI
 git checkout ${esc(c.cfg.branch)}
 scripts/install.sh --prod    # .venv, locked dependencies, npm ci, IDE build

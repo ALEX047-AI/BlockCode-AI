@@ -12,6 +12,7 @@ export interface SiteConfig {
   appUrl: string;
   /** Адрес API для примеров в документации. */
   apiUrl: string;
+  /** Адрес репозитория или пустая строка: тогда сайт собирается без ссылок на репозиторий. */
   repoUrl: string;
   issuesUrl: string;
   releasesUrl: string;
@@ -24,7 +25,8 @@ export interface SiteConfig {
   branch: string;
 }
 
-export const DEFAULT_REPO = 'https://github.com/ALEX047-AI/BlockCode-AI';
+/** Репозиторий по умолчанию не задан: ссылка появляется, только если указан SITE_REPO_URL. */
+export const DEFAULT_REPO = '';
 export const VERSION = '2.0.0-rc.3';
 export const BRANCH = 'development/blockcode-2.0';
 
@@ -61,8 +63,9 @@ export function makeConfig(env: Record<string, string | undefined>): SiteConfig 
     const v = env[key];
     return v === undefined || v.trim() === '' ? fallback : v.trim();
   };
-  const repoUrl = checkUrl('SITE_REPO_URL', pick('SITE_REPO_URL', DEFAULT_REPO).replace(/\/+$/, ''));
-  const releasesUrl = `${repoUrl}/releases`;
+  const repoRaw = pick('SITE_REPO_URL', DEFAULT_REPO).replace(/\/+$/, '');
+  const repoUrl = repoRaw ? checkUrl('SITE_REPO_URL', repoRaw) : '';
+  const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
   const wi = pick('SITE_DOWNLOAD_WINDOWS_INSTALLER', '');
   const wp = pick('SITE_DOWNLOAD_WINDOWS_PORTABLE', '');
   const lx = pick('SITE_DOWNLOAD_LINUX', '');
@@ -72,9 +75,9 @@ export function makeConfig(env: Record<string, string | undefined>): SiteConfig 
     appUrl: checkUrl('SITE_APP_URL', pick('SITE_APP_URL', '/')),
     apiUrl: withSlash(checkUrl('SITE_API_URL', pick('SITE_API_URL', '/api/'))),
     repoUrl,
-    issuesUrl: `${repoUrl}/issues`,
+    issuesUrl: repoUrl ? `${repoUrl}/issues` : '',
     releasesUrl,
-    repoFile: (path: string) => `${repoUrl}/blob/${BRANCH}/${path}`,
+    repoFile: (path: string) => (repoUrl ? `${repoUrl}/blob/${BRANCH}/${path}` : ''),
     downloads: {
       windowsInstaller: wi ? checkUrl('SITE_DOWNLOAD_WINDOWS_INSTALLER', wi) : releasesUrl,
       windowsPortable: wp ? checkUrl('SITE_DOWNLOAD_WINDOWS_PORTABLE', wp) : releasesUrl,

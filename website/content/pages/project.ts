@@ -25,9 +25,12 @@ function downloadBody(lang: Lang) {
     ];
     const cards = items.map((it) => `
 <article class="card dl-card"><span class="card__kicker">${esc(it.os)}</span><h3>${esc(it.kind)}</h3><p>${esc(it.text)}</p>
-<p class="faint"><code>${esc(it.file)}</code></p>${ext(lang, it.href, R ? 'Скачать' : 'Download').replace('<a ', '<a class="btn btn--sm" ')}</article>`).join('');
+<p class="faint"><code>${esc(it.file)}</code></p>${it.href ? ext(lang, it.href, R ? 'Скачать' : 'Download').replace('<a ', '<a class="btn btn--sm" ') : ''}</article>`).join('');
     const source = c.cfg.downloadsConfigured
       ? (R ? 'Ссылки на файлы заданы конфигурацией сайта.' : 'File links are set by the site configuration.')
+      : !c.cfg.repoUrl
+      ? (R ? 'Готовые пакеты передаются вместе с проектом. Их также можно собрать самостоятельно — см. ниже.'
+        : 'Ready-made packages are supplied with the project. You can also build them yourself — see below.')
       : (R ? `Ссылки ведут на страницу Releases репозитория. Для ${v} бинарные пакеты на момент подготовки сайта там не опубликованы: их собирает CI (задание «Пакет», артефакты прогона), а также их можно собрать самостоятельно — см. ниже.`
         : `Links point to the repository Releases page. At the time this site was prepared, binary packages for ${v} were not published there: CI builds them (the “Package” job, run artifacts), and you can also build them yourself — see below.`);
     return `${head(R ? 'Скачать' : 'Download', R ? 'Скачать BlockCode AI' : 'Download BlockCode AI', R
@@ -43,7 +46,7 @@ function downloadBody(lang: Lang) {
 <section class="section"><div class="container prose">
   <h2>${R ? 'Из исходного кода' : 'From source'}</h2>
   <p>${R ? 'Нужны Python 3.12+ и Node.js 22+.' : 'Requires Python 3.12+ and Node.js 22+.'}</p>
-<pre><code>git clone ${esc(c.cfg.repoUrl)}.git
+<pre><code>git clone ${esc(c.cfg.repoUrl ? `${c.cfg.repoUrl}.git` : (R ? '<адрес репозитория>' : '<repository URL>'))}
 cd BlockCode-AI
 git checkout ${esc(c.cfg.branch)}
 scripts/install.sh --prod
@@ -212,6 +215,13 @@ const team: PageDef = {
 function contactsBody(lang: Lang) {
   return (c: Ctx) => {
     const R = lang === 'ru';
+    if (!c.cfg.repoUrl) {
+      return `${head(R ? 'Контакты' : 'Contacts', R ? 'Контакты' : 'Contacts', R ? 'Вопросы и предложения — автору проекта, Sukharev Engineering Lab.' : 'Questions and suggestions go to the project author, Sukharev Engineering Lab.')}
+<section class="section"><div class="container grid grid--2">
+  <article class="card"><h3>${R ? 'Исходный код' : 'Source code'}</h3><p>${R ? 'Исходный код и документация передаются вместе с проектом.' : 'The source code and documentation are supplied with the project.'}</p></article>
+  <article class="card"><h3>${R ? 'Уязвимости' : 'Vulnerabilities'}</h3><p>${R ? 'Порядок сообщения об уязвимостях описан в файле SECURITY.md в исходном коде.' : 'The vulnerability reporting procedure is in SECURITY.md in the source code.'}</p></article>
+</div></section>`;
+    }
     return `${head(R ? 'Контакты' : 'Contacts', R ? 'Контакты' : 'Contacts', R ? 'Все вопросы, сообщения об ошибках и предложения — через репозиторий проекта на GitHub.' : 'Questions, bug reports and suggestions go through the project repository on GitHub.')}
 <section class="section"><div class="container grid grid--2">
   <article class="card"><h3>${R ? 'Репозиторий' : 'Repository'}</h3><p>${R ? 'Исходный код, документация, релизы.' : 'Source code, documentation, releases.'}</p><p>${ext(lang, c.cfg.repoUrl, esc(c.cfg.repoUrl.replace(/^https?:\/\//, '')))}</p></article>

@@ -29,8 +29,9 @@ export function icon(name: keyof typeof ICONS, cls = 'ico'): string {
   return `<svg class="${cls}" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 }
 
-/** Внешняя ссылка: новая вкладка, rel=noopener, пометка для скринридеров. */
+/** Внешняя ссылка: новая вкладка, rel=noopener, пометка для скринридеров. Без адреса — просто текст. */
 export function ext(lang: Lang, href: string, text: string): string {
+  if (!href) return `<span>${text}</span>`;
   return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> ${UI[lang].newTab}</span>${icon('ext', 'ico ico--ext')}</a>`;
 }
 
@@ -125,7 +126,7 @@ ${main}
       <div class="footer__brand">
         <a class="brand" href="${relDir(here, pageDir(lang, ''))}">${markSvg()}<span class="brand__name">BlockCode AI</span><span class="brand__ver">2.0</span></a>
         <p class="footer__lab">${t.brandSub}</p>
-        <p class="footer__repo">${ext(lang, cfg.repoUrl, t.repo)}</p>
+        ${cfg.repoUrl ? `<p class="footer__repo">${ext(lang, cfg.repoUrl, t.repo)}</p>` : ''}
       </div>
       ${footerCols}
     </div>
