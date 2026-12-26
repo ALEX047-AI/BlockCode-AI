@@ -85,7 +85,8 @@ export function makeConfig(env: Record<string, string | undefined>): SiteConfig 
     },
     downloadsConfigured: Boolean(wi || wp || lx),
     version: VERSION,
-    branch: BRANCH,
+    // Без репозитория показывается основная ветка копии, которую получил читатель.
+    branch: repoUrl ? BRANCH : 'main',
   };
 }
 

@@ -29,6 +29,7 @@ describe('конфигурация', () => {
     expect(cfg.repoUrl).toBe('');
     expect(cfg.issuesUrl).toBe('');
     expect(cfg.repoFile('README.md')).toBe('');
+    expect(cfg.branch).toBe('main');
     expect(cfg.appUrl).toBe('/');
     expect(cfg.apiUrl).toBe('/api/');
     expect(cfg.downloads.linux).toBe('');
