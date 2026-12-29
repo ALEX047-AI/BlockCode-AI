@@ -205,3 +205,19 @@ def test_sigterm_stops_gracefully(tmp_path: Path) -> None:
     assert proc.returncode == 0, out
     assert "BlockCode AI остановлен" in out
     assert launcher.port_is_free(port)
+
+
+def test_window_only_in_windows(monkeypatch):
+    """Окно программы (pywebview) — только в Windows; в остальных системах IDE открывается в браузере."""
+    monkeypatch.setattr(launcher.sys, "platform", "linux")
+    assert launcher.window_available() is False
+
+
+def test_streams_without_console_go_to_log(tmp_path, monkeypatch):
+    """Сборка без консоли: sys.stdout/sys.stderr = None — сообщения пишутся в blockcode.log каталога данных."""
+    monkeypatch.setattr(launcher.sys, "stdout", None)
+    monkeypatch.setattr(launcher.sys, "stderr", None)
+    launcher._ensure_streams(tmp_path)
+    print("проверка журнала", file=launcher.sys.stdout, flush=True)
+    launcher.sys.stdout.close()
+    assert "проверка журнала" in (tmp_path / "blockcode.log").read_text(encoding="utf-8")

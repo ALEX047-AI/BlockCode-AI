@@ -70,6 +70,22 @@ def identity_args(version: str) -> list[str]:
     return ["--version-file", str(write_version_file(version, ROOT / "build" / "version_info.txt"))]
 
 
+ICON = ROOT / "frontend" / "public" / "icons" / "icon-512.png"
+
+
+def platform_args() -> list[str]:
+    """Windows: окно программы без консоли (pywebview + WebView2) и значок; PNG переводит в ICO Pillow."""
+    if platform.system() != "Windows":
+        return []
+    out = ["--windowed", "--icon", str(ICON)]
+    try:
+        import webview  # noqa: F401
+    except ImportError:
+        print("pywebview не установлен — сборка без окна программы (IDE откроется в браузере)")
+        return out
+    return out + ["--collect-submodules", "webview", "--hidden-import", "clr"]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="2.0.0-rc.3")
@@ -100,7 +116,7 @@ def main() -> None:
         *site_data,
         str(ROOT / "packaging" / "launcher.py"),
     ]
-    cmd[-1:-1] = identity_args(args.version)
+    cmd[-1:-1] = identity_args(args.version) + platform_args()
     print(" ".join(cmd))
     subprocess.run(cmd, check=True)
     if not NOTICES.is_file():

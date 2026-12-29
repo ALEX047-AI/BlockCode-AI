@@ -157,6 +157,10 @@ jobs:
           npm run build
       - name: Установка backend и PyInstaller
         run: python -m pip install -e backend pyinstaller
+      # Windows: окно программы (pywebview → WebView2) и значок exe из PNG (Pillow)
+      - name: Окно программы и значок (Windows)
+        if: matrix.target == 'windows'
+        run: python -m pip install "pywebview==6.2.1" pillow
       - name: PyInstaller
         run: python packaging/build.py --version 2.0.0-rc.3
       - name: Сведения о платформе сборки (x64, glibc для Linux)
@@ -192,6 +196,28 @@ jobs:
           kill %1 || true
           test "$code" = 2
           grep -q "8797" port.log
+      # Обычный запуск: окно программы (WebView2) с IDE, сервер отвечает; закрытие окна завершает процесс
+      - name: Windows — окно программы открывается, IDE отвечает, закрытие окна завершает программу
+        if: matrix.target == 'windows'
+        shell: pwsh
+        env:
+          BLOCKCODE_DATA_DIR: ${{ runner.temp }}\bc-window
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = Start-Process -FilePath "${{ matrix.exe }}" -ArgumentList '--port','8796' -PassThru
+          $title = ''
+          for ($i = 0; $i -lt 60 -and -not $title; $i++) {
+            Start-Sleep -Seconds 1
+            $p.Refresh()
+            $title = $p.MainWindowTitle
+          }
+          if (-not $title) { Get-Content "$env:BLOCKCODE_DATA_DIR\blockcode.log" -ErrorAction SilentlyContinue; throw "окно программы не появилось" }
+          Write-Output "Окно: $title"
+          $h = Invoke-RestMethod http://127.0.0.1:8796/api/health
+          if ($h.status -ne 'ok') { throw "health: $($h | ConvertTo-Json)" }
+          Get-Process -Id $p.Id | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+          if (-not $p.WaitForExit(30000)) { throw "после закрытия окна программа не завершилась" }
+          Write-Output "Окно закрыто, программа завершилась (код $($p.ExitCode))"
       - name: Установщик Windows (Inno Setup)
         if: matrix.target == 'windows'
         shell: pwsh

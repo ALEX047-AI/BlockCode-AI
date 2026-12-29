@@ -380,12 +380,53 @@ class SelfTest:
 
 
 # ----------------------------------------------------------------------------------------- запуск
+# ----------------------------------------------------------------------------------------- окно программы
+def window_available() -> bool:
+    """Окно программы (pywebview: в Windows — встроенный движок WebView2). Без него — обычный браузер."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import webview  # noqa: F401
+    except Exception:  # noqa: BLE001 — нет пакета или его зависимостей: работаем через браузер
+        return False
+    return True
+
+
+def run_window(url: str, data_dir: Path, title: str) -> bool:
+    """Открыть IDE в окне программы и ждать его закрытия. False — окно открыть не удалось."""
+    try:
+        import webview
+
+        webview.settings["ALLOW_DOWNLOADS"] = True  # экспорт проектов и файлов
+        webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
+        webview.create_window(title, url, width=1440, height=900, min_size=(1024, 640))
+        # Отдельное постоянное хранилище: localStorage (свои блоки, раскладка) сохраняется между запусками
+        webview.start(private_mode=False, storage_path=str(data_dir / "window"))
+        return True
+    except Exception as exc:  # noqa: BLE001 — например, нет WebView2 Runtime: откроем браузер
+        print(f"Окно программы не открылось ({exc}); IDE откроется в браузере.", file=sys.stderr, flush=True)
+        return False
+
+
+def _ensure_streams(data_dir: Path) -> None:
+    """Сборка без консоли: stdout/stderr отсутствуют — сообщения пишутся в журнал в каталоге данных."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    log = open(data_dir / "blockcode.log", "a", encoding="utf-8", errors="backslashreplace")  # noqa: SIM115
+    if sys.stdout is None:
+        sys.stdout = log
+    if sys.stderr is None:
+        sys.stderr = log
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="BlockCode-AI", description="BlockCode AI 2.0 — локальный сервер и IDE")
     p.add_argument("--port", type=int, default=8765, help="порт на 127.0.0.1 (по умолчанию 8765)")
     p.add_argument("--strict-port", action="store_true", help="если порт занят — завершиться (код 2)")
     p.add_argument("--data-dir", help="каталог данных (иначе BLOCKCODE_DATA_DIR или ~/.blockcode)")
-    p.add_argument("--no-browser", action="store_true", help="не открывать браузер")
+    p.add_argument("--no-browser", action="store_true", help="не открывать браузер и окно программы")
+    p.add_argument("--browser", action="store_true",
+                   help="открыть IDE в браузере вместо окна программы (окно — по умолчанию в Windows)")
     p.add_argument("--self-test", action="store_true", help="самопроверка и выход (код 0 — успех)")
     p.add_argument("--persist-check", action="store_true",
                    help="с --self-test: создать/найти проект-метку selftest-persist в каталоге данных")
@@ -406,6 +447,8 @@ def _wait_started(server: Any, thread: threading.Thread, timeout: float = 30) ->
 def main(argv: list[str] | None = None) -> int:
     multiprocessing.freeze_support()  # песочница исполнения использует spawn
     for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
         # Консоль Windows с кодовой страницей без кириллицы: сообщения не должны ронять процесс
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:
@@ -425,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
     if error:
         print(error, file=sys.stderr)
         return EXIT_DATA_DIR
+    _ensure_streams(data_dir)
     os.environ["BLOCKCODE_DATA_DIR"] = str(data_dir)
     os.environ.setdefault("BLOCKCODE_MODE", "local")
     os.environ.setdefault("BLOCKCODE_STATIC_DIR", str(web_dir()))
@@ -443,8 +487,9 @@ def main(argv: list[str] | None = None) -> int:
     if choice.message:
         print(choice.message, flush=True)
     url = f"http://127.0.0.1:{choice.port}/"
+    use_window = not args.no_browser and not args.browser and not args.self_test and window_available()
     if choice.existing is not None:
-        if not args.no_browser:
+        if not args.no_browser and not (use_window and run_window(url, data_dir, "BlockCode AI")):
             webbrowser.open(url)
         print(f"BlockCode AI: {url}", flush=True)
         return EXIT_OK
@@ -460,10 +505,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.self_test:
             return _self_test(server, url, data_dir, temp_data, has_site, args.persist_check)
-        if not args.no_browser:
-            threading.Timer(1.5, lambda: webbrowser.open(url)).start()
         print(f"BlockCode AI {__version__}: {url}  (Ctrl+C — остановить)", flush=True)
         print(f"Каталог данных: {data_dir}", flush=True)
+        if use_window:
+            return _serve_with_window(server, url, data_dir, f"BlockCode AI {__version__}")
+        if not args.no_browser:
+            threading.Timer(1.5, lambda: webbrowser.open(url)).start()
         install_stop_handlers()
         try:
             server.run()
@@ -475,6 +522,28 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_OK
     finally:
         stop_children()
+
+
+def _serve_with_window(server: Any, url: str, data_dir: Path, title: str) -> int:
+    """Сервер в фоновом потоке, окно — в главном (так требует WebView2). Закрыли окно — сервер остановлен."""
+    thread = threading.Thread(target=server.run, name="blockcode-server", daemon=True)
+    thread.start()
+    if not _wait_started(server, thread):
+        print("Сервер BlockCode AI не запустился", file=sys.stderr, flush=True)
+        return EXIT_SELF_TEST_FAILED
+    if not run_window(url, data_dir, title):
+        # Нет окна — браузер; сервер работает до Ctrl+C / завершения процесса
+        webbrowser.open(url)
+        try:
+            while thread.is_alive():
+                thread.join(0.5)
+        except KeyboardInterrupt:
+            pass
+    server.should_exit = True
+    thread.join(15)
+    stopped = stop_children()
+    print(f"BlockCode AI остановлен (дочерних процессов завершено: {stopped}).", flush=True)
+    return EXIT_OK
 
 
 def _self_test(server: Any, url: str, data_dir: Path, temp_data: Path | None, has_site: bool,
