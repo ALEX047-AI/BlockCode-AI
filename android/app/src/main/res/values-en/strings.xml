@@ -8,4 +8,7 @@
     <string name="cancel">Cancel</string>
     <string name="download_started">The file is being saved to Downloads</string>
     <string name="no_file_picker">Could not open the file picker</string>
+    <string name="webview_old_title">Outdated WebView</string>
+    <string name="webview_old_message">This phone has Android System WebView %1$d, and BlockCode needs %2$d or newer. Update Android System WebView (and Chrome) in Google Play, otherwise the interface may not open.</string>
+    <string name="webview_update">Update</string>
 </resources>

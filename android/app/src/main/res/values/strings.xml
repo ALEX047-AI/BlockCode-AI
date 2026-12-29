@@ -8,4 +8,7 @@
     <string name="cancel">Отмена</string>
     <string name="download_started">Файл сохраняется в «Загрузки»</string>
     <string name="no_file_picker">Не удалось открыть выбор файла</string>
+    <string name="webview_old_title">Устаревший WebView</string>
+    <string name="webview_old_message">На телефоне установлен компонент Android System WebView версии %1$d, а BlockCode нужна версия %2$d или новее. Обновите Android System WebView (и Chrome) в Google Play, иначе интерфейс может не открыться.</string>
+    <string name="webview_update">Обновить</string>
 </resources>

@@ -53,6 +53,8 @@ public class MainActivity extends Activity {
     private static final String KEY_RECENT = "recent";
     private static final String CONNECT_PAGE = "file:///android_asset/connect.html";
     private static final int FILE_CHOOSER = 1;
+    /** Интерфейс BlockCode собирается для Chrome 107+ (Vite, baseline-widely-available). */
+    static final int MIN_WEBVIEW = 107;
 
     private WebView web;
     private SharedPreferences prefs;
@@ -86,6 +88,16 @@ public class MainActivity extends Activity {
             // Android 13+: жест «назад» приходит только через OnBackInvokedDispatcher
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
+
+        int chrome = chromeMajor(s.getUserAgentString());
+        if (chrome > 0 && chrome < MIN_WEBVIEW) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.webview_old_title)
+                    .setMessage(getString(R.string.webview_old_message, chrome, MIN_WEBVIEW))
+                    .setPositiveButton(R.string.webview_update, (d, w) -> openStore("com.google.android.webview"))
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
         }
 
         if (state != null) {
@@ -133,6 +145,20 @@ public class MainActivity extends Activity {
                 .setNeutralButton(R.string.change_server, (d, w) -> openConnect(""))
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    /** Основная версия Chrome из строки User-Agent WebView; 0 — не удалось определить. */
+    static int chromeMajor(String ua) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/(\\d+)").matcher(ua == null ? "" : ua);
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
+    }
+
+    private void openStore(String pkg) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg)));
+        } catch (ActivityNotFoundException e) {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + pkg)));
+        }
     }
 
     private void openConnect(String error) {
