@@ -162,7 +162,18 @@ public class MainActivity extends Activity {
             c.setRequestProperty("Accept", "application/json");
             int code = c.getResponseCode();
             if (code != 200) {
-                out.put("ok", false).put("error", "HTTP " + code);
+                String body = "";
+                try (InputStream err = c.getErrorStream()) {
+                    if (err != null) {
+                        byte[] b = new byte[4096];
+                        int n = err.read(b);
+                        body = new String(b, 0, Math.max(n, 0), StandardCharsets.UTF_8);
+                    }
+                } catch (Exception ignored) {
+                    // тело ответа необязательно
+                }
+                // Сервер не знает этого имени (защита от подмены DNS): адрес нужно добавить в его настройки
+                out.put("ok", false).put("error", body.contains("forbidden_host") ? "forbidden_host" : "HTTP " + code);
                 return out;
             }
             try (InputStream in = c.getInputStream()) {

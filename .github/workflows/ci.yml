@@ -310,6 +310,8 @@ jobs:
           .venv/bin/pip install -q -e backend
           (cd frontend && npm ci --no-audit --no-fund && npx vite build)
           mkdir -p /tmp/bc-data
+          # Как на сервере: имя, по которому приходят устройства, задано явно (эмулятор видит компьютер как 10.0.2.2)
+          BLOCKCODE_ALLOWED_HOSTS=10.0.2.2,127.0.0.1,localhost \
           BLOCKCODE_MODE=cloud BLOCKCODE_DATA_DIR=/tmp/bc-data BLOCKCODE_STATIC_DIR=$PWD/frontend/dist \
             nohup .venv/bin/python -m uvicorn blockcode.api.app:app --app-dir backend --host 127.0.0.1 --port 8765 \
             > /tmp/bc-server.log 2>&1 &

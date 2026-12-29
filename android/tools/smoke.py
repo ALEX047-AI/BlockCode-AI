@@ -64,12 +64,15 @@ def texts(root: ET.Element | None) -> list[str]:
     return out
 
 
-def wait_text(patterns: list[str], limit: float) -> tuple[ET.Element | None, str]:
+def wait_text(patterns: list[str], limit: float, absent: list[str] | None = None) -> tuple[ET.Element | None, str]:
     end = time.time() + limit
     last: list[str] = []
     while time.time() < end:
         root = dump()
         last = texts(root)
+        if absent and any(re.search(x, t, re.I) for t in last for x in absent):
+            time.sleep(4)
+            continue
         for t in last:
             for p in patterns:
                 if re.search(p, t, re.I):
@@ -161,7 +164,9 @@ def main() -> int:
         step("адрес введён", enter_address)
 
         def ide() -> str:
-            _, t = wait_text([r"^Войти$", r"^Sign in$", r"Вход", r"Создать аккаунт", r"Create account", r"Проекты", r"Projects"], a.page_timeout)
+            # Страница входа сервера (облачный режим); экрана подключения при этом быть не должно
+            _, t = wait_text([r"^Войти$", r"^Вход$", r"^Sign in$", r"^Log in$"], a.page_timeout,
+                             absent=[r"Адрес сервера BlockCode", r"BlockCode server address"])
             return t
 
         step("открыта страница сервера BlockCode", ide)

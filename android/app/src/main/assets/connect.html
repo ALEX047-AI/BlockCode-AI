@@ -60,6 +60,7 @@
     recent: 'Recent servers',
     forget: 'Forget',
     notBc: 'This address answers, but it is not a BlockCode server.',
+    forbiddenHost: 'The server does not accept this address. Its administrator should add it to BLOCKCODE_PUBLIC_HOSTS (server install) or start the server with BLOCKCODE_HOST=0.0.0.0 (computer on the local network).',
     fail: 'Could not reach the server: ',
     empty: 'Enter the server address.',
     lost: 'The connection to the server was lost: ',
@@ -73,6 +74,7 @@
     recent: 'Недавние серверы',
     forget: 'Забыть',
     notBc: 'По этому адресу отвечает не сервер BlockCode.',
+    forbiddenHost: 'Сервер не принимает этот адрес. Администратору нужно добавить его в BLOCKCODE_PUBLIC_HOSTS (серверная установка) или запустить сервер с BLOCKCODE_HOST=0.0.0.0 (компьютер в локальной сети).',
     fail: 'Не удалось подключиться к серверу: ',
     empty: 'Введите адрес сервера.',
     lost: 'Связь с сервером прервалась: ',
@@ -110,6 +112,7 @@
     try { r = JSON.parse(json); } catch (e) { r = { ok: false, error: String(e) }; }
     if (r.ok) show('BlockCode ' + (r.version || ''), 'ok');
     else if (r.error === 'not_blockcode') show(T.notBc, 'err');
+    else if (r.error === 'forbidden_host') show(T.forbiddenHost, 'err');
     else show(T.fail + (r.error || ''), 'err');
   };
   $('form').addEventListener('submit', function (e) { e.preventDefault(); connect($('server').value.trim()); });
