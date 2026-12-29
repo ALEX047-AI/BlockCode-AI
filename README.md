@@ -124,7 +124,15 @@ scripts/install.sh --prod && .venv/bin/pip install pyinstaller
 dist/BlockCode-AI/BlockCode-AI --self-test --port 8799         # самопроверка: /api/health и index.html
 ```
 
-Запуск пакета: `BlockCode-AI` (или `BlockCode-AI.exe`) поднимает backend на 127.0.0.1 и открывает браузер.
+Запуск пакета: `BlockCode-AI.exe` в Windows поднимает backend на 127.0.0.1 и открывает IDE в собственном окне
+программы (WebView2); закрытие окна завершает программу. `--browser` — открыть в браузере, как раньше. В Linux
+`BlockCode-AI` открывает браузер.
+
+## Android
+
+Приложение для Android — клиент сервера BlockCode (серверная версия или компьютер в той же сети): сборка
+`android/` (`./gradlew assembleRelease`), установка и подключение — [docs/ANDROID.md](docs/ANDROID.md). APK
+собирается и проверяется на эмуляторе в CI (артефакт `blockcode-ai-android`).
 
 ## Тесты
 
