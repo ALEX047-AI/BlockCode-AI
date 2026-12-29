@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BlockCode AI</string>
+    <string name="exit_title">BlockCode AI</string>
+    <string name="exit_message">Exit the app or connect to another server?</string>
+    <string name="exit">Exit</string>
+    <string name="change_server">Change server</string>
+    <string name="cancel">Cancel</string>
+    <string name="download_started">The file is being saved to Downloads</string>
+    <string name="no_file_picker">Could not open the file picker</string>
+</resources>

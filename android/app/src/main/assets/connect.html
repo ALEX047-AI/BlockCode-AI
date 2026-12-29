@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlockCode AI</title>
+<style>
+  :root { --bg:#0f1218; --panel:#171b24; --line:#2a3040; --fg:#e8ecf4; --fg2:#a8b0c2; --acc:#4c8dff; --err:#ff6b6b; --ok:#4cc38a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:40px 20px 32px; }
+  .brand { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+  .mark { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#4c8dff,#7a5cff); display:grid; place-items:center; font-weight:800; }
+  h1 { font-size:24px; margin:0; }
+  .sub { color:var(--fg2); font-size:14px; }
+  label { display:block; font-weight:600; margin:0 0 8px; }
+  input { width:100%; padding:14px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--fg); font-size:16px; }
+  input:focus { outline:2px solid var(--acc); border-color:transparent; }
+  button { font:inherit; border:0; border-radius:10px; cursor:pointer; }
+  .primary { width:100%; margin-top:14px; padding:14px; background:var(--acc); color:#fff; font-weight:700; }
+  .primary[disabled] { opacity:.6; }
+  .status { min-height:22px; margin-top:12px; font-size:14px; }
+  .status.err { color:var(--err); }
+  .status.ok { color:var(--ok); }
+  h2 { font-size:15px; color:var(--fg2); margin:28px 0 8px; font-weight:600; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--panel); border-radius:10px; margin-bottom:8px; }
+  li button.go { flex:1; text-align:left; padding:12px 14px; background:transparent; color:var(--fg); overflow-wrap:anywhere; }
+  li button.rm { padding:12px 14px; background:transparent; color:var(--fg2); font-size:18px; }
+  .help { margin-top:28px; color:var(--fg2); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+  .help p { margin:0 0 10px; }
+  code { background:var(--panel); padding:1px 5px; border-radius:5px; }
+  .ver { margin-top:24px; color:var(--fg2); font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">BC</div><div><h1>BlockCode AI</h1><div class="sub" id="t-sub"></div></div></div>
+  <form id="form" autocomplete="on">
+    <label for="server" id="t-label"></label>
+    <input id="server" name="server" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://code.example.ru">
+    <button class="primary" id="connect" type="submit"></button>
+  </form>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <section id="recent-box" hidden>
+    <h2 id="t-recent"></h2>
+    <ul id="recent"></ul>
+  </section>
+  <div class="help" id="help"></div>
+  <div class="ver" id="ver"></div>
+</main>
+<script>
+(function () {
+  var en = !/^ru/i.test(navigator.language || 'ru');
+  var T = en ? {
+    sub: 'Visual programming: blocks, code, architecture map',
+    label: 'BlockCode server address',
+    connect: 'Connect',
+    checking: 'Checking the server…',
+    recent: 'Recent servers',
+    forget: 'Forget',
+    notBc: 'This address answers, but it is not a BlockCode server.',
+    fail: 'Could not reach the server: ',
+    empty: 'Enter the server address.',
+    lost: 'The connection to the server was lost: ',
+    help: '<p>The address is given by the BlockCode server administrator, for example <code>https://code.school.ru</code>. Projects, accounts and program runs live on the server; the phone keeps only the address and your sign-in.</p><p>A server on a home or school network works too: enter its IP address, for example <code>http://192.168.1.20</code>. Such a connection is not encrypted, so use it only on a trusted network.</p><p>How to install a server: <code>deploy/install-server.sh</code> from the source code (see the deployment guide).</p>',
+    ver: 'App version '
+  } : {
+    sub: 'Визуальное программирование: блоки, код, карта архитектуры',
+    label: 'Адрес сервера BlockCode',
+    connect: 'Подключиться',
+    checking: 'Проверяю сервер…',
+    recent: 'Недавние серверы',
+    forget: 'Забыть',
+    notBc: 'По этому адресу отвечает не сервер BlockCode.',
+    fail: 'Не удалось подключиться к серверу: ',
+    empty: 'Введите адрес сервера.',
+    lost: 'Связь с сервером прервалась: ',
+    help: '<p>Адрес выдаёт администратор сервера BlockCode, например <code>https://code.school.ru</code>. Проекты, аккаунты и запуск программ находятся на сервере; на телефоне хранятся только адрес и вход в аккаунт.</p><p>Подойдёт и сервер в домашней или школьной сети: введите его IP-адрес, например <code>http://192.168.1.20</code>. Такое подключение не шифруется, используйте его только в доверенной сети.</p><p>Как установить сервер: <code>deploy/install-server.sh</code> из исходного кода (см. руководство по развёртыванию).</p>',
+    ver: 'Версия приложения '
+  };
+  if (en) document.documentElement.lang = 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  $('t-sub').textContent = T.sub;
+  $('t-label').textContent = T.label;
+  $('connect').textContent = T.connect;
+  $('t-recent').textContent = T.recent;
+  $('help').innerHTML = T.help;
+
+  var status = $('status');
+  function show(text, kind) { status.textContent = text; status.className = 'status' + (kind ? ' ' + kind : ''); }
+  var app = window.BlockCodeApp;
+  var st = {};
+  try { st = JSON.parse(app ? app.state() : '{}'); } catch (e) { st = {}; }
+  var q = new URLSearchParams(location.search);
+  $('server').value = q.get('server') || st.server || '';
+  if (q.get('error')) show(T.lost + q.get('error'), 'err');
+  if (st.version) $('ver').textContent = T.ver + st.version;
+
+  function connect(addr) {
+    if (!addr) { show(T.empty, 'err'); return; }
+    $('server').value = addr;
+    $('connect').disabled = true;
+    show(T.checking);
+    if (app) app.check(addr, true);
+  }
+  window.bcChecked = function (json) {
+    $('connect').disabled = false;
+    var r = {};
+    try { r = JSON.parse(json); } catch (e) { r = { ok: false, error: String(e) }; }
+    if (r.ok) show('BlockCode ' + (r.version || ''), 'ok');
+    else if (r.error === 'not_blockcode') show(T.notBc, 'err');
+    else show(T.fail + (r.error || ''), 'err');
+  };
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); connect($('server').value.trim()); });
+
+  var recent = st.recent || [];
+  if (recent.length) {
+    $('recent-box').hidden = false;
+    recent.forEach(function (s) {
+      var li = document.createElement('li');
+      var go = document.createElement('button');
+      go.className = 'go'; go.type = 'button'; go.textContent = s;
+      go.addEventListener('click', function () { connect(s); });
+      var rm = document.createElement('button');
+      rm.className = 'rm'; rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', T.forget + ' ' + s);
+      rm.addEventListener('click', function () { if (app) app.forget(s); li.remove(); });
+      li.appendChild(go); li.appendChild(rm);
+      $('recent').appendChild(li);
+    });
+  }
+})();
+</script>
+</body>
+</html>

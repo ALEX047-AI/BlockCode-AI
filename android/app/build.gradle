@@ -1,0 +1,50 @@
+// Android-клиент BlockCode AI: оболочка мобильного интерфейса, работает с сервером BlockCode по его адресу.
+plugins {
+    id 'com.android.application'
+}
+
+def appVersion = project.findProperty('appVersion') ?: '2.0.0-rc.3'
+def appCode = (project.findProperty('appVersionCode') ?: '20003').toInteger()
+
+android {
+    namespace 'lab.sukharev.blockcode'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'lab.sukharev.blockcode'
+        minSdk 24
+        targetSdk 36
+        versionCode appCode
+        versionName appVersion
+    }
+
+    signingConfigs {
+        // Ключ подписи выпуска передаётся через переменные окружения (секреты CI); без них — отладочная подпись.
+        release {
+            def ks = System.getenv('BLOCKCODE_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('BLOCKCODE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('BLOCKCODE_KEY_ALIAS') ?: 'blockcode'
+                keyPassword System.getenv('BLOCKCODE_KEY_PASSWORD') ?: System.getenv('BLOCKCODE_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('BLOCKCODE_KEYSTORE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
