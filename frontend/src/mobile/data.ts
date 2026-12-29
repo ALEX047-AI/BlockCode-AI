@@ -1,28 +1,15 @@
 /**
  * Данные Mobile/Tablet Workspace: TanStack Query поверх типизированного клиента api (те же ключи
  * и кэш, что у десктопа — состояние проекта общее), плюс методы контракта, которых нет в api.ts
- * (/blocks/to-python, /blocks/vocabulary, демо workflow и приложения).
+ * (демо workflow и приложения, чат с профилем).
  */
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api/api';
 import { http } from '../api/http';
-import type { BlocksFromPythonResult, ChatRequest, ChatStreamEvent, Workflow } from '../api/types';
+import type { ChatRequest, ChatStreamEvent, Workflow } from '../api/types';
 import { streamSse } from '../api/sse';
-import type { Vocabulary, WorkspaceJson } from './lib/blocks';
-
-export interface ToPythonResult {
-  code: string;
-  source_map: { block_id: string; line: number; end_line: number }[];
-  warnings: { block_id?: string; code: string; message: string }[];
-  requires: string[];
-}
 
 export const mapi = {
-  toPython: (workspace: WorkspaceJson) => http<ToPythonResult>('POST', '/blocks/to-python', { body: { workspace } }),
-  vocabulary: (signal?: AbortSignal) => http<Vocabulary>('GET', '/blocks/vocabulary', { signal }),
-  /** from-python с project_id (у backend это поле есть, в api.ts — нет). */
-  fromPython: (code: string, path: string, projectId?: string) =>
-    http<BlocksFromPythonResult>('POST', '/blocks/from-python', { body: { code, path, project_id: projectId } }),
   demoWorkflows: (pid: string) => http<Workflow[]>('POST', `/projects/${encodeURIComponent(pid)}/workflows/demos`),
   demoApp: (pid: string) => http<unknown>('POST', `/projects/${encodeURIComponent(pid)}/app/demo`),
   /** Чат с явным профилем/моделью и request_id (поля ChatRequest backend). */
@@ -39,7 +26,6 @@ export const mk = {
   workflowRuns: (pid: string, wid: string) => ['project', pid, 'workflow-runs', wid] as const,
   preview: (pid: string, page: string) => ['project', pid, 'app-preview', page] as const,
   app: (pid: string) => ['project', pid, 'app'] as const,
-  vocabulary: ['blocks', 'vocabulary'] as const,
   nodeTypes: ['workflows', 'node-types'] as const,
   providers: ['ai', 'providers'] as const,
   models: (id: string) => ['ai', 'models', id] as const,
@@ -76,10 +62,6 @@ export function useWorkflows(pid: string | null | undefined) {
 
 export function useNodeTypes() {
   return useQuery({ queryKey: mk.nodeTypes, queryFn: ({ signal }) => api.nodeTypes(signal), staleTime: 10 * 60_000 });
-}
-
-export function useVocabulary() {
-  return useQuery({ queryKey: mk.vocabulary, queryFn: ({ signal }) => mapi.vocabulary(signal), staleTime: Infinity });
 }
 
 export function useAiProviders() {

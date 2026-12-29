@@ -202,29 +202,30 @@ try {
     await snap(page, 'mob-ai-chat');
   });
 
-  await step('Mob-6: BlockListEditor — перемещение, вставка, генерация', async () => {
+  await step('Mob-6: блоки на телефоне — универсальный редактор: перестановка, вставка из палитры, сохранение', async () => {
+    const before = await api('GET', '/projects/calc_engine/files/content?path=calculator/ops.py');
     await page.goto(BASE + '/p/calc_engine/blocks?f=calculator/ops.py');
-    await page.getByTestId('m-block-list').waitFor({ timeout: 20_000 });
+    await page.getByTestId('m-ub-blocks').waitFor({ timeout: 20_000 });
+    await page.locator('.ub-block').first().waitFor({ timeout: 20_000 });
     await snap(page, 'mob-blocks');
-    // Перемещение с клавиатуры за ⠿: OPERATORS вверх
-    const handles = page.locator('.bc-m-handle');
-    const n = await handles.count();
-    await handles.nth(n - 1).focus();
-    await page.keyboard.press('ArrowUp');
-    // Вставка строкой Python в конец
-    await page.getByTestId('m-add-block-end').click();
-    await page.getByRole('radio', { name: 'Строкой Python' }).click();
-    await page.getByTestId('m-insert-python').fill('VERSION = "2.0"');
-    await page.getByTestId('m-insert-python-apply').click();
-    await page.getByTestId('m-slot-sheet').waitFor();
-    await snap(page, 'mob-blocks-slot');
-    await page.keyboard.press('Escape');
-    await page.getByTestId('m-blocks-save').click();
-    await page.getByTestId('m-blocks-confirm').click();
-    await page.waitForTimeout(800);
-    const file = await api('GET', '/projects/calc_engine/files/content?path=calculator/ops.py');
-    if (!file.content.includes('VERSION = "2.0"')) problems.push('[blocks] вставленный блок не сохранён');
-    if (file.content.indexOf('OPERATORS =') > file.content.indexOf('def apply_op')) problems.push('[blocks] перемещение не сохранено');
+    // Касание по последнему блоку верхнего уровня — панель действий — «Выше»
+    const last = page.locator('[data-testid="m-ub-blocks"] .ub-body').first().locator(':scope > .ub-block').last();
+    await last.locator(':scope > .ub-head').click();
+    await page.getByTestId('m-ub-actions').waitFor();
+    await page.getByRole('button', { name: 'Выше' }).click();
+    await page.waitForTimeout(300);
+    // Новый блок из палитры в нижнем листе
+    await page.getByTestId('m-ub-add').click();
+    await page.getByTestId('m-ub-palette').waitFor();
+    await snap(page, 'mob-blocks-palette');
+    await page.getByTestId('ub-snippet-comment').click();
+    await page.locator('.ub-input').waitFor({ timeout: 5_000 });
+    await page.keyboard.press('Enter');
+    await page.getByTestId('m-ub-save').click();
+    await page.waitForTimeout(1000);
+    const after = await api('GET', '/projects/calc_engine/files/content?path=calculator/ops.py');
+    if (after.content === before.content) problems.push('[blocks] правка блоков не сохранена в файл');
+    if (!after.content.includes('#')) problems.push('[blocks] вставленный комментарий не сохранён');
   });
 
   await step('Mob-1/3: входящие и ревью changeset (принять N из M)', async () => {

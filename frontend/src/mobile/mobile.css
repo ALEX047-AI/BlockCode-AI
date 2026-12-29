@@ -871,3 +871,33 @@ html[data-touch='mobile'] .bc-toasts {
   right: var(--space-3);
   width: auto;
 }
+
+/* ----------------------------------------------------- блоки (универсальный редактор) */
+.bc-m-ub {
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  min-width: 0;
+}
+.bc-m-ub-actions {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.bc-m-ub-palette {
+  max-height: 55vh;
+  display: flex;
+  min-height: 0;
+}
+.bc-m-ub-palette .ubs-palette {
+  width: 100%;
+  border-right: none;
+  background: transparent;
+}
+.bc-m-hint {
+  margin: 0 0 var(--space-2);
+  color: var(--fg3);
+  font-size: var(--type-small-size);
+}

@@ -1,22 +1,12 @@
-/** Чистая логика мобильной оболочки: перенос строк, правка строки, блоки, карта, шаги, чат. */
+/** Чистая логика мобильной оболочки: перенос строк, правка строки, карта, шаги, чат. */
 import { describe, expect, it } from 'vitest';
 import { wrapContent, wrapLine } from './lib/wrap';
 import { applySymbol, getLine, PY_SYMBOLS, replaceLine } from './lib/lineEdit';
-import {
-  findNodeById,
-  flatten,
-  fromWorkspace,
-  insertBlocks,
-  moveBlock,
-  nudgeBlock,
-  toWorkspace,
-  vocabShape,
-} from './lib/blocks';
 import { childrenOf, neighborsOf, pathTo } from './lib/drill';
 import { buildSteps, insertStepAfter, removeStep } from './lib/workflow';
 import { chatReducer, initialChat, lastUserText, toConsent } from './lib/chat';
 import { activeTabFor } from './MobileShell';
-import { VOCAB, pr, sampleGraph, sampleWorkflow, sampleWorkspace } from './test-fixtures';
+import { sampleGraph, sampleWorkflow } from './test-fixtures';
 
 /* --------------------------------------------------------------- тесты */
 
@@ -78,42 +68,6 @@ describe('правка строки', () => {
     const ind = applySymbol({ text: 'x', selStart: 1, selEnd: 1 }, tab);
     expect(ind).toEqual({ text: '    x', selStart: 5, selEnd: 5 });
     expect(applySymbol(ind, ded)).toEqual({ text: 'x', selStart: 1, selEnd: 1 });
-  });
-});
-
-describe('BlockListEditor — модель', () => {
-  const shape = vocabShape(VOCAB);
-  it('workspace → дерево: верхние по y, вложенные инструкции с отступом и пустой слот', () => {
-    const tree = fromWorkspace(sampleWorkspace(), shape, VOCAB);
-    const rows = flatten(tree);
-    expect(rows.map((r) => (r.kind === 'block' ? `${r.depth}:${r.id}` : `${r.depth}:slot`))).toEqual(['0:if1', '1:p1', '1:p2', '0:p3']);
-    const empty = fromWorkspace({ blocks: { blocks: [{ type: 'controls_if', id: 'i' }] } }, shape, VOCAB);
-    expect(flatten(empty).map((r) => r.kind)).toEqual(['block', 'slot']);
-  });
-  it('перемещение: из тела if в корень; внутрь себя — запрещено', () => {
-    const tree = fromWorkspace(sampleWorkspace(), shape, VOCAB);
-    const moved = moveBlock(tree, 'p2', { list: { parentId: null, input: null }, index: 0 });
-    expect(moved.roots.map((n) => n.block.id)).toEqual(['p2', 'if1', 'p3']);
-    expect(findNodeById(moved, 'if1')!.stmts[0].nodes.map((n) => n.block.id)).toEqual(['p1']);
-    expect(moveBlock(tree, 'if1', { list: { parentId: 'if1', input: 'DO0' }, index: 0 })).toBe(tree);
-  });
-  it('↑/↓ (nudge) меняет порядок в своём списке и не выходит за границы', () => {
-    const tree = fromWorkspace(sampleWorkspace(), shape, VOCAB);
-    const down = nudgeBlock(tree, 'p1', 1);
-    expect(findNodeById(down, 'if1')!.stmts[0].nodes.map((n) => n.block.id)).toEqual(['p2', 'p1']);
-    const top = nudgeBlock(tree, 'if1', -1);
-    expect(top.roots.map((n) => n.block.id)).toEqual(['if1', 'p3']);
-  });
-  it('вставка «+ блок сюда» в слот и обратная сборка цепочек next и y-порядка', () => {
-    const tree = fromWorkspace(sampleWorkspace(), shape, VOCAB);
-    const ins = insertBlocks(tree, { parentId: 'if1', input: 'DO0' }, 1, [pr('new')], shape, VOCAB);
-    const ws = toWorkspace(ins);
-    const [ifb, p3] = ws.blocks!.blocks!;
-    expect(ifb.id).toBe('if1');
-    expect(p3.id).toBe('p3');
-    expect((p3.y as number) > (ifb.y as number)).toBe(true);
-    const body = ifb.inputs!.DO0.block!;
-    expect([body.id, body.next?.block?.id, body.next?.block?.next?.block?.id]).toEqual(['p1', 'new', 'p2']);
   });
 });
 

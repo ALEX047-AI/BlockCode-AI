@@ -1,34 +1,7 @@
-/** Фикстуры тестов мобильной оболочки (словарь блоков, граф, workflow). */
-import type { RawBlock, Vocabulary } from './lib/blocks';
+/** Фикстуры тестов мобильной оболочки (граф, workflow). */
 import type { UPGGraph, UPGNode, UPGEdge, Workflow } from '../api/types';
 
 /* ------------------------------------------------------------ фикстуры */
-
-export const VOCAB: Vocabulary = {
-  version: '1',
-  categories: ['logic', 'text'],
-  blocks: [
-    { type: 'controls_if', category: 'logic', shape: 'statement', title: 'если', fields: [], inputs: [{ name: 'IF0', kind: 'value' }, { name: 'DO0', kind: 'statement' }], python: 'if' },
-    { type: 'text_print', category: 'text', shape: 'statement', title: 'печать', fields: [], inputs: [{ name: 'TEXT', kind: 'value' }], python: 'print' },
-    { type: 'text', category: 'text', shape: 'value', title: 'текст', fields: [{ name: 'TEXT', kind: 'field_input' }], inputs: [], python: '""' },
-  ],
-};
-
-export const pr = (id: string, next?: RawBlock): RawBlock => ({ type: 'text_print', id, ...(next ? { next: { block: next } } : {}) });
-
-/** if(a){ p1; p2 } ; p3 — верхние блоки с координатами (p3 ниже). */
-export function sampleWorkspace() {
-  return {
-    blocks: {
-      languageVersion: 0,
-      blocks: [
-        { type: 'text_print', id: 'p3', x: 0, y: 100 },
-        { type: 'controls_if', id: 'if1', x: 0, y: 0, inputs: { DO0: { block: pr('p1', pr('p2')) } } },
-      ],
-    },
-    variables: [],
-  };
-}
 
 const node = (id: string, kind: UPGNode['kind'], name: string, parent: string | null = null, file: string | null = null): UPGNode => ({
   id, kind, name, qualname: name, project_id: 'calc', parent, file, origin: 'static_analysis', confidence: 'confirmed', attrs: {},

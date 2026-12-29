@@ -7,14 +7,18 @@ import type { ReactElement } from 'react';
 import { jsonResponse, mockFetch, type FetchCall } from '../test-utils';
 import { CodeView, LineEditorScreen } from './screens/Code';
 import { DrillDownList } from './screens/MapScreen';
-import BlocksScreen, { BlockListEditor } from './screens/Blocks';
+import BlocksScreen from './screens/Blocks';
 import { RunControlGrid } from './screens/Exec';
 import { ChangesetReview, ConsentSheet, hunkSelection } from './screens/Ai';
 import { StepListEditor } from './screens/Workflows';
-import { fromWorkspace, flatten, vocabShape } from './lib/blocks';
 import { buildSteps } from './lib/workflow';
 import { toConsent } from './lib/chat';
-import { VOCAB, sampleGraph, sampleWorkflow, sampleWorkspace } from './test-fixtures';
+import { sampleGraph, sampleWorkflow } from './test-fixtures';
+import { join, resolve } from 'node:path';
+import { fromCode } from '../ub/fromCode';
+import { setWasmLocator } from '../ub/parser';
+import { langById } from '../ub/languages';
+import { walk, type UDocument } from '../ub/model';
 import type { Changeset } from '../api/types';
 
 // Экраны оболочки подменяются заглушками: тест проверяет навигацию вкладок, а не содержимое.
@@ -22,6 +26,15 @@ vi.mock('./screens/Projects', () => ({ default: () => <div data-testid="scr-proj
 vi.mock('./screens/Inbox', () => ({ default: () => <div data-testid="scr-inbox" /> }));
 vi.mock('./screens/MapScreen', async (orig) => ({ ...(await orig<object>()), default: () => <div data-testid="scr-map" /> }));
 vi.mock('./screens/Code', async (orig) => ({ ...(await orig<object>()), default: () => <div data-testid="scr-code" /> }));
+// Блоки: документ разбирается настоящим tree-sitter, запись в модель файла подменена (Monaco в jsdom не нужен).
+const ubState = vi.hoisted(() => ({ doc: null as unknown, writes: [] as unknown[] }));
+vi.mock('../ub/editor/useDocument', () => ({
+  useUbDocument: () => ({
+    status: ubState.doc ? 'ready' : 'loading', doc: ubState.doc, spec: null, error: null, revision: 1,
+    write: (d: unknown) => ubState.writes.push(d), writeText: vi.fn(), undo: vi.fn(), redo: vi.fn(), retry: vi.fn(),
+  }),
+}));
+vi.mock('../editor/models', () => ({ getModel: () => null, getSaved: () => null }));
 
 function LocationProbe() {
   const loc = useLocation();
@@ -174,67 +187,51 @@ describe('DrillDownList', () => {
 
 /* ------------------------------------------------------------ блоки */
 
-describe('BlockListEditor', () => {
-  const tree = () => fromWorkspace(sampleWorkspace(), vocabShape(VOCAB), VOCAB);
-  const props = () => ({
-    tree: tree(),
-    rows: flatten(tree()),
-    vocab: VOCAB,
-    labelSource: null,
-    selected: null,
-    onSelect: vi.fn(),
-    onMenu: vi.fn(),
-    onMove: vi.fn(),
-    onNudge: vi.fn(),
-    onInsertAt: vi.fn(),
+describe('Блоки на телефоне (универсальный редактор)', () => {
+  const NM = resolve(__dirname, '../../node_modules');
+  beforeEach(async () => {
+    setWasmLocator((file) => (file === 'tree-sitter.wasm' ? join(NM, 'web-tree-sitter', file) : join(NM, 'tree-sitter-wasms', 'out', file)));
+    ubState.doc = await fromCode('a = 1\nb = 2\nprint(a + b)\n', langById('python')!);
+    ubState.writes = [];
   });
 
-  it('строки с отступом; ↑/↓ на ⠿ перемещают; касание выбирает блок', () => {
-    const p = props();
-    renderAt(<BlockListEditor {...p} />);
-    expect(screen.getByTestId('m-block-p1').getAttribute('style')).toContain('1 * var(--space-5)');
-    fireEvent.keyDown(screen.getByTestId('m-handle-p1'), { key: 'ArrowDown' });
-    expect(p.onNudge).toHaveBeenCalledWith('p1', 1);
-    fireEvent.keyDown(screen.getByTestId('m-handle-p3'), { key: 'ArrowUp' });
-    expect(p.onNudge).toHaveBeenCalledWith('p3', -1);
-    fireEvent.click(screen.getByTestId('m-block-if1').querySelector('.bc-m-block__body') as HTMLElement);
-    expect(p.onSelect).toHaveBeenCalledWith('if1', expect.any(HTMLElement));
-  });
-
-  it('пустая ветка — «+ блок сюда» вставляет в слот', () => {
-    const p = props();
-    const t = fromWorkspace({ blocks: { blocks: [{ type: 'controls_if', id: 'i' }] } }, vocabShape(VOCAB), VOCAB);
-    renderAt(<BlockListEditor {...p} tree={t} rows={flatten(t)} />);
-    fireEvent.click(screen.getByTestId('m-add-block-slot'));
-    expect(p.onInsertAt).toHaveBeenCalledWith({ parentId: 'i', input: 'DO0' }, 0, expect.any(HTMLElement));
-  });
-
-  it('генерация и запись: перемещение → /blocks/to-python → подтверждение → PUT с base_version (source=blocks)', async () => {
-    const code = 'if a:\n    print(2)\n    print(1)\nprint(3)\n';
+  it('список файлов: открываются блоками файлы всех поддержанных языков', async () => {
     calls = mockFetch({
       'GET /api/v2/inbox': () => jsonResponse([]),
-      'GET /api/v2/projects/calc/files/content': () => jsonResponse({ ...FILE, content: 'if a:\n    print(1)\n    print(2)\nprint(3)\n' }),
-      'GET /api/v2/blocks/vocabulary': () => jsonResponse(VOCAB),
-      'POST /api/v2/blocks/from-python': () => jsonResponse({ workspace: sampleWorkspace(), source_map: [], unsupported: [], coverage: { supported_statements: 4, total_statements: 4 } }),
-      'POST /api/v2/blocks/to-python': () => jsonResponse({ code, source_map: [], warnings: [], requires: [] }),
-      'PUT /api/v2/projects/calc/files/content': () => jsonResponse({ path: 'main.py', version: 'v2', size: 1, language: 'python', updated_at: '', origin: 'blocks' }),
-      'POST /api/v2/projects/calc/blocks/import': () => jsonResponse({}),
+      'GET /api/v2/projects/calc/files': () => jsonResponse([
+        { path: 'main.py', size: 1, language: 'python' }, { path: 'app.js', size: 1, language: 'javascript' },
+        { path: 'server.go', size: 1, language: 'go' }, { path: 'notes.txt', size: 1, language: 'text' },
+      ]),
     });
+    renderAt(<BlocksScreen pid="calc" />, '/p/calc/blocks');
+    expect(await screen.findByText('main.py')).toBeInTheDocument();
+    expect(screen.getByText('app.js')).toBeInTheDocument();
+    expect(screen.getByText('server.go')).toBeInTheDocument();
+    expect(screen.queryByText('notes.txt')).toBeNull();
+  });
+
+  it('касание выделяет блок, «Ниже» переставляет его, «Удалить» убирает', async () => {
     renderAt(<BlocksScreen pid="calc" />, '/p/calc/blocks?f=main.py');
-    const save = await screen.findByTestId('m-blocks-save');
-    expect(save).toHaveAttribute('aria-disabled', 'true');
-    fireEvent.keyDown(await screen.findByTestId('m-handle-p1'), { key: 'ArrowDown' });
-    const rows = [...screen.getByTestId('m-block-list').querySelectorAll<HTMLElement>('[data-block-id]')].map((e) => e.dataset.blockId);
-    expect(rows).toEqual(['if1', 'p2', 'p1', 'p3']);
-    await waitFor(() => expect(screen.getByTestId('m-blocks-save')).not.toHaveAttribute('aria-disabled'));
-    fireEvent.click(screen.getByTestId('m-blocks-save'));
-    fireEvent.click(await screen.findByTestId('m-blocks-confirm'));
-    await waitFor(() => expect(calls.some((c) => c.method === 'PUT')).toBe(true));
-    const toPy = calls.filter((c) => c.url.startsWith('/api/v2/blocks/to-python'));
-    const ws = (toPy[toPy.length - 1].body as { workspace: { blocks: { blocks: { id: string; inputs?: Record<string, { block: { id: string } }> }[] } } }).workspace;
-    expect(ws.blocks.blocks[0].inputs?.DO0.block.id).toBe('p2');
-    expect(calls.find((c) => c.method === 'PUT')?.body).toMatchObject({ content: code, base_version: 'v1', source: 'blocks' });
-    await waitFor(() => expect(calls.some((c) => c.url.startsWith('/api/v2/projects/calc/blocks/import'))).toBe(true));
+    const first = (await screen.findByTestId('m-ub-blocks')).querySelector<HTMLElement>('.ub-block[aria-label="a = 1"] > .ub-head');
+    fireEvent.click(first as HTMLElement);
+    const bar = await screen.findByTestId('m-ub-actions');
+    fireEvent.click(within(bar).getByRole('button', { name: 'Ниже' }));
+    const moved = ubState.writes.at(-1) as UDocument;
+    expect(moved.root.blocks.map((b) => b.parts[0])).toEqual(['b = 2', 'a = 1', 'print(a + b)']);
+    // Подмена документа не применяет запись: выделение осталось на позиции 2 исходного файла («b = 2»).
+    fireEvent.click(screen.getByTestId('m-ub-delete'));
+    const left = ubState.writes.at(-1) as UDocument;
+    expect([...walk(left.root)].map((w) => w.block.parts[0])).toEqual(['a = 1', 'print(a + b)']);
+  });
+
+  it('«Добавить блок» открывает палитру языка файла; блок вставляется в конец', async () => {
+    renderAt(<BlocksScreen pid="calc" />, '/p/calc/blocks?f=main.py');
+    fireEvent.click(await screen.findByTestId('m-ub-add'));
+    const sheet = await screen.findByTestId('m-ub-palette');
+    fireEvent.click(within(sheet).getByTestId('ub-snippet-print'));
+    const next = ubState.writes.at(-1) as UDocument;
+    expect(next.root.blocks).toHaveLength(4);
+    expect(String(next.root.blocks[3].parts[0])).toContain('print(');
   });
 });
 
